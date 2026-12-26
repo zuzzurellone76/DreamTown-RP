@@ -3,7 +3,7 @@
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 </style>
 <canvas id=c></canvas><header><b>🏙️ DreamTown</b><b id=cash></b></header><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script>
+<script src="graphics.js"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=235,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -28,7 +28,6 @@ function use(i){let a=objects[r][i];if(r===5||r===14)return avatar();if(r===9){p
 if(r===0&&!i){menu('Arreda la villa');return grid(['🛋️','🎹','🧸','🪴','🎮','🛏️'],(j,b)=>{objects[0][0]=b;closeBox()})}
 if(a==='🔐'||a==='📝'){let bank=a==='🔐';menu(bank?'🔐 Completa 2, 4, 6, …':'Quanto fa 9 × 6?');return grid(bank?[7,8,10,12]:[46,54,60,45],j=>{if(j!==1)return say('Riprova!');if(bank&&!won){coins+=100;won=true;return say('Hai vinto 100 monete!')}say('Esatto! ⭐')})}
 if(a==='👑')hat=a;else if(a==='🛏️')dark=!dark;else if([6,10,11].includes(r)){if(coins<5)return say('Servono 5 monete');coins-=5;return say('Acquisto fatto! '+a)}else if(r===2||r===8){coins+=10;return say('Hai aiutato la città! +10 💵')}say(a+' · '+places[r])}
-function doll(g){function block(a,b,w,h,c){g.fillStyle=c;g.fillRect(a,b,w,h)}block(-14,-18,12,18,pants);block(2,-18,12,18,pants);block(-22,-36,44,21,skin);block(-15,-38,30,25,shirt);block(-18,-66,36,32,hair);if(cut)for(let a of [-21,15])block(a,-58,6,cut===1?34:16,hair);block(-14,-56,28,21,skin);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#422b26';g.font='bold 17px system-ui';g.fillText('•‿•',0,-46);g.font='24px system-ui';g.fillText(hat,0,-68)}
 function rect(a,b,w,h,col){ctx.fillStyle=col;ctx.fillRect(a,b,w,h)}
 function text(t,a,b,s=16,col='white'){ctx.fillStyle=col;ctx.font='bold '+s+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,a,b)}
 function pos(i){return [235+i%4*470,310+Math.floor(i/4)*470]}
@@ -36,19 +35,25 @@ function item(i){return [90+i%3*180,i<3?140:320]}
 function block(a,b){if(r>=0)return a<25||a>515||b<75||b>522||objects[r].some((_,i)=>{let [u,z]=item(i);return Math.abs(a-u)<49&&Math.abs(b-z)<36});return a<15||b<15||a>1860||b>1860||places.some((_,i)=>{let [u,z]=pos(i);return Math.abs(a-u)<145&&b>z-235&&b<z-14})}
 let last=0;
 function frame(t){let dt=Math.min(.04,(t-last)/1000);last=t;let W=innerWidth,H=$('canvas').clientHeight,d=Math.min(devicePixelRatio,2);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
-let speed=dt*(car?285:145),a=x+speed*(v+(keys.ArrowRight||0)-(keys.ArrowLeft||0)),b=y+speed*(w+(keys.ArrowDown||0)-(keys.ArrowUp||0));if(!block(a,y))x=a;if(!block(x,b))y=b;
+let speed=dt*(car?285:145),a=x+speed*(v+(keys.ArrowRight||0)-(keys.ArrowLeft||0)),b=y+speed*(w+(keys.ArrowDown||0)-(keys.ArrowUp||0));let ox=x,oy=y;
+if(!block(a,y))x=a;if(!block(x,b))y=b;
+moving=x!==ox||y!==oy;
+if(moving){heading=Math.atan2(y-oy,x-ox)+Math.PI/2;stride+=dt*13}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-2000,y-2000,4000,4000,r<0?'#99d6a0':'#253952');near=null;let min=85;
 function test(u,z,label,f){let dist=Math.hypot(u-x,z-y);if(dist<min){near=[label,f];min=dist}}
 if(r<0){
 for(let [width,col] of [[144,'#d7dedc'],[102,'#536371']])for(let i=415;i<1880;i+=470){rect(i-width/2,0,width,1880,col);rect(0,i-width/2,1880,width,col)}
 for(let i=415;i<1880;i+=470)for(let j=0;j<1880;j+=44){rect(i,j,3,22,'#fff0b7');rect(j,i,22,3,'#fff0b7')}
+for(let a=415;a<1880;a+=470)for(let b=415;b<1880;b+=470){
+rect(a-54,b-54,108,108,'#536371')
+for(let k=-45;k<50;k+=17)for(let sign of [-1,1]){rect(a+k,b+sign*64-9,9,18,'white');rect(a+sign*64-9,b+k,18,9,'white')}}
 places.forEach((name,i)=>{let [u,z]=pos(i);if(Math.abs(u-x)>W+250||Math.abs(z-y)>H+400)return;
-rect(u-132,z-222,280,215,'#46675155');rect(u-140,z-235,280,215,['#fce5cc','#eac3dc','#c8dfef','#ebefec'][i%4]);rect(u-140,z-235,280,22,'#344861');
-for(let j=-120;j<130;j+=52){rect(u+j,z-201,36,63,'white');rect(u+j+4,z-197,28,55,dark?'#ffde91':'#73b1cc')}
-rect(u-134,z-126,268,34,'#30445b');text(name,u,z-109);rect(u-30,z-87,60,67,'#455871');rect(u-24,z-82,48,54,'#94d0e7');rect(u-1,z-82,3,54,'white');for(let j of [-94,94])text('🪴',u+j,z-53,44);text('🌳',u-175,z-70,63);text('▼',u,z-8);test(u,z,'🚪 Entra',()=>{r=i;x=270;y=420;car='';say('Avvicinati agli oggetti!')})})
-friends.forEach((n,i)=>{let u=115+i*470,z=348;text(['👧','🧒','👩','👧'][i],u,z-20,36);text(n,u,z-50,15,'#253952');test(u,z,'💬 '+n,()=>chat(i))});if(dark)rect(0,0,1880,1880,'#13224f66')
-}else{rect(0,0,540,545,'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',()=>travel(r));objects[r].forEach((o,i)=>{let [u,z]=item(i);rect(u-46,z-34,92,68,'#fffc');text(o,u,z,40);test(u,z,o+' Usa',()=>use(i))})}
-ctx.save();ctx.translate(x,y-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));if(car)text(car,0,-19,62);else{doll(ctx);text(pet,-36,-8,30)}ctx.restore();$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?'📍 '+['Nord','Centro','Parco','Sud'][Math.min(3,Math.floor(y/470))]:places[r];requestAnimationFrame(frame)}
+ctx.save();ctx.translate(u,z);facade(i,name,t);ctx.restore();
+test(u,z,'🚪 Entra',()=>{r=i;x=270;y=420;car='';say('Avvicinati agli oggetti!')})})
+friends.forEach((n,i)=>{let u=115+i*470,z=348;ctx.save();ctx.translate(u,z);oval(0,0,21,6,'#183d5033');ctx.translate(0,Math.sin(t/500+i)*1.5);doll(ctx,i);round(-31,-106,62,21,'#23384edc',10);text(n,0,-96,12);ctx.restore();test(u,z,'💬 '+n,()=>chat(i))});if(dark){rect(0,0,1880,1880,'#13224f66');places.forEach((_,i)=>{let [u,z]=pos(i);glow(u,z,92)})}
+}else{rect(0,0,540,545,'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',()=>travel(r));objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);text(o,u,z,40);test(u,z,o+' Usa',()=>use(i))})}
+oval(x,y+3,23,7,'#19273b33');ctx.save();ctx.translate(x,y);
+if(car)auto(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore();$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?'📍 '+['Nord','Centro','Parco','Sud'][Math.min(3,Math.floor(y/470))]:places[r];requestAnimationFrame(frame)}
 function move(e){let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;$('#jump').onclick=()=>hop=performance.now()+550;requestAnimationFrame(frame)
 </script></html>
