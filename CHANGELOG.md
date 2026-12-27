@@ -1,0 +1,14 @@
+# Storico dello sviluppo
+
+| Data | Evento | Esito |
+| --- | --- | --- |
+| 26/12/2026 | Prima pubblicazione | Città con 16 edifici, avatar, joystick, animali e chat simulata. |
+| 26/12/2026 | Grafica e trasferimento | Ripristinati animazioni e veicoli disegnati. Copiati i sorgenti su GitHub. |
+| 27/12/2026 | GitHub Pages | Pubblicazione da main, cartella radice. Vecchio sito ChatGPT reso privato. |
+| 27/12/2026 | Mappa continua | Griglia 4×4 espandibile. Prova locale 6×5. Commit e432118. |
+| 27/12/2026 | Multiplayer | Scelta B. Sviluppo sospeso su richiesta di il responsabile. Nessun servizio multiplayer attivato. |
+| 27/12/2026 | Accesso privato | Approvati invito e controllo dei genitori. Implementazione in pausa. |
+| 27/12/2026 | Proposta di gioco | Approvate le interazioni animate. Pianificati 16 edifici, esterni e ampliamenti. Nessuna modifica al gioco. |
+| 27/12/2026 | A1 · Deploy eae26e0 | Scuola pubblicata su GitHub Pages. Test Chromium superato. Zaino di sessione. Prestito tra giocatori rinviato ad A6. |
+| 27/12/2026 | DT-012 · 8743019 | Scuola approvata dall’utente. Pubblicate le attività animate negli altri 15 edifici. Verifica online superata. |
+| 27/12/2026 | Documentazione | GitHub diventa il riferimento per la roadmap. Foglio originale conservato come backup. |
