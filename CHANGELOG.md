@@ -12,3 +12,4 @@
 | 27/12/2026 | A1 · Deploy eae26e0 | Scuola pubblicata su GitHub Pages. Test Chromium superato. Zaino di sessione. Prestito tra giocatori rinviato ad A6. |
 | 27/12/2026 | DT-012 · 8743019 | Scuola approvata dall’utente. Pubblicate le attività animate negli altri 15 edifici. Verifica online superata. |
 | 27/12/2026 | Documentazione | GitHub diventa il riferimento per la roadmap. Foglio originale conservato come backup. |
+| 27/12/2026 | Riscontro DT-012 | PASS generale sulle animazioni. Registrata DT-013 per distinguere i suoni delle azioni. Gioco invariato. |
