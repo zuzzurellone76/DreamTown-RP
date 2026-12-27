@@ -75,3 +75,11 @@ Scelte progettuali approvate: più proprietà anche affittabili, personalizzazio
 ### DT-034 · Parco veicoli e mercato usato
 
 Scelta progettuale approvata: possedere più veicoli con compravendita dell'usato. Integra DT-016–019, DT-023 e DT-031. Proposte: bicicletta, monopattino, motorino, auto, camper, barca; differenze di velocità, capacità, prezzo e parcheggio. Dipendenze: identità e posizione persistenti, inventario veicoli, guida e collisioni, eventuale navigazione. Complessità medio-alta; priorità proposta normale; costo esterno stimato zero in singolo. Sviluppo non autorizzato.
+
+### DT-035 · Circolazione e trasporto pubblico
+
+Scelte progettuali approvate: regole stradali con multe, rifornimenti e ricariche, danni estetici riparabili, autobus e taxi. Proposta: vigile urbano come professione, multe in monete virtuali senza debiti. Dipendenze DT-016–019, DT-023, DT-031, DT-034; segnaletica, collisioni, energia, percorsi NPC. Complessità medio-alta, priorità proposta normale, costo esterno stimato zero in singolo. Sviluppo non autorizzato.
+
+### DT-036 · Specie animali e interazioni
+
+Idea: integra DT-020/024 con nome e comportamenti individuali, cani, gatti, conigli, criceti, pappagalli, pesci, tartarughe e cavalli. Proposta maneggio ed equitazione nel bosco. Dipendenze: animazioni, inventario, persistenza, navigazione e mappa DT-014. Fattibilità da verificare per specie; complessità medio-alta, priorità proposta normale, costo esterno stimato zero in singolo. Nessuna nuova edificazione o sviluppo autorizzati.
