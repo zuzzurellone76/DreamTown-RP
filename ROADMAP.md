@@ -35,6 +35,26 @@ Opzione B scelta, stanze private indipendenti con codice. Invito e controllo par
 | 4 · Collaudo | In pausa | Test con 2, 5 e 10 giocatori, connessione instabile e rientro. | Misure reali dei consumi e controlli di sicurezza superati. |
 | 5 · Pubblicazione | In pausa | Rilascio su GitHub Pages mantenendo il gioco singolo. | Autorizzazione finale e possibilità di ripristinare la versione precedente. |
 
+## Piano evolutivo proposto · brainstorming concluso 27/12/2026
+
+Scelte progettuali registrate in IDEAS.md; tutte le nuove attività restano da autorizzare. Versioni indicative, non rilasci effettuati. Conservare i 16 lotti nuovi a bosco finché non viene approvata una destinazione.
+
+| Ciclo | Versione obiettivo | Perimetro | Priorità proposta | Condizione di uscita |
+| --- | --- | --- | --- | --- |
+| P0 | 1.1.1 | BUG-002, DT-015; completare collaudo DT-014 e A2–A5 | Alta | Raccordi continui e regressione, riscontro utente |
+| P1 | 1.2.0 | DT-016/017, DT-013 | Alta | Due auto simulate senza incastri, touch e tastiera, audio distinguibile |
+| P2 | 1.3.0 | DT-039, basi DT-031/040: schema versionato, identità, proprietà, inventario, saldi, backup | Alta | Ripristino, migrazione, nessun duplicato, saldo coerente |
+| P3 | 1.4.0 | DT-018/019/034/035: parcheggi, bici, concessionario, usato, circolazione, energia, trasporto pubblico | Alta | Veicoli persistenti, transazioni e percorsi verificati |
+| P4 | 1.5.0 | DT-021/022/025/031: commercio, guardaroba, spesa e cucina | Normale | Acquisti e inventario persistenti, interazioni per locale |
+| P5 | 1.6.0 | DT-028/032: formazione, lavoro, esperienza | Normale | Qualifiche e compensi verificati, nessun doppio premio |
+| P6 | 1.7.0 | DT-026/033: proprietà, affitti, costruzione | Normale | Proprietà e rendite coerenti, editor senza collisioni |
+| P7 | 1.8.0 | DT-020/024/036: animali | Normale | Cura, capacità, crescita, custodia e persistenza |
+| P8 | 2.0.0 | DT-030/037/039/040: vita, famiglie, autonomia, missioni | Alta | Cambio personaggio, saldi familiari, orologio reale senza peggioramento offline |
+| P9 | 2.x | DT-023/027/029/038 e nuove location approvate | Normale | Collaudo per ambiente, prestazioni mobile |
+| P10 | Da definire | DT-001–011 e A6 multiplayer | In pausa | Autorizzazione separata, sicurezza e budget |
+
+P2 deve predisporre fin dall'inizio le entità familiari e la dotazione iniziale approvata (casa, bicicletta, 200 monete), da attivare con i sistemi giocabili pertinenti. Ogni ciclo può essere suddiviso in release minori. Prezzi, compensi, capacità, frequenza rendite, regole NPC e destinazioni dei lotti ancora da definire. Nessun costo esterno autorizzato; obiettivo zero euro in singolo, da verificare. Test automatici Playwright/Chromium, regressione, collaudo utente e deploy autorizzato per ciclo. Primo passo proposto P0; nessun codice modificato.
+
 ## Registri
 
 [Idee](IDEAS.md) · [Ambienti](AMBIENTI.md) · [Collaudi](TESTS.md) · [Anomalie](BUGS.md) · [Costi](COSTI.md) · [Storico](CHANGELOG.md) · [Istruzioni](AGENTS.md)
