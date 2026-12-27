@@ -22,6 +22,11 @@
 | DT-018 | Parcheggi residenziali | 💡 Idea | Una piazzola accessibile dalla strada in ogni lotto con abitazione. Lasciare l’auto e riprenderla sul posto. | Con DT-017 entrare e uscire dal parcheggio, visitare la casa e ritrovare il mezzo senza bloccare strada o ingresso. | 🟡 Normale |
 | DT-019 | Concessionario | 💡 Idea | Ritiro e cambio auto solo presso il concessionario. Altrove si sale solo vicino al mezzo lasciato sul posto. | Con DT-018 verificare che menu e viaggi via mappa non creino, spostino o duplichino l’auto. Sede da definire. | 🟡 Normale |
 | DT-020 | Adozione e cambio presso Cuccioli | 💡 Idea | Prendere o cambiare animale solo di persona presso Cuccioli. Eliminare la comparsa a distanza. | Il cucciolo scelto segue il personaggio. Nessun cambio a distanza o duplicato dopo uno spostamento. | 🟡 Normale |
+| DT-021 | Personalizzare il personaggio nei locali dedicati | 💡 Idea | Dopo la creazione iniziale, abiti e scarpe in Boutique, taglio e colore dalla Parrucchiera, accessori in un reparto dedicato. Il menu Avatar mostra il look e indica dove cambiarlo. | Anteprima, conferma e annullamento per reparto. Cambiare completo non modifica i capelli. Verificare anche i comandi degli specchi. | 🟡 Normale (proposta) |
+
+### DT-021 · Brainstorming del 27/12/2026
+
+Fattibilità alta riutilizzando i camerini e gli specchi di A3. Separare le opzioni dell’editor e i dati salvati per categoria. Costo esterno stimato 0 € con i locali attuali. Da decidere se consentire il cambio dei capi già posseduti nell’armadio di casa e dove collocare gli accessori. Eventuale conservazione tra partite collegata a DT-008. Nessuno sviluppo autorizzato.
 
 ### Proposte del 27/12/2026
 
