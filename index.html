@@ -55,8 +55,9 @@ function startLesson(k,target=packed){
 }
 function lessonTick(t,walking){
  if(!lesson)return;
- if(r!==1||walking||box.open||hop>t)return finishLesson();
+ if(r!==(lesson.room??1)||walking||box.open||hop>t)return finishLesson();
  if(t-lesson.start>=lesson.duration){
+  if(lesson.mode){const done=lesson.done;finishLesson();return done()}
   const change=lesson.target!==packed;packed=lesson.target;finishLesson();
   if(change)say(packed?'📖 Libro nello zaino':'📚 Libro sullo scaffale')
  }
@@ -102,10 +103,116 @@ function drawLesson(t){
  round(-30,16,60,4,ink);round(-30,16,60*p,4,'#67eac5');ctx.restore()
 }
 
-function use(i){if(r===1)return classroom(i);let a=objects[r][i];if(r===5||r===14)return avatar();if(r===9){pet=a;return say('Ti segue! '+a)}
-if(r===0&&!i){menu('Arreda la villa');return grid(['🛋️','🎹','🧸','🪴','🎮','🛏️'],(j,b)=>{objects[0][0]=b;closeBox()})}
-if(a==='🔐'||a==='📝'){let bank=a==='🔐';menu(bank?'🔐 Completa 2, 4, 6, …':'Quanto fa 9 × 6?');return grid(bank?[7,8,10,12]:[46,54,60,45],j=>{if(j!==1)return say('Riprova!');if(bank&&!won){coins+=100;won=true;return say('Hai vinto 100 monete!')}say('Esatto! ⭐')})}
-if(a==='👑')hat=a;else if(a==='🛏️')dark=!dark;else if([6,10,11].includes(r)){if(coins<5)return say('Servono 5 monete');coins-=5;return say('Acquisto fatto! '+a)}else if(r===2||r===8){coins+=10;return say('Hai aiutato la città! +10 💵')}say(a+' · '+places[r])}
+const activities = {};
+activities[0]=[["Rilassati", "seat", "☕"], ["Guarda i cartoni", "screen", "🐥"], ["Dormi", "sleep", "🌙"], ["Annaffia", "pour", "💧"], ["Prepara la colazione", "mix", "🍳"], ["Abbraccia", "cuddle", "❤️"]];
+activities[2]=[["Riposa", "sleep", "🌙"], ["Ascolta il cuore", "scan", "❤️"], ["Cura l’orsetto", "cuddle", "🩹"], ["Aggiorna la cartella", "screen", "📋"], ["Annaffia", "pour", "💧"], ["Aspetta il turno", "seat", "🕒"]];
+activities[3]=[["Fai un riposino", "sleep", "🌙"], ["Ascolta il mare", "hold", "🌊"], ["Guarda il tramonto", "seat", "🌅"], ["Cavalca le onde", "surf", "🌊"], ["Raccogli un cocco", "catch", "🥥"], ["Sorseggia", "drink", "🍹"]];
+activities[4]=[["Controlla il saldo", "screen", "💵"], ["Ispeziona la serratura", "scan", "🔍"], ["Conta le monete", "catch", "🪙"], ["Annaffia", "pour", "💧"], ["Siediti", "seat", "📰"], ["Ordina i documenti", "sort", "📄"]];
+activities[5]=[["Prova il vestito", "wear", "👗"], ["Prova il cappello", "wear", "👒"], ["Prova le scarpe", "wear", "👟"], ["Specchiati", "mirror", "✨"], ["Prova il fiocco", "wear", "🎀"], ["Prepara il pacchetto", "sort", "🎁"]];
+activities[6]=[["Sforna una pizza", "mix", "🍕"], ["Versa la bibita", "pour", "🥤"], ["Apparecchia", "sort", "🍽️"], ["Impasta", "mix", "🥣"], ["Prepara la salsa", "mix", "🍅"], ["Siediti", "seat", "🍴"]];
+activities[7]=[["Dormi", "sleep", "🌙"], ["Esercitati al piano", "piano", "🎹"], ["Leggi sul divano", "seat", "📖"], ["Componi un bouquet", "sort", "💐"], ["Specchiati", "mirror", "✨"], ["Coccola l’orsetto", "cuddle", "💕"]];
+activities[8]=[["Rispondi alla radio", "hold", "📻"], ["Controlla la mappa", "screen", "🗺️"], ["Cerca impronte", "scan", "🐾"], ["Fai una pausa", "seat", "☕"], ["Archivia gli indizi", "sort", "📂"], ["Prova il lampeggiante", "flash", "🚨"]];
+activities[9]=[["Gioca con il cane", "cuddle", "🎾"], ["Accarezza il gatto", "cuddle", "💗"], ["Dai una carota", "cuddle", "🥕"], ["Offri un seme", "cuddle", "🌻"], ["Insegna il saluto", "cuddle", "💬"], ["Offri una foglia", "cuddle", "🥬"]];
+activities[10]=[["Pesa le mele", "sort", "🍎"], ["Sforna i cornetti", "mix", "🥐"], ["Taglia una fetta", "mix", "🍉"], ["Riempi il carrello", "catch", "🛍️"], ["Sistema il latte", "sort", "🥛"], ["Scegli le fragole", "catch", "🍓"]];
+activities[11]=[["Prepara il cono", "mix", "🍦"], ["Mescola la granita", "mix", "🍧"], ["Decora la coppa", "pour", "🍒"], ["Aggiungi fragole", "catch", "🍓"], ["Sbriciola i biscotti", "mix", "🍪"], ["Aggiungi la panna", "pour", "🧁"]];
+activities[12]=[["Suona il campanello", "flash", "🛎️"], ["Dormi", "sleep", "🌙"], ["Fai le bolle", "pour", "🫧"], ["Leggi una rivista", "seat", "📖"], ["Guarda un film", "screen", "🚀"], ["Annaffia", "pour", "💧"]];
+activities[13]=[["Proietta un film", "screen", "🪐"], ["Prepara i popcorn", "catch", "🍿"], ["Timbra il biglietto", "sort", "🎟️"], ["Guarda lo spettacolo", "seat", "🎭"], ["Bevi", "drink", "🥤"], ["Batti il ciak", "flash", "🎬"]];
+activities[14]=[["Spunta i capelli", "style", "✂️"], ["Controlla il look", "mirror", "✨"], ["Prova il nastro", "wear", "🎀"], ["Fai lo shampoo", "style", "🫧"], ["Prova la piega", "style", "💇"], ["Prova il fiore", "wear", "🌸"]];
+activities[15]=[["Indossa la corona", "wear", "👑"], ["Esamina la gemma", "scan", "💎"], ["Leggi il diario", "seat", "📖"], ["Accendi la candela", "flash", "🕯️"], ["Dormi", "sleep", "🌙"], ["Cerca la serratura", "scan", "🔑"]];
+const sofa=activities[0][0];
+function use(i){
+ if(r===1)return classroom(i);
+ const o=objects[r][i], spec=activities[r][i];
+ const [title,mode,icon]=spec;
+ menu(o+' '+places[r].split(' ').slice(1).join(' '),'<small>Muoviti per interrompere</small>');
+ const add=(name,fn)=>btn(main,name,fn);
+ const act=(label,m=mode,s=icon,done)=>add(label,()=>beginActivity(o,label,m,s,done));
+ const paid=[6,10,11].includes(r), job=[2,8].includes(r)&&mode!=='sleep';
+ const reward=job?' · +10 💵':'';
+ act(title+reward,mode,icon,()=>{
+  if(job)coins+=10;
+  if(mode==='sleep')dark=!dark;
+  if(mode==='wear'&&['👒','👑','🎀','🌸'].includes(icon))hat=icon;
+  if(icon==='👗')shirt='#b482ea';
+  if(mode==='style'&&i!==3)cut=(cut+1)%3;
+  say(mode==='sleep'?(dark?'Buonanotte 🌙':'Buongiorno ☀️'):r===4&&i===0?'Saldo · '+coins+' 💵':icon+' Fatto!'+reward)
+ });
+ if(paid)add('Acquista '+o+' · 5 💵',()=>{
+  if(coins<5)return say('Servono 5 monete');
+  beginActivity(o,'Acquista','sort',o,()=>{coins-=5;say('Acquisto fatto! '+o)})
+ });
+ if(r===9)act('Porta con te','cuddle','💕',()=>{pet=o;say('Ti segue! '+o)});
+ if(r===5||r===14)add('Personalizza il look',avatar);
+ if(r===0&&!i)add('Arreda la villa',()=>{
+  menu('Arreda la villa');
+  grid(['🛋️','🎹','🧸','🪴','🎮','🛏️'],(j,b)=>{
+   objects[0][0]=b;
+   activities[0][0]=[sofa,activities[7][1],activities[7][5],activities[0][3],['Gioca','screen','🎮'],activities[0][2]][j];closeBox()
+  })
+ });
+ if(o==='🔐')add('Apri la cassaforte',()=>{
+  menu('🔐 Completa 2, 4, 6, …');
+  grid([7,8,10,12],j=>{
+   if(j!==1)return say('Riprova!');
+   if(!won){coins+=100;won=true;return say('Hai vinto 100 monete!')}
+   say('Esatto! ⭐')
+  })
+ })
+}
+function beginActivity(o,label,mode,icon,done){
+ startLesson(['mix','style','sort','piano'].includes(mode)?1:2);
+ Object.assign(lesson,{room:r,o,mode,icon,done});
+ $('#tip').textContent=label+'…'
+}
+function drawActivity(t){
+ const {o,mode:m,icon:s,start,duration}=lesson;
+ const p=Math.min(1,Math.max(0,(t-start)/duration)),q=p*6%1,h=Math.sin(p*19),u=Math.sin(p*38);
+ const stamp=(a,b,z,size=23)=>text(a,b,z,size);
+ ctx.save();ctx.scale(1.48,1.48);
+ if(m==='seat'||m==='screen')round(-29,-40,58,47,'#8463b1',10);
+ ctx.save();
+ if(m==='sleep'){
+  round(-51,-25,102,31,'#af85ce');round(-50,-32,33,23,'white');
+  ctx.translate(30,-14+u);ctx.rotate(-Math.PI/2)
+ }else if(m==='surf'){ctx.translate(h*10,-6+u*5);ctx.rotate(h*.22)}
+ else ctx.translate(0,h*1.5);
+ doll(ctx);ctx.restore();
+ let a=18,b=-18;
+ switch(m){
+ case 'sleep':
+  round(-13,-34+h,60,35,'#83bcf3');stamp('💤',-40,-46-18*q);break;
+ case 'seat': case 'screen':
+  for(let n of [-1,1])round(n*9-6,-10,12,16,pants);
+  if(m==='screen'){
+   round(-32,-31,64,37,'#27354d');round(-28,-28,56,28,'#528ab9');
+   stamp(s,h*14,-15+u*3,19);rect(-20,6,40,3,'#334363');a=31
+  }else stamp(s,0,-18+h*2,28);
+  break;
+ case 'surf':stamp('🌊',-36+q*80,14,34);round(-36+h*10,3+u*5,72,8,'#ffaa44');break;
+ case 'mix':
+  oval(0,-9,24,10,'#dc7553');stamp(s,0,-15,27);a=h*14;b=-23+Math.cos(p*19)*5;stamp('🥄',a,b,17);break;
+ case 'sort':case 'catch':
+  stamp(m==='sort'?'📦':o,0,-9,29);a=38*(1-q);b=-12-36*(1-q);stamp(s,a,b,19);break;
+ case 'pour':
+  stamp(o,0,-10,26);a=22;b=-33+h*3;stamp(s,12,-34+q*23,15);stamp('🫗',a,b,19);break;
+ case 'scan':
+  stamp(s,0,-16,30);a=h*17;b=-16+u*4;stamp(o==='🩺'?o:'🔎',a,b,21);break;
+ case 'cuddle':
+  stamp(o,0,-20+h*3,32);stamp(s,23,-32-q*27,15);a=11;b=-19+u*5;break;
+ case 'mirror':stamp('🪞',33,-40,43);stamp(s,26+h*6,-45+u*9,14);a=31;break;
+ case 'style':a=h*23;b=-61+u*6;stamp(s,a,b,21);break;
+ case 'wear':
+  b=s==='👗'?-24:s==='👟'?-3:-69;a=18*(1-p);stamp(s,a,b+15*(1-p),30);break;
+ case 'piano':
+  round(-35,-16,70,23,'#302b46');
+  for(let j=0;j<10;j++){rect(-33+j*6.7,-14,6,18,'white');if(j%3)rect(-35+j*6.7,-14,4,10,'#282341')}
+  a=14+h*12;b=-6+u*3;oval(-14+u*9,-5,4,4,skin);break;
+ case 'flash':glow(0,-17,35+15*u);stamp(s,0,-17,29);break;
+ case 'drink':case 'hold':a=19+h*5;b=-35+u*3;stamp(s,a,b);break
+ }
+ if(!['sleep','surf'].includes(m))oval(a,b+5,4,4,skin);
+ round(-30,20,60,4,'#34405e');round(-30,20,60*p,4,'#67eac5');ctx.restore()
+}
 function rect(a,b,w,h,col){ctx.fillStyle=col;ctx.fillRect(a,b,w,h)}
 function text(t,a,b,s=16,col='white'){ctx.fillStyle=col;ctx.font='bold '+s+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,a,b)}
 // Configurazione città. Ogni riga è un quartiere. Aggiungere celle o righe
@@ -188,7 +295,7 @@ for(let j of rows)for(let i of cols){
 if(dark){rect(L,T,R-L,B-T,'#13224f66');for(let [u,z] of lights)glow(u,z,92)}
 }else{rect(0,0,540,545,'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',()=>travel(r));objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);text(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o,u,z,40);test(u,z,o+' Usa',()=>use(i))})}
 oval(x,y+3,23,7,'#19273b33');ctx.save();ctx.translate(x,y);
-if(lesson){drawLesson(t);near=["Ferma",finishLesson]}else if(car)auto(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore();$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?'📍 '+city[Math.floor(y/CELL)][0]:places[r];requestAnimationFrame(frame)}
+if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)auto(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore();$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?'📍 '+city[Math.floor(y/CELL)][0]:places[r];requestAnimationFrame(frame)}
 function move(e){let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;$('#jump').onclick=()=>hop=performance.now()+550;requestAnimationFrame(frame)
 </script></html>
