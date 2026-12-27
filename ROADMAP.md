@@ -4,7 +4,7 @@ Aggiornamento del 27/12/2026 · [Gioca](https://zuzzurellone76.github.io/DreamTo
 
 ## Gioco singolo · DT-012
 
-Interazioni animate pubblicate in 16 edifici, commit 8743019. Restano aperte le evoluzioni e le prove specifiche in [Ambienti](AMBIENTI.md), tra cui chiavi dell’hotel, carrello e inventario esteso. Prossimo controllo consigliato su iPhone reale.
+Interazioni animate pubblicate in 16 edifici, commit 8743019. Restano aperte le evoluzioni e le prove specifiche in [Ambienti](AMBIENTI.md), tra cui chiavi dell’hotel, carrello e inventario esteso. Animazioni approvate nel riscontro generale. DT-013 propone di differenziare i suoni, con sviluppo da autorizzare. Prossimo controllo consigliato su iPhone reale.
 
 | Fase | Stato | Attività | Condizione per proseguire |
 | --- | --- | --- | --- |
