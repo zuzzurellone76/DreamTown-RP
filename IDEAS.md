@@ -59,3 +59,11 @@ Nessun obbligo quotidiano o penalità per assenza dal gioco. Riutilizzare locali
 ### DT-031 · Economia di simulazione – decisione utente 27/12/2026
 
 Modalità B approvata come scelta progettuale: guadagnare monete lavorando e spenderle per beni virtuali. Sviluppo non autorizzato. Integra DT-028 e DT-019/020/021/022/025/026. Professioni intercambiabili presso i luoghi di lavoro: insegnante, medico, cuoco, cassiere, parrucchiere, veterinario, giardiniere, tassista, meccanico, corriere. Compensi proposti 10–50 monete per attività; prezzi indicativi 5–2000 monete secondo categoria, da bilanciare. Nessun denaro reale, debito o penalità per inattività. Fattibilità buona in singolo con economia locale, inventario e persistenza; costo esterno stimato 0 euro. Priorità proposta alta. Da definire capitale iniziale, proprietà iniziali e accesso alle professioni.
+
+### DT-031 · Ulteriori decisioni approvate
+
+Dotazione iniziale: casa semplice e bicicletta; capitale iniziale 200 monete. Accesso alle professioni mediante esperienza e formazione.
+
+### DT-032 · Formazione e carriera
+
+Stato: idea. Priorità proposta alta. Quattro livelli proposti: principiante, apprendista, professionista, esperto. Corsi interattivi presso la scuola, diplomi multipli, cambio professione libero, progressione tramite esperienza, nessuna bocciatura punitiva. Compensi indicativi per attività: corriere 10, giardiniere 15, cassiere 20, parrucchiere 25, cuoco 30, meccanico 35, insegnante 40, veterinario 45, medico 50 monete. Dipendenze DT-012, DT-028, DT-031 e persistenza delle qualifiche. Fattibilità da verificare riutilizzando scuola e interazioni esistenti; costo esterno stimato zero in singolo. Sviluppo non autorizzato.
