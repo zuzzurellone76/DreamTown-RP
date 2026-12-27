@@ -55,3 +55,7 @@ Tutte le seguenti proposte sono idee, non autorizzazioni allo sviluppo. Costi es
 | DT-030 | Città dinamica | Giorno/notte, meteo, luci, festività e NPC; verificare prestazioni mobile. | Bassa |
 
 Nessun obbligo quotidiano o penalità per assenza dal gioco. Riutilizzare locali e interazioni esistenti ove possibile; nessun nuovo lotto edificato senza approvazione.
+
+### DT-031 · Economia di simulazione – decisione utente 27/12/2026
+
+Modalità B approvata come scelta progettuale: guadagnare monete lavorando e spenderle per beni virtuali. Sviluppo non autorizzato. Integra DT-028 e DT-019/020/021/022/025/026. Professioni intercambiabili presso i luoghi di lavoro: insegnante, medico, cuoco, cassiere, parrucchiere, veterinario, giardiniere, tassista, meccanico, corriere. Compensi proposti 10–50 monete per attività; prezzi indicativi 5–2000 monete secondo categoria, da bilanciare. Nessun denaro reale, debito o penalità per inattività. Fattibilità buona in singolo con economia locale, inventario e persistenza; costo esterno stimato 0 euro. Priorità proposta alta. Da definire capitale iniziale, proprietà iniziali e accesso alle professioni.
