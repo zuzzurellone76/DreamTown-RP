@@ -11,3 +11,15 @@ Da verificare su iPhone reale e con collaudo utente negli altri 15 edifici. Le [
 ### 27/12/2026 · Riscontro utente su DT-012
 
 🟢 PASS generale per le animazioni osservate. L’utente ha ascoltato gli effetti e li trova troppo simili (DT-013). Dispositivo, versione provata e singoli ambienti non specificati. Restano aperte le prove per edificio e su iPhone.
+
+## 27/12/2026 · 1.0.0 · A2–A5
+
+Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e tempo accelerato per le prove delle azioni. Uso reale dei comandi browser per aperture, uscite e interruzioni.
+
+- 🟢 PASS · A2. TV interrotta e accesa/spenta, pianta, doccia, trasferimenti frigo, piano interrotto, specchio, orsetto, conchiglia, tavola, chiave 101 respinta da 102 e restituita.
+- 🟢 PASS · A3. Rimozione mela, saldo invariato dopo pagamento interrotto, acquisto, quattro porzioni, tre gusti e assaggio, annullamento e conferma look e taglio.
+- 🟢 PASS · A4. Scheda e visita simulata, cibo e cambio cucciolo, deposito con doppio clic e prelievo, indizio unico, soluzione alla radio, film attivo dopo uscita, corona unica.
+- 🟢 PASS · A5. Auto con Leo oltre il bordo, discesa, altalena e palla interrotte, surf e ritorno sulla sabbia. BUG-001 verificato con 44 alberi × 3 tempi, incluse chiome e ombre. Controllo visivo dell’incrocio presso la Scuola.
+- 🟢 PASS · Regressione. Ingresso e uscita in 16 edifici, prossimità, menu e collisioni su 98 postazioni, interruzione per le azioni avviate, Scuola e libro nello zaino, joystick simulato con puntatore, arredo, cassaforte, saldo insufficiente. Nessun errore JavaScript osservato.
+- 🟡 PARZIALE · Apertura parco anche a 320 × 568, 844 × 390, 1280 × 720. Nessuna prova esaustiva di tutte le combinazioni o dei percorsi manuali.
+- ⚪ NON ESEGUITO · Safari su iPhone reale, ascolto e collaudo utente A2–A5. A6 in pausa.

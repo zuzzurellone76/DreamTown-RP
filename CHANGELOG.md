@@ -13,3 +13,4 @@
 | 27/12/2026 | DT-012 · 8743019 | Scuola approvata dall’utente. Pubblicate le attività animate negli altri 15 edifici. Verifica online superata. |
 | 27/12/2026 | Documentazione | GitHub diventa il riferimento per la roadmap. Foglio originale conservato come backup. |
 | 27/12/2026 | Riscontro DT-012 | PASS generale sulle animazioni. Registrata DT-013 per distinguere i suoni delle azioni. Gioco invariato. |
+| 27/12/2026 | 1.0.0 · A2–A5 | Interazioni avanzate in 15 edifici, zaino di sessione, passeggeri virtuali, altalena, palla, nuoto e surf. Corretti alberi e layout stretto. PASS automatico locale. Collaudo utente aperto. Ripristino tramite 0c1a228 per index.html e graphics.js. |

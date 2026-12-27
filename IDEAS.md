@@ -13,7 +13,7 @@
 | DT-009 | Regali | In pausa | Scambiare oggetti tra amici. | Evitare duplicati e richiedere conferma dello scambio. | Da valutare |
 | DT-010 | Consumi e limiti | In pausa | Valutare Firebase Spark e misurare il traffico. Limite proposto di 10 per stanza. | Stimare tutte le stanze insieme e mantenere il gioco singolo se manca la rete. | Da valutare |
 | DT-011 | Partita ospitata da chi invita | In pausa | Link univoco per stanza. Il browser di chi invita gestisce la partita via WebRTC. Nessuna app da installare. | Valutare segnalazione, costi TURN, conferma degli accessi e sospensione su iPad. | Da valutare |
-| DT-012 | Interazioni animate | Pubblicata in parte | Menu per oggetto, gesti di 3–6 secondi, oggetti in mano, espressioni, suoni e inventario. | Movimento interrompibile. Sincronizzare in stanza privata. Vedi Ambienti. | Da valutare |
+| DT-012 | Interazioni animate | A2–A5 · Collaudo utente · A6 in pausa | Menu per oggetto, gesti di 3–6 secondi, oggetti in mano, espressioni, suoni e inventario. | Movimento interrompibile. Sincronizzare in stanza privata. Vedi Ambienti. | Da valutare |
 | DT-013 | Effetti sonori distinti per azione | 💡 Idea | Differenziare timbro, ritmo e durata in base al gesto di DT-012. | Riconoscere a occhi chiusi pagina sfogliata, acqua e monete. Verificare su telefono che il suono si interrompa con il gesto. | 🟡 Normale (proposta) |
 
 DT-013 appare fattibile con sintesi audio locale collegata agli eventi delle animazioni. Costo esterno stimato di 0 € con questa soluzione. Sviluppo da autorizzare.

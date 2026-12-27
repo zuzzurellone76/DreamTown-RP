@@ -21,6 +21,13 @@ Le righe descrivono obiettivi, anche futuri. Per le verifiche eseguite consulta 
 | A4 | Cinema | Consegna il biglietto, si siede e mangia popcorn. | Avvia una proiezione insieme agli amici. | Uscendo libera il posto senza fermare il film degli altri. |
 | A4 | Villa segreta | Gira la chiave e scopre un libro nascosto. | Decifra indizi e trova la corona. | Il premio si ottiene una sola volta. |
 | A5 | Esterni e veicoli | Sale in auto, afferra il volante e sterza. | Viaggia con amici e scende vicino agli edifici. | Il cambio di zona mantiene i passeggeri al loro posto. |
-| A5 | Parco · futuro | Si siede e si dondola sull’altalena. | Gioca a palla con un’amica. | L’altalena si libera quando scende. |
-| A5 | Spiaggia · futura | Entra in acqua e nuota. | Usa la tavola della casa sul mare. | Sulla sabbia torna a camminare. |
+| A5 | Parco | Si siede e si dondola sull’altalena. | Gioca a palla con un’amica. | L’altalena si libera quando scende. |
+| A5 | Spiaggia | Entra in acqua e nuota. | Usa la tavola della casa sul mare. | Sulla sabbia torna a camminare. |
 | A5 | Ogni nuovo ambiente | Definire oggetto, gesto, espressione e suono. | Aggiungere alternative e azioni condivise. | Verificare uso singolo, interruzione, inventario e sincronizzazione. |
+
+## Percorso di prova 1.0.0 · partita singola
+
+- A2 · Villa moderna, prova TV, frigo, doccia e fiori. Casa rosa, usa lo specchio. Casa sul mare, riponi la conchiglia e prendi la tavola. Hotel, ritira la chiave e prova prima la 102, poi la 101. L’apertura trasforma la porta in letto nello stesso ambiente.
+- A3 · Al supermercato usa il carrello per togliere prodotti e pagare. Condividi quattro fette in pizzeria. Prepara un cono a tre strati. In boutique salva il completo con il pacchetto. Prova e annulla un taglio dal parrucchiere.
+- A4 · Gioca con Sofia o il peluche e compila una scheda. Scegli un cucciolo e deposita 10 monete. Cerca impronte e mappa, poi usa la radio. Timbra il biglietto prima di sederti al cinema. Nella villa segreta segui chiave, diario, gemma e corona.
+- A5 · Auto permette di scegliere un passeggero virtuale e scendere. Dalla mappa scegli Parco per altalena e palla, Spiaggia per nuotare. Con la tavola nello zaino usa Surfa in acqua. Mantieni aperta la pagina. Un ricaricamento azzera la partita.

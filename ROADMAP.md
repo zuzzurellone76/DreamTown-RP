@@ -4,15 +4,15 @@ Aggiornamento del 27/12/2026 · [Gioca](https://zuzzurellone76.github.io/DreamTo
 
 ## Gioco singolo · DT-012
 
-Interazioni animate pubblicate in 16 edifici, commit 8743019. Restano aperte le evoluzioni e le prove specifiche in [Ambienti](AMBIENTI.md), tra cui chiavi dell’hotel, carrello e inventario esteso. Animazioni approvate nel riscontro generale. DT-013 propone di differenziare i suoni, con sviluppo da autorizzare. Prossimo controllo consigliato su iPhone reale.
+Versione 1.0.0 · A2–A5 in attesa di un unico collaudo utente su iPhone. Prove automatiche locali superate, dettagli in [TESTS.md](TESTS.md). Zaino, look, progressi e monete durano fino al ricaricamento. DT-013 da autorizzare.
 
 | Fase | Stato | Attività | Condizione per proseguire |
 | --- | --- | --- | --- |
 | A1 | PASS utente | Scuola · Menu, gesti e inventario | Studia per 3–6 secondi. Il movimento interrompe gesto e audio. |
-| A2 | Azioni base online · PASS automatico | Abitazioni e hotel · 4 edifici | Verificare sedute, oggetti impugnati e cambio stanza. |
-| A3 | Azioni base online · PASS automatico | Negozi e ristorazione · 5 edifici | Verificare inventario, conferma e annullamento. |
-| A4 | Azioni base online · PASS automatico | Servizi e svago · 6 edifici | Superare le prove dei 16 edifici in modalità singola. |
-| A5 | In pausa | Esterni, veicoli e ambienti futuri | Applicare la stessa prova a ogni nuova area approvata. |
+| A2 | 👤 Collaudo utente | Abitazioni e hotel · 4 edifici | Verificare sedute, oggetti impugnati e cambio stanza. |
+| A3 | 👤 Collaudo utente | Negozi e ristorazione · 5 edifici | Verificare inventario, conferma e annullamento. |
+| A4 | 👤 Collaudo utente | Servizi e svago · 6 edifici | Superare le prove dei 16 edifici in modalità singola. |
+| A5 | 👤 Collaudo utente | Auto, parco e spiaggia con amici virtuali | Applicare la stessa prova a ogni nuova area approvata. |
 | A6 | In pausa | Sincronizzazione · dopo i controlli di accesso | Due dispositivi vedono lo stesso gesto e la sua interruzione. Nessun duplicato dopo il rientro. |
 
 ## Multiplayer · sviluppo in pausa
