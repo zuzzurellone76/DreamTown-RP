@@ -37,3 +37,21 @@ DT-014 · Versione 1.1.0. Bosco a est e a sud con strada dalla Casa sul mare all
 DT-013 appare fattibile con sintesi audio locale collegata agli eventi delle animazioni. Costo esterno stimato di 0 € con questa soluzione. Sviluppo da autorizzare.
 
 Per DT-012 consulta le [proposte per ambiente](AMBIENTI.md).
+
+### Brainstorming integrativo · 27/12/2026
+
+Tutte le seguenti proposte sono idee, non autorizzazioni allo sviluppo. Costi esterni indicativamente nulli con risorse locali; fattibilità da verificare rispetto agli ambienti esistenti.
+
+| ID | Idea | Obiettivo e dipendenze | Priorità proposta |
+| --- | --- | --- | --- |
+| DT-022 | Guardaroba domestico | Conservare e cambiare abiti posseduti; integra DT-021, inventario e salvataggi. | Normale |
+| DT-023 | Servizi auto | Garage, personalizzazione e autolavaggio; dipende da DT-018/019. | Bassa |
+| DT-024 | Cura animali | Veterinario, cibo, cucce e giochi; integra DT-020 senza penalità. | Normale |
+| DT-025 | Spesa e cucina | Acquistare ingredienti, conservarli e preparare ricette; inventario e DT-012. | Normale |
+| DT-026 | Arredamento | Acquistare e posizionare mobili; persistenza e collisioni. | Normale |
+| DT-027 | Giardinaggio e campeggio | Coltivare, montare tende e fare picnic; interazioni e mappa DT-014. | Normale |
+| DT-028 | Professioni | Attività facoltative per guadagnare monete; economia e DT-012. | Normale |
+| DT-029 | Telefono avatar | Mappa, inventario e appuntamenti; nessuna comunicazione esterna. | Bassa |
+| DT-030 | Città dinamica | Giorno/notte, meteo, luci, festività e NPC; verificare prestazioni mobile. | Bassa |
+
+Nessun obbligo quotidiano o penalità per assenza dal gioco. Riutilizzare locali e interazioni esistenti ove possibile; nessun nuovo lotto edificato senza approvazione.
