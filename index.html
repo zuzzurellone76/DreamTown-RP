@@ -15,8 +15,8 @@ function menu(title,html=''){stop();$('h2').textContent=title;main.innerHTML=htm
 function closeBox(){box.close()}$('#back').onclick=closeBox;
 function grid(list,fn){let s=document.createElement('section');main.append(s);list.forEach((a,i)=>btn(s,a,()=>fn(i,a)));return s}
 function say(t){closeBox();$('#tip').textContent=t;till=performance.now()+3000}
-function travel(i){r=-1;car='';x=i%4*470+235;y=Math.floor(i/4)*470+310;say('Premi Entra per visitare il posto')}
-function map(){menu('🗺️ Dove vuoi andare?');grid(places,travel)}
+function travel(i){r=-1;car='';[x,y]=pos(i);say('Premi Entra per visitare il posto')}
+function map(){menu('🗺️ Dove vuoi andare?');let ids=[...doors.keys()];grid(ids.map(id=>places[id]),i=>travel(ids[i]))}
 function garage(){if(r>=0)return say('Esci prima in strada');if(car){car='';return}menu('Garage');grid(['🚗','🚙','🚕','🛻'],(i,a)=>{car=a;closeBox()})}
 function pets(){menu('Il tuo cucciolo');grid([...objects[9],'Lascia a casa'],(i,a)=>{pet=i===6?'':a;closeBox()})}
 function chat(i=0){menu('💬 '+friends[i],'<small>Personaggi virtuali con risposte automatiche. Evita dati personali.</small>');grid(friends,j=>chat(j));main.insertAdjacentHTML('beforeend','<div class=log></div><form><input maxlength=200 placeholder="Scrivi qui…"><button>Invia</button></form>');let l=$('.log'),input=$('input');function refresh(){l.textContent=logs[i];l.scrollTop=l.scrollHeight}refresh();$('form').onsubmit=e=>{e.preventDefault();let t=input.value.trim();if(!t)return;let a=/ciao/i.test(t)?'Ciaooo! 🌸':/casa/i.test(t)?'Visitiamo la casa rosa?':/gelato|pizza/i.test(t)?'Io adoro la gelateria!':/banca|segreto/i.test(t)?'Cerca la corona nella villa segreta!':/vestit|look/i.test(t)?'Prova il look Fragola!':['Facciamo un giro? 🚗','Che cosa ti piace fare in città?','Andiamo al cinema?'][Math.floor(Math.random()*3)];logs[i]+='\nTu · '+t+'\n'+friends[i]+' · '+a;input.value='';refresh()}}
@@ -30,18 +30,47 @@ if(a==='🔐'||a==='📝'){let bank=a==='🔐';menu(bank?'🔐 Completa 2, 4, 6,
 if(a==='👑')hat=a;else if(a==='🛏️')dark=!dark;else if([6,10,11].includes(r)){if(coins<5)return say('Servono 5 monete');coins-=5;return say('Acquisto fatto! '+a)}else if(r===2||r===8){coins+=10;return say('Hai aiutato la città! +10 💵')}say(a+' · '+places[r])}
 function rect(a,b,w,h,col){ctx.fillStyle=col;ctx.fillRect(a,b,w,h)}
 function text(t,a,b,s=16,col='white'){ctx.fillStyle=col;ctx.font='bold '+s+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,a,b)}
-function pos(i){return [235+i%4*470,310+Math.floor(i/4)*470]}
+// Configurazione città. Ogni riga è un quartiere. Aggiungere celle o righe
+// senza rinumerare i luoghi. null e celle mancanti diventano parchi.
+const city=[
+ ['Nord',   0, 1, 2, 3],
+ ['Centro', 4, 5, 6, 7],
+ ['Parco',  8, 9,10,11],
+ ['Sud',   12,13,14,15]
+];
+const CELL=470,ROWS=city.length,COLS=Math.max(...city.map(row=>row.length-1));
+const WIDTH=CELL*COLS,HEIGHT=CELL*ROWS;
+const doors=new Map();
+city.forEach((row,j)=>row.slice(1).forEach((id,i)=>{
+ if(id==null)return;
+ if(doors.has(id)||!places[id]||!objects[id])throw Error('Luogo duplicato o incompleto: '+id);
+ doors.set(id,[235+i*CELL,310+j*CELL])
+}));
+function pos(id){return doors.get(id)}
+function tile(i,j){return city[wrap(j,ROWS)][1+wrap(i,COLS)]}
+function park(u,z,t){
+ round(u-145,z-230,290,210,'#76be84',24);
+ round(u-12,z-230,24,235,'#ead3ae',8);
+ round(u-145,z-140,290,24,'#ead3ae',8);
+ oval(u,z-128,46,46,'#e6f4f4');oval(u,z-128,39,39,'#53b7d7');
+ text('⛲',u,z-131,44);
+ for(let k of [-112,112]){tree(u+k,z-46,t);tree(u+k,z-167,t)}
+}
 function item(i){return [90+i%3*180,i<3?140:320]}
-function block(a,b){if(r>=0)return a<25||a>515||b<75||b>522||objects[r].some((_,i)=>{let [u,z]=item(i);return Math.abs(a-u)<49&&Math.abs(b-z)<36});a=wrap(a);b=wrap(b);return places.some((_,i)=>{let [u,z]=pos(i);return Math.abs(a-u)<145&&b>z-235&&b<z-14})}
-const CELL=470,SIDE=4,WORLD=CELL*SIDE;
-function wrap(n,period=WORLD){return n-Math.floor(n/period)*period}
+function block(a,b){if(r>=0)return a<25||a>515||b<75||b>522||objects[r].some((_,i)=>{let [u,z]=item(i);return Math.abs(a-u)<49&&Math.abs(b-z)<36});let id=tile(Math.floor(a/CELL),Math.floor(b/CELL));
+ if(id==null)return false;
+ const [u,z]=pos(id);a=wrap(a,WIDTH);b=wrap(b,HEIGHT);
+ return Math.abs(a-u)<145&&b>z-235&&b<z-14
+}
+function wrap(n,period){return n-Math.floor(n/period)*period}
+[x,y]=pos(0);
 let last=0;
 function frame(t){let dt=Math.min(.04,(t-last)/1000);last=t;let W=innerWidth,H=$('canvas').clientHeight,d=Math.min(devicePixelRatio,2);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
 let speed=dt*(car?285:145),a=x+speed*(v+(keys.ArrowRight||0)-(keys.ArrowLeft||0)),b=y+speed*(w+(keys.ArrowDown||0)-(keys.ArrowUp||0));let ox=x,oy=y;
 if(!block(a,y))x=a;if(!block(x,b))y=b;
 moving=x!==ox||y!==oy;
 if(moving){heading=Math.atan2(y-oy,x-ox)+Math.PI/2;stride+=dt*13}
-if(r<0){x=wrap(x);y=wrap(y)}
+if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-W/scale,y-H/scale,2*W/scale,2*H/scale,r<0?'#99d6a0':'#253952');near=null;let min=85;
 function test(u,z,label,f){let dist=Math.hypot(u-x,z-y);if(dist<min){near=[label,f];min=dist}}
 if(r<0){
@@ -58,18 +87,19 @@ for(let [width,col] of [[144,'#d7dedc'],[102,'#536371']]){
 const lights=[];
 for(let j of rows)for(let i of cols){
  const a=i*CELL+415,b=j*CELL+415;
- for(let k=84;k<390;k+=44){
+ for(let k=100;k<390;k+=44){
   rect(a-1,b-k,3,22,'#fff0b7');rect(a-k,b-1,22,3,'#fff0b7')
  }
  for(let k=-45;k<50;k+=17)for(let sign of [-1,1]){
   rect(a+k,b+sign*64-9,9,18,'white');rect(a+sign*64-9,b+k,18,9,'white')
  }
- const col=wrap(i,SIDE),row=wrap(j,SIDE),id=row*SIDE+col;
+ const id=tile(i,j),col=id;
  const u=i*CELL+235,z=j*CELL+310;
+ if(id==null){park(u,z,t);continue}
  ctx.save();ctx.translate(u,z);facade(id,places[id],t);ctx.restore();
  test(u,z,'🚪 Entra',()=>{r=id;x=270;y=420;car='';say('Avvicinati agli oggetti!')});
  if(dark)lights.push([u,z]);
- if(row===0){
+ if(friends[id]){
   const px=i*CELL+115,py=j*CELL+348,n=friends[col];
   ctx.save();ctx.translate(px,py);oval(0,0,21,6,'#183d5033');
   ctx.translate(0,Math.sin(t/500+col)*1.5);doll(ctx,col);
@@ -80,7 +110,7 @@ for(let j of rows)for(let i of cols){
 if(dark){rect(L,T,R-L,B-T,'#13224f66');for(let [u,z] of lights)glow(u,z,92)}
 }else{rect(0,0,540,545,'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',()=>travel(r));objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);text(o,u,z,40);test(u,z,o+' Usa',()=>use(i))})}
 oval(x,y+3,23,7,'#19273b33');ctx.save();ctx.translate(x,y);
-if(car)auto(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore();$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?'📍 '+['Nord','Centro','Parco','Sud'][Math.min(3,Math.floor(y/470))]:places[r];requestAnimationFrame(frame)}
+if(car)auto(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore();$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?'📍 '+city[Math.floor(y/CELL)][0]:places[r];requestAnimationFrame(frame)}
 function move(e){let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;$('#jump').onclick=()=>hop=performance.now()+550;requestAnimationFrame(frame)
 </script></html>
