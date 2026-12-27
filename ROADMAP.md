@@ -4,7 +4,11 @@ Aggiornamento del 27/12/2026 · [Gioca](https://zuzzurellone76.github.io/DreamTo
 
 ## DT-014 · Mappa e viabilità
 
-[1.1.0](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.0) · Collaudo utente da eseguire su iPhone. Provare le tre diramazioni del bosco, le svolte e la discesa dall’auto. Vedi [Ambienti](AMBIENTI.md). A6 resta in pausa.
+[1.1.0](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.0) · Collaudo iPhone parziale. Transito F6–A1 confermato, BUG-002 aperto. Provare le tre diramazioni del bosco, le svolte e la discesa dall’auto. Vedi [Ambienti](AMBIENTI.md). A6 resta in pausa.
+
+### Upgrade proposti · sviluppo da autorizzare
+
+DT-015 raccordi, DT-016 dimensioni delle auto, DT-017 guida libera, DT-018 parcheggi residenziali e DT-019 concessionario. DT-020 riguarda la scelta degli animali presso Cuccioli e può procedere indipendentemente. Vedi [Idee](IDEAS.md).
 
 ## Gioco singolo · DT-012
 

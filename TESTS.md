@@ -37,3 +37,11 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### Verifica online · 0a0b531 · 27/12/2026
 
 🟢 PASS · HTML su GitHub Pages identico alla copia verificata. Playwright e Chromium hanno ripetuto i tre raccordi nei due sensi, inclusa la guida diagonale F6 ↔ A1 con tasti simultanei e passeggero. Superate le prove della strada principale, del bosco, della Scuola, delle attività A2–A5 e dei 16 edifici. Collaudo utente ancora aperto.
+
+### DT-014 · Riscontro utente iPhone · 1.1.0 · 27/12/2026
+
+🟢 PASS · Transito dell’auto sul raccordo F6–A1 confermato dall’utente.
+
+🔴 FAIL · Solo grafica. Il bordo interrompe visivamente la strada presso la Villa (BUG-002).
+
+🟡 PARZIALE · Guida percepita come vincolata alla mezzeria, auto troppo larga rispetto alla corsia. Registrate DT-015–020. Collaudo complessivo aperto.

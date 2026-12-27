@@ -16,6 +16,16 @@
 | DT-012 | Interazioni animate | A2–A5 · Collaudo utente · A6 in pausa | Menu per oggetto, gesti di 3–6 secondi, oggetti in mano, espressioni, suoni e inventario. | Movimento interrompibile. Sincronizzare in stanza privata. Vedi Ambienti. | Da valutare |
 | DT-013 | Effetti sonori distinti per azione | 💡 Idea | Differenziare timbro, ritmo e durata in base al gesto di DT-012. | Riconoscere a occhi chiusi pagina sfogliata, acqua e monete. Verificare su telefono che il suono si interrompa con il gesto. | 🟡 Normale (proposta) |
 | DT-014 | Mappa 6×6 e bosco | 👤 Collaudo utente | Conservare i 20 lotti, lasciare i 16 nuovi a bosco senza edifici. Strada principale e raccordi F2–A2, C6–C1, F6–A1. Auto solo sulla carreggiata, pedoni anche nel verde. | Verificare arrivo dal lato opposto, curve, bordi continui, salita e discesa, accesso a piedi e assenza di alberi in strada. | 🟠 Alta (proposta) |
+| DT-015 | Continuità dei raccordi | 💡 Idea | Unire l’asfalto urbano e forestale senza bordi trasversali. Vedi BUG-002. | Verificare visivamente tutti i raccordi di DT-014 nei due sensi, anche oltre i bordi. | 🟠 Alta |
+| DT-016 | Auto più piccole | 💡 Idea | Ridurre grafica e ingombro fisico per occupare una sola corsia con margine. | Due auto affiancate restano sull’asfalto anche in curva. Passeggeri leggibili. | 🟠 Alta |
+| DT-017 | Guida libera sulla carreggiata | 💡 Idea | Sterzare e scegliere la posizione laterale senza aggancio alla mezzeria. Mantenere il limite dell’asfalto. | Con DT-016 simulare due auto in senso opposto su rettilinei, curve e raccordi senza incastri. Provare touch e tastiera. | 🟠 Alta |
+| DT-018 | Parcheggi residenziali | 💡 Idea | Una piazzola accessibile dalla strada in ogni lotto con abitazione. Lasciare l’auto e riprenderla sul posto. | Con DT-017 entrare e uscire dal parcheggio, visitare la casa e ritrovare il mezzo senza bloccare strada o ingresso. | 🟡 Normale |
+| DT-019 | Concessionario | 💡 Idea | Ritiro e cambio auto solo presso il concessionario. Altrove si sale solo vicino al mezzo lasciato sul posto. | Con DT-018 verificare che menu e viaggi via mappa non creino, spostino o duplichino l’auto. Sede da definire. | 🟡 Normale |
+| DT-020 | Adozione e cambio presso Cuccioli | 💡 Idea | Prendere o cambiare animale solo di persona presso Cuccioli. Eliminare la comparsa a distanza. | Il cucciolo scelto segue il personaggio. Nessun cambio a distanza o duplicato dopo uno spostamento. | 🟡 Normale |
+
+### Proposte del 27/12/2026
+
+DT-015 e DT-016 sono modifiche grafiche e geometriche di complessità contenuta. DT-017 richiede di rivedere guida e collisioni di DT-014. Usare una seconda auto simulata per le prove locali. DT-006 e multiplayer restano in pausa. DT-018 e DT-019 richiedono posizione e identità del veicolo durante la partita. DT-020 può riutilizzare Cuccioli e richiede di rivedere il menu Animali. Per tutti e sei gli upgrade il costo esterno stimato è 0 € in modalità singola. Priorità proposte, sviluppo da autorizzare. Salvataggi fra sessioni da valutare separatamente con DT-008.
 
 DT-014 · Versione 1.1.0. Bosco a est e a sud con strada dalla Casa sul mare alla zona tra Parco e Spiaggia. Raccordi bidirezionali sui bordi. C6–C1 proposto come secondo passaggio. Nessun servizio esterno o costo aggiunto.
 

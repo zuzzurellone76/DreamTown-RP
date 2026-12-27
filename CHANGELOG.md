@@ -17,3 +17,4 @@
 | 27/12/2026 | Deploy 1.0.0 · 7179b71 | GitHub Pages verificato. PASS Chromium online. Prossimo passo, collaudo utente A2–A5. |
 | 27/12/2026 | 1.1.0 · DT-014 | Griglia 6×6, 16 lotti a bosco, strada e raccordi F2–A2, C6–C1 e F6–A1. Mappa interattiva e auto vincolate all’asfalto. Ripristino del gioco da index.html di 09f5ae1. |
 | 27/12/2026 | Deploy 1.1.0 · 0a0b531 | Verifica online superata. In attesa del collaudo utente. |
+| 27/12/2026 | Riscontro 1.1.0 | Registrati BUG-002 e upgrade DT-015–020. Solo documentazione. |
