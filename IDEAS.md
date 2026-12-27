@@ -67,3 +67,11 @@ Dotazione iniziale: casa semplice e bicicletta; capitale iniziale 200 monete. Ac
 ### DT-032 · Formazione e carriera
 
 Stato: idea. Priorità proposta alta. Quattro livelli proposti: principiante, apprendista, professionista, esperto. Corsi interattivi presso la scuola, diplomi multipli, cambio professione libero, progressione tramite esperienza, nessuna bocciatura punitiva. Compensi indicativi per attività: corriere 10, giardiniere 15, cassiere 20, parrucchiere 25, cuoco 30, meccanico 35, insegnante 40, veterinario 45, medico 50 monete. Dipendenze DT-012, DT-028, DT-031 e persistenza delle qualifiche. Fattibilità da verificare riutilizzando scuola e interazioni esistenti; costo esterno stimato zero in singolo. Sviluppo non autorizzato.
+
+### DT-033 · Patrimonio immobiliare e costruzioni
+
+Scelte progettuali approvate: più proprietà anche affittabili, personalizzazione completa, costruzione e ampliamento. Integra DT-026 e DT-031. Proposte da valutare: agenzia immobiliare, impresa edile, vivaio, affitti da NPC e banca senza debiti. Dipendenze: lotti, editor edilizio, collisioni, persistenza, economia. Complessità alta; priorità proposta normale; costo esterno stimato zero in singolo. Nessuna edificazione o sviluppo autorizzati.
+
+### DT-034 · Parco veicoli e mercato usato
+
+Scelta progettuale approvata: possedere più veicoli con compravendita dell'usato. Integra DT-016–019, DT-023 e DT-031. Proposte: bicicletta, monopattino, motorino, auto, camper, barca; differenze di velocità, capacità, prezzo e parcheggio. Dipendenze: identità e posizione persistenti, inventario veicoli, guida e collisioni, eventuale navigazione. Complessità medio-alta; priorità proposta normale; costo esterno stimato zero in singolo. Sviluppo non autorizzato.
