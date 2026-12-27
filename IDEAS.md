@@ -95,3 +95,11 @@ Idea: fame, sete, energia, igiene, felicità e salute; interazioni con alimentaz
 ### DT-038 · Tempo libero, sport e arti
 
 Idea: piscina, palestra, musica, danza, cinema con contenuti originali, parco, spiaggia, bosco, teatro, luna park; abilità, gare e premi virtuali. Integra DT-012/027/032. Riutilizzare ambienti esistenti, nuovi edifici solo dopo approvazione. Complessità medio-alta, priorità proposta normale, costo esterno stimato zero salvo eventuali asset da valutare. Nessuno sviluppo autorizzato.
+
+### DT-037/038 · Decisioni approvate sulla vita quotidiana
+
+Tutti i bisogni avatar, inclusi salute e felicità; orologio reale; crescita progressiva; amicizie, inviti, feste e regali; festività, compleanni, mercatini, spettacoli e competizioni. Proposta da valutare: separare età biologica dall'orologio reale, con fasi bambino, adolescente, giovane, adulto e sblocchi progressivi. Nessuno sviluppo autorizzato.
+
+### DT-039 · Persistenza completa della simulazione
+
+Idea: estendere DT-008 mantenendo distinta la modalità singola dal multiplayer in pausa. Salvare avatar, bisogni, posizione, economia, transazioni, immobili, affitti, arredi, veicoli, animali, qualifiche, relazioni, trofei e collezioni. Dipendenze trasversali DT-031–038; schema versionato e migrazione dei salvataggi esistenti da valutare. Priorità proposta alta, complessità alta; costo esterno stimato zero con salvataggi locali, eventuale sincronizzazione cloud da valutare separatamente. Nessuno sviluppo autorizzato.
