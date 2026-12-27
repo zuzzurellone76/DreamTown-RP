@@ -103,3 +103,11 @@ Tutti i bisogni avatar, inclusi salute e felicità; orologio reale; crescita pro
 ### DT-039 · Persistenza completa della simulazione
 
 Idea: estendere DT-008 mantenendo distinta la modalità singola dal multiplayer in pausa. Salvare avatar, bisogni, posizione, economia, transazioni, immobili, affitti, arredi, veicoli, animali, qualifiche, relazioni, trofei e collezioni. Dipendenze trasversali DT-031–038; schema versionato e migrazione dei salvataggi esistenti da valutare. Priorità proposta alta, complessità alta; costo esterno stimato zero con salvataggi locali, eventuale sincronizzazione cloud da valutare separatamente. Nessuno sviluppo autorizzato.
+
+### DT-039 · Decisioni approvate
+
+Più personaggi nella stessa città e famiglie; salvataggi automatici, manuali e backup; tempo reale durante assenza senza peggioramento; crescita tramite esperienza e traguardi; missioni facoltative anche giornaliere e settimanali, senza penalità per mancata partecipazione.
+
+### DT-040 · Famiglie e personaggi multipli
+
+Idea attuativa della scelta approvata: nuclei familiari, cambio personaggio controllato, abitazioni e beni condivisi, camere assegnabili, feste, animali familiari, percorsi individuali, trasferimento in altra abitazione. Definire portafogli, autonomia NPC, limiti e proprietà. Dipendenze DT-031/033/036/037/039. Complessità alta, priorità proposta alta per il modello dati; costo esterno stimato zero in singolo. Nessuno sviluppo autorizzato; multiplayer in pausa.
