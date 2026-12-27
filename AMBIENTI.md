@@ -1,0 +1,26 @@
+# Interazioni e prove di accettazione
+
+Le righe descrivono obiettivi, anche futuri. Per le verifiche eseguite consulta [TESTS.md](TESTS.md).
+
+| Fase | Ambiente | Prima interazione proposta | Evoluzione proposta | Prova di accettazione |
+| --- | --- | --- | --- | --- |
+| A1 | Scuola | Si siede, apre il libro, segue le righe e gira pagina. | Scrive, dipinge, ripone il libro nello zaino o lo presta. | Alzandosi interrompe la lettura. Il libro resta in un solo posto. |
+| A2 | Villa moderna | Si siede e accende la TV. | Mescola in padella, annaffia, dorme. | La TV cambia stato e il divano si libera. |
+| A2 | Casa rosa | Si siede al piano e muove le dita sui tasti. | Abbraccia l’orsetto e si pettina allo specchio. | Suono e mani si fermano insieme. |
+| A2 | Casa sul mare | Raccoglie una conchiglia e la porta all’orecchio. | Prende la tavola e surfa in spiaggia. | La conchiglia torna al suo posto o nello zaino. |
+| A2 | Hotel | Suona il campanello e ritira la chiave. | Apre la camera e riposa sul letto. | La chiave apre solo la camera assegnata. |
+| A3 | Supermercato | Prende una mela e la mette nel carrello. | Sceglie prodotti, li toglie e passa alla cassa. | Una mela rimossa torna sullo scaffale. |
+| A3 | Pizzeria | Stende la pasta e aggiunge il pomodoro. | Inforna, serve e condivide le fette. | Ogni fetta servita sparisce dal piatto comune. |
+| A3 | Gelateria | Forma una pallina e la posa sul cono. | Combina gusti, decora e assaggia. | Il cono mostra i gusti scelti in ordine. |
+| A3 | Boutique | Prova un cappello davanti allo specchio. | Abbina vestiti e scarpe e salva il completo. | Annulla ripristina il look iniziale. |
+| A3 | Parrucchiera | Pettina i capelli e lega un fiocco. | Lava, taglia e mostra il risultato allo specchio. | Il nuovo taglio rimane solo dopo conferma. |
+| A4 | Ospedale | Appoggia lo stetoscopio sul peluche e ascolta. | Visita un amico consenziente e compila la scheda di gioco. | Il peluche permette di giocare anche da soli. |
+| A4 | Cuccioli | Si china e accarezza un cucciolo che reagisce. | Dà da mangiare e porta a passeggio. | Solo l’animale scelto segue il personaggio. |
+| A4 | Banca | Conta le monete di gioco e le deposita. | Preleva e apre la cassaforte. | Un doppio tocco produce un solo deposito. |
+| A4 | Polizia | Esamina un indizio con la lente. | Annota gli indizi e risolve un mistero via radio. | Esaminare due volte lo stesso indizio non raddoppia il punteggio. |
+| A4 | Cinema | Consegna il biglietto, si siede e mangia popcorn. | Avvia una proiezione insieme agli amici. | Uscendo libera il posto senza fermare il film degli altri. |
+| A4 | Villa segreta | Gira la chiave e scopre un libro nascosto. | Decifra indizi e trova la corona. | Il premio si ottiene una sola volta. |
+| A5 | Esterni e veicoli | Sale in auto, afferra il volante e sterza. | Viaggia con amici e scende vicino agli edifici. | Il cambio di zona mantiene i passeggeri al loro posto. |
+| A5 | Parco · futuro | Si siede e si dondola sull’altalena. | Gioca a palla con un’amica. | L’altalena si libera quando scende. |
+| A5 | Spiaggia · futura | Entra in acqua e nuota. | Usa la tavola della casa sul mare. | Sulla sabbia torna a camminare. |
+| A5 | Ogni nuovo ambiente | Definire oggetto, gesto, espressione e suono. | Aggiungere alternative e azioni condivise. | Verificare uso singolo, interruzione, inventario e sincronizzazione. |
