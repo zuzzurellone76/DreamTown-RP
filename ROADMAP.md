@@ -37,7 +37,7 @@ Opzione B scelta, stanze private indipendenti con codice. Invito e controllo par
 
 ## Piano evolutivo proposto · brainstorming concluso 27/12/2026
 
-Scelte progettuali registrate in IDEAS.md; tutte le nuove attività restano da autorizzare. Versioni indicative, non rilasci effettuati. Conservare i 16 lotti nuovi a bosco finché non viene approvata una destinazione.
+Scelte progettuali registrate in IDEAS.md; cicli P0–P9 autorizzati dall’utente il 27/12/2026 con collaudi intermedi; P10 e A6 restano in pausa. Versioni indicative, non rilasci effettuati. Conservare i 16 lotti nuovi a bosco finché non viene approvata una destinazione.
 
 | Ciclo | Versione obiettivo | Perimetro | Priorità proposta | Condizione di uscita |
 | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Scelte progettuali registrate in IDEAS.md; tutte le nuove attività restano da a
 | P9 | 2.x | DT-023/027/029/038 e nuove location approvate | Normale | Collaudo per ambiente, prestazioni mobile |
 | P10 | Da definire | DT-001–011 e A6 multiplayer | In pausa | Autorizzazione separata, sicurezza e budget |
 
-P2 deve predisporre fin dall'inizio le entità familiari e la dotazione iniziale approvata (casa, bicicletta, 200 monete), da attivare con i sistemi giocabili pertinenti. Ogni ciclo può essere suddiviso in release minori. Prezzi, compensi, capacità, frequenza rendite, regole NPC e destinazioni dei lotti ancora da definire. Nessun costo esterno autorizzato; obiettivo zero euro in singolo, da verificare. Test automatici Playwright/Chromium, regressione, collaudo utente e deploy autorizzato per ciclo. Primo passo proposto P0; nessun codice modificato.
+P2 deve predisporre fin dall'inizio le entità familiari e la dotazione iniziale approvata (casa, bicicletta, 200 monete), da attivare con i sistemi giocabili pertinenti. Ogni ciclo può essere suddiviso in release minori. Prezzi, compensi, capacità, frequenza rendite, regole NPC e destinazioni dei lotti ancora da definire. Nessun costo esterno autorizzato; obiettivo zero euro in singolo, da verificare. Test automatici Playwright/Chromium, regressione, collaudo utente e deploy autorizzato per ciclo. Primo passo P0 approvato; nessun codice modificato. Autorizzazione allo sviluppo P0–P9, con collaudi intermedi; deploy da autorizzare esplicitamente. Le proposte non ancora definite e le destinazioni dei nuovi lotti restano da chiarire.
 
 ## Registri
 
