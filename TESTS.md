@@ -33,3 +33,7 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🟢 PASS locale · Playwright e Chromium 390 × 844. Apertura Mappa e accessi F2 e F6 con tocco. Passaggi F2 ↔ A2 e C6 ↔ C1 con tastiera, prova F6 ↔ A1 e strada principale nei due versi con input simulato alla funzione di guida. Passeggero mantenuto, svolte anticipate, auto sulla strada, cammino nel verde. Controllate le distanze dei 592 alberi boschivi dal tracciato.
 - 🟢 PASS regressione locale · Scuola, prove mirate A2–A5, ingresso, uscita e menu dei 16 edifici, joystick, saldo, arredo e apertura del Parco in tre formati. Nessun errore JavaScript osservato.
 - ⚪ NON ESEGUITO · Safari su iPhone fisico, ascolto e collaudo utente. Il test geometrico delle strade non sostituisce la prova manuale di guida.
+
+### Verifica online · 0a0b531 · 27/12/2026
+
+🟢 PASS · HTML su GitHub Pages identico alla copia verificata. Playwright e Chromium hanno ripetuto i tre raccordi nei due sensi, inclusa la guida diagonale F6 ↔ A1 con tasti simultanei e passeggero. Superate le prove della strada principale, del bosco, della Scuola, delle attività A2–A5 e dei 16 edifici. Collaudo utente ancora aperto.
