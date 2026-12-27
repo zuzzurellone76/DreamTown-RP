@@ -23,3 +23,7 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🟢 PASS · Regressione. Ingresso e uscita in 16 edifici, prossimità, menu e collisioni su 98 postazioni, interruzione per le azioni avviate, Scuola e libro nello zaino, joystick simulato con puntatore, arredo, cassaforte, saldo insufficiente. Nessun errore JavaScript osservato.
 - 🟡 PARZIALE · Apertura parco anche a 320 × 568, 844 × 390, 1280 × 720. Nessuna prova esaustiva di tutte le combinazioni o dei percorsi manuali.
 - ⚪ NON ESEGUITO · Safari su iPhone reale, ascolto e collaudo utente A2–A5. A6 in pausa.
+
+### Verifica online · 7179b71 · 27/12/2026
+
+🟢 PASS · GitHub Pages ha completato la pubblicazione. index.html e graphics.js identici ai file provati localmente. Su https://zuzzurellone76.github.io/DreamTown-RP/?v=1.0.0 ripetute con Chromium le prove mirate A2–A5, la regressione nei 16 edifici, la Scuola e il controllo dell’ingombro dei 44 alberi in tre istanti. Restano da verificare su iPhone reale il gioco e l’audio.

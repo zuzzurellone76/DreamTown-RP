@@ -4,7 +4,7 @@ Aggiornamento del 27/12/2026 · [Gioca](https://zuzzurellone76.github.io/DreamTo
 
 ## Gioco singolo · DT-012
 
-Versione 1.0.0 · A2–A5 in attesa di un unico collaudo utente su iPhone. Prove automatiche locali superate, dettagli in [TESTS.md](TESTS.md). Zaino, look, progressi e monete durano fino al ricaricamento. DT-013 da autorizzare.
+Versione [1.0.0](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.0.0) pubblicata · 7179b71 · A2–A5 in attesa di un unico collaudo utente su iPhone. Prove automatiche locali e online superate, dettagli in [TESTS.md](TESTS.md). Zaino, look, progressi e monete durano fino al ricaricamento. DT-013 da autorizzare.
 
 | Fase | Stato | Attività | Condizione per proseguire |
 | --- | --- | --- | --- |
