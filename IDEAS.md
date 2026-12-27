@@ -111,3 +111,7 @@ Più personaggi nella stessa città e famiglie; salvataggi automatici, manuali e
 ### DT-040 · Famiglie e personaggi multipli
 
 Idea attuativa della scelta approvata: nuclei familiari, cambio personaggio controllato, abitazioni e beni condivisi, camere assegnabili, feste, animali familiari, percorsi individuali, trasferimento in altra abitazione. Definire portafogli, autonomia NPC, limiti e proprietà. Dipendenze DT-031/033/036/037/039. Complessità alta, priorità proposta alta per il modello dati; costo esterno stimato zero in singolo. Nessuno sviluppo autorizzato; multiplayer in pausa.
+
+### DT-040 · Decisioni approvate
+
+Portafogli individuali e conto familiare condiviso; autonomia dei personaggi anche per scuola, lavoro e appuntamenti; matrimoni, adozioni, nascite e nuovi nuclei. Rappresentazione adatta ai bambini. Brainstorming principale concluso; sviluppo da autorizzare.
