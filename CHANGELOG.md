@@ -15,3 +15,4 @@
 | 27/12/2026 | Riscontro DT-012 | PASS generale sulle animazioni. Registrata DT-013 per distinguere i suoni delle azioni. Gioco invariato. |
 | 27/12/2026 | 1.0.0 · A2–A5 | Interazioni avanzate in 15 edifici, zaino di sessione, passeggeri virtuali, altalena, palla, nuoto e surf. Corretti alberi e layout stretto. PASS automatico locale. Collaudo utente aperto. Ripristino tramite 0c1a228 per index.html e graphics.js. |
 | 27/12/2026 | Deploy 1.0.0 · 7179b71 | GitHub Pages verificato. PASS Chromium online. Prossimo passo, collaudo utente A2–A5. |
+| 27/12/2026 | 1.1.0 · DT-014 | Griglia 6×6, 16 lotti a bosco, strada e raccordi F2–A2, C6–C1 e F6–A1. Mappa interattiva e auto vincolate all’asfalto. Ripristino del gioco da index.html di 09f5ae1. |

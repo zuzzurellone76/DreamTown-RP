@@ -27,3 +27,9 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### Verifica online · 7179b71 · 27/12/2026
 
 🟢 PASS · GitHub Pages ha completato la pubblicazione. index.html e graphics.js identici ai file provati localmente. Su https://zuzzurellone76.github.io/DreamTown-RP/?v=1.0.0 ripetute con Chromium le prove mirate A2–A5, la regressione nei 16 edifici, la Scuola e il controllo dell’ingombro dei 44 alberi in tre istanti. Restano da verificare su iPhone reale il gioco e l’audio.
+
+## 27/12/2026 · DT-014 · 1.1.0
+
+- 🟢 PASS locale · Playwright e Chromium 390 × 844. Apertura Mappa e accessi F2 e F6 con tocco. Passaggi F2 ↔ A2 e C6 ↔ C1 con tastiera, prova F6 ↔ A1 e strada principale nei due versi con input simulato alla funzione di guida. Passeggero mantenuto, svolte anticipate, auto sulla strada, cammino nel verde. Controllate le distanze dei 592 alberi boschivi dal tracciato.
+- 🟢 PASS regressione locale · Scuola, prove mirate A2–A5, ingresso, uscita e menu dei 16 edifici, joystick, saldo, arredo e apertura del Parco in tre formati. Nessun errore JavaScript osservato.
+- ⚪ NON ESEGUITO · Safari su iPhone fisico, ascolto e collaudo utente. Il test geometrico delle strade non sostituisce la prova manuale di guida.

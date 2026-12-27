@@ -2,6 +2,10 @@
 
 Aggiornamento del 27/12/2026 · [Gioca](https://zuzzurellone76.github.io/DreamTown-RP/) · GitHub Pages da main, cartella radice.
 
+## DT-014 · Mappa e viabilità
+
+[1.1.0](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.0) · Collaudo utente da eseguire su iPhone. Provare le tre diramazioni del bosco, le svolte e la discesa dall’auto. Vedi [Ambienti](AMBIENTI.md). A6 resta in pausa.
+
 ## Gioco singolo · DT-012
 
 Versione [1.0.0](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.0.0) pubblicata · 7179b71 · A2–A5 in attesa di un unico collaudo utente su iPhone. Prove automatiche locali e online superate, dettagli in [TESTS.md](TESTS.md). Zaino, look, progressi e monete durano fino al ricaricamento. DT-013 da autorizzare.

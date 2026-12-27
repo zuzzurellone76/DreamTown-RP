@@ -31,3 +31,12 @@ Le righe descrivono obiettivi, anche futuri. Per le verifiche eseguite consulta 
 - A3 · Al supermercato usa il carrello per togliere prodotti e pagare. Condividi quattro fette in pizzeria. Prepara un cono a tre strati. In boutique salva il completo con il pacchetto. Prova e annulla un taglio dal parrucchiere.
 - A4 · Gioca con Sofia o il peluche e compila una scheda. Scegli un cucciolo e deposita 10 monete. Cerca impronte e mappa, poi usa la radio. Timbra il biglietto prima di sederti al cinema. Nella villa segreta segui chiave, diario, gemma e corona.
 - A5 · Auto permette di scegliere un passeggero virtuale e scendere. Dalla mappa scegli Parco per altalena e palla, Spiaggia per nuotare. Con la tavola nello zaino usa Surfa in acqua. Mantieni aperta la pagina. Un ricaricamento azzera la partita.
+
+## DT-014 · Bosco e guida · 1.1.0
+
+Mappa 6×6 di 2.820 × 2.820 unità. I 20 lotti della città conservano la posizione. Le colonne E e F e la sesta riga formano 16 lotti boschivi senza edifici. La strada collega il lato est della città alla Riviera. Tre raccordi oltrepassano i bordi in entrambi i sensi.
+
+- Mappa → Bosco F2. Verso destra si arriva alla Banca in A2.
+- Mappa → Bosco C6. Verso il basso si raggiunge C1.
+- Mappa → Bosco F6. In diagonale verso il basso a destra si raggiunge l’incrocio presso la Villa in A1.
+- Auto porta il mezzo sulla strada più vicina e guida lungo la mezzeria. Usa Auto → Scendi per esplorare il verde a piedi. Il punto rosa sulla mappa indica la posizione.

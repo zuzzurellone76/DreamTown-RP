@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.0.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.1.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -11,7 +11,7 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 }
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.0.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.1.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
 <script src="graphics.js?v=1.0.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -25,7 +25,7 @@ function closeBox(){box.close()}$('#back').onclick=closeBox;
 function grid(list,fn){let s=document.createElement('section');main.append(s);list.forEach((a,i)=>btn(s,a,()=>fn(i,a)));return s}
 function say(t){closeBox();$('#tip').textContent=t;till=performance.now()+3000}
 function travel(i){r=-1;car='';rider=-1;[x,y]=pos(i);say('Premi Entra per visitare il posto')}
-function map(){menu('🗺️ Dove vuoi andare?');let ids=[...doors.keys()];grid(ids.map(id=>places[id]),i=>travel(ids[i]));grid(['🌳 Parco','🏖️ Spiaggia'],outing)}
+function map(){menu('🗺️ Dove vuoi andare?');atlas();let ids=[...doors.keys()];grid(ids.map(id=>places[id]),i=>travel(ids[i]));grid(['🌳 Parco','🏖️ Spiaggia'],outing)}
 
 function pets(){menu('Il tuo cucciolo');grid([...objects[9],'Lascia a casa'],(i,a)=>{pet=i===6?'':a;closeBox()})}
 function chat(i=0){menu('💬 '+friends[i],'<small>Personaggi virtuali con risposte automatiche. Evita dati personali.</small>');grid(friends,j=>chat(j));main.insertAdjacentHTML('beforeend','<div class=log></div><form><input maxlength=200 placeholder="Scrivi qui…"><button>Invia</button></form>');let l=$('.log'),input=$('input');function refresh(){l.textContent=logs[i];l.scrollTop=l.scrollHeight}refresh();$('form').onsubmit=e=>{e.preventDefault();let t=input.value.trim();if(!t)return;let a=/ciao/i.test(t)?'Ciaooo! 🌸':/casa/i.test(t)?'Visitiamo la casa rosa?':/gelato|pizza/i.test(t)?'Io adoro la gelateria!':/banca|segreto/i.test(t)?'Cerca la corona nella villa segreta!':/vestit|look/i.test(t)?'Prova il look Fragola!':['Facciamo un giro? 🚗','Che cosa ti piace fare in città?','Andiamo al cinema?'][Math.floor(Math.random()*3)];logs[i]+='\nTu · '+t+'\n'+friends[i]+' · '+a;input.value='';refresh()}}
@@ -169,7 +169,7 @@ function use(i){
   })
  })
 }
-// 1.0.0 · Stato della partita, conservato durante gli spostamenti
+// 1.1.0 · Stato della partita, conservato durante gli spostamenti
 const bagItems=[],fridge=['🍏','🥕','🥛'];
 let held='',tv=false,watered=false,roomKey=0,unlocked=false,shoes='white';
 function inventory(){
@@ -439,11 +439,135 @@ const city=[
  ['Nord',   0, 1, 2, 3],
  ['Centro', 4, 5, 6, 7],
  ['Parco',  8, 9,10,11],
- ['Sud',   12,13,14,15],['Riviera',null,null,null,null]
+ ['Sud',   12,13,14,15],['Riviera',null,null,null,null],['Bosco',null,null,null,null,null,null]
 ];
 // Asfalto e marciapiedi lasciano libero il tratto 17–343 di ogni isolato.
 const CENTER=180,CELL=470,ROWS=city.length,COLS=Math.max(...city.map(row=>row.length-1));
 const WIDTH=CELL*COLS,HEIGHT=CELL*ROWS;
+// DT-014 · Un solo tracciato per disegno, guida, vegetazione e mappa.
+const routes=[],segments=[],wood=[]
+function road(points,rural=false){
+ const path=new Path2D()
+ points.forEach(([a,b],n)=>{
+  if(!n)return path.moveTo(a,b)
+  path.lineTo(a,b)
+  const [u,z]=points[n-1],dx=a-u,dy=b-z
+  segments.push({u,z,dx,dy,len:dx*dx+dy*dy})
+ })
+ routes.push({path,rural})
+}
+for(let i=0;i<5;i++)road([[i*CELL-55,-55],[i*CELL-55,2295]])
+for(let j=0;j<6;j++)road([[-55,j*CELL-55],[1825,j*CELL-55]])
+const trail=[[1825,415],[2130,415]]
+function bend(a,b,c,d,e,f){
+ const [u,z]=trail.at(-1)
+ for(let n=1;n<=36;n++){
+  const t=n/36,h=1-t
+  const at=(p,q,r,s)=>h*h*h*p+3*h*h*t*q+3*h*t*t*r+t*t*t*s
+  trail.push([at(u,a,c,e),at(z,b,d,f)])
+ }
+}
+bend(2430,415,2530,610,2530,885)
+bend(2530,1160,2100,1300,2350,1650)
+bend(2600,2000,2690,2575,2070,2575)
+trail.push([790,2575])
+bend(570,2575,415,2490,415,2295)
+road(trail,true)
+// Il vertice sud-est coincide con l’incrocio nord-ovest della Villa.
+const corner=trail[97]
+road([corner,[WIDTH-55,HEIGHT-55]],true)
+road([[2530,885],[WIDTH,885]],true)
+road([[1355,2575],[1355,HEIGHT]],true)
+function closestRoad(a,b){
+ let best=Infinity,px,py,angle
+ for(const {u,z,dx,dy,len} of segments){
+  const ax=a-u-WIDTH*Math.round((a-u-dx/2)/WIDTH)
+  const ay=b-z-HEIGHT*Math.round((b-z-dy/2)/HEIGHT)
+  const k=Math.max(0,Math.min(1,(ax*dx+ay*dy)/len))
+  const ex=ax-k*dx,ey=ay-k*dy,ds=ex*ex+ey*ey
+  if(ds<best){best=ds;px=a-ex;py=b-ey;angle=Math.atan2(dy,dx)+Math.PI/2}
+ }
+ return {px,py,angle,distance:Math.sqrt(best)}
+}
+function boardCar(a,j){
+ const p=closestRoad(x,y)
+ x=wrap(p.px,WIDTH);y=wrap(p.py,HEIGHT);heading=p.angle
+ car=a;rider=j-1;surf=false;say(a+' '+(friends[rider]||'In viaggio'))
+}
+// Il joystick può anticipare la svolta di circa mezza carreggiata.
+const junctions=[corner,[2530,885],[1355,2575]]
+for(let i=0;i<5;i++)for(let j=0;j<6;j++)junctions.push([470*i-55,470*j-55])
+function drive(a,b){
+ const dx=a-x,dy=b-y,step=Math.hypot(dx,dy)
+ if(!step)return
+ for(const [u,z] of junctions){
+  const ex=u-x-WIDTH*Math.round((u-x)/WIDTH),ey=z-y-HEIGHT*Math.round((z-y)/HEIGHT)
+  const dist=Math.hypot(ex,ey)
+  if(dist<.01||dist>42||Math.abs(dx*ex+dy*ey)>.38*step*dist)continue
+  if(closestRoad(x+ex+dx*38/step,y+ey+dy*38/step).distance>13)continue
+  const f=Math.min(1,step/dist)
+  const turn=closestRoad(x+ex*f,y+ey*f)
+  x=turn.px;y=turn.py;return
+ }
+ const p=closestRoad(a,b)
+ if(Math.hypot(p.px-x,p.py-y)>.01){x=p.px;y=p.py}
+}
+function isWood(i,j){return wrap(i,COLS)>=4||wrap(j,ROWS)>=5}
+let seed=1406
+function randomTree(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let j=0;j<6;j++)for(let i=0;i<6;i++)if(isWood(i,j)){
+ for(let n=0;n<100;n++){
+  const a=i*CELL+16+n%10*46+randomTree()*19,b=j*CELL+22+Math.floor(n/10)*46+randomTree()*19
+  if(closestRoad(a,b-30).distance>125)wood.push([a,b,.77+randomTree()*.38])
+ }
+}
+wood.sort((a,b)=>a[1]-b[1])
+function paintRoads(g){
+ g.save();g.lineJoin=g.lineCap='round'
+ for(let n=0;n<3;n++)for(const {path,rural} of routes){
+  g.lineWidth=[144,108,3][n];g.strokeStyle=[rural?'#dfc787':'#d7dedc','#536371','#ffefb2'][n]
+  g.setLineDash(n===2?[22,22]:[]);g.stroke(path)
+ }
+ g.restore()
+}
+function landscape(L,T,R,B,t){
+ for(let ox=Math.floor((L-100)/WIDTH)*WIDTH;ox<R+155;ox+=WIDTH)
+ for(let oy=Math.floor((T-100)/HEIGHT)*HEIGHT;oy<B+155;oy+=HEIGHT){
+  ctx.save();ctx.translate(ox,oy)
+  paintRoads(ctx)
+  for(const [a,b,s] of wood){
+   if(ox+a<L||ox+a>R||oy+b<T||oy+b>B)continue
+   ctx.save();ctx.translate(a,b);ctx.scale(s,s);tree(0,0,t);ctx.restore()
+  }
+  for(const [a,b,label] of [[2490,2700,'A1 ↘'],[70,-55,'↖ F6'],[2660,785,'A2 →'],[115,885,'← F2'],[1460,2670,'C1 ↓'],[1355,98,'↑ C6']]){
+   round(a-43,b-16,86,32,'#185c50',8);text(label,a,b,17)
+  }
+  ctx.restore()
+ }
+}
+function atlas(){
+ const el=document.createElement('canvas')
+ el.width=el.height=720;el.style='width:min(100%,36dvh);height:auto;margin:auto;border-radius:16px'
+ main.append(el)
+ const g=el.getContext('2d')
+ g.scale(720/2820,720/2820);g.translate(55,55)
+ g.fillStyle='#459065';g.fillRect(-55,-55,2820,2820)
+ g.fillStyle='#f9ebc8';g.fillRect(-55,-55,1880,2350)
+ g.fillStyle='#95ce96';g.fillRect(-55,1825,1880,470)
+ paintRoads(g)
+ g.font='bold 124px system-ui';g.textAlign='center';g.textBaseline='middle'
+ for(let j=0;j<6;j++)for(let i=0;i<6;i++){
+  const id=tile(i,j)
+  if(!isWood(i,j))g.fillText(id!=null?places[id].split(' ')[0]:['🌳','🏖️','⛲','⛲'][i],180+i*470,180+j*470)
+ }
+ g.fillStyle='#fff';g.font='bold 92px system-ui'
+ for(const [a,b,s] of [[2240,870,'A2 →'],[1150,2400,'C1 ↓'],[2330,2190,'A1 ↘'],[2210,120,'Bosco']])g.fillText(s,a,b)
+ const [a,b]=r<0?[x,y]:pos(r)
+ g.fillStyle='#f23b68';g.strokeStyle='white';g.lineWidth=16;g.beginPath();g.arc(wrap(a+55,WIDTH)-55,wrap(b+55,HEIGHT)-55,56,0,Math.PI*2);g.fill();g.stroke()
+ const note=document.createElement('small');note.textContent='F2 ↔ A2  ·  C6 ↔ C1  ·  F6 ↔ A1';main.append(note)
+ grid(['🌲 Bosco · F2','🌲 Bosco · C6','🌲 Bosco · F6'],i=>{r=-1;car='';rider=-1;[x,y]=[[2530,885],[1355,2575],corner][i];say('A piedi nel bosco o in auto su strada')})
+}
+
 const doors=new Map();
 city.forEach((row,j)=>row.slice(1).forEach((id,i)=>{
  if(id==null)return;
@@ -501,9 +625,9 @@ function garageMenu(){
  menu(car?'🚗 In viaggio':'Scegli un veicolo')
  if(car)btn(main,'Scendi',()=>{car='';rider=-1;say('A piedi')})
  grid(['🚗','🚙','🚕','🛻'],(i,a)=>{
-  menu('Con chi viaggi?','<small>Amici virtuali · Usa Auto per scendere</small>')
+  menu('Con chi viaggi?','<small>Partenza dalla strada più vicina · Auto per scendere</small>')
   grid(['Solo io',...friends],j=>{
-   beginActivity(a,'Sali a bordo','drive',a,()=>{car=a;rider=j-1;say(a+' '+(friends[rider]||'In viaggio'))})
+   beginActivity(a,'Sali a bordo','drive',a,()=>boardCar(a,j))
    lesson.duration=950
   })
  })
@@ -571,10 +695,15 @@ function swimmer(t){
  ctx.restore()
 }
 
+// I confini delle caselle passano per il centro degli incroci.
+function district(){
+ const i=Math.floor(wrap(x+55,WIDTH)/CELL),j=Math.floor(wrap(y+55,HEIGHT)/CELL)
+ return '📍 '+String.fromCharCode(65+i)+(1+j)+' · '+(isWood(i,j)?'Bosco':city[j][0])
+}
 let last=0;
 function frame(t){let dt=Math.min(.04,(t-last)/1000);last=t;let W=innerWidth,H=$('canvas').clientHeight,d=Math.min(devicePixelRatio,2);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
 let speed=dt*(car?285:145),a=x+speed*(v+(keys.ArrowRight||0)-(keys.ArrowLeft||0)),b=y+speed*(w+(keys.ArrowDown||0)-(keys.ArrowUp||0));let ox=x,oy=y;
-if(!block(a,y))x=a;if(!block(x,b))y=b;
+if(car)drive(a,b);else{if(!block(a,y))x=a;if(!block(x,b))y=b}
 moving=x!==ox||y!==oy;lessonTick(t,moving||v||w||Object.values(keys).some(Boolean));
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;heading=Math.atan2(y-oy,x-ox)+Math.PI/2;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
@@ -587,26 +716,23 @@ const L=x-W*.46/scale-160,R=x+W*.54/scale+160,
 const cols=[],rows=[];
 for(let i=Math.floor(L/CELL);i<=Math.floor(R/CELL);i++)cols.push(i);
 for(let j=Math.floor(T/CELL);j<=Math.floor(B/CELL);j++)rows.push(j);
-for(let [width,col] of [[144,'#d7dedc'],[102,'#536371']]){
- for(let i of cols)rect(i*CELL+415-width/2,T,width,B-T,col);
- for(let j of rows)rect(L,j*CELL+415-width/2,R-L,width,col);
-}
+landscape(L,T,R,B,t)
 const lights=[];
 for(let j of rows)for(let i of cols){
- const a=i*CELL+415,b=j*CELL+415;
- for(let k=100;k<390;k+=44){
-  rect(a-1,b-k,3,22,'#fff0b7');rect(a-k,b-1,22,3,'#fff0b7')
- }
- for(let k=-45;k<50;k+=17)for(let sign of [-1,1]){
-  rect(a+k,b+sign*64-9,9,18,'white');rect(a+sign*64-9,b+k,18,9,'white')
+ if(isWood(i,j))continue
+ const a=i*CELL+415,b=j*CELL+415
+ for(let k=-45;k<50;k+=17){
+  rect(a+k,b-73,9,18,'white');rect(a-73,b+k,18,9,'white')
+  if(wrap(i,COLS)<3)rect(a+55,b+k,18,9,'white')
+  if(wrap(j,ROWS)<4)rect(a+k,b+55,9,18,'white')
  }
  const id=tile(i,j),col=id;
  const u=i*CELL+CENTER,z=j*CELL+310;
  if(id==null){if(wrap(j,ROWS)===4&&wrap(i,COLS)===0)garden(u,z,t,test);else if(wrap(j,ROWS)===4&&wrap(i,COLS)===1)beach(u,z,t,test);else park(u,z,t);continue}
  ctx.save();ctx.translate(u,z);facade(id,places[id],t);ctx.restore();
- if(car)test(u,z,'🚗 Scendi',()=>{car='';rider=-1;stop()});else test(u,z,'🚪 Entra',()=>{r=id;x=270;y=420;car='';rider=-1;say('Avvicinati agli oggetti!')});
+ if(car)test(u,z+105,'🚗 Scendi',()=>{car='';rider=-1;stop()});else test(u,z,'🚪 Entra',()=>{r=id;x=270;y=420;car='';rider=-1;say('Avvicinati agli oggetti!')});
  if(dark)lights.push([u,z]);
- if(friends[id]){
+ if(friends[id]&&!car){
   const px=i*CELL+82,py=j*CELL+332,n=friends[col];
   ctx.save();ctx.translate(px,py);oval(0,0,21,6,'#183d5033');
   ctx.translate(0,Math.sin(t/500+col)*1.5);doll(ctx,col);
@@ -617,7 +743,7 @@ for(let j of rows)for(let i of cols){
 if(dark){rect(L,T,R-L,B-T,'#13224f66');for(let [u,z] of lights)glow(u,z,92)}
 }else{rect(0,0,540,545,'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',()=>travel(r));objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);text(itemFace(i,o)??(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o),u,z,40);badge(i,u,z);test(u,z,(r===12&&i===1&&!unlocked?'🚪':o)+' Usa',()=>use(i))})}
 scenery(t);oval(x,y+3,23,7,'#19273b33');ctx.save();ctx.translate(x,y);
-if(!afloat())surf=false;if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);if(shoes!=='white')for(let sign of [-1,1])round(sign*8-7,(moving?Math.sin(stride)*5*sign:0)-2,16,6,shoes,2);if(held)text(held,21,-20,22);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore();$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?'📍 '+city[Math.floor(y/CELL)][0]:places[r];requestAnimationFrame(frame)}
+if(!afloat())surf=false;if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);if(shoes!=='white')for(let sign of [-1,1])round(sign*8-7,(moving?Math.sin(stride)*5*sign:0)-2,16,6,shoes,2);if(held)text(held,21,-20,22);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore();$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?district():places[r];requestAnimationFrame(frame)}
 function move(e){let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;$('#jump').onclick=()=>hop=performance.now()+550;requestAnimationFrame(frame)
 </script></html>
