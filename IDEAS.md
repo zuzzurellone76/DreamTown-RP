@@ -83,3 +83,15 @@ Scelte progettuali approvate: regole stradali con multe, rifornimenti e ricarich
 ### DT-036 · Specie animali e interazioni
 
 Idea: integra DT-020/024 con nome e comportamenti individuali, cani, gatti, conigli, criceti, pappagalli, pesci, tartarughe e cavalli. Proposta maneggio ed equitazione nel bosco. Dipendenze: animazioni, inventario, persistenza, navigazione e mappa DT-014. Fattibilità da verificare per specie; complessità medio-alta, priorità proposta normale, costo esterno stimato zero in singolo. Nessuna nuova edificazione o sviluppo autorizzati.
+
+### DT-036 · Decisioni approvate sugli animali
+
+Numero proporzionato allo spazio disponibile; bisogni e malattie curabili; crescita e riproduzione; addestramento, gare e concorsi; anche pensione e pet sitter. Proposte professionali: allevatore, addestratore, pet sitter. Proposta di sicurezza: nessuna morte o conseguenza irreversibile per inattività.
+
+### DT-037 · Bisogni e vita quotidiana avatar
+
+Idea: fame, sete, energia, igiene, felicità e salute; interazioni con alimentazione, riposo, bagno, svago e medico. Integra DT-012/025/031. Definire effetti, tempo e persistenza; evitare penalità durante assenza. Complessità media, priorità proposta normale, costo esterno stimato zero in singolo.
+
+### DT-038 · Tempo libero, sport e arti
+
+Idea: piscina, palestra, musica, danza, cinema con contenuti originali, parco, spiaggia, bosco, teatro, luna park; abilità, gare e premi virtuali. Integra DT-012/027/032. Riutilizzare ambienti esistenti, nuovi edifici solo dopo approvazione. Complessità medio-alta, priorità proposta normale, costo esterno stimato zero salvo eventuali asset da valutare. Nessuno sviluppo autorizzato.
