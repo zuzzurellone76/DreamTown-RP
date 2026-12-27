@@ -15,6 +15,9 @@
 | DT-011 | Partita ospitata da chi invita | In pausa | Link univoco per stanza. Il browser di chi invita gestisce la partita via WebRTC. Nessuna app da installare. | Valutare segnalazione, costi TURN, conferma degli accessi e sospensione su iPad. | Da valutare |
 | DT-012 | Interazioni animate | A2–A5 · Collaudo utente · A6 in pausa | Menu per oggetto, gesti di 3–6 secondi, oggetti in mano, espressioni, suoni e inventario. | Movimento interrompibile. Sincronizzare in stanza privata. Vedi Ambienti. | Da valutare |
 | DT-013 | Effetti sonori distinti per azione | 💡 Idea | Differenziare timbro, ritmo e durata in base al gesto di DT-012. | Riconoscere a occhi chiusi pagina sfogliata, acqua e monete. Verificare su telefono che il suono si interrompa con il gesto. | 🟡 Normale (proposta) |
+| DT-014 | Mappa 6×6 e bosco | 💡 Anteprima da confermare | Conservare i 20 lotti, lasciare i 16 nuovi a bosco senza edifici. Una sola strada nel bosco. Auto solo sulla carreggiata, pedoni anche nel verde. | Verificare arrivo dal lato opposto, curve, bordi continui, salita e discesa, accesso a piedi e assenza di alberi in strada. | 🟠 Alta (proposta) |
+
+DT-014 · Prima ipotesi con bosco a est e a sud e collegamento dalla Casa sul mare alla zona tra Parco e Spiaggia. Tracciato da confermare. Fattibile con geometria condivisa fra disegno e collisioni, aggiornamento della mappa e del garage. Nessun servizio esterno previsto, costo esterno stimato 0 €.
 
 DT-013 appare fattibile con sintesi audio locale collegata agli eventi delle animazioni. Costo esterno stimato di 0 € con questa soluzione. Sviluppo da autorizzare.
 
