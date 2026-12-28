@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.1.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.1.1</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -11,7 +11,7 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 }
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.1.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.1.1</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
 <script src="graphics.js?v=1.0.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -169,7 +169,7 @@ function use(i){
   })
  })
 }
-// 1.1.0 · Stato della partita, conservato durante gli spostamenti
+// 1.1.1 · Stato della partita, conservato durante gli spostamenti
 const bagItems=[],fridge=['🍏','🥕','🥛'];
 let held='',tv=false,watered=false,roomKey=0,unlocked=false,shoes='white';
 function inventory(){
@@ -522,19 +522,34 @@ for(let j=0;j<6;j++)for(let i=0;i<6;i++)if(isWood(i,j)){
  }
 }
 wood.sort((a,b)=>a[1]-b[1])
-function paintRoads(g){
+// DT-015: comporre ogni strato su tutte le copie visibili del mondo.
+// Una copia adiacente non deve mai ridisegnare un bordo sopra l'asfalto.
+function visibleRoadCopies(L,T,R,B){
+ const copies=[]
+ for(let ox=Math.floor((L-100)/WIDTH)*WIDTH;ox<R+155;ox+=WIDTH)
+ for(let oy=Math.floor((T-100)/HEIGHT)*HEIGHT;oy<B+155;oy+=HEIGHT)copies.push([ox,oy])
+ return copies
+}
+function paintRoads(g,copies){
  g.save();g.lineJoin=g.lineCap='round'
- for(let n=0;n<3;n++)for(const {path,rural} of routes){
-  g.lineWidth=[144,108,3][n];g.strokeStyle=[rural?'#dfc787':'#d7dedc','#536371','#ffefb2'][n]
-  g.setLineDash(n===2?[22,22]:[]);g.stroke(path)
+ for(let n=0;n<3;n++){
+  g.lineWidth=[144,108,3][n];g.setLineDash(n===2?[22,22]:[])
+  for(const [ox,oy] of copies){
+   g.save();g.translate(ox,oy)
+   for(const {path,rural} of routes){
+    g.strokeStyle=[rural?'#dfc787':'#d7dedc','#536371','#ffefb2'][n]
+    g.stroke(path)
+   }
+   g.restore()
+  }
  }
  g.restore()
 }
 function landscape(L,T,R,B,t){
- for(let ox=Math.floor((L-100)/WIDTH)*WIDTH;ox<R+155;ox+=WIDTH)
- for(let oy=Math.floor((T-100)/HEIGHT)*HEIGHT;oy<B+155;oy+=HEIGHT){
+ const copies=visibleRoadCopies(L,T,R,B)
+ paintRoads(ctx,copies)
+ for(const [ox,oy] of copies){
   ctx.save();ctx.translate(ox,oy)
-  paintRoads(ctx)
   for(const [a,b,s] of wood){
    if(ox+a<L||ox+a>R||oy+b<T||oy+b>B)continue
    ctx.save();ctx.translate(a,b);ctx.scale(s,s);tree(0,0,t);ctx.restore()
@@ -554,7 +569,7 @@ function atlas(){
  g.fillStyle='#459065';g.fillRect(-55,-55,2820,2820)
  g.fillStyle='#f9ebc8';g.fillRect(-55,-55,1880,2350)
  g.fillStyle='#95ce96';g.fillRect(-55,1825,1880,470)
- paintRoads(g)
+ paintRoads(g,visibleRoadCopies(-55,-55,WIDTH-55,HEIGHT-55))
  g.font='bold 124px system-ui';g.textAlign='center';g.textBaseline='middle'
  for(let j=0;j<6;j++)for(let i=0;i<6;i++){
   const id=tile(i,j)

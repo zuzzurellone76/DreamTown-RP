@@ -1,0 +1,154 @@
+import os
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
+ p=b.new_page(viewport={'width':390,'height':844},has_touch=True)
+ errors=[]
+ p.on('pageerror',lambda e: errors.append(str(e)))
+ p.set_default_timeout(20000)
+ p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
+ ev=p.evaluate
+ p.wait_for_function("typeof special==='function'")
+ assert '1.1.1' in p.title();assert not errors,errors
+ ev("""void(window.run=(k,i,name,interrupt=false)=>{
+ if(k!==r){travel(k);r=k;x=270;y=420}
+ if(i>=0){[x,y]=item(i);y+=46;use(i)}
+ let el=[...main.querySelectorAll('button')].find(e=>e.innerText.includes(name))
+ if(!el||el.disabled)throw Error(name+' / '+main.innerText)
+ el.click()
+ if(lesson){for(let f of [.1,.45,.9])drawActivity(lesson.start+lesson.duration*f);lessonTick(lesson.start+lesson.duration+1,interrupt)}
+ return true
+ })""")
+ for l in Path(__file__).with_name('p0-activities.txt').read_text().splitlines():
+  if not l:continue
+  if l.startswith('#'):print(l,flush=True);continue
+  assert ev('()=>{'+l+'}'),l
+  assert not errors,errors
+ p.wait_for_timeout(200)
+ assert ev('x<500&&rider===1&&car==="🚗"');ev('stop();garageMenu();run(-1,-1,"Scendi")');assert ev('!car&&rider===-1')
+ assert not errors,errors
+ ev("outing(0);x=125;y=4*CELL+225")
+ p.get_by_text('Dondolati',exact=True).tap()
+ p.wait_for_function("lesson?.mode==='swing'")
+ p.get_by_text('Ferma',exact=True).tap()
+ assert ev('!lesson')
+ ev('x=252;y=4*CELL+235')
+ p.get_by_text('⚽ Gioca con Mia',exact=True).tap()
+ p.wait_for_function("lesson?.mode==='ball'")
+ p.keyboard.press('ArrowDown',delay=130)
+ assert ev('!lesson')
+ ev("outing(1);x=CELL+210;y=4*CELL+192")
+ p.get_by_text('🏄 Surfa',exact=True).tap()
+ p.wait_for_function('surf')
+ p.keyboard.press('ArrowDown',delay=260)
+ assert ev("!afloat()&&!surf")
+ assert not errors,errors
+ print('PASS',p.title())
+
+ # Test dei punti interni dell'asfalto a partire dal canvas effettivo.
+ assert ev("""()=>{
+   const cvs=document.createElement('canvas'),g=cvs.getContext('2d',{willReadFrequently:true})
+   cvs.width=cvs.height=240
+   const junctionTests=[[2765,885],[-55,885],[1355,2765],[1355,-55],[2765,2765],[-55,-55],corner,[1825,415]]
+   let tested=0
+   for(const [a,b] of junctionTests){
+     g.setTransform(1,0,0,1,0,0);g.fillStyle='#99d6a0';g.fillRect(0,0,240,240)
+     g.translate(120-a,120-b)
+     paintRoads(g,visibleRoadCopies(a-120,b-120,a+120,b+120))
+     const pixels=g.getImageData(0,0,240,240).data
+     for(let i=10;i<230;i+=4)for(let j=10;j<230;j+=4){
+       if(closestRoad(a+i-120,b+j-120).distance>44)continue
+       const k=(j*240+i)*4
+       // grigio dell'asfalto oppure miscela con la segnaletica gialla:
+       // esclusi i due colori dei bordi chiari, con tolleranza AA sulle linee.
+       const [rr,gg,bb]=[pixels[k],pixels[k+1],pixels[k+2]]
+       if((rr===223&&gg===199&&bb===135)||(rr===215&&gg===222&&bb===220))throw Error('Bordo trasversale: '+[a,b,i,j])
+       tested++
+     }
+   }
+   return tested>3000
+ }""")
+ print('PASS raster canvas raccordi')
+ # Verifica dei tre raccordi con input tastiera reale, e discesa.
+ for a,b,key,expect in [(2800,885,'Right','x<120'),(20,885,'Left','x>2700'),(1355,2800,'Down','y<120'),(1355,20,'Up','y>2700')]:
+  ev(f"r=-1;x={a};y={b};boardCar('🚗',2)")
+  p.keyboard.press('Arrow'+key,delay=300)
+  assert ev(expect+'&&rider===1&&closestRoad(x,y).distance<.1'),[key,ev('[x,y]')]
+ ev('[x,y]=corner;boardCar("🚙",3)')
+ for a,b,end in [('Right','Down',"district().includes('A1')"),('Left','Up',"district().includes('F6')&&x<2550")]:
+  p.keyboard.down('Arrow'+a);p.keyboard.down('Arrow'+b)
+  p.wait_for_function(end,timeout=5000)
+  p.keyboard.up('Arrow'+b);p.keyboard.up('Arrow'+a)
+  assert ev('rider===2&&closestRoad(x,y).distance<.1')
+ ev("garageMenu()")
+ p.get_by_text('Scendi',exact=True).tap()
+ assert ev("!car&&rider===-1")
+ print('PASS raccordi tastiera e discesa')
+ # Nuova pagina per la regressione generale e per la scuola.
+ p.reload();p.wait_for_function("typeof special==='function'")
+ ev("travel(1)")
+ p.get_by_text('🚪 Entra',exact=True).tap()
+ ev("[x,y]=item(0);y+=48")
+ p.wait_for_function("near?.[0].includes('Usa')")
+ p.locator('#act').tap()
+ p.get_by_text('Studia',exact=True).tap()
+ assert ev("lesson?.k===0")
+ p.keyboard.press('ArrowDown',delay=150)
+ assert ev("!lesson")
+ ev("use(2)")
+ p.get_by_text('Prepara lo zaino',exact=True).tap()
+ ev("lessonTick(lesson.start+lesson.duration+1,false)")
+ # prova effettiva di trasferimento libro
+ ev("use(2);startLesson(2,true);lessonTick(lesson.start+lesson.duration+1,false)")
+ assert ev("packed")
+ print('PASS Scuola')
+ for k in range(16):
+  ev(f"travel({k})")
+  p.get_by_text('🚪 Entra',exact=True).tap()
+  p.wait_for_function(f'r==={k}')
+  for i in range(ev('objects[r].length')):
+   ev(f'[x,y]=item({i});y+=48')
+   p.wait_for_function(f"near?.[0]===(r===12&&{i}===1?'🚪':objects[r][{i}])+' Usa'")
+   p.locator('#act').tap()
+   assert ev("""()=>{if(!box.open||!block(...item("""+str(i)+""")))return false
+   let el=main.querySelector('button:not(:disabled)')
+   if(el)el.click()
+   if(lesson){
+    let before=coins
+    for(let n of [.05,.4,.9]){let t=lesson.start+n*lesson.duration;if(lesson.mode)drawActivity(t);else drawLesson(t)}
+    lessonTick(performance.now(),true)
+    if(lesson||coins!==before)return false
+   }
+   closeBox();return true}""")
+   assert not errors,errors
+  ev("x=270;y=480")
+  p.get_by_text('🚪 Esci',exact=True).tap()
+  assert ev('r===-1')
+  print(k,'ok',flush=True)
+ ev("travel(0)")
+ p.mouse.move(84,755);p.mouse.down();p.mouse.move(127,755);p.wait_for_timeout(240);p.mouse.up()
+ assert ev("x>185")
+ ev("r=4;use(1)")
+ for i in range(2):
+  ev("use(1)")
+  p.get_by_text('Apri la cassaforte',exact=True).tap()
+  p.get_by_text('8',exact=True).tap()
+ assert ev('coins===350')
+ ev("r=6;coins=0;use(0)")
+ p.get_by_text('Acquista',exact=False).first.tap()
+ assert ev('!lesson&&coins===0')
+ ev('r=0;use(0)')
+ p.get_by_text('Arreda la villa').tap()
+ p.get_by_text('🎹',exact=True).tap()
+ assert ev("activities[0][0][1]==='piano'")
+ for wh in [(320,568),(844,390),(1280,720)]:
+  p.set_viewport_size(dict(zip(['width','height'],wh)))
+  ev('map()')
+  p.get_by_text('🌳 Parco').tap()
+  p.wait_for_timeout(140)
+  assert ev('r===-1&&y>4*CELL')
+  assert ev('!box.open')
+ assert not errors,errors
+ print('PASS regressione')
