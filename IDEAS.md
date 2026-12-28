@@ -268,3 +268,7 @@ Utente approva il concetto di visite spontanee dei PNG con campanello. Integra D
 ### DT-054 · Estensione trasporto sociale · 28/12/2026
 
 Richiesta utente: dopo accettazione invito, PNG raggiunge il giocatore in auto, lo fa salire come passeggero e guida verso destinazione concordata (es. cinema), parcheggia e partecipa all'attività; possibile ritorno a casa. Consenso esplicito, interruzione e discesa sicura, protezioni minori DT-050. Integra DT-042/045/034/035/038/054: P3 predisporre guida autonoma con passeggero, P8 inviti e tragitti programmati, P9 destinazioni ludiche disponibili e approvate. Nessuna nuova edificazione autorizzata. Priorità proposta normale, complessità alta, costo esterno stimato zero. Test invito, rifiuto, arrivo, guida, parcheggio, discesa e regressione. Pianificazione proposta, non implementato.
+
+### DT-054 · Approvazione 28/12/2026
+
+Utente approva integralmente DT-054 e tutte le estensioni: P3 guida autonoma PNG con giocatore passeggero; P8 iniziativa sociale, visite spontanee, inviti, appuntamenti, regali e passaggi in auto; P9 integrazione con cinema e altre attività ricreative approvate. Priorità normale, consenso esplicito, rifiuto senza penalità, discesa sicura e protezioni minori DT-050. Sviluppo autorizzato; implementazione e collaudo da eseguire. Nessuna nuova edificazione o spesa autorizzata; multiplayer in pausa.
