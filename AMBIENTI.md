@@ -139,3 +139,6 @@ Utente approva animazioni di lavaggio, taglio e asciugatura dei capelli presso i
 ## Ambienti futuri · consolidamento 28/12/2026
 
 Concetti approvati, ubicazioni da definire, nessuna realizzazione attestata. DT-014: mappa 10×10 con 64 nuovi lotti prevalentemente liberi, bosco e strade ramificate. DT-035: fermate autobus e salita/discesa sicura. DT-058: scuola guida e prove virtuali. DT-059: aeroporto con check-in, bagagli, imbarco e destinazioni originali. DT-060: centro fotografico e album locale. DT-038: palco per danza, concerti e sfilate. DT-023/034: officina con colori, LED e decorazioni veicoli. DT-021/055: boutique con capi adattabili a ogni corporatura. Definire ogni ambiente e collaudarlo separatamente; conservare lotti esistenti e funzionalità.
+
+### Piscina pubblica — DT-038 (28/12/2026)
+Nuovo ambiente richiesto, ubicazione da definire in P9: vasca, scivoli, trampolini, lettini e spogliatoi; nuoto individuale e con PNG consenzienti. Animazioni, collisioni, ingresso/uscita sicuri, interruzione, privacy negli spogliatoi e protezioni DT-050. Test touch e regressione; non ancora realizzato.
