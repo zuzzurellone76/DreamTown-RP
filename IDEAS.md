@@ -248,3 +248,7 @@ Utente approva tutte le estensioni educative: P1 interazioni universali e protez
 ### DT-052 · Variabilità test scolastici
 
 Richiesta utente: test scolastici differenziati e variabili. Integra DT-032/050. Proposta P1 banca quesiti, P5 progressione didattica: matematica, italiano, geografia, scienze, logica; quesiti e opzioni variabili, evitare ripetizioni ravvicinate, difficoltà progressiva, feedback educativo. Test correttezza, varietà e regressione. Priorità proposta normale, complessità media, costo esterno stimato zero; non implementato.
+
+### DT-052 · Approvazione 28/12/2026
+
+Utente approva DT-052 e pianificazione proposta: P1 ampliamento e diversificazione dei test scolastici, P5 percorso scolastico e progressione didattica individuale. Priorità normale. Materie matematica, italiano, geografia, scienze, logica ed educazione civica; quesiti casuali, ordine risposte variabile, difficoltà progressiva, riduzione ripetizioni, spiegazione errori. Nessuna penalità economica per errori. Costo esterno stimato zero. Sviluppo autorizzato; implementazione e collaudo da eseguire.
