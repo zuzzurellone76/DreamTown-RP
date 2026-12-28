@@ -32,7 +32,7 @@ function pets(){menu('Il tuo cucciolo');grid([...objects[9],'Lascia a casa'],(i,
 const topics=friends.map(()=>null)
 function chat(i=0){menu('💬 '+friends[i],'<small>Personaggi virtuali con risposte automatiche. Evita dati personali.</small>');grid(friends,j=>chat(j));
 if(nearby(i)||following===i)btn(main,following===i?'Aspetta qui':'Seguimi',()=>{
- people[i].curb=null;people[i].wait=30;people[i].path=null;following=following===i?-1:i;closeBox();say(following<0?'Ti aspetto qui!':'Ti seguo fino alla porta!')
+ people[i].curb=null;people[i].wait=null;people[i].path=null;following=following===i?-1:i;closeBox();say(following<0?'Ti aspetto qui!':'Ti seguo fino alla porta!')
 });main.insertAdjacentHTML('beforeend','<div class=log></div><form><input maxlength=200 placeholder="Scrivi qui…"><button>Invia</button></form>');let l=$('.log'),input=$('input');function refresh(){l.textContent=logs[i];l.scrollTop=l.scrollHeight}refresh();$('form').onsubmit=e=>{e.preventDefault();let t=input.value.trim();if(!t)return;const response=Dialoghi.respond(t,{
  id:i,name:friends[i],topic:topics[i],places:places.map(p=>p.slice(p.indexOf(' ')+1)),
  room:r,here:r<0?district():places[r],coins,riding:!!car&&rider===i,
@@ -648,20 +648,22 @@ function fitting(i,s){
 }
 let patient='',chart='',fed='',deposit=0,solved=false,ticket=false,film=0,secret=0,crowned=false
 const clues=new Set()
-const people=friends.map((_,i)=>({x:i*CELL+82,y:332,home:i*CELL+82,wait:30,path:null}))
+function waitTime(random=Math.random()){return 25+Math.floor(random*31)}
+const people=friends.map((_,i)=>({x:i*CELL+82,y:332,home:i*CELL+82,wait:null,path:null}))
 // I corridoi fra gli edifici restano liberi anche ai bordi del mondo.
 function returnStep(dt){
  for(const [i,p] of people.entries()){
   p.walking=false
-  if(i===following||i===rider){p.curb=null;p.wait=30;p.path=null;continue}
+  if(i===following||i===rider){p.curb=null;p.wait=null;p.path=null;continue}
   if(p.curb){
    const [a,b]=p.curb,dx=offset(a,p.x,WIDTH),dy=offset(b,p.y,HEIGHT)
    const d=Math.hypot(dx,dy),step=155*dt
-   if(d<=step){p.x=a;p.y=b;p.curb=null;p.wait=30}
+   if(d<=step){p.x=a;p.y=b;p.curb=null;p.wait=waitTime()}
    else{p.x=wrap(p.x+step*dx/d,WIDTH);p.y=wrap(p.y+step*dy/d,HEIGHT);p.walking=true}
    continue
   }
   if(p.x===p.home&&p.y===332)continue
+  if(p.wait===null)p.wait=waitTime()
   if(p.wait>0){p.wait-=dt;continue}
   if(!p.path){
    const row=p.y-wrap(p.y,CELL),col=p.x-wrap(p.x,CELL)
@@ -704,7 +706,7 @@ function leaveCar(){
  following=-1;pedal=null
  if(car&&rider>=0){
   const p=people[rider]
-  p.wait=30;p.path=null;p.x=x;p.y=y
+  p.wait=null;p.path=null;p.x=x;p.y=y
   p.curb=curbAt(x,y)
  }
  car='';rider=-1
