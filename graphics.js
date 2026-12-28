@@ -85,6 +85,5 @@ function facade(i,name,t){
  round(-31,-87,62,68,'#30425a');round(-25,-82,50,59,'#8dc6de');rect(-1,-82,3,59,'white')
  for(let a of [-7,7])round(a-1,-55,3,12,'#fff')
  round(-45,-21,90,8,'#e2edf2');round(-55,-13,110,6,'#bacad4')
- for(const side of [-1,1]){ctx.save();ctx.translate(side*132,13);ctx.scale(.8,.8);tree(0,0,t);ctx.restore()}
  text('▼',0,3+Math.sin(t/320)*3,15)
 }

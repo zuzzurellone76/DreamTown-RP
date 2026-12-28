@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.4' in p.title();assert not errors,errors
+ assert '1.1.5' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -45,7 +45,22 @@ with sync_playwright() as pw:
  ev("chat(1)")
  p.get_by_text("Aspetta qui",exact=True).tap()
  assert ev("following===-1&&crowns.length>0")
- ev("travel(0);garageMenu();run(-1,-1,'🚗');run(-1,-1,'Leo')")
+ ev("travel(0);garageMenu();run(-1,-1,'🚗')")
+ assert ev("main.innerText.includes('Sofia')&&!main.innerText.includes('Leo')&&!main.innerText.includes('Mia')&&!main.innerText.includes('Emma')")
+ ev("closeBox()")
+ assert ev("""()=>{
+ const q=people[0],old={...q}
+ try{
+ q.x=540;q.y=374;following=0;returnStep(.04);following=1
+ for(let j=0;j<740;j++)returnStep(.04)
+ if(q.x!==540||q.y!==374)return false
+ for(let j=0;j<1300;j++){
+ const a=q.x,b=q.y;returnStep(.04)
+ if(outdoorBlock(q.x,q.y)||Math.hypot(offset(q.x,a,WIDTH),offset(q.y,b,HEIGHT))>4)return false
+ }
+ return q.x===82&&q.y===332
+ }finally{following=-1;Object.assign(q,old)}
+ }""")
  assert ev("!car&&!lesson&&rider===-1")
  assert ev("""()=>{
  const saved=tree,original=doll,order=[]
@@ -54,6 +69,14 @@ with sync_playwright() as pw:
  const raf=window.requestAnimationFrame
  try{
  window.requestAnimationFrame=()=>{}
+ x=180;y=310
+ frame(performance.now())
+ if(!crowns.some(([a,b])=>a===312&&b===323))return false
+ order.length=0
+ x=2819;y=2819
+ frame(performance.now())
+ if(!crowns.length||crowns.some(([a,b])=>Math.abs(a-x)>600||Math.abs(b-y)>900))return false
+ order.length=0
  x=2530;y=885
  frame(performance.now())
  return order.includes(1)&&order.includes(2)&&order.lastIndexOf(1)<order.indexOf(3)&&order.indexOf(3)<order.indexOf(2)
