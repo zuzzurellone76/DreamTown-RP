@@ -286,3 +286,7 @@ Utente sceglie 10×10 anziché 8×8: 100 lotti totali, 64 aggiuntivi rispetto a 
 
 ### DT-055 · Realismo grafico di oggetti e avatar · 28/12/2026
 Richiesta utente: cappelli realmente visibili sulla testa dell'avatar, scelta fra modelli; letti e altri arredi riconoscibili senza riquadri grafici artificiali. P1 revisione ambienti, priorità alta proposta; integra boutique e personalizzazione, animazioni e interazioni contestuali. Proposta: sagome trasparenti, livelli di disegno coerenti, avatar disteso sul letto, seduto su sedie, accessori indossati durante il movimento; mantenere aree interattive invisibili e feedback discreto. Verificare touch, collisioni, leggibilità e prestazioni. Costo esterno stimato zero; implementazione e collaudo da eseguire.
+
+
+### DT-055 / Boutique · Abbigliamento modulare · 28/12/2026
+Richiesta utente: scelta indipendente di jeans, pantaloni, gonne, magliette a maniche lunghe/corte, senza maniche e con motivi differenti (cuore, altre immagini, tinta unita). Accessori e capi realmente visibili sull'avatar, combinabili liberamente senza vincoli di genere; anteprima allo specchio e persistenza del completo. Proposta: integrare revisione grafica P1 e ampliare catalogo boutique nelle successive evoluzioni, priorità alta proposta, costo esterno stimato zero. Test combinazioni, movimento, animazioni, salvataggio e touch. Implementazione e collaudo da eseguire.
