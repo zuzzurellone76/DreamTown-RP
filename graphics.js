@@ -10,11 +10,12 @@ function glow(a,b,size){
  q.addColorStop(0,'#ffecaa99');q.addColorStop(1,'#ffcf7000')
  oval(a,b,size,size,q)
 }
+function personSkin(n){return n<0?skin:['#ffd4ac','#b57451','#efb68e','#edc59d','#cb875f','#b66f4c','#f5bd91'][n]}
 function doll(g,n=-1,step=0,pose={}){
  const box=(x,y,w,h,c,r=3)=>round(x,y,w,h,c,r,g)
  let player=n<0,top=player?shirt:['#f770a0','#428bea','#a175ea','#39baad','#f29434','#2863ac','#eeeac7'][n],
  h=player?hair:['#733e25','#382627','#422537','#bb7337','#53332f','#492437','#59322c'][n],
- s=player?skin:['#ffd4ac','#b57451','#efb68e','#edc59d','#cb875f','#b66f4c','#f5bd91'][n],style=player?cut:[2,0,1,1,0,2,0][n]
+ s=personSkin(n),style=player?cut:[2,0,1,1,0,2,0][n]
  g.save();g.translate(0,-Math.abs(step)*.35)
  for(let sign of [-1,1]){
   let a=sign*8-6,b=step*sign
