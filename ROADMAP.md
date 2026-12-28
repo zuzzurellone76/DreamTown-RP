@@ -309,3 +309,7 @@ Richiesta utente: città tematizzata automaticamente secondo stagione e festivit
 
 ### DT-030 · Compleanni avatar e PNG · 28/12/2026
 Utente approva compleanni nel gioco con inviti, regali e candeline. Proposta: data di fantasia per avatar, feste PNG con inviti, decorazioni, torta e animazioni, fotografie virtuali locali facoltative; nessun dato anagrafico reale necessario. Integra calendario, relazioni e inventario P8/P2; priorità normale proposta, costo esterno stimato zero. Sviluppo e collaudo da eseguire.
+
+
+### DT-055 / DT-030 · Ricerca abbigliamento per tema · 28/12/2026
+Utente richiede ricerca dei capi avatar per temi Natale, Halloween, primavera e altre stagioni. Integra catalogo boutique, abbigliamento modulare e guardaroba: filtri per tema, capi visibili e combinabili, conservazione e uso anche fuori stagione proposti. Dipendenze P2 persistenza e P8 calendario; priorità normale proposta, costo esterno stimato zero. Sviluppo e collaudo da eseguire.
