@@ -82,7 +82,7 @@ assert(ev(`(()=>{
   for(const [a,b,dx,dy] of [[2800,885,1,0],[20,885,-1,0],[1355,2800,0,1],[1355,20,0,-1]]){
     x=a;y=b;boardCar('🚗',2);
     for(let i=0;i<30;i++)drive(x+dx*4,y+dy*4)
-    if(closestRoad(x,y).distance>.01||rider!==1)return false;
+    if(closestRoad(x,y).distance>28.001||rider!==1)return false;
     if((x-a)*dx+(y-b)*dy<100)return false;
   }
   return true;
@@ -103,3 +103,18 @@ assert(ev(`(()=>{
   return true;
 })()`),'F6 or main trail failed');
 console.log('PASS: drive() on 3 crossings and main trail in both directions, passenger maintained; 592 forest trees checked.');
+
+assert(ev(`(()=>{
+ for(const {u,z,dx,dy,len} of segments){
+  const n=Math.sqrt(len),nx=-dy/n,ny=dx/n
+  for(const k of [.25,.5,.75]){
+   const a=u+k*dx,b=z+k*dy
+   const pair=[1,-1].map(sign=>roadPosition(a+sign*27*nx,b+sign*27*ny))
+   if(Math.hypot(pair[0][0]-pair[1][0],pair[0][1]-pair[1][1])<2*carRadius)return false
+   for(const [xx,yy] of pair)if(closestRoad(xx,yy).distance+carRadius>54)return false
+  }
+ }
+ x=200;y=415;drive(x,y+12);if(y!==427)return false
+ for(let j=0;j<20;j++)drive(x,y+5)
+ return Math.abs(y-443)<.01
+})()`),'separazione corsie e limite asfalto')

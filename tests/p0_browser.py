@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.2' in p.title();assert not errors,errors
+ assert '1.1.3' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -75,13 +75,13 @@ with sync_playwright() as pw:
  for a,b,key,expect in [(2800,885,'Right','x<120'),(20,885,'Left','x>2700'),(1355,2800,'Down','y<120'),(1355,20,'Up','y>2700')]:
   ev(f"r=-1;x={a};y={b};boardCar('🚗',2)")
   p.keyboard.press('Arrow'+key,delay=300)
-  assert ev(expect+'&&rider===1&&closestRoad(x,y).distance<.1'),[key,ev('[x,y]')]
- ev('[x,y]=corner;boardCar("🚙",3)')
+  assert ev(expect+'&&rider===1&&closestRoad(x,y).distance<=28.001'),[key,ev('[x,y]')]
+ ev('[x,y]=corner;boardCar("🚙",3);[x,y]=corner')
  for a,b,end in [('Right','Down',"district().includes('A1')"),('Left','Up',"district().includes('F6')&&x<2550")]:
   p.keyboard.down('Arrow'+a);p.keyboard.down('Arrow'+b)
   p.wait_for_function(end,timeout=5000)
   p.keyboard.up('Arrow'+b);p.keyboard.up('Arrow'+a)
-  assert ev('rider===2&&closestRoad(x,y).distance<.1')
+  assert ev('rider===2&&closestRoad(x,y).distance<=28.001')
  ev("garageMenu()")
  p.get_by_text('Scendi',exact=True).tap()
  assert ev("!car&&rider===-1")
@@ -177,3 +177,28 @@ with sync_playwright() as pw:
  assert not p.locator('.log b').count()
  assert not errors,errors
  print('PASS DT-041')
+
+ ask('Ciao sono luna','Piacere')
+ ask('Ciao','Sono Sofia')
+ ask('Vieni con me?', 'Dove andiamo')
+ ask('Al parco!', 'Parco')
+ ask('No', 'cambiamo')
+ ask('Mi chiamo Stella', 'Piacere')
+ ask('Sì!', 'Dove andiamo')
+ ask('Decidi tu', 'Parco')
+ ask('Non vieni con me?', 'cambiamo')
+ ask('Vieni con me in macchina?', 'Auto')
+ ask('Ciao sono luna telefono', 'dati personali')
+ assert not errors,errors
+ print('PASS BUG-004')
+
+ p.locator('#back').tap()
+ ev("travel(0);boardCar('🚗',2);x=200;y=415")
+ p.keyboard.press('ArrowDown',delay=220)
+ assert ev("y>420&&y<=443.01")
+ ev("x=200;y=415")
+ stick=p.locator('#stick').bounding_box()
+ px,py=stick['x']+64,stick['y']+64
+ p.mouse.move(px,py);p.mouse.down();p.mouse.move(px,py-40);p.wait_for_timeout(200);p.mouse.up()
+ assert ev("y<410&&y>=386.99&&rider===1")
+ assert not errors,errors
