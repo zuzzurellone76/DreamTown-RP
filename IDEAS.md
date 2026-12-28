@@ -119,3 +119,7 @@ Portafogli individuali e conto familiare condiviso; autonomia dei personaggi anc
 ### DT-041 · Dialoghi contestuali dei PNG
 
 Segnalazione di Chiara: risposte apparentemente casuali rispetto al testo scritto. Proposta: motore locale di intenti, sinonimi, tolleranza a refusi, contesto dei turni, personalità e conoscenza dello stato del gioco; richiesta di chiarimento quando non comprende. Memoria di fatti di gioco non sensibili, niente invio esterno. Integra DT-029/030/037/040; distinta dalla chat multiplayer DT-007 in pausa. Priorità proposta alta, inserimento anticipato P1 da approvare; complessità media, costo esterno stimato zero. Criteri: risposte pertinenti a saluti, domande, inviti, negazioni e riferimenti ai turni precedenti; fallback non casuale, test italiano e touch. IA generativa locale o online da valutare separatamente per prestazioni, sicurezza e costi. Stato idea, sviluppo non autorizzato.
+
+### DT-041 · Approvazione 28/12/2026
+
+Priorità alta, ciclo P1 (1.2.0), sviluppo autorizzato. Predisporre interfaccia separata del motore dialoghi (input, contesto, risposta e azioni validate), implementazione locale predefinita e adattatore futuro IA disattivato. Nessuna chiamata esterna, credenziale o costo autorizzato. Test di pertinenza, memoria, negazioni, refusi, fallback, sicurezza e regressione. Le azioni condivise devono essere validate dal gioco e non inventare capacità non implementate.
