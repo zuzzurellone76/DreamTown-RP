@@ -394,3 +394,7 @@ P3 precedenze e percorsi mezzi di emergenza; P5 incarichi giocabili DT-056; P8 e
 
 ### DT-064 · Approvazione 28/12/2026
 🔵 Utente approva lo sviluppo delle emergenze cittadine simulate secondo pianificazione: P3 viabilità e precedenze, P5 professioni e interventi giocabili, P8 eventi occasionali e squadre autonome di polizia, ambulanza e pompieri. Priorità alta. Confermati tutti i requisiti registrati, inclusi esiti positivi, assenza di contenuti traumatici, nessuna ricompensa per provocare incidenti, partenza/intervento/rientro coerenti. Ubicazione caserma da definire. Costo esterno stimato zero; nessuna spesa autorizzata. Sviluppo autorizzato, implementazione e collaudo ancora da effettuare.
+
+
+### 29/12/2026 · 1.2.4 · PASS generale utente e nuove richieste
+🟢 PASS generale utente 1.2.4, screenshot da iPhone in B5. Non è un'attestazione di ogni prova singola. Richiesti ampliamento dei dialoghi professionali DT-041/053 e comandi contestuali acqua/attività condivise in spiaggia DT-065. Il tasto Salta è visibile durante il nuoto, da adattare al contesto. Proposta P1 priorità alta: dialoghi professionali, Nuota/Schizza, castello di sabbia e prime attività condivise nella revisione DT-055; P5 missioni professionali DT-056; P8/P9 giochi, relax, inviti spontanei ed estensioni della spiaggia. Dettagli in IDEAS.md e AMBIENTI.md, nuovi ampliamenti da approvare; gioco invariato, nessun servizio esterno o costo autorizzato.

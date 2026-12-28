@@ -169,3 +169,10 @@ Polizia e ospedale come basi operative; caserma pompieri da collocare. Pattuglie
 
 ### DT-064 · Approvazione 28/12/2026
 🔵 Utente approva lo sviluppo delle emergenze cittadine simulate secondo pianificazione: P3 viabilità e precedenze, P5 professioni e interventi giocabili, P8 eventi occasionali e squadre autonome di polizia, ambulanza e pompieri. Priorità alta. Confermati tutti i requisiti registrati, inclusi esiti positivi, assenza di contenuti traumatici, nessuna ricompensa per provocare incidenti, partenza/intervento/rientro coerenti. Ubicazione caserma da definire. Costo esterno stimato zero; nessuna spesa autorizzata. Sviluppo autorizzato, implementazione e collaudo ancora da effettuare.
+
+
+### DT-065 · Baia delle stelle B5 — proposta 29/12/2026
+In acqua: joystick direzionale, Nuota e Schizza; su tavola Surfa; a terra Salta. In spiaggia: paletta/secchiello con castello di sabbia progressivo anche condiviso, pallavolo/racchettoni, raccolta conchiglie e cocchi presso palme, piccoli tesori nella sabbia, riposo su asciugamano, lettura, picnic e merenda; in acqua giochi di spruzzi, gare amichevoli, materassini e surf condiviso. Oggetti e animazioni contestuali, consenso dei PNG, interruzione e rientro sicuro. Rispettare ingombri, progressi e protezione minori. P1 prime attività e comandi, P8/P9 estensioni. Proposta da approvare, non implementata.
+
+### Dialoghi dei lavoratori · DT-041/053 — proposta 29/12/2026
+Ampliare temi di Polizia (pattuglie, informazioni città, oggetti smarriti, indagini) e Supermercato (prodotti, prezzi, posizione, offerte); in futuri ruoli già previsti aggiungere Ospedale (visite/assistenza simulata), Pizzeria (ordini, ingredienti, consegne). Non promettere azioni non implementate. Collegare richiesta di aiuto a incarichi P5. Proposta da approvare.

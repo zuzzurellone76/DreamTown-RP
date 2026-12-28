@@ -102,3 +102,7 @@ Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gi
 Chat limitata alla prossimità e allo stesso ambiente, passeggero in auto; interazione con Lino al parco (gioco pubblico a palla, rifiuto di accompagnamento) e dialoghi contestuali con i due lavoratori in sede e all'esterno. Nessun nuovo servizio, nessun costo. Collaudo automatico riuscito, collaudo iPhone aperto. Ripristino: 66694cf (versione 1.2.3).
 
 🚀 1.2.4 pubblicata · [PR #2](https://github.com/zuzzurellone76/DreamTown-RP/pull/2) · merge 5d48d8c · [GitHub Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52361273071). Chrome desktop online: titolo/versione, avvio, filtro iniziale (solo Sofia) e risposta al saluto verificati. Collaudo iPhone reale in attesa; nessuna regressione online completa dichiarata.
+
+
+### 29/12/2026 · 1.2.4 · riscontro utente
+🟢 PASS generale. Registrate integrazioni DT-041/053 e nuova DT-065 per comandi acquatici e attività della Baia delle stelle B5. Solo documentazione, nessuna modifica al gioco.
