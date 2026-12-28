@@ -419,3 +419,7 @@ Prima tranche P1 implementata e collaudata automaticamente: voce entro 150 unit�
 
 ### DT-056 · Incarichi professionali esterni · 28/12/2026
 💡 Richiesta utente: polizia con indagini esterne e consegna pizze a domicilio. Integra DT-028/029/035/056/057 senza duplicati. Proposte: pattuglie, indizi, testimoni, misteri non violenti; preparazione, trasporto e consegna pizze; estensione a soccorritore, vigile del fuoco, corriere, tassista, giardiniere, meccanico e fotografo. Incarichi variabili, telefono virtuale, destinazione su mappa, azioni contestuali, compenso unico e annullamento senza penalità. P5 priorità alta proposta, P8 routine e richieste autonome; dipendenze P2 persistenza, P3 mobilità, P4 economia. Complessità alta, costo esterno stimato zero. Test generazione, percorsi, completamento, annullamento, premi non duplicabili e regressione. Estensioni e pianificazione da approvare; nessuna implementazione.
+
+
+### DT-056 · Approvazione incarichi professionali esterni · 28/12/2026
+🔵 Utente approva polizia con indagini non violente, consegne pizze, professioni esterne aggiuntive e sistema di incarichi dinamici descritti nel registro IDEAS.md. Priorità alta; P5 incarichi, P8 richieste e routine autonome. Dipendenze P2 persistenza, P3 mobilità, P4 economia. Telefono virtuale, destinazioni, azioni contestuali, compenso unico e annullamento senza penalità. Sviluppo autorizzato secondo roadmap, non ancora implementato né collaudato. Costo esterno stimato zero, nessuna spesa autorizzata.
