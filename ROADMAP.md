@@ -41,7 +41,7 @@ Scelte progettuali registrate in IDEAS.md; cicli P0–P9 autorizzati dall’uten
 
 | Ciclo | Versione obiettivo | Perimetro | Priorità proposta | Condizione di uscita |
 | --- | --- | --- | --- | --- |
-| P0 | 1.1.1 | BUG-002, DT-015; sviluppo e regressione superati, 🚀 pubblicata; collaudo utente DT-014/A2–A5 in attesa | Alta | Raccordi continui e regressione, riscontro utente |
+| P0 | 1.1.1 | BUG-002, DT-015; sviluppo e regressione superati, 🚀 pubblicata · PASS utente generale | Alta | Raccordi continui e regressione, riscontro utente |
 | P1 | 1.2.0 | DT-016/017, DT-013, DT-041 (dialoghi contestuali e interfaccia futura IA) | Alta | Due auto simulate senza incastri, touch e tastiera, audio distinguibile, dialoghi pertinenti e regressione |
 | P2 | 1.3.0 | DT-039, basi DT-031/040: schema versionato, identità, proprietà, inventario, saldi, backup | Alta | Ripristino, migrazione, nessun duplicato, saldo coerente |
 | P3 | 1.4.0 | DT-018/019/034/035: parcheggi, bici, concessionario, usato, circolazione, energia, trasporto pubblico | Alta | Veicoli persistenti, transazioni e percorsi verificati |
@@ -82,3 +82,7 @@ Richiesta utente: continuità del gioco singolo mediante salvataggio locale e po
 ### Autorizzazione permanente al deploy · 28/12/2026
 
 Luigi autorizza sempre la pubblicazione automatica delle versioni delle attività già approvate, dopo esito positivo dei test automatici e di regressione, aggiornamento dei registri e verifica di ripristino. Non occorre una conferma separata per ogni release. Restano il collaudo utente previsto, le condizioni di uscita dei cicli, le autorizzazioni specifiche a nuove idee, al multiplayer effettivo/P3.1, a servizi esterni e spese. Vedi AGENTS.md.
+
+### 28/12/2026 · P0 chiuso · 1.1.1
+
+🟢 PASS utente generale sul collaudo proposto della 1.1.1, inclusa la correzione BUG-002 (DT-015). Dispositivo, ascolto e singole prove DT-014/A2–A5 non specificati. Supera le precedenti note di attesa per P0. P1 avviato con DT-041 come prima release intermedia.

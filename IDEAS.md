@@ -16,7 +16,7 @@
 | DT-012 | Interazioni animate | A2–A5 · Collaudo utente · A6 in pausa | Menu per oggetto, gesti di 3–6 secondi, oggetti in mano, espressioni, suoni e inventario. | Movimento interrompibile. Sincronizzare in stanza privata. Vedi Ambienti. | Da valutare |
 | DT-013 | Effetti sonori distinti per azione | 💡 Idea | Differenziare timbro, ritmo e durata in base al gesto di DT-012. | Riconoscere a occhi chiusi pagina sfogliata, acqua e monete. Verificare su telefono che il suono si interrompa con il gesto. | 🟡 Normale (proposta) |
 | DT-014 | Mappa 6×6 e bosco | 👤 Collaudo utente | Conservare i 20 lotti, lasciare i 16 nuovi a bosco senza edifici. Strada principale e raccordi F2–A2, C6–C1, F6–A1. Auto solo sulla carreggiata, pedoni anche nel verde. | Verificare arrivo dal lato opposto, curve, bordi continui, salita e discesa, accesso a piedi e assenza di alberi in strada. | 🟠 Alta (proposta) |
-| DT-015 | Continuità dei raccordi | 🚀 Pubblicata 1.1.1 · 👤 collaudo utente | Unire l’asfalto urbano e forestale senza bordi trasversali. Vedi BUG-002. | Verificare visivamente tutti i raccordi di DT-014 nei due sensi, anche oltre i bordi. | 🟠 Alta |
+| DT-015 | Continuità dei raccordi | 🚀 Pubblicata 1.1.1 · PASS utente | Unire l’asfalto urbano e forestale senza bordi trasversali. Vedi BUG-002. | Verificare visivamente tutti i raccordi di DT-014 nei due sensi, anche oltre i bordi. | 🟠 Alta |
 | DT-016 | Auto più piccole | 💡 Idea | Ridurre grafica e ingombro fisico per occupare una sola corsia con margine. | Due auto affiancate restano sull’asfalto anche in curva. Passeggeri leggibili. | 🟠 Alta |
 | DT-017 | Guida libera sulla carreggiata | 💡 Idea | Sterzare e scegliere la posizione laterale senza aggancio alla mezzeria. Mantenere il limite dell’asfalto. | Con DT-016 simulare due auto in senso opposto su rettilinei, curve e raccordi senza incastri. Provare touch e tastiera. | 🟠 Alta |
 | DT-018 | Parcheggi residenziali | 💡 Idea | Una piazzola accessibile dalla strada in ogni lotto con abitazione. Lasciare l’auto e riprenderla sul posto. | Con DT-017 entrare e uscire dal parcheggio, visitare la casa e ritrovare il mezzo senza bloccare strada o ingresso. | 🟡 Normale |
@@ -143,3 +143,7 @@ Richiesta utente: continuità del gioco singolo mediante salvataggio locale e po
 ### DT-015 · Sviluppo P0 28/12/2026
 
 Correzione grafica candidata 1.1.1, [PR #1](https://github.com/zuzzurellone76/DreamTown-RP/pull/1). Tutti gli strati delle strade vengono disegnati sulle copie visibili del mondo prima di passare allo strato successivo; mappa e visuale di gioco coerenti. Geometria, guida e lotti invariati. PASS test geometrici e Chromium; pubblicata il 28/12/2026 (f78192c). Collaudo utente DT-014 e A2–A5 in attesa; DT-016/017 restano P1.
+
+### 28/12/2026 · P0 chiuso · 1.1.1
+
+🟢 PASS utente generale sul collaudo proposto della 1.1.1, inclusa la correzione BUG-002 (DT-015). Dispositivo, ascolto e singole prove DT-014/A2–A5 non specificati. Supera le precedenti note di attesa per P0. P1 avviato con DT-041 come prima release intermedia.

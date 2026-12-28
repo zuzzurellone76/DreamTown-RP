@@ -61,3 +61,7 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🟢 PASS smoke online in Chrome desktop: titolo e intestazione 1.1.1, avvio gioco, apertura mappa, selezione Bosco F6 e osservazione visiva del raccordo fino all’innesto urbano, asfalto continuo senza bordo trasversale. [Gioco](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.1).
 - 🟡 PARZIALE verifica online complessiva: non ripetuta online l’intera suite automatica, già PASS sul codice identico della candidata. Restano collaudo iPhone reale, ascolto e conferma utente A2–A5/DT-014.
 - Ripristino disponibile: versione 1.1.0 del codice `index.html` al commit precedente alla release (76c7393, blob c44d767); revert del merge f78192c mantenendo registri e istruzioni di deploy.
+
+### 28/12/2026 · P0 chiuso · 1.1.1
+
+🟢 PASS utente generale sul collaudo proposto della 1.1.1, inclusa la correzione BUG-002 (DT-015). Dispositivo, ascolto e singole prove DT-014/A2–A5 non specificati. Supera le precedenti note di attesa per P0. P1 avviato con DT-041 come prima release intermedia.
