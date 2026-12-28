@@ -444,6 +444,11 @@ with sync_playwright() as pw:
  assert ev("""()=>{
  r=-1;following=-1;car='';rider=-1;stop()
  x=700;y=442
+ junctions.forEach(j=>j.owner=null)
+ traffic.forEach((q,i)=>{
+  const phase=[170,1920,1020,2780][i]
+  Object.assign(q,lanePoint(q,phase),{phase,sign:1,speed:0,blocked:0})
+ })
  const v=traffic[0]
  Object.assign(v,lanePoint(v,170),{phase:170,sign:1,speed:80})
  for(let i=0;i<60;i++){trafficTick(.04);if(gap(x,y,v)<41)throw Error('pedestrian')}
@@ -458,7 +463,7 @@ with sync_playwright() as pw:
  trafficTick(.04)
  traffic.forEach((q,j)=>{
  const step=gap(...before[j],q)
- if(step>4.1||!laneFree(q.x,q.y,q,52)||closestRoad(q.x,q.y).distance>28.01)throw Error('geometry '+j)
+ if(step>4.1||!laneFree(q.x,q.y,q,52)||closestRoad(q.x,q.y).distance>28.01)throw Error('geometry '+JSON.stringify([step,closestRoad(q.x,q.y).distance,traffic]))
  distances[j]+=step
  })
  }
