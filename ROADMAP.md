@@ -120,3 +120,7 @@ Priorità alta, sviluppo autorizzato nei cicli P1 (collisioni, precedenze base e
 ### DT-030 / DT-037 · Orologio reale e ciclo giorno-notte · 28/12/2026
 
 Requisito utente confermato: ora e data di gioco corrispondono all'ora locale del dispositivo (rapporto 1:1, nessuna accelerazione); quando fuori è notte anche la città è notturna. Proposta tecnica: alba/tramonto stagionali indicativi senza geolocalizzazione obbligatoria, illuminazione graduale, luci stradali e finestre, orari di negozi, routine PNG e traffico coerenti. Anticipazione proposta del ciclo visivo in P1, integrazione persistenza P2 e quotidianità completa P8; nessuna penalità per assenza e mantenere attività ludiche accessibili la sera. Test cambio giorno, fuso, ora legale e riapertura. Nessun servizio esterno o costo previsto. Requisito confermato, anticipazione P1 da approvare; nessuna implementazione attestata.
+
+### DT-030 / DT-037 · Anticipazione approvata 28/12/2026
+
+Utente autorizza orologio reale 1:1 e ciclo giorno-notte in P1 (1.2.0), illuminazione progressiva e luci coerenti con ora locale; P2 persistenza, P8 routine e attività sincronizzate. Nessuna penalità offline, attività serali accessibili. Alba/tramonto stagionali indicativi senza geolocalizzazione obbligatoria; verificare cambio giorno, fuso, ora legale e riapertura. Priorità alta. Nessun servizio esterno o costo autorizzato. Implementazione e collaudo da eseguire; multiplayer in pausa.
