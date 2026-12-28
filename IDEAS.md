@@ -115,3 +115,7 @@ Idea attuativa della scelta approvata: nuclei familiari, cambio personaggio cont
 ### DT-040 · Decisioni approvate
 
 Portafogli individuali e conto familiare condiviso; autonomia dei personaggi anche per scuola, lavoro e appuntamenti; matrimoni, adozioni, nascite e nuovi nuclei. Rappresentazione adatta ai bambini. Brainstorming principale concluso; sviluppo da autorizzare.
+
+### DT-041 · Dialoghi contestuali dei PNG
+
+Segnalazione di Chiara: risposte apparentemente casuali rispetto al testo scritto. Proposta: motore locale di intenti, sinonimi, tolleranza a refusi, contesto dei turni, personalità e conoscenza dello stato del gioco; richiesta di chiarimento quando non comprende. Memoria di fatti di gioco non sensibili, niente invio esterno. Integra DT-029/030/037/040; distinta dalla chat multiplayer DT-007 in pausa. Priorità proposta alta, inserimento anticipato P1 da approvare; complessità media, costo esterno stimato zero. Criteri: risposte pertinenti a saluti, domande, inviti, negazioni e riferimenti ai turni precedenti; fallback non casuale, test italiano e touch. IA generativa locale o online da valutare separatamente per prestazioni, sicurezza e costi. Stato idea, sviluppo non autorizzato.
