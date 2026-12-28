@@ -25,11 +25,28 @@ const Dialoghi=(()=>{
   if(has(/\b(dove sei|dove ti trovo)\b/))return reply(c.riding?'Sono in auto con te!':'Mi trovi vicino a '+places[c.id]+'.')
   if(has(/\b(zaino|inventario)\b/))return reply(c.items.length?'Nel tuo zaino vedo '+c.items.join(' ')+'.':'Il tuo zaino è vuoto.')
   if(has(/\b(cosa ti piace|cosa preferisci|cosa ami)\b/))return reply('Mi piace '+profili[c.id]+'. E a te?')
+  // Nessun nome estratto dalla presentazione.
+  if(has(/^(?:(?:ciao+|salve|ehi|buongiorno) )?(?:io )?(?:mi chiamo|sono|il mio nome e) (?:la |il )?[a-z]+$/)&&!matches.length&&!has(/\b(in|al|qui|felice|bene|stanco|stanca|pronto|pronta|a|con)\b/))
+   return reply('Piacere di conoscerti! Sono '+c.name+'. Ti va di giocare insieme?','play')
+  const invite=has(/\b(vieni con me|vieni anche tu|mi accompagni|vuoi venire|andiamo insieme|giochiamo insieme|mi segui|vuoi giocare|ti va di giocare|vieni|giochiamo|andiamo)\b/)
+  const yes=has(/^(si+|ok|va bene|certo|volentieri)$/)
+  const carTalk=has(/\b(auto|macchina|passaggio)\b/)
+  if(!matches.length&&!carTalk&&(invite||(last==='play'&&yes))){
+   if(c.riding)return reply('Sono già in auto con te! Dove andiamo?','destination')
+   if(Number.isInteger(last))return reply('Vuoi andare qui: '+places[last]+'? Per portarmi in auto scegli Auto e poi '+c.name+'.',last)
+   return reply('Volentieri! Dove andiamo?','destination')
+  }
+  if(last==='destination'&&!matches.length&&!carTalk&&has(/^(si+|ok|dove|non so|decidi tu|scegli tu|dove vuoi andare|come)$/))
+   return reply('Che ne dici del Parco? Possiamo scegliere l’altalena!',16)
   const id=matches[0]?.i??(has(/^(si|ok|va bene|certo|dove|come|e poi|come ci arrivo|cosa facciamo li|ci andiamo|dove si trova)$/)?last:null)
   if(Number.isInteger(id)&&places[id]){
    const place=places[id]
    const tips=['accendere la TV','leggere un libro','curare un peluche','prendere la tavola','contare le monete','provare un vestito','preparare una pizza','suonare il piano','cercare indizi','accarezzare un cucciolo','riempire il carrello','scegliere tre gusti','ritirare la chiave','timbrare il biglietto','provare un taglio','cercare la chiave','andare sull’altalena','nuotare']
    const route=c.room===id?'Sei già qui!':('Apri Mappa e scegli '+place+'.'+(id<16?' Poi premi Entra.':''))
+   if(last==='destination'&&!has(/\bdove\b/)){
+    const ride=c.riding?'Sono già a bordo!':(c.room>=0?'Esci, poi apri Auto':'Apri Auto')+', scegli un veicolo e poi '+c.name+'.'
+    return reply('Bella idea! '+place+'! '+ride,id)
+   }
    if(has(/\b(dove|arrivo|raggiungo)\b/))return reply(route,id)
    if(has(/\b(andiamo|vieni|vuoi|facciamo|prendiamo|giochiamo)\b/))return reply('Bella idea! '+route+' Puoi '+tips[id]+'.',id)
    return reply(place+'! Puoi '+tips[id]+'. '+route,id)
