@@ -110,3 +110,7 @@ Traffico automatico. Se un ostacolo persiste, la coda arretra a partire dall’u
 ### 1.2.3 · P1 · 28/12/2026 · DT-045 · BUG-012
 
 Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gioco attivo. Può ripetere la retromarcia, liberare la precedenza o ripercorrere gradualmente una manovra interrotta. Se non c’è spazio attende. Il traffico anticipa il passo dei pedoni consentendo ai mezzi di allontanarsi.
+
+### DT-055 · Coerenza ambientale e contestuale delle attività · 28/12/2026
+
+Richiesta utente: rendere realistiche le attività nei locali attuali e futuri; raccogliere cocchi all'esterno presso le palme della spiaggia, non dentro la casa sul mare. Integra DT-012/025/027/037/053. Proposta P1 priorità alta: revisione delle interazioni esistenti ambiente per ambiente, correggere posizione e menu degli oggetti, animazioni presso oggetto, disponibilità coerente con stato corrente e inventario; raccolta cocchi presso palme, conchiglie sulla spiaggia, uso degli oggetti raccolti negli interni appropriati. P4/P6/P8/P9 estendere coerenza a cucina, sottostanze, orari, servizi e svago. Conservare funzionalità esistenti ricollocandole senza perdita di progressi. Test prossimità, ambiente, disponibilità, inventario, animazioni, interruzione e regressione touch. Complessità media-alta, costo esterno stimato zero. Requisito richiesto, articolazione proposta; implementazione e collaudo non attestati.
