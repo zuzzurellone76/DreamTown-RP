@@ -145,3 +145,5 @@ Auto mostra solo gli amici entro 115 unità e Solo io. Dopo 30 secondi di gioco 
 ### 1.1.6 · P1 · 28/12/2026 · DT-046 e DT-042
 
 In auto tenere premuto Accelera o Maiusc per aumentare la velocità da 285 a 428 unità/s. A piedi torna Salta. Alla discesa il passeggero cammina verso il marciapiede più vicino (banchina fuori città). Solo dopo l’arrivo attende 40 ± 15 secondi di gioco attivo, estratti a ogni sosta fra 25 e 55 inclusi, poi rientra. Anche la fine del seguito usa il nuovo intervallo. I menu sospendono il tempo. P1 aperto. Seguono orologio locale e ciclo giorno-notte DT-030/037, traffico DT-045.
+
+🚀 1.1.6 · [Deploy b564d3f](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52308456926) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52308631285). 👤 In attesa del collaudo utente.
