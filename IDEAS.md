@@ -127,3 +127,7 @@ Priorità alta, ciclo P1 (1.2.0), sviluppo autorizzato. Predisporre interfaccia 
 ### DT-042 · Mobilità autonoma e routine dei PNG
 
 Segnalazione utente 28/12/2026: PNG statici e ritorno istantaneo alla posizione iniziale dopo discesa dall'auto. Integra DT-030/035/037/040/041 senza duplicarli. Identità e posizione individuali, salita/discesa coerente, percorso navigabile fino alla destinazione, routine casa-lavoro/scuola con orari e attività variabili (spesa, parco, spiaggia, passeggiata con cane), preferenze e disponibilità. Inviti interrompono o ripianificano la routine; niente teletrasporto visibile. Proposta: correzione posizione e navigazione base in P1, persistenza P2, trasporti P3, routine completa P8. Simulazione semplificata fuori vista e nessun peggioramento offline. Dipendenze navigazione, collisioni, orologio, salvataggi e dialoghi. Complessità alta, priorità proposta alta, costo esterno stimato zero in singolo. Test discesa in lotti diversi, percorso e ostacoli, variazione giornaliera, inviti, rientro e prestazioni iPhone. Stato idea, sviluppo specifico da approvare.
+
+### DT-042 · Approvazione 28/12/2026
+
+Priorità alta; sviluppo autorizzato: P1 correzione BUG-003, posizione e navigazione base; P2 persistenza di posizioni e impegni; P3 trasporti autonomi; P8 routine casa-lavoro/scuola e attività variabili, appuntamenti e integrazione DT-041. Nessun teletrasporto visibile; test intermedi e prestazioni iPhone. Multiplayer in pausa.
