@@ -100,3 +100,5 @@ Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gi
 ### 1.2.4 · P1 · 28/12/2026 · DT-049/050/053 (prima tranche)
 
 Chat limitata alla prossimità e allo stesso ambiente, passeggero in auto; interazione con Lino al parco (gioco pubblico a palla, rifiuto di accompagnamento) e dialoghi contestuali con i due lavoratori in sede e all'esterno. Nessun nuovo servizio, nessun costo. Collaudo automatico riuscito, collaudo iPhone aperto. Ripristino: 66694cf (versione 1.2.3).
+
+🚀 1.2.4 pubblicata · [PR #2](https://github.com/zuzzurellone76/DreamTown-RP/pull/2) · merge 5d48d8c · [GitHub Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52361273071). Chrome desktop online: titolo/versione, avvio, filtro iniziale (solo Sofia) e risposta al saluto verificati. Collaudo iPhone reale in attesa; nessuna regressione online completa dichiarata.
