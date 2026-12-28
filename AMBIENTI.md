@@ -157,3 +157,7 @@ Proposta P9: studio musicale con microfono, strumenti, prove e registrazione sim
 
 ### DT-063 · Villa segreta impossibile · approvata 28/12/2026
 Esterno invariato, salone e ambienti interni indipendenti dalla superficie esterna; corridoio infinito, portali, antigravità, laboratorio del tempo, foresta interna, città sommersa e mondi originali da sviluppare progressivamente P6/P9 dopo predisposizione P2. Conservare chiave, diario, gemma e corona con premio unico; diario esploratore proposto. Uscita sempre disponibile, ritorno alla porta corretta, nessuna perdita di progressi. Test transizioni, enigmi, salvataggi, collisioni e prestazioni touch. Non ancora realizzata.
+
+
+### Approvazioni ambienti e interazioni · 28/12/2026
+🔵 Approvati DT-061/062 studi musicali/video e palco, DT-038 piscina con scivoli, trampolini e spogliatoi, DT-041/054 amicizie e inviti autonomi, DT-063 diario esploratore nella villa e mondi, DT-024/036 accessori e cura animali a casa e fuori, DT-021/055 corporatura e abiti adattabili, DT-023/034 personalizzazione veicoli in officina. Fasi e criteri secondo IDEAS.md e ROADMAP.md. Ubicazioni da definire; nessuna realizzazione o collaudo attestato.
