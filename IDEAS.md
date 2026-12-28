@@ -423,3 +423,16 @@ Prima tranche P1 implementata e collaudata automaticamente: voce entro 150 unit�
 
 ### DT-056 · Approvazione incarichi professionali esterni · 28/12/2026
 🔵 Utente approva polizia con indagini non violente, consegne pizze, professioni esterne aggiuntive e sistema di incarichi dinamici descritti nel registro IDEAS.md. Priorità alta; P5 incarichi, P8 richieste e routine autonome. Dipendenze P2 persistenza, P3 mobilità, P4 economia. Telefono virtuale, destinazioni, azioni contestuali, compenso unico e annullamento senza penalità. Sviluppo autorizzato secondo roadmap, non ancora implementato né collaudato. Costo esterno stimato zero, nessuna spesa autorizzata.
+
+
+## Approvazione cumulativa di otto proposte · 28/12/2026
+🔵 L'utente autorizza esplicitamente lo sviluppo delle seguenti estensioni secondo la roadmap, mantenendo requisiti, priorità e dipendenze già registrati:
+- DT-061: carriera musicale, gruppi immaginari, prove, brani e coreografie originali, concerti; P5/P9, normale.
+- DT-062: creatori video immaginari, studio e contenuti virtuali esclusivamente locali; P5/P9, normale.
+- DT-038: piscina pubblica con scivoli, trampolini, lettini, spogliatoi e nuoto condiviso; P9, normale.
+- DT-041/054: amicizie, consenso, inviti autonomi e alternative dei PNG; persistenza P2, P8, alta.
+- DT-063: diario dell'esploratore con mappe, indizi, creature e scoperte persistenti; predisposizione P2, attivazione P6/P9, normale.
+- DT-024/036: cura, accessori, guinzaglio, autonomia, addestramento positivo e cura portatile degli animali; P7 con inventario P2.
+- DT-021/055: personalizzazione avanzata della corporatura, indipendente dal genere, abiti adattabili, nessun vantaggio o giudizio sul corpo; P1/P2/P4, alta.
+- DT-023/034: colori, LED e decorazioni estetiche dei veicoli, anteprima e persistenza individuale; P3/P9, normale.
+Questa approvazione prevale sui precedenti stati di proposta per il perimetro elencato. Nessuna nuova implementazione o prova attestata. Rispettare collaudi intermedi, sicurezza minori, originalità, modalità singola e autorizzazione permanente al deploy dopo test. Costi esterni stimati zero; nessuna spesa, servizio esterno, multiplayer o prototipo P3.1 autorizzati. Ubicazioni e dettagli tecnici ancora da definire secondo roadmap.
