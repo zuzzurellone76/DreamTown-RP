@@ -380,7 +380,7 @@ with sync_playwright() as pw:
    pastime(p,460)
    setDestination(p,null,p.base,0)
    for(let j=0;j<2200&&!atStop(p);j++)returnStep(.04)
-   if(!atStop(p))throw Error('return '+i)
+   if(!atStop(p))throw Error('return '+i+' '+JSON.stringify([p,traffic]))
   }
   if(seen.size!==3)return false
  }

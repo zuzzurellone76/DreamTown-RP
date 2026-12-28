@@ -1039,10 +1039,19 @@ function gap(a,b,q){return Math.hypot(offset(a,q.x,WIDTH),offset(b,q.y,HEIGHT))}
 function laneFree(a,b,except,radius){
  return traffic.every(q=>q===except||gap(a,b,q)>=radius)
 }
+// Lascia libero anche il prossimo passo di chi sta attraversando.
+function walkingClear(p,a,b,anticipate){
+ if(gap(a,b,p)<41)return false
+ const dest=p.curb||p.path?.[0]
+ if(!anticipate||!dest)return true
+ const dx=offset(dest[0],p.x,WIDTH),dy=offset(dest[1],p.y,HEIGHT)
+ const f=Math.min(1,10/Math.max(1,Math.hypot(dx,dy)))
+ return gap(a,b,{x:p.x+dx*f,y:p.y+dy*f})>=41
+}
 function clearDrive(a,b,except=null,passenger=rider){
  if(!laneFree(a,b,except,52))return false
  if(except&&r<0&&Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<(car?52:41))return false
- return people.every((p,i)=>i===passenger||gap(a,b,p)>=41)&&staff.every(p=>!p.away||gap(a,b,p)>=41)
+ return people.every((p,i)=>i===passenger||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo))&&staff.every(p=>!p.away||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo))
 }
 function pedestrianFree(a,b){
  return laneFree(a,b,null,41)&&(!car||Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))>=41)
@@ -1091,7 +1100,10 @@ function prepareReverse(v,seen=new Set(),retry=false){
   if(!rear.retreat||retry&&gap(v.x,v.y,rear)<52+amount){prepareReverse(rear,seen,retry);return}
  }
  const q=lanePoint(v,v.phase-amount)
- if(clearDrive(q.x,q.y,v)){v.reverse=amount;v.blocked=0;v.still=0;if(retry)v.retreat=0}
+ if(clearDrive(q.x,q.y,v)){
+  v.reverse=amount;v.blocked=0
+  if(retry)v.retreat=0
+ }
 }
 function manoeuvrePoint(m,f){
  const a=m.angle,c=Math.cos(a),s=Math.sin(a)
