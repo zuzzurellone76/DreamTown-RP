@@ -195,3 +195,7 @@ Cucine delle abitazioni: ricettario, frigorifero/dispensa, ingredienti visibili,
 
 ### DT-067 · Bosco, cucina, ospedale · proposta 29/12/2026
 Bosco: varianti immaginarie raccoglibili, visivamente distinte soltanto nel gioco. Cucina: ingrediente non idoneo genera piatto non vendibile/condivisibile; eventuale consumo provoca malessere simulato. Ospedale: ambulanza, arrivo, valutazione e cure generiche animate, completa ripresa e dialogo educativo del medico; niente procedure cliniche dettagliate, niente ricompense per provocare malessere. Proposta P9 dopo P4/P8. Sviluppo da approvare.
+
+
+### DT-050/067 · Educazione contestuale in tutti gli ambienti · proposta 29/12/2026
+DT-067 approvata. Estensioni proposte: strada (attraversamenti e precedenze), spiaggia/piscina (aree sicure e bagnino), cucina (igiene e preparazione), casa (riordino e uso responsabile), negozi (budget), scuola (feedback su errori), animali (cura e rispetto), bosco/parchi (riciclo e tutela della natura), città (cortesia, oggetti smarriti, privacy). Feedback contestuale non invasivo, conseguenze reversibili e possibilità di rimediare, protezioni preventive per rischi gravi e nessun premio per incidenti. Da approvare e sviluppare secondo roadmap.

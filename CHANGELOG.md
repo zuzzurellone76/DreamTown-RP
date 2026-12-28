@@ -122,3 +122,7 @@ Conferma DT-066 e registrazione della nuova estensione di commercio, ingredienti
 
 ### 29/12/2026 · DT-067 · Proposta sicurezza alimentare
 Registrata estensione educativa su funghi immaginari, cucina ed emergenze simulate con assistenza ospedaliera non traumatica. Solo documentazione, nessuna modifica al gioco.
+
+
+### 29/12/2026 · DT-067 approvata e DT-050 estesa
+Registrata approvazione della sicurezza alimentare e proposta di apprendimento contestuale in tutti gli ambienti. Solo documentazione, nessuna modifica al gioco.

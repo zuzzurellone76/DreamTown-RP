@@ -417,3 +417,10 @@ Conferma utente sulla generazione dinamica DT-066. Nuova richiesta: vendere o cu
 
 ### DT-067 · Sicurezza alimentare ed emergenza simulata · proposta 29/12/2026
 Integra DT-066, DT-025/031, DT-050 e DT-064. Funghi interamente immaginari distinti nel gioco, nessun avviso automatico durante la raccolta; eventuale consumo di ingrediente non idoneo o piatto corrispondente genera malessere, soccorso simulato e cure generiche del medico, con esito positivo e feedback educativo. Nessun premio per provocare malessere, vendita/condivisione del piatto non idoneo bloccate; nessuna identificazione reale tramite aspetto, nessuna procedura clinica dettagliata. P2 schema, P4 ingredienti/ricette, P8 soccorsi, P9 bosco. Priorità normale proposta, costo esterno stimato zero. Proposta da approvare, non implementata.
+
+
+### DT-067 · Approvazione 29/12/2026
+🔵 Utente approva la proposta di sicurezza alimentare, emergenza e feedback educativo con specie immaginarie e cure generiche. P2/P4/P8/P9 secondo dipendenze. Sviluppo autorizzato, implementazione e collaudo da eseguire.
+
+### DT-050 · Estensione educativa trasversale · proposta 29/12/2026
+Utente richiede estensione dell'apprendimento mediante conseguenze quotidiane. Proposta motore contestuale riutilizzabile e rinforzo positivo senza incentivi al rischio: P2 storico locale opzionale, P3 educazione stradale, P4 cucina/economia, P5 scuola/lavoro, P7 cura animali, P8/P9 convivenza, privacy, responsabilità domestiche, ambiente e svago/balneazione. Conseguenze reversibili, feedback da PNG/diario, possibilità di rimediare, protezioni preventive per rischi gravi. Priorità normale proposta; dettagli IDEAS.md, estensioni da approvare, non implementate.
