@@ -386,3 +386,7 @@ P2 motore ambienti indipendenti e transizioni persistenti DT-053; P6 prototipo v
 - DT-021/055: personalizzazione avanzata della corporatura, indipendente dal genere, abiti adattabili, nessun vantaggio o giudizio sul corpo; P1/P2/P4, alta.
 - DT-023/034: colori, LED e decorazioni estetiche dei veicoli, anteprima e persistenza individuale; P3/P9, normale.
 Questa approvazione prevale sui precedenti stati di proposta per il perimetro elencato. Nessuna nuova implementazione o prova attestata. Rispettare collaudi intermedi, sicurezza minori, originalità, modalità singola e autorizzazione permanente al deploy dopo test. Costi esterni stimati zero; nessuna spesa, servizio esterno, multiplayer o prototipo P3.1 autorizzati. Ubicazioni e dettagli tecnici ancora da definire secondo roadmap.
+
+
+### DT-064 · Emergenze cittadine simulate (proposta)
+P3 precedenze e percorsi mezzi di emergenza; P5 incarichi giocabili DT-056; P8 eventi occasionali e squadre autonome di polizia, ambulanza e pompieri. Priorità alta proposta. Eventi non traumatici con esiti positivi, nessuna ricompensa per causare incidenti. Sviluppo da approvare, costo esterno stimato zero.
