@@ -130,3 +130,7 @@ Richiesta utente: scelta indipendente di jeans, pantaloni, gonne, magliette a ma
 
 ### DT-055 · Guardaroba e completi salvati · 28/12/2026
 Utente approva la possibilità di salvare più completi nell'armadio di casa e cambiarsi quando desidera. Integra abbigliamento modulare, boutique, inventario e persistenza P2; proposta di nomi personalizzati e anteprima allo specchio. Priorità alta proposta, revisione grafica P1 e persistenza P2; costo esterno stimato zero. Implementazione e collaudo da eseguire.
+
+
+### DT-055 · Animazioni parrucchiere · 28/12/2026
+Utente approva animazioni di lavaggio, taglio e asciugatura dei capelli presso il parrucchiere. Proposta: poltrona, strumenti visibili, colorazione, specchio, interruzione sicura e conferma del risultato; estendere analogamente al centro estetico previa approvazione. Integra revisione ambienti e persistenza avatar P2; priorità alta proposta, costo esterno stimato zero. Sviluppo e collaudo da eseguire.
