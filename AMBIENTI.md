@@ -165,3 +165,7 @@ Esterno invariato, salone e ambienti interni indipendenti dalla superficie ester
 
 ### DT-064 · Servizi di emergenza (proposta)
 Polizia e ospedale come basi operative; caserma pompieri da collocare. Pattuglie, ambulanze e mezzi pompieri con partenze/rientri, interventi animati in città e trasporto simulato quando pertinente. Eventi non traumatici, esito positivo, precedenze e percorsi sicuri. P3/P5/P8; ubicazione caserma da definire, nessuna realizzazione attestata.
+
+
+### DT-064 · Approvazione 28/12/2026
+🔵 Utente approva lo sviluppo delle emergenze cittadine simulate secondo pianificazione: P3 viabilità e precedenze, P5 professioni e interventi giocabili, P8 eventi occasionali e squadre autonome di polizia, ambulanza e pompieri. Priorità alta. Confermati tutti i requisiti registrati, inclusi esiti positivi, assenza di contenuti traumatici, nessuna ricompensa per provocare incidenti, partenza/intervento/rientro coerenti. Ubicazione caserma da definire. Costo esterno stimato zero; nessuna spesa autorizzata. Sviluppo autorizzato, implementazione e collaudo ancora da effettuare.
