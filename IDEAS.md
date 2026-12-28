@@ -131,3 +131,7 @@ Segnalazione utente 28/12/2026: PNG statici e ritorno istantaneo alla posizione 
 ### DT-042 · Approvazione 28/12/2026
 
 Priorità alta; sviluppo autorizzato: P1 correzione BUG-003, posizione e navigazione base; P2 persistenza di posizioni e impegni; P3 trasporti autonomi; P8 routine casa-lavoro/scuola e attività variabili, appuntamenti e integrazione DT-041. Nessun teletrasporto visibile; test intermedi e prestazioni iPhone. Multiplayer in pausa.
+
+### DT-011 · Predisposizione P2P approvata 28/12/2026
+
+Autorizzata esclusivamente la predisposizione architetturale: P1 separare comandi e logica di simulazione; P2 identificativi stabili, stato serializzabile/versionato, validazione comandi e separazione dati personali/stanza; P3 movimento e veicoli predisposti alla sincronizzazione, autorità e gestione conflitti. P3.1: prototipo WebRTC a due dispositivi, da autorizzare separatamente, con verifica segnalazione/STUN/TURN, accessi parentali, disconnessione host, sospensione iPhone e costi. P4–P9 mantenere compatibilità architetturale. P10/A6 e multiplayer effettivo restano in pausa. Nessun servizio esterno, connessione multiplayer o spesa autorizzati. Test locali di serializzazione, comandi e regressione single player nei cicli P1–P3.
