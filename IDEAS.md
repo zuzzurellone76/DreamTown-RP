@@ -394,3 +394,12 @@ Richiesta utente: piscina con nuoto condiviso; proposta di scivoli, trampolini, 
 
 ### DT-041/054 · Amicizie e inviti autonomi — integrazione 28/12/2026
 Richiesta utente: i PNG decidono autonomamente se accettare amicizia e inviti a giocare; risposte contestuali sì/no/più tardi o alternativa, iniziativa reciproca e crescita della relazione attraverso attività condivise. Rispetto del rifiuto senza penalità o pressione, protezioni DT-050 invariate. P8, priorità alta proposta, complessità media-alta, costo esterno stimato zero; dipendenze dialoghi, routine e persistenza P2. Test accettazione/rifiuto, impegni, alternative, inviti spontanei, salvataggio e regressione. Sviluppo da pianificare e collaudare.
+
+
+### DT-061 · Carriera musicale originale · 28/12/2026
+💡 Richiesta utente: professione cantante, gruppi immaginari, creazione del proprio gruppo, prove, coreografie, registrazione di brani originali e concerti. Integra DT-028/038/056, senza duplicare gli spettacoli. P5 formazione e professione, P9 studio e palco; priorità normale proposta, complessità alta, costo esterno stimato zero con contenuti originali locali. Test prove, esibizione, animazioni, audio, progressione e salvataggio.
+
+### DT-062 · Creatori di video virtuali · 28/12/2026
+💡 Richiesta utente: YouTuber immaginari e professione di creatore di video, studio, registrazione di scene virtuali e popolarità esclusivamente nel gioco. Integra DT-056/060; P5 professione, P9 studio, priorità normale proposta, complessità media-alta, costo esterno stimato zero. Nessuna videocamera reale, piattaforma esterna o pubblicazione reale. Test registrazione simulata, salvataggio locale e privacy.
+
+Regola confermata dall'utente per entrambe: nomi, identità, grafica, abiti, musica, coreografie e contenuti originali; non riprodurre artisti, gruppi o creator reali, né usare nomi o marchi reali come identità dei PNG. Eventuali nomi di fantasia da verificare prima dell'uso definitivo. Registrazione idee, non autorizzazione allo sviluppo specifico.
