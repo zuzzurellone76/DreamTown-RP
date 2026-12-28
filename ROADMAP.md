@@ -413,3 +413,7 @@ Integra DT-027 già approvata. P3 sentieri coerenti con mappa 10×10; P2 predisp
 
 ### DT-025/031/066 · Vendita del raccolto e ricettario · proposta 29/12/2026
 Conferma utente sulla generazione dinamica DT-066. Nuova richiesta: vendere o cucinare il raccolto e apprendere ricette reperendo ingredienti. Integra P2 schema inventario/ricettario e transazioni, P4 commercio e cucina animata con ingredienti verificati, P5 formazione culinaria/professione cuoco, P8 pasti condivisi, P9 collegamento risorse naturali. Priorità alta proposta P4, normale successive estensioni; costo esterno stimato zero. Solo risorse virtuali appropriate, nessun denaro reale o indicazione di consumo di funghi selvatici reali. Dettagli IDEAS.md; proposta da approvare, non implementata.
+
+
+### DT-067 · Sicurezza alimentare ed emergenza simulata · proposta 29/12/2026
+Integra DT-066, DT-025/031, DT-050 e DT-064. Funghi interamente immaginari distinti nel gioco, nessun avviso automatico durante la raccolta; eventuale consumo di ingrediente non idoneo o piatto corrispondente genera malessere, soccorso simulato e cure generiche del medico, con esito positivo e feedback educativo. Nessun premio per provocare malessere, vendita/condivisione del piatto non idoneo bloccate; nessuna identificazione reale tramite aspetto, nessuna procedura clinica dettagliata. P2 schema, P4 ingredienti/ricette, P8 soccorsi, P9 bosco. Priorità normale proposta, costo esterno stimato zero. Proposta da approvare, non implementata.

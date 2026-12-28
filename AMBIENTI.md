@@ -191,3 +191,7 @@ Lotti boschivi con sentieri, radure e punti di raccolta: funghi immaginari e fio
 
 ### DT-025/031/066 · Cucina, dispensa e mercato · proposta 29/12/2026
 Cucine delle abitazioni: ricettario, frigorifero/dispensa, ingredienti visibili, lavaggio/taglio/miscelazione/cottura/impiattamento e porzioni da condividere. Supermercato/mercato: acquistare ingredienti e vendere risorse naturali ammesse con quantità/prezzi virtuali. Bosco/spiaggia: raccolta dinamica; casa/picnic: consumare pietanze o decorare con fiori; Pizzeria/scuola: apprendimento e professione cuoco. Solo ingredienti virtuali abilitati alle ricette, risorse non alimentari per decorazioni o commercio; evitare indicazioni su funghi selvatici reali. P2/P4/P5/P8/P9 secondo roadmap, proposta da approvare.
+
+
+### DT-067 · Bosco, cucina, ospedale · proposta 29/12/2026
+Bosco: varianti immaginarie raccoglibili, visivamente distinte soltanto nel gioco. Cucina: ingrediente non idoneo genera piatto non vendibile/condivisibile; eventuale consumo provoca malessere simulato. Ospedale: ambulanza, arrivo, valutazione e cure generiche animate, completa ripresa e dialogo educativo del medico; niente procedure cliniche dettagliate, niente ricompense per provocare malessere. Proposta P9 dopo P4/P8. Sviluppo da approvare.

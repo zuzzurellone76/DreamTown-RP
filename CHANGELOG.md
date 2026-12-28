@@ -118,3 +118,7 @@ Approvate le attività naturalistiche e richiesta aggiuntiva di risorse a compar
 
 ### 29/12/2026 · DT-025/031/066 · Proposta ricettario e vendita raccolto
 Conferma DT-066 e registrazione della nuova estensione di commercio, ingredienti e cucina. Solo documentazione, nessuna modifica al gioco.
+
+
+### 29/12/2026 · DT-067 · Proposta sicurezza alimentare
+Registrata estensione educativa su funghi immaginari, cucina ed emergenze simulate con assistenza ospedaliera non traumatica. Solo documentazione, nessuna modifica al gioco.
