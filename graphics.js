@@ -37,13 +37,13 @@ function doll(g,n=-1,step=0,pose={}){
  g.strokeStyle='#974a4d';g.lineWidth=1.6;g.beginPath();g.arc(0,-45,4,0,Math.PI);g.stroke()
  g.font='24px system-ui';if(n<4)g.fillText(player?hat:['🌸','🧢','🦋','🎀','🟠'][n],0,-68);g.restore()
 }
-function auto(t,model=car,angle=heading,rolling=moving){
+function auto(t,model=car,angle=heading,rolling=moving,reversing=false){
  const i=['🚗','🚙','🚕','🛻'].indexOf(model),paint=['#fa535e','#4685ec','#ffc337','#ee8ac7'][i]
  ctx.save();ctx.rotate(angle)
  round(-24,-38,53,85,'#13213744',14)
  for(let k of [-1,1])for(let a of [-29,13]){
   round(k*24-4,a,9,19,'#19243a',4)
-  for(let j=0;j<3;j++)rect(k*24-3,a+2+j*5+(rolling?t/35%4:0),6,1,'#576578')
+  for(let j=0;j<3;j++)rect(k*24-3,a+2+j*5+(rolling?(reversing?4-t/35%4:t/35%4):0),6,1,'#576578')
  }
  round(-24,-43,48,86,paint,12);round(-21,-40,42,12,'#fff3',7)
  round(-20,-26,40,55,'#1c344f',8);round(-17,-23,34,16,'#92d3e6')
@@ -53,7 +53,7 @@ function auto(t,model=car,angle=heading,rolling=moving){
  for(let k of [-1,1]){
   round(k*25-4,-15,8,7,paint)
   round(k*14-6,-41,12,7,'#fff8c4')
-  round(k*14-6,34,12,6,'#ac273e')
+  round(k*14-6,34,12,6,reversing?'#ffffff':'#ac273e')
   if(dark)glow(k*15,-55,38)
  }
  ctx.restore()

@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.1</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -12,8 +12,8 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}#clock{position:fixed;left:12px;top:56px;background:#193151ed;color:#fff;padding:6px 11px;font-size:12px;border-radius:20px;font-variant-numeric:tabular-nums;pointer-events:none}
 @media(max-height:520px){#clock{top:54px;left:12px}} </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.2.0"></script><script src="graphics.js?v=1.2.0"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.1</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.2.1"></script><script src="graphics.js?v=1.2.1"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -182,7 +182,7 @@ function use(i){
   })
  })
 }
-// 1.2.0 · Stato della partita, conservato durante gli spostamenti
+// 1.2.1 · Stato della partita, conservato durante gli spostamenti
 const bagItems=[],fridge=['🍏','🥕','🥛'];
 let held='',tv=false,watered=false,roomKey=0,unlocked=false,shoes='white';
 function inventory(){
@@ -1021,12 +1021,14 @@ for(const ev of ['pageshow','focus','visibilitychange'])window.addEventListener(
 // Due circuiti cittadini sulla corsia destra, con precedenza a chi è già impegnato.
 const traffic=[]
 function circuit(left,top,size,phase,model,pace){
- const v={left,top,size,phase,model,pace,sign:1,blocked:0,speed:0}
+ const v={left,top,size,phase,model,pace,reverse:0,retreat:0,blocked:0,speed:0}
  Object.assign(v,lanePoint(v,phase));traffic.push(v)
 }
 function lanePoint(v,phase){
  const {left:a,top:b,size:d}=v,n=wrap(phase,4*d),h=n%d,k=Math.floor(n/d)
- return {x:a+[h,d,d-h,0][k],y:b+[0,h,d,d-h][k],angle:(k+1)*Math.PI/2}
+ // Sterzata progressiva ai quattro angoli del circuito.
+ const turn=(Math.max(0,h-d+22)-Math.max(0,22-h))/44
+ return {x:a+[h,d,d-h,0][k],y:b+[0,h,d,d-h][k],angle:(k+1+turn)*Math.PI/2}
 }
 circuit(442,442,886,170,'🚕',92)
 circuit(442,442,886,1920,'🚙',81)
@@ -1056,27 +1058,59 @@ function giveWay(v,next){
  }
  return false
 }
+function freeAhead(v,length){
+ for(let d=0;d<length;d+=4){
+  const q=lanePoint(v,v.phase+Math.min(length,d+4))
+  if(!clearDrive(q.x,q.y,v))return false
+ }
+ return true
+}
+function backUp(v,dt){
+ // Mai oltre l'ultima curva e mai dentro un incrocio da dietro.
+ const speed=Math.min(22,v.speed+dt*42,Math.sqrt(84*v.reverse))
+ const step=Math.min(speed*dt,v.reverse)
+ const q=lanePoint(v,v.phase-step)
+ const entering=junctions.some(j=>gap(q.x,q.y,j)<80&&gap(q.x,q.y,j)<gap(v.x,v.y,j))
+ if(entering||!clearDrive(q.x,q.y,v)){
+  v.speed=0;v.reverse=0;return
+ }
+ v.reverse-=step;v.retreat+=step
+ Object.assign(v,q,{phase:v.phase-step,speed:v.reverse>0?speed:0})
+}
 function trafficTick(dt){
  for(const v of traffic){
   const junction=Math.abs(offset(v.x,415,CELL))<82&&Math.abs(offset(v.y,415,CELL))<82
-  const forward=lanePoint(v,v.phase+v.sign*18)
+  if(v.reverse>0){backUp(v,dt);continue}
+  if(v.retreat>0){
+   if(!freeAhead(v,v.retreat+18))continue
+   v.retreat=0;v.blocked=0
+  }
+  const forward=lanePoint(v,v.phase+18)
   const yielding=giveWay(v,forward)
+  const queued=!laneFree(forward.x,forward.y,v,52)
   const open=!yielding&&clearDrive(forward.x,forward.y,v)
   const limit=(junction ? .56 : 1)*v.pace
   v.speed=open?Math.min(limit,v.speed+dt*110):Math.max(0,v.speed-dt*300)
-  const phase=v.phase+v.sign*v.speed*dt,q=lanePoint(v,phase)
+  const phase=v.phase+v.speed*dt,q=lanePoint(v,phase)
   if(v.speed>0&&clearDrive(q.x,q.y,v)){
    Object.assign(v,q,{phase:wrap(phase,v.size*4),blocked:0})
   }else{
-   v.speed=0;v.blocked=yielding?0:v.blocked+dt
-   if(v.blocked>2+v.pace/100){v.sign*=-1;v.blocked=0}
+   v.speed=0;v.blocked=yielding||queued?0:v.blocked+dt
+   if(v.blocked>2+v.pace/100){
+    v.blocked=0
+    const room=Math.min(34,v.phase%v.size-22)
+    if(room>2){
+     const behind=lanePoint(v,v.phase-2)
+     if(clearDrive(behind.x,behind.y,v))v.reverse=room
+    }
+   }
   }
  }
 }
 function drawTraffic(t){
  for(const v of traffic){
   ctx.save();ctx.translate(x+offset(v.x,x,WIDTH),y+offset(v.y,y,HEIGHT))
-  ctx.scale(carScale,carScale);auto(t,v.model,v.angle+(v.sign<0?Math.PI:0),v.speed>0);ctx.restore()
+  ctx.scale(carScale,carScale);auto(t,v.model,v.angle,v.speed>0,v.reverse>0);ctx.restore()
  }
 }
 function frame(t){

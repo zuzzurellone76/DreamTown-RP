@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.2.0' in p.title();assert not errors,errors
+ assert '1.2.1' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -447,10 +447,10 @@ with sync_playwright() as pw:
  junctions.forEach(j=>j.owner=null)
  traffic.forEach((q,i)=>{
   const phase=[170,1920,1020,2780][i]
-  Object.assign(q,lanePoint(q,phase),{phase,sign:1,speed:0,blocked:0})
+  Object.assign(q,lanePoint(q,phase),{phase,reverse:0,retreat:0,speed:0,blocked:0})
  })
  const v=traffic[0]
- Object.assign(v,lanePoint(v,170),{phase:170,sign:1,speed:80})
+ Object.assign(v,lanePoint(v,170),{phase:170,reverse:0,retreat:0,speed:80})
  for(let i=0;i<60;i++){trafficTick(.04);if(gap(x,y,v)<41)throw Error('pedestrian')}
  if(v.speed!==0)throw Error('yield')
  car='🚗';x=v.x+54;y=v.y
@@ -477,7 +477,7 @@ with sync_playwright() as pw:
  const full=traffic.splice(0,traffic.length,v,w)
  try{
  for(const [q,phase] of [[v,886+400],[w,346]]){
-  Object.assign(q,lanePoint(q,phase),{phase,sign:1,speed:0,blocked:0})
+  Object.assign(q,lanePoint(q,phase),{phase,reverse:0,retreat:0,speed:0,blocked:0})
  }
  junctions[0].owner=null
  trafficTick(.04)
@@ -499,4 +499,35 @@ with sync_playwright() as pw:
  ev("lightMenu()")
  p.get_by_text("Automatica",exact=True).tap()
  assert ev("lightMode===0")
+ assert not errors,errors
+
+ assert ev("""()=>{
+ const full=traffic.splice(0),v={...full[0]}
+ traffic.push(v)
+ const reset=()=>Object.assign(v,lanePoint(v,200),{phase:200,speed:0,reverse:0,retreat:0,blocked:0})
+ try{
+  reset();r=-1;car='🚗';x=v.x+60;y=v.y
+  let frames=0
+  for(let i=0;i<220;i++){
+   const prev=v.x
+   trafficTick(.04)
+   if(v.x<prev)frames++
+   if(v.angle!==Math.PI/2||prev-v.x>.89||v.x>prev||v.y!==442)throw Error('reverse jump')
+  }
+  if(frames<35||v.retreat!==34&&Math.abs(v.retreat-34)>.001||v.speed!==0)throw Error('reverse duration')
+  x=180;y=415
+  for(let i=0;i<60;i++)trafficTick(.04)
+  if(v.phase<=200||v.angle!==Math.PI/2)throw Error('restart')
+  reset();x=v.x+60;y=v.y
+  const rear={...v,x:v.x-52,phase:148,pace:0}
+  traffic.push(rear)
+  for(let i=0;i<140;i++)trafficTick(.04)
+  if(rear.phase!==148||v.phase!==200||v.angle!==Math.PI/2)throw Error('rear collision')
+  for(let i=0;i<4*v.size;i++){
+   const d=lanePoint(v,i+1).angle-lanePoint(v,i).angle
+   if(Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>.04)throw Error('turn')
+  }
+  return true
+ }finally{traffic.splice(0,traffic.length,...full);car=''}
+ }""")
  assert not errors,errors
