@@ -388,3 +388,9 @@ Decisioni di prodotto confermate dall'utente; collocazione tecnica e priorità q
 
 ### Consolidamento DT-051 / DT-052
 Un unico filone di sviluppo scolastico sotto DT-052, con DT-051 mantenuto come riferimento storico collegato (non cancellato). Conservare tutte le materie e tipologie già proposte, distinguendo quelle approvate dalle estensioni ancora da confermare; P1 varietà, P2 storico, P5 progressione. Nessun doppio sviluppo.
+
+### DT-038 · Piscina pubblica — integrazione 28/12/2026
+Richiesta utente: piscina con nuoto condiviso; proposta di scivoli, trampolini, lettini e spogliatoi, animazioni e accessi coerenti. P9, priorità normale proposta, complessità media-alta, costo esterno stimato zero; dipendenze DT-014/055/049. Test ingresso/uscita, nuoto, collisioni, interruzione e touch. Ubicazione da definire; sviluppo non autorizzato da questa registrazione.
+
+### DT-041/054 · Amicizie e inviti autonomi — integrazione 28/12/2026
+Richiesta utente: i PNG decidono autonomamente se accettare amicizia e inviti a giocare; risposte contestuali sì/no/più tardi o alternativa, iniziativa reciproca e crescita della relazione attraverso attività condivise. Rispetto del rifiuto senza penalità o pressione, protezioni DT-050 invariate. P8, priorità alta proposta, complessità media-alta, costo esterno stimato zero; dipendenze dialoghi, routine e persistenza P2. Test accettazione/rifiuto, impegni, alternative, inviti spontanei, salvataggio e regressione. Sviluppo da pianificare e collaudare.
