@@ -312,3 +312,7 @@ Utente propone ulteriore ampliamento per nuovi ambienti. Proposta da valutare: 8
 
 ### DT-014 · Scelta dimensione 10×10 · 28/12/2026
 Utente sceglie 10×10 anziché 8×8: 100 lotti totali, 64 aggiuntivi rispetto a 6×6, prevalentemente liberi. Conservare città, bosco e strade esistenti; estendere il bosco con strade immerse nel verde, incroci e diramazioni coerenti, senza edificare automaticamente. Priorità normale proposta, dopo stabilizzazione viabilità; verificare rendering selettivo, navigazione, traffico, salvataggi e prestazioni mobile. Dimensione approvata; tracciato e calendario da definire, implementazione e collaudo non eseguiti. Costo esterno stimato zero.
+
+
+### DT-055 · Realismo grafico di oggetti e avatar · 28/12/2026
+Richiesta utente: cappelli realmente visibili sulla testa dell'avatar, scelta fra modelli; letti e altri arredi riconoscibili senza riquadri grafici artificiali. P1 revisione ambienti, priorità alta proposta; integra boutique e personalizzazione, animazioni e interazioni contestuali. Proposta: sagome trasparenti, livelli di disegno coerenti, avatar disteso sul letto, seduto su sedie, accessori indossati durante il movimento; mantenere aree interattive invisibili e feedback discreto. Verificare touch, collisioni, leggibilità e prestazioni. Costo esterno stimato zero; implementazione e collaudo da eseguire.
