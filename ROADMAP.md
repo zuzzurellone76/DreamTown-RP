@@ -104,3 +104,7 @@ Luigi autorizza sempre la pubblicazione automatica delle versioni delle attivit�
 ### DT-043 · Passaggio sotto le chiome · 28/12/2026
 
 Prossimo aggiornamento P1 insieme a BUG-003/DT-042. Patch grafica richiesta, da implementare e collaudare. Vedi IDEAS.md e AMBIENTI.md.
+
+### DT-044 · Approvazione e appellativi relazionali · 28/12/2026
+
+Approvata con priorità alta in P1, integrata con DT-039/041. Gli amici usano il soprannome se impostato, altrimenti il nome; i conoscenti usano il nome; gli sconosciuti usano appellativi generici (es. «Scusi, signora/signore», oppure formule neutre appropriate), senza conoscere automaticamente il nome. Predisporre livello di conoscenza per coppia di personaggi e aggiornamento tramite presentazioni e amicizie; non dedurre appellativi di genere dal nome. Persistenza locale e identificativo stabile. Test dei tre livelli, assenza soprannome, cambio nome e ricaricamento. Sviluppo autorizzato, non ancora implementato; multiplayer in pausa.
