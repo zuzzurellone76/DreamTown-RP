@@ -138,3 +138,5 @@ Requisito utente: schermata iniziale con genere M/F oppure non specificato, senz
 ### 1.1.5 · 28/12/2026 · P1 · DT-042 e DT-043
 
 Auto mostra solo gli amici entro 115 unità e Solo io. Dopo 30 secondi di gioco attivo senza seguire né viaggiare, ogni amico torna a piedi al punto iniziale aggirando gli edifici. I menu sospendono il conto. Chiome separate anche davanti alle facciate e allineate ai tronchi fra copie della mappa. P1 aperto. Seguono orologio locale e ciclo giorno-notte DT-030/037, traffico DT-045.
+
+🚀 1.1.5 · [Deploy 015d640](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52302999372) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52303163500). 👤 In attesa del collaudo utente.
