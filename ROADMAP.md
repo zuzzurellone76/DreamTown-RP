@@ -369,3 +369,7 @@ Chat a portata di voce (150 unità e stesso ambiente; in auto solo il passeggero
 
 ### DT-063 · Villa segreta approvata · 28/12/2026
 P2 motore ambienti indipendenti e transizioni persistenti DT-053; P6 prototipo villa e primi portali; P9 espansione mondi fantascientifici. Priorità normale approvata. Conservare missione esistente e premio unico, ritorno sicuro, inventario e progressi; diario esploratore proposto. Collaudi intermedi e regressione mobile. Sviluppo autorizzato, non ancora eseguito; costo esterno stimato zero.
+
+
+### DT-056 · Approvazione incarichi professionali esterni · 28/12/2026
+🔵 Utente approva polizia con indagini non violente, consegne pizze, professioni esterne aggiuntive e sistema di incarichi dinamici descritti nel registro IDEAS.md. Priorità alta; P5 incarichi, P8 richieste e routine autonome. Dipendenze P2 persistenza, P3 mobilità, P4 economia. Telefono virtuale, destinazioni, azioni contestuali, compenso unico e annullamento senza penalità. Sviluppo autorizzato secondo roadmap, non ancora implementato né collaudato. Costo esterno stimato zero, nessuna spesa autorizzata.
