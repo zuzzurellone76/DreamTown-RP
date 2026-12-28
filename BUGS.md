@@ -4,7 +4,7 @@
 
 Segnalato durante A5. In prossimità delle facciate la posizione degli alberi invadeva la viabilità. Il centro della cella (235) comprendeva lo spazio della strada. Corretto in 1.0.0, centro dell’area verde a 180, con riposizionamento degli alberi e allineamento di porte, mappa e collisioni. Verifica automatica dei limiti e controllo visivo superati in locale. Verifica automatica ripetuta online con esito positivo. Da confermare su iPhone.
 
-## BUG-002 · Bordo trasversale tra strade urbane e bosco · Aperto
+## BUG-002 · Bordo trasversale tra strade urbane e bosco · Correzione candidata, aperto collaudo utente
 
 27/12/2026 · 1.1.0 · iPhone · Gravità grafica, transito possibile. Avvicinandosi alla Villa moderna dal raccordo F6–A1 il bordo chiaro urbano attraversa l’asfalto diagonale. Le strade appaiono separate. L’utente conferma che l’auto passa. Atteso asfalto continuo con bordi solo esterni. DT-015 prevede controllo visivo e di transito anche sugli altri innesti. Nessuna correzione applicata.
 
@@ -15,3 +15,7 @@ Segnalato durante A5. In prossimità delle facciate la posizione degli alberi in
 ### BUG-003 · Approvazione 28/12/2026
 
 Correzione autorizzata, priorità alta, ciclo P1. Anomalia ancora aperta; riproduzione e collaudo non eseguiti.
+
+### BUG-002 · Correzione P0 28/12/2026
+
+Riprodotto sulla 1.1.0 nel modello di disegno Node: bordi sovrapposti all’asfalto ai tre raccordi (84 campioni per vista F2 e C6; 96 per vista F6). Causa: ogni copia del mondo disegnava separatamente bordo, asfalto e segnaletica, coprendo l’asfalto della copia precedente. In 1.1.1 candidata, composizione globale per strati anche nell’atlante. PASS 15.746 campioni nel modello, raster reale Canvas e trasferimenti nei due sensi in Chromium. [PR #1](https://github.com/zuzzurellone76/DreamTown-RP/pull/1), [test CI](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274457811). Rimane aperto fino a verifica su iPhone e conferma utente; 1.1.0 pubblicata invariata.

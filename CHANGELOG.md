@@ -18,3 +18,4 @@
 | 27/12/2026 | 1.1.0 · DT-014 | Griglia 6×6, 16 lotti a bosco, strada e raccordi F2–A2, C6–C1 e F6–A1. Mappa interattiva e auto vincolate all’asfalto. Ripristino del gioco da index.html di 09f5ae1. |
 | 27/12/2026 | Deploy 1.1.0 · 0a0b531 | Verifica online superata. In attesa del collaudo utente. |
 | 27/12/2026 | Riscontro 1.1.0 | Registrati BUG-002 e upgrade DT-015–020. Solo documentazione. |
+| 28/12/2026 | 1.1.1 candidata · P0 · b584bf4 | DT-015/BUG-002: composizione dei raccordi per strati e atlante. [PR #1](https://github.com/zuzzurellone76/DreamTown-RP/pull/1); Node e [regressione Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274457811) PASS. Non pubblicata; main 1.1.0. In attesa di autorizzazione deploy e collaudo iPhone. |

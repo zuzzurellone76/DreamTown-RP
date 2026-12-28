@@ -45,3 +45,12 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 🔴 FAIL · Solo grafica. Il bordo interrompe visivamente la strada presso la Villa (BUG-002).
 
 🟡 PARZIALE · Guida percepita come vincolata alla mezzeria, auto troppo larga rispetto alla corsia. Registrate DT-015–020. Collaudo complessivo aperto.
+
+## 28/12/2026 · P0 · 1.1.1 candidata · b584bf4
+
+- 🔴 FAIL riprodotto sulla 1.1.0 nella prova geometrica del rendering (modello dei tratti Canvas): sovrapposizioni di bordo in F2–A2, C6–C1, F6–A1, in entrambe le rappresentazioni della mappa avvolgente.
+- 🟢 PASS Node locale e CI sulla candidata: 15.746 campioni di superficie interna; nessun bordo sovrapposto. Geometria dei tre raccordi e strada principale percorsa nei due versi con input simulato a drive(), passeggero mantenuto, verifica di distanza per 592 alberi boschivi.
+- 🟡 PARZIALE primo tentativo CI [#1](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274317950): modello Node PASS; installazione Chromium fallita per incompatibilità Playwright 1.51 con Ubuntu 26.04, test browser NON ESEGUITO. Runner corretto a Ubuntu 24.04 e nuovo collaudo.
+- 🟢 PASS [CI #2](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274457811) Playwright 1.51.0/Chromium, viewport touch simulato 390×844: raster effettivo Canvas dei raccordi, F2–A2/C6–C1 e F6–A1 nei due sensi tramite tastiera, passeggero, discesa, Scuola, 16 edifici, attività A2–A5, inventario/saldo, interruzioni, joystick con puntatore; prova mappa/Parco anche a 320×568, 844×390 e 1280×720. Nessun pageerror osservato dalla suite. Alcune azioni verificano posizioni e tempi simulati, non una partita manuale completa.
+- ⚪ NON ESEGUITO: controllo visivo manuale in Safari su iPhone reale, ascolto e collaudo utente A2–A5/DT-014. Nessuna verifica della 1.1.1 online perché non pubblicata.
+- Test ripetibili nella [PR #1](https://github.com/zuzzurellone76/DreamTown-RP/pull/1); workflow GitHub Actions con sola lettura del repository e nessuna operazione di deploy. Main resta 1.1.0.

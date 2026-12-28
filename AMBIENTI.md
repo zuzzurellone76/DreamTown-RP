@@ -40,3 +40,7 @@ Mappa 6×6 di 2.820 × 2.820 unità. I 20 lotti della città conservano la posiz
 - Mappa → Bosco C6. Verso il basso si raggiunge C1.
 - Mappa → Bosco F6. In diagonale verso il basso a destra si raggiunge l’incrocio presso la Villa in A1.
 - Auto porta il mezzo sulla strada più vicina e guida lungo la mezzeria. Usa Auto → Scendi per esplorare il verde a piedi. Il punto rosa sulla mappa indica la posizione.
+
+### P0 · Candidata 1.1.1, da collaudare dopo deploy
+
+Ripetere le tre diramazioni F2–A2, C6–C1 e F6–A1 nei due sensi su iPhone: a ogni passaggio osservare continuità dell’asfalto, bordo solo esterno, mantenimento del passeggero e discesa. I percorsi, le dimensioni delle auto e la guida a mezzeria sono invariati (upgrade P1). Ripetere A2–A5 secondo il percorso di prova sopra. [Test automatici PASS, versione non pubblicata](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274457811).

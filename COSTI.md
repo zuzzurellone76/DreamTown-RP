@@ -26,3 +26,7 @@ GB mensili = N × (N − 1) × ore × 3600 × giorni × frequenza × byte / 10�
 | Fonte | Google | Tariffe | https://firebase.google.com/pricing |
 | Fonte | Google | Traffico | https://firebase.google.com/docs/database/usage/billing |
 | Fonte | Google | Quote | https://firebase.google.com/docs/projects/billing/firebase-pricing-plans |
+
+## P0 · 28/12/2026
+
+Collaudo automatico in GitHub Actions sul repository pubblico: runner standard Ubuntu 24.04, nessun servizio a pagamento attivato, nessun deploy; utilizzo del runner standard gratuito per repository pubblici secondo [documentazione GitHub](https://docs.github.com/en/actions/concepts/billing-and-usage). Nessun costo esterno di gioco introdotto.
