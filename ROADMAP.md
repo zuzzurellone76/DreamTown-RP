@@ -62,3 +62,7 @@ P2 deve predisporre fin dall'inizio le entità familiari e la dotazione iniziale
 ### Integrazione P1 · 28/12/2026
 
 DT-041 approvata con priorità alta. Motore locale modulare predisposto per futura IA, senza attivare servizi esterni. P0 resta il primo ciclo; multiplayer in pausa.
+
+### DT-042 / BUG-003 · Integrazione approvata 28/12/2026
+
+Priorità alta. P1 (1.2.0): correggere ritorno istantaneo dei PNG, posizione di discesa e navigazione base. P2 (1.3.0): persistenza di posizioni e impegni. P3 (1.4.0): mezzi autonomi. P8 (2.0.0): routine casa-lavoro/scuola, destinazioni variabili, appuntamenti e dialoghi DT-041. Collaudi intermedi per ciascun ciclo, nessun teletrasporto visibile, verifica prestazioni mobile. P0 resta primo; multiplayer in pausa.
