@@ -54,3 +54,10 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🟢 PASS [CI #2](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274457811) Playwright 1.51.0/Chromium, viewport touch simulato 390×844: raster effettivo Canvas dei raccordi, F2–A2/C6–C1 e F6–A1 nei due sensi tramite tastiera, passeggero, discesa, Scuola, 16 edifici, attività A2–A5, inventario/saldo, interruzioni, joystick con puntatore; prova mappa/Parco anche a 320×568, 844×390 e 1280×720. Nessun pageerror osservato dalla suite. Alcune azioni verificano posizioni e tempi simulati, non una partita manuale completa.
 - ⚪ NON ESEGUITO: controllo visivo manuale in Safari su iPhone reale, ascolto e collaudo utente A2–A5/DT-014. Nessuna verifica della 1.1.1 online perché non pubblicata.
 - Test ripetibili nella [PR #1](https://github.com/zuzzurellone76/DreamTown-RP/pull/1); workflow GitHub Actions con sola lettura del repository e nessuna operazione di deploy. Main resta 1.1.0.
+
+### Deploy 1.1.1 · 28/12/2026 · f78192c
+
+- 🟢 PASS [GitHub Pages](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52279939673): pubblicazione del commit f78192c completata.
+- 🟢 PASS smoke online in Chrome desktop: titolo e intestazione 1.1.1, avvio gioco, apertura mappa, selezione Bosco F6 e osservazione visiva del raccordo fino all’innesto urbano, asfalto continuo senza bordo trasversale. [Gioco](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.1).
+- 🟡 PARZIALE verifica online complessiva: non ripetuta online l’intera suite automatica, già PASS sul codice identico della candidata. Restano collaudo iPhone reale, ascolto e conferma utente A2–A5/DT-014.
+- Ripristino disponibile: versione 1.1.0 del codice `index.html` al commit precedente alla release (76c7393, blob c44d767); revert del merge f78192c mantenendo registri e istruzioni di deploy.

@@ -4,7 +4,7 @@ Aggiornamento del 28/12/2026 · [Gioca](https://zuzzurellone76.github.io/DreamTo
 
 ## DT-014 · Mappa e viabilità
 
-[1.1.0](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.0) · Collaudo iPhone parziale. Transito F6–A1 confermato, BUG-002 aperto nella versione pubblicata. La correzione candidata 1.1.1 ha superato i test automatici (P0). Provare le tre diramazioni del bosco, le svolte e la discesa dall’auto. Vedi [Ambienti](AMBIENTI.md). A6 resta in pausa.
+[1.1.1](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.1) · Pubblicata e verificata online. Transito F6–A1 confermato dall’utente nella 1.1.0; correzione BUG-002 con PASS automatico e verifica visiva F6 in Chrome desktop, in attesa di conferma su iPhone. Provare le tre diramazioni del bosco, le svolte e la discesa dall’auto. Vedi [Ambienti](AMBIENTI.md). A6 resta in pausa.
 
 ### Upgrade proposti · sviluppo da autorizzare
 
@@ -41,7 +41,7 @@ Scelte progettuali registrate in IDEAS.md; cicli P0–P9 autorizzati dall’uten
 
 | Ciclo | Versione obiettivo | Perimetro | Priorità proposta | Condizione di uscita |
 | --- | --- | --- | --- | --- |
-| P0 | 1.1.1 | BUG-002, DT-015; sviluppo e regressione automatici superati, deploy e collaudo utente DT-014/A2–A5 in attesa | Alta | Raccordi continui e regressione, riscontro utente |
+| P0 | 1.1.1 | BUG-002, DT-015; sviluppo e regressione superati, 🚀 pubblicata; collaudo utente DT-014/A2–A5 in attesa | Alta | Raccordi continui e regressione, riscontro utente |
 | P1 | 1.2.0 | DT-016/017, DT-013, DT-041 (dialoghi contestuali e interfaccia futura IA) | Alta | Due auto simulate senza incastri, touch e tastiera, audio distinguibile, dialoghi pertinenti e regressione |
 | P2 | 1.3.0 | DT-039, basi DT-031/040: schema versionato, identità, proprietà, inventario, saldi, backup | Alta | Ripristino, migrazione, nessun duplicato, saldo coerente |
 | P3 | 1.4.0 | DT-018/019/034/035: parcheggi, bici, concessionario, usato, circolazione, energia, trasporto pubblico | Alta | Veicoli persistenti, transazioni e percorsi verificati |
@@ -53,7 +53,7 @@ Scelte progettuali registrate in IDEAS.md; cicli P0–P9 autorizzati dall’uten
 | P9 | 2.x | DT-023/027/029/038 e nuove location approvate | Normale | Collaudo per ambiente, prestazioni mobile |
 | P10 | Da definire | DT-001–011 e A6 multiplayer | In pausa | Autorizzazione separata, sicurezza e budget |
 
-P2 deve predisporre fin dall'inizio le entità familiari e la dotazione iniziale approvata (casa, bicicletta, 200 monete), da attivare con i sistemi giocabili pertinenti. Ogni ciclo può essere suddiviso in release minori. Prezzi, compensi, capacità, frequenza rendite, regole NPC e destinazioni dei lotti ancora da definire. Nessun costo esterno autorizzato; obiettivo zero euro in singolo, da verificare. Test automatici Playwright/Chromium, regressione, collaudo utente e deploy automatico dopo esito positivo. P0 sviluppato su branch separato; nessun aggiornamento del codice su main. Autorizzazione allo sviluppo P0–P9, con collaudi intermedi; deploy automatico autorizzato permanentemente dal 28/12/2026. Le proposte non ancora definite e le destinazioni dei nuovi lotti restano da chiarire.
+P2 deve predisporre fin dall'inizio le entità familiari e la dotazione iniziale approvata (casa, bicicletta, 200 monete), da attivare con i sistemi giocabili pertinenti. Ogni ciclo può essere suddiviso in release minori. Prezzi, compensi, capacità, frequenza rendite, regole NPC e destinazioni dei lotti ancora da definire. Nessun costo esterno autorizzato; obiettivo zero euro in singolo, da verificare. Test automatici Playwright/Chromium, regressione, collaudo utente e deploy automatico dopo esito positivo. P0 pubblicato su main con test automatici superati; collaudo utente ancora aperto. Autorizzazione allo sviluppo P0–P9, con collaudi intermedi; deploy automatico autorizzato permanentemente dal 28/12/2026. Le proposte non ancora definite e le destinazioni dei nuovi lotti restano da chiarire.
 
 ## Registri
 
@@ -77,7 +77,7 @@ Richiesta utente: continuità del gioco singolo mediante salvataggio locale e po
 
 ### P0 · Avanzamento 28/12/2026
 
-🧪 Candidata 1.1.1: correzione DT-015/BUG-002 implementata sul branch `develop/p0-1.1.1`, commit b584bf4 (codice d161dab), [PR #1 in bozza](https://github.com/zuzzurellone76/DreamTown-RP/pull/1). PASS Node e [Playwright/Chromium su GitHub Actions](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274457811); dettagli in TESTS.md. La versione pubblicata resta 1.1.0; deploy automatico autorizzato permanentemente il 28/12/2026, in corso di preparazione. Necessari verifica online e collaudo utente dei tre raccordi/DT-014 e A2–A5. Successivamente P1: auto più piccole e guida libera, audio, dialoghi DT-041, BUG-003/DT-042, salvataggio locale/reset DT-039 e separazione architetturale DT-011; multiplayer effettivo in pausa. Nessun costo esterno autorizzato.
+🚀 Versione 1.1.1 pubblicata: correzione DT-015/BUG-002 implementata sul branch `develop/p0-1.1.1`, commit b584bf4 (codice d161dab), [PR #1 integrata](https://github.com/zuzzurellone76/DreamTown-RP/pull/1). PASS Node e [Playwright/Chromium su GitHub Actions](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274457811); dettagli in TESTS.md. Deploy automatico autorizzato permanentemente il 28/12/2026, merge f78192c e [GitHub Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52279939673). Verifica online del titolo, dell’avvio, apertura mappa e accesso F6 eseguita in Chrome desktop; resta necessario il collaudo utente dei tre raccordi/DT-014 e A2–A5. Successivamente P1: auto più piccole e guida libera, audio, dialoghi DT-041, BUG-003/DT-042, salvataggio locale/reset DT-039 e separazione architetturale DT-011; multiplayer effettivo in pausa. Nessun costo esterno autorizzato.
 
 ### Autorizzazione permanente al deploy · 28/12/2026
 
