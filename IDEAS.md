@@ -189,3 +189,8 @@ Requisito utente confermato: ora e data di gioco corrispondono all'ora locale de
 ### DT-030 / DT-037 · Anticipazione approvata 28/12/2026
 
 Utente autorizza orologio reale 1:1 e ciclo giorno-notte in P1 (1.2.0), illuminazione progressiva e luci coerenti con ora locale; P2 persistenza, P8 routine e attività sincronizzate. Nessuna penalità offline, attività serali accessibili. Alba/tramonto stagionali indicativi senza geolocalizzazione obbligatoria; verificare cambio giorno, fuso, ora legale e riapertura. Priorità alta. Nessun servizio esterno o costo autorizzato. Implementazione e collaudo da eseguire; multiplayer in pausa.
+
+
+### 1.1.4 · P1 · 28/12/2026 · BUG-003, DT-042 e DT-043
+
+In Auto si può invitare un amico entro 115 unità. Alla discesa resta vicino al giocatore. In Chat, Seguimi e Aspetta qui controllano un accompagnatore. Il seguito si interrompe alla porta, al viaggio rapido o se si perde il contatto. Posizioni in memoria fino al ricaricamento. Nel bosco e in città il tronco resta dietro al giocatore e la chioma davanti, con trasparenza locale. Nessuna modifica alle collisioni degli alberi. 👤 Collaudo utente. Restano le estensioni dei cicli successivi.

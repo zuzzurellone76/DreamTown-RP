@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.3' in p.title();assert not errors,errors
+ assert '1.1.4' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -29,6 +29,36 @@ with sync_playwright() as pw:
  p.wait_for_timeout(200)
  assert ev('x<500&&rider===1&&car==="🚗"');ev('stop();garageMenu();run(-1,-1,"Scendi")');assert ev('!car&&rider===-1')
  assert not errors,errors
+ assert ev("nearby(1)&&!nearby(0)&&!block(people[1].x,people[1].y)")
+ ev("chat(1)")
+ p.get_by_text("Seguimi",exact=True).tap()
+ assert ev("following===1")
+ assert ev("""()=>{
+ const q=people[1],initial=x
+ x=wrap(x-38,WIDTH)
+ const d=distanceTo(q)
+ followStep(.04)
+ const ok=distanceTo(q)<d&&!block(q.x,q.y)
+ x=initial
+ return ok
+ }""")
+ ev("chat(1)")
+ p.get_by_text("Aspetta qui",exact=True).tap()
+ assert ev("following===-1&&crowns.length>0")
+ ev("travel(0);garageMenu();run(-1,-1,'🚗');run(-1,-1,'Leo')")
+ assert ev("!car&&!lesson&&rider===-1")
+ assert ev("""()=>{
+ const saved=tree,original=doll,order=[]
+ tree=(a,b,t,l)=>order.push(l)
+ doll=(c,i)=>{if(i===-1)order.push(3)}
+ const raf=window.requestAnimationFrame
+ try{
+ window.requestAnimationFrame=()=>{}
+ x=2530;y=885
+ frame(performance.now())
+ return order.includes(1)&&order.includes(2)&&order.lastIndexOf(1)<order.indexOf(3)&&order.indexOf(3)<order.indexOf(2)
+ }finally{tree=saved;doll=original;window.requestAnimationFrame=raf}
+ }""")
  ev("outing(0);x=125;y=4*CELL+225")
  p.get_by_text('Dondolati',exact=True).tap()
  p.wait_for_function("lesson?.mode==='swing'")

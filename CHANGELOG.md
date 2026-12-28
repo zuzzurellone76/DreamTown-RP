@@ -26,3 +26,8 @@
 | 28/12/2026 | 1.1.3 | BUG-004 presentazioni e inviti, auto ridotte e guida libera. CI PASS. |
 | 28/12/2026 | a123336 | Pubblicata e verificata 1.1.3. |
 | 28/12/2026 | DT-043 | Registrata patch grafica del bosco per il prossimo aggiornamento P1. Gioco invariato. |
+
+
+### 1.1.4 · P1 · 28/12/2026 · BUG-003, DT-042 e DT-043
+
+In Auto si può invitare un amico entro 115 unità. Alla discesa resta vicino al giocatore. In Chat, Seguimi e Aspetta qui controllano un accompagnatore. Il seguito si interrompe alla porta, al viaggio rapido o se si perde il contatto. Posizioni in memoria fino al ricaricamento. Nel bosco e in città il tronco resta dietro al giocatore e la chioma davanti, con trasparenza locale. Nessuna modifica alle collisioni degli alberi. Ripristino del codice dalla revisione 43953ed.

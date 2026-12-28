@@ -29,3 +29,8 @@ Riprodotto sulla 1.1.0 nel modello di disegno Node: bordi sovrapposti all’asfa
 🔴 FAIL 1.1.2 su iPhone, riprodotto in Node. Il saluto ammetteva solo alcuni nomi e l’invito richiedeva una meta. Ora la presentazione riceve un saluto senza memorizzare il nome nel contesto. L’invito generico chiede la destinazione e accetta una risposta breve. Il PNG non segue ancora a piedi. Auto al 49% delle dimensioni originarie, partenza laterale e guida libera entro il margine di sicurezza dell’asfalto.
 
 🟢 [PASS Node e Playwright Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52296951568) su d988548. Chat touch con pseudonimi, negazioni e inviti, regressione ambienti, joystick simulato con puntatore e tastiera. Separazione geometrica di due ingombri su segmenti e curve, senza traffico reale. Ripristino 2f284a1. 👤 Da confermare su iPhone. Prossimo P1 BUG-003.
+
+
+### 1.1.4 · P1 · 28/12/2026 · BUG-003, DT-042 e DT-043
+
+BUG-003 dipendeva dal disegno fisso presso gli edifici. Corretto per la sessione corrente. 👤 In attesa di verifica utente.

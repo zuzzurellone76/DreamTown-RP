@@ -58,3 +58,8 @@ Ripetere le tre diramazioni F2–A2, C6–C1 e F6–A1 nei due sensi su iPhone: 
 ### DT-043 · Passaggio sotto le chiome · 28/12/2026
 
 Nel bosco, disegnare prima ombre e tronchi, poi il personaggio a piedi e infine le chiome sovrapposte. Il personaggio deve coprire il tronco e passare sotto il fogliame, senza cambiare percorsi o collisioni. Verificare in F1 su iPhone camminando nei due sensi, anche tra alberi fitti. Controllare che il personaggio torni interamente visibile uscendo dalla chioma e che la posizione resti leggibile. Prova da eseguire.
+
+
+### 1.1.4 · P1 · 28/12/2026 · BUG-003, DT-042 e DT-043
+
+In Auto si può invitare un amico entro 115 unità. Alla discesa resta vicino al giocatore. In Chat, Seguimi e Aspetta qui controllano un accompagnatore. Il seguito si interrompe alla porta, al viaggio rapido o se si perde il contatto. Posizioni in memoria fino al ricaricamento. Nel bosco e in città il tronco resta dietro al giocatore e la chioma davanti, con trasparenza locale. Nessuna modifica alle collisioni degli alberi. Verificare a piedi in F1 e in uscita dal bosco.

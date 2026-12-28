@@ -79,3 +79,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 🟢 [PASS Node e Playwright Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52296951568) su d988548. Chat touch con pseudonimi, negazioni e inviti, regressione ambienti, joystick simulato con puntatore e tastiera. Separazione geometrica di due ingombri su segmenti e curve, senza traffico reale. Ripristino 2f284a1. 👤 Da confermare su iPhone. Prossimo P1 BUG-003.
 
 🚀 1.1.3 a123336 pubblicata. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52297341787). Attesa conferma utente.
+
+
+### 1.1.4 · P1 · 28/12/2026 · BUG-003, DT-042 e DT-043
+
+🟢 [PASS Node e Playwright Chromium touch 390×844](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52300440488) su c2b19cd. Regressione ambienti, guida e chat, invito vicino e lontano, discesa, passo di seguito e arresto, ordine tronchi/avatar/chiome. ⚪ Da verificare su iPhone reale in F1 nei due sensi, anche di notte, e agli angoli degli edifici. Il seguito base non calcola percorsi alternativi.
