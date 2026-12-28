@@ -133,3 +133,8 @@ In Auto si può invitare un amico entro 115 unità. Alla discesa resta vicino al
 ### DT-044 · Genere facoltativo avatar · 28/12/2026
 
 Requisito utente: schermata iniziale con genere M/F oppure non specificato, senza condizionare il gioco e rispettando le differenze. Proposta: non specificato come default, modificabile nel profilo, nessun vincolo estetico, professionale, economico o sociale; dialoghi neutri se non specificato, nessuna inferenza da nome/aspetto, scelta riferita esclusivamente all'avatar. Persistenza locale associata a ID stabile, compatibilità con salvataggi precedenti (default non specificato). P1 integrazione DT-044/041, P2 persistenza completa; priorità alta come DT-044, costo esterno zero previsto, complessità bassa-media. Test tutte le opzioni, modifica e riapertura, parità funzionale. Requisito richiesto; implementazione e collaudo non attestati.
+
+
+### 1.1.5 · 28/12/2026 · P1 · DT-042 e DT-043
+
+Auto mostra solo gli amici entro 115 unità e Solo io. Dopo 30 secondi di gioco attivo senza seguire né viaggiare, ogni amico torna a piedi al punto iniziale aggirando gli edifici. I menu sospendono il conto. Chiome separate anche davanti alle facciate e allineate ai tronchi fra copie della mappa. P1 aperto. Seguono orologio locale e ciclo giorno-notte DT-030/037, traffico DT-045.

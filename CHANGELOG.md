@@ -31,3 +31,8 @@
 ### 1.1.4 · P1 · 28/12/2026 · BUG-003, DT-042 e DT-043
 
 In Auto si può invitare un amico entro 115 unità. Alla discesa resta vicino al giocatore. In Chat, Seguimi e Aspetta qui controllano un accompagnatore. Il seguito si interrompe alla porta, al viaggio rapido o se si perde il contatto. Posizioni in memoria fino al ricaricamento. Nel bosco e in città il tronco resta dietro al giocatore e la chioma davanti, con trasparenza locale. Nessuna modifica alle collisioni degli alberi. Ripristino del codice dalla revisione 43953ed.
+
+
+### 1.1.5 · 28/12/2026 · P1 · DT-042 e DT-043
+
+Auto mostra solo gli amici entro 115 unità e Solo io. Dopo 30 secondi di gioco attivo senza seguire né viaggiare, ogni amico torna a piedi al punto iniziale aggirando gli edifici. I menu sospendono il conto. Chiome separate anche davanti alle facciate e allineate ai tronchi fra copie della mappa. Ripristino dal commit c9ec19d.

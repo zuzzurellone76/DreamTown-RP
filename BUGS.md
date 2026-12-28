@@ -34,3 +34,8 @@ Riprodotto sulla 1.1.0 nel modello di disegno Node: bordi sovrapposti all’asfa
 ### 1.1.4 · P1 · 28/12/2026 · BUG-003, DT-042 e DT-043
 
 BUG-003 dipendeva dal disegno fisso presso gli edifici. Corretto per la sessione corrente. 👤 In attesa di verifica utente.
+
+
+### 1.1.5 · 28/12/2026 · P1 · DT-042 e DT-043
+
+BUG-005 · 1.1.4. Gli alberi delle facciate erano disegnati in un unico passaggio e alle chiome del bosco mancava la traslazione della copia del mondo. Corretto in 1.1.5. BUG-003 confermato risolto dall’utente per discesa e seguito.

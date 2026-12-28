@@ -84,3 +84,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### 1.1.4 · P1 · 28/12/2026 · BUG-003, DT-042 e DT-043
 
 🟢 [PASS Node e Playwright Chromium touch 390×844](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52300440488) su c2b19cd. Regressione ambienti, guida e chat, invito vicino e lontano, discesa, passo di seguito e arresto, ordine tronchi/avatar/chiome. ⚪ Da verificare su iPhone reale in F1 nei due sensi, anche di notte, e agli angoli degli edifici. Il seguito base non calcola percorsi alternativi.
+
+
+### 1.1.5 · 28/12/2026 · P1 · DT-042 e DT-043
+
+1.1.4 iPhone 🟢 PASS utente per distanza, discesa e seguito. 🔴 FAIL alberi singoli e passaggio di riquadro. 1.1.5 🟢 [PASS Node e Chromium touch](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52302772295) su 4e4e9bf. Regressione, filtro nomi, cambio Sofia/Leo con tempo simulato, rientro senza attraversare edifici, posizione chiome in A1 e al bordo, ordine dei livelli. 👤 Da confermare su iPhone.
