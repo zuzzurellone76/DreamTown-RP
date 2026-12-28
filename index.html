@@ -765,6 +765,7 @@ steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-W/scale,y-H/scale,2*W/scale,2*H/scale,r<0?'#99d6a0':'#253952');near=null;let min=85;
 function test(u,z,label,f){let dist=Math.hypot(u-x,z-y);if(dist<min){near=[label,f];min=dist}}
+let shade=null
 if(r<0){
 // Draw only visible blocks plus a margin. Keep the camera and streets continuous.
 const L=x-W*.46/scale-160,R=x+W*.54/scale+160,
@@ -799,7 +800,7 @@ for(let j of rows)for(let i of cols){
   round(-31,-106,62,21,'#23384edc',10);text(n,0,-96,12);ctx.restore();
   if(!car)test(px,py,'💬 '+n,()=>chat(col))
  }
-if(dark){rect(L,T,R-L,B-T,'#13224f66');for(let [u,z] of lights)glow(u,z,92)}
+if(dark)shade=()=>{rect(L,T,R-L,B-T,'#13224f66');for(let [u,z] of lights)glow(u,z,92)}
 }else{rect(0,0,540,545,'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',()=>travel(r));objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);text(itemFace(i,o)??(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o),u,z,40);badge(i,u,z);test(u,z,(r===12&&i===1&&!unlocked?'🚪':o)+' Usa',()=>use(i))})}
 scenery(t);oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
 if(!afloat())surf=false;if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);if(shoes!=='white')for(let sign of [-1,1])round(sign*8-7,(moving?Math.sin(stride)*5*sign:0)-2,16,6,shoes,2);if(held)text(held,21,-20,22);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore()
@@ -807,7 +808,8 @@ if(r<0)for(const [a,b,s] of crowns){
  ctx.save();ctx.translate(a,b);ctx.scale(s,s)
  if(Math.abs(x-a)<28*s+24&&Math.abs(y-42-b+42*s)<90)ctx.globalAlpha=.55
  tree(0,0,t,2);ctx.restore()
-}
+} 
+if(shade)shade()
 $('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?district():places[r];requestAnimationFrame(frame)}
 function move(e){let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;$('#jump').onclick=()=>hop=performance.now()+550;requestAnimationFrame(frame)

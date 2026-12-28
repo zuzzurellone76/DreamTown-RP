@@ -33,9 +33,32 @@ with sync_playwright() as pw:
  ev("chat(1)")
  p.get_by_text("Seguimi",exact=True).tap()
  assert ev("following===1")
+ assert ev("""()=>{
+ const q=people[1],initial=x
+ x=wrap(x-38,WIDTH)
+ const d=distanceTo(q)
+ followStep(.04)
+ const ok=distanceTo(q)<d&&!block(q.x,q.y)
+ x=initial
+ return ok
+ }""")
  ev("chat(1)")
  p.get_by_text("Aspetta qui",exact=True).tap()
  assert ev("following===-1&&crowns.length>0")
+ ev("travel(0);garageMenu();run(-1,-1,'🚗');run(-1,-1,'Leo')")
+ assert ev("!car&&!lesson&&rider===-1")
+ assert ev("""()=>{
+ const saved=tree,original=doll,order=[]
+ tree=(a,b,t,l)=>order.push(l)
+ doll=(c,i)=>{if(i===-1)order.push(3)}
+ const raf=window.requestAnimationFrame
+ try{
+ window.requestAnimationFrame=()=>{}
+ x=2530;y=885
+ frame(performance.now())
+ return order.includes(1)&&order.includes(2)&&order.lastIndexOf(1)<order.indexOf(3)&&order.indexOf(3)<order.indexOf(2)
+ }finally{tree=saved;doll=original;window.requestAnimationFrame=raf}
+ }""")
  ev("outing(0);x=125;y=4*CELL+225")
  p.get_by_text('Dondolati',exact=True).tap()
  p.wait_for_function("lesson?.mode==='swing'")
