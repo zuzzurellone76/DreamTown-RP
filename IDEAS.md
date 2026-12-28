@@ -203,3 +203,8 @@ Requisito utente: schermata iniziale con genere M/F oppure non specificato, senz
 ### 1.1.5 · 28/12/2026 · P1 · DT-042 e DT-043
 
 Auto mostra solo gli amici entro 115 unità e Solo io. Dopo 30 secondi di gioco attivo senza seguire né viaggiare, ogni amico torna a piedi al punto iniziale aggirando gli edifici. I menu sospendono il conto. Chiome separate anche davanti alle facciate e allineate ai tronchi fra copie della mappa. Estensioni DT-042/043, priorità alta, costo esterno zero. Routine programmate in P8.
+
+
+### 1.1.6 · P1 · 28/12/2026 · DT-046 e DT-042
+
+DT-046 · Acceleratore contestuale collegato a DT-017. Estensione DT-042 per discesa e attesa. Priorità proposta alta, nessun costo esterno. 👤 Collaudo utente. In auto tenere premuto Accelera o Maiusc per aumentare la velocità da 285 a 428 unità/s. A piedi torna Salta. Alla discesa il passeggero cammina verso il marciapiede più vicino (banchina fuori città). Solo dopo l’arrivo attende 40 ± 15 secondi di gioco attivo, estratti a ogni sosta fra 25 e 55 inclusi, poi rientra. Anche la fine del seguito usa il nuovo intervallo. I menu sospendono il tempo.

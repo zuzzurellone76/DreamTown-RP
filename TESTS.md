@@ -91,3 +91,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 1.1.4 iPhone 🟢 PASS utente per distanza, discesa e seguito. 🔴 FAIL alberi singoli e passaggio di riquadro. 1.1.5 🟢 [PASS Node e Chromium touch](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52302772295) su 4e4e9bf. Regressione, filtro nomi, cambio Sofia/Leo con tempo simulato, rientro senza attraversare edifici, posizione chiome in A1 e al bordo, ordine dei livelli. 👤 Da confermare su iPhone.
 
 🚀 1.1.5 · [Deploy 015d640](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52302999372) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52303163500). 👤 In attesa del collaudo utente.
+
+
+### 1.1.6 · P1 · 28/12/2026 · DT-046 e DT-042
+
+🟢 [PASS Node e Playwright Chromium touch 390×844](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52308276488) su cfab9fe. Regressione ambienti, guida, chat, pressione e rilascio con puntatore, Maiusc, ritorno a Salta, discesa su rettilinei, incroci e raccordi, attesa simulata e ripartenza, limiti 25/40/55. ⚪ Da verificare su iPhone con joystick e acceleratore simultanei.

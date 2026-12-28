@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.5' in p.title();assert not errors,errors
+ assert '1.1.6' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -29,13 +29,15 @@ with sync_playwright() as pw:
  p.wait_for_timeout(200)
  assert ev('x<500&&rider===1&&car==="🚗"');ev('stop();garageMenu();run(-1,-1,"Scendi")');assert ev('!car&&rider===-1')
  assert not errors,errors
+ p.wait_for_function("!people[1].curb")
+ assert ev("waitTime(0)===25&&waitTime(.5)===40&&waitTime(.99999)===55")
  assert ev("nearby(1)&&!nearby(0)&&!block(people[1].x,people[1].y)")
  ev("chat(1)")
  p.get_by_text("Seguimi",exact=True).tap()
  assert ev("following===1")
  assert ev("""()=>{
  const q=people[1],initial=x
- x=wrap(x-38,WIDTH)
+ x=wrap(x+(offset(q.x,x,WIDTH)>0?-70:70),WIDTH)
  const d=distanceTo(q)
  followStep(.04)
  const ok=distanceTo(q)<d&&!block(q.x,q.y)
@@ -52,9 +54,9 @@ with sync_playwright() as pw:
  const q=people[0],old={...q}
  try{
  q.x=540;q.y=374;following=0;returnStep(.04);following=1
- for(let j=0;j<740;j++)returnStep(.04)
+ for(let j=0;j<610;j++)returnStep(.04)
  if(q.x!==540||q.y!==374)return false
- for(let j=0;j<1300;j++){
+ for(let j=0;j<2300;j++){
  const a=q.x,b=q.y;returnStep(.04)
  if(outdoorBlock(q.x,q.y)||Math.hypot(offset(q.x,a,WIDTH),offset(q.y,b,HEIGHT))>4)return false
  }
@@ -254,4 +256,40 @@ with sync_playwright() as pw:
  px,py=stick['x']+64,stick['y']+64
  p.mouse.move(px,py);p.mouse.down();p.mouse.move(px,py-40);p.wait_for_timeout(200);p.mouse.up()
  assert ev("y<410&&y>=386.99&&rider===1")
+ assert not errors,errors
+
+ p.wait_for_function("document.querySelector('#jump').textContent.includes('Accelera')")
+ pedal=p.locator('#jump').bounding_box()
+ p.mouse.move(pedal['x']+20,pedal['y']+20)
+ p.mouse.down()
+ assert ev("drivingSpeed()===428")
+ p.mouse.up()
+ assert ev("drivingSpeed()===285")
+ p.keyboard.down('Shift')
+ assert ev("drivingSpeed()===428")
+ p.keyboard.up('Shift')
+ assert ev("""()=>{
+ for(const [a,b] of [[885,415],[885,388],[912,250],[250,415],[2819,885],[1355,2819],corner]){
+  x=a;y=b;car='🚗';rider=1;leaveCar()
+  const p=people[1]
+  if(!p.curb)return false
+  for(let i=0;i<60&&p.curb;i++){
+   returnStep(.04)
+   if((p.curb&&p.wait!==null)||outdoorBlock(p.x,p.y))return false
+  }
+  const d=closestRoad(p.x,p.y).distance
+  if(p.curb||d<61.9||d>63)return false
+  if(a===912&&p.x<940)return false
+  const u=p.x,z=p.y
+  if(!(p.wait>=25&&p.wait<=55))return false
+  const frames=Math.floor(p.wait/.04)-1
+  for(let i=0;i<frames;i++)returnStep(.04)
+  if(p.x!==u||p.y!==z)return false
+  for(let i=0;i<10;i++)returnStep(.04)
+  if(p.x===u&&p.y===z)return false
+ }
+ return true
+ }""")
+ p.get_by_text('⬆️ Salta',exact=True).tap()
+ assert ev("hop>performance.now()")
  assert not errors,errors

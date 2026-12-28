@@ -39,3 +39,8 @@ BUG-003 dipendeva dal disegno fisso presso gli edifici. Corretto per la sessione
 ### 1.1.5 · 28/12/2026 · P1 · DT-042 e DT-043
 
 BUG-005 · 1.1.4. Gli alberi delle facciate erano disegnati in un unico passaggio e alle chiome del bosco mancava la traslazione della copia del mondo. Corretto in 1.1.5. BUG-003 confermato risolto dall’utente per discesa e seguito.
+
+
+### 1.1.6 · P1 · 28/12/2026 · DT-046 e DT-042
+
+BUG-006 · Nella 1.1.5 lo spostamento fisso di 48 unità poteva lasciare il passeggero sulla carreggiata. Ora la ricerca radiale usa la distanza dagli assi stradali anche agli incroci. 👤 Collaudo utente.
