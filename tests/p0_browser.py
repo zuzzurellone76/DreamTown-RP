@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.7' in p.title();assert not errors,errors
+ assert '1.1.8' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -318,4 +318,41 @@ with sync_playwright() as pw:
  p.get_by_text("Scendi",exact=True).tap()
  p.wait_for_function("!people[3].curb")
  assert ev("!car&&closestRoad(people[3].x,people[3].y).distance>=61")
+ assert not errors,errors
+
+ ev("Object.assign(people[2],parkSpot,{curb:null,path:null,wait:null});outing(0);garageMenu();run(-1,-1,'🚗');run(-1,-1,'Mia')")
+ assert ev("rider===2&&!miaPlaying()")
+ ev("garageMenu();run(-1,-1,'Scendi')")
+ assert ev("""()=>{
+ for(let j=0;j<2800&&!miaPlaying();j++)returnStep(.04)
+ return miaPlaying()
+ }""")
+ ev("x=415;y=2091;car='🚙';garageMenu()")
+ p.get_by_text("Fai salire Mia",exact=True).tap()
+ assert ev("rider===2&&!miaPlaying()&&x===415")
+ ev("leaveCar()")
+ assert ev("""()=>{
+ for(const [i,q] of people.entries()){
+  x=q.home;y=q.homeY
+  if(!nearby(i))return false
+ }
+ for(const worker of staff){
+  const before=worker.clock
+  worker.clock=1;r=-1
+  if(!shiftState(worker).outside)return false
+  drawWorker(worker,...pos(worker.room))
+  r=worker.room
+  for(let j=0;j<110;j++){
+   worker.clock=4+j/10
+   const q=shiftState(worker)
+   if(q.outside||block(q.x,q.y))return false
+   drawWorker(worker)
+  }
+  if(!shiftState(worker).working)return false
+  worker.clock=worker.period-1
+  if(!shiftState(worker).outside)return false
+  worker.clock=before
+ }
+ travel(0);return true
+ }""")
  assert not errors,errors
