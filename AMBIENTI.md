@@ -161,3 +161,7 @@ Esterno invariato, salone e ambienti interni indipendenti dalla superficie ester
 
 ### Approvazioni ambienti e interazioni · 28/12/2026
 🔵 Approvati DT-061/062 studi musicali/video e palco, DT-038 piscina con scivoli, trampolini e spogliatoi, DT-041/054 amicizie e inviti autonomi, DT-063 diario esploratore nella villa e mondi, DT-024/036 accessori e cura animali a casa e fuori, DT-021/055 corporatura e abiti adattabili, DT-023/034 personalizzazione veicoli in officina. Fasi e criteri secondo IDEAS.md e ROADMAP.md. Ubicazioni da definire; nessuna realizzazione o collaudo attestato.
+
+
+### DT-064 · Servizi di emergenza (proposta)
+Polizia e ospedale come basi operative; caserma pompieri da collocare. Pattuglie, ambulanze e mezzi pompieri con partenze/rientri, interventi animati in città e trasporto simulato quando pertinente. Eventi non traumatici, esito positivo, precedenze e percorsi sicuri. P3/P5/P8; ubicazione caserma da definire, nessuna realizzazione attestata.
