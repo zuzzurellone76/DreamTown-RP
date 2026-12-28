@@ -292,3 +292,7 @@ Utente approva DT-056 e pianificazione proposta: P2 persistenza impieghi e quali
 
 ### DT-036 · Guinzaglio, autonomia e addestramento · 28/12/2026
 Richiesta utente: modalità al guinzaglio con vicinanza e animazione visibile; libero con esplorazione autonoma, annusare, correre e giocare; resta qui e richiamo. Evitare ostacoli e traffico, rispettare aree adatte e differenze di specie. Utente favorevole a minigiochi di addestramento: comandi progressivi (seduto, resta, vieni, riporta), premi e rinforzo positivo, nessuna punizione. P7, priorità alta proposta, integrazione DT-020/024/036/050; persistenza dei progressi P2, navigazione e collisioni. Test distanza relativa, cambio modalità, richiamo, ostacoli, progressione e salvataggio. Complessità media-alta, costo esterno stimato zero. Dettagli e priorità da confermare prima dello sviluppo; nessuna implementazione.
+
+
+### DT-024 / DT-036 · Bisogni quotidiani degli animali · 28/12/2026
+Integrare in P7 la richiesta di mangiare e bere con animazioni contestuali e ciotole interattive. Estensioni proposte: riposo, igiene, gioco, affetto, salute; autonomia nell'uso delle risorse disponibili, esigenze per specie, nessuna conseguenza irreversibile per assenza. Dipendenze inventario, ambienti, persistenza e navigazione. Priorità alta proposta, costo esterno stimato zero; test di consumo, animazioni, autonomia e salvataggio. Estensioni da confermare; nessuna implementazione.
