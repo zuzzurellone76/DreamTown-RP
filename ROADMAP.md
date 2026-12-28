@@ -329,3 +329,23 @@ Richiesta utente: riporre surf e altri oggetti nello zaino con una sola sequenza
 
 ### Attività spontanee e scoperta della città · 28/12/2026
 Utente approva tutte e tre le proposte: DT-054 attività spontanee dei PNG (partite al parco, picnic, feste in spiaggia) con adesione facoltativa, P8/P9; DT-027 esplorazione bosco, campeggio, sentieri e caccia ai tesori della natura, dipendenza DT-014 mappa 10×10; DT-057 nuova bacheca cittadina con inviti, oggetti smarriti e piccoli incarichi gentili, solo contenuti di gioco, P8/P9. Priorità normale proposta, complessità media, costo esterno stimato zero. Test partecipazione/rifiuto, raggiungibilità, inventario, assenza ripetizioni e persistenza. Concetti approvati, sviluppo e collaudo da eseguire; nessuna nuova edificazione autorizzata.
+
+
+## Piano operativo consolidato · 28/12/2026
+
+Indice per dipendenze, non sostituisce lo storico né attesta nuove release. Le priorità e la collocazione delle ultime proposte sono provvisorie; rispettare le autorizzazioni specifiche già registrate. I concetti approvati non equivalgono a collaudi o pubblicazione.
+
+| Ciclo | Attività consolidate |
+| --- | --- |
+| P1 | Completare stabilizzazione, dialoghi, audio, interazioni universali, scuola DT-051/052 (unico filone), revisione DT-055 ambiente per ambiente, avatar grafico, animazione zaino singola, salvataggio base. |
+| P2 | Identità, inventari individuali, salvataggi/migrazioni, qualifiche, guardaroba, sottostanze e chiavi, predisposizione P2P locale. |
+| P3 | Viabilità completa, mappa DT-014 10×10 dopo stabilizzazione (100 lotti, 64 aggiuntivi prevalentemente liberi; bosco con incroci e diramazioni), parcheggi, veicoli, autobus DT-035, scuola guida DT-058, personalizzazione veicoli base, trasporto sociale. |
+| P4 | Economia, commercio, cucina, abiti modulari e corporature, cataloghi e guardaroba. |
+| P5 | Scuola progressiva, assunzioni DT-056, qualifiche, prove e minigiochi professionali. |
+| P6 | Case, camere hotel, arredamento e personalizzazione, proprietà e affitti. |
+| P7 | Animali: guinzaglio/libertà, richiamo, addestramento, cibo/acqua, accessori e cura portatile nello zaino. |
+| P8 | Routine e professioni PNG automatiche, relazioni, visite, inviti, eventi spontanei, bacheca DT-057, compleanni, stagioni/festività e temi avatar. |
+| P9 | Bosco, campeggio e tesori DT-027, spettacoli DT-038, officina evoluta, aeroporto/viaggi DT-059, centro fotografico DT-060, nuovi ambienti approvati. |
+| P3.1 / P10 | Prototipo P2P e multiplayer restano in pausa fino ad autorizzazione separata. |
+
+Nuove strutture: ubicazione e progetto esecutivo da definire, nessuna edificazione automatica dei lotti liberi. Priorità alta proposta per avatar e revisione esistente; normale per nuove attività. Prima di ogni sviluppo verificare dipendenze, autorizzazioni e regressioni. Nessuna spesa esterna autorizzata. Dettagli e criteri in IDEAS.md.
