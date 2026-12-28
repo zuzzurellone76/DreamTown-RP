@@ -9,7 +9,7 @@ run(7,1,'piano',true);let old=cut;run(7,4,'Pettinati');run(7,5,'Coccola');return
 run(3,1,'Ascolta');run(3,1,'Metti');run(3,1,'Riponi');run(3,3,'Metti');return bagItems.join('')==='🏄'
 # Hotel
 run(12,0,'ritira');run(12,1,'102');return !unlocked
-run(12,1,'101');run(12,1,'Dormi');run(12,0,'Restituisci');return !unlocked&&!roomKey&&dark
+const previousLight=lightMode;run(12,1,'101');run(12,1,'Dormi');run(12,0,'Restituisci');return !unlocked&&!roomKey&&dimRooms.has(12)&&lightMode===previousLight
 # Supermercato
 run(10,0,'Metti');run(10,3,'Togli');return !cart.length&&!itemFace(0,'🍎')
 run(10,4,'Metti');run(10,3,'cassa');run(10,-1,'Paga',true);return coins===250&&cart.length===1

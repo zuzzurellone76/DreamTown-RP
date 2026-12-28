@@ -121,3 +121,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 🚀 1.1.9 · [Deploy a32c4ca](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52328743527) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52328958907).
 
 🟢 PASS utente · 28/12/2026 · Nuoto e ritorno a riva alla Baia delle stelle. BUG-009 chiuso nella 1.1.9.
+
+
+### 1.2.0 · P1 · 28/12/2026 · DT-030/037 e DT-045
+
+🟢 [PASS Node e Playwright Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52331080752) su e296720. Regresso iniziale per parametro duplicato, vecchio test Dormi adattato alla luce locale, attesa di precedenza separata dal blocco e posizioni di prova inizializzate. Cambio data, ora legale italiana, fuso New York, pageshow, variazione stagionale, comandi Luci, pedone, accelerazione, simulazione 80 s, due arrivi simultanei, regressione guida, ambienti, nuoto, chat e routine. 👤 Da confermare fluidità e leggibilità su iPhone. Prove circoscritte, non esaustive.

@@ -90,3 +90,8 @@ Mia inizia al Parco dei sogni, poi rientra in zona ospedale. Posizione unica per
 B5 · Baia delle stelle. Ogni personaggio nuota in base alla propria posizione, con bracciate alternate e increspature. Corpo immerso nascosto anche per il giocatore. La tavola resta riservata al giocatore. Ripresa della camminata a riva.
 
 🟢 PASS utente · 28/12/2026 · Nuoto e ritorno a riva alla Baia delle stelle. BUG-009 chiuso nella 1.1.9.
+
+
+### 1.2.0 · P1 · 28/12/2026 · DT-030/037 e DT-045
+
+Orologio e data locali 1:1, alba e tramonto stagionali indicativi per l’Italia senza geolocalizzazione. Illuminazione graduale, lampioni, finestre e fari. Luci consente Automatica, Giorno e Notte. Dormi modifica la luce nella stanza. Traffico di prova con 3 o 4 veicoli su due circuiti urbani, rallentamento e precedenza agli incroci comuni, controlli di distanza da auto e pedoni. Inversione di emergenza per ostacoli persistenti. Percorsi e velocità semplificati, senza simulazione completa di viabilità o orari di lavoro.

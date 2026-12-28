@@ -218,3 +218,8 @@ DT-047 · Animazioni spontanee e in attesa. Estensioni DT-042 per fermata e sali
 ### 1.1.8 · P1 · 28/12/2026 · DT-042, DT-047 e DT-048
 
 DT-048 · Prima routine autonoma di lavoro e svago collegata a DT-042/047. Priorità proposta alta, nessun servizio esterno. 👤 Collaudo utente. Mia inizia al Parco dei sogni, poi rientra in zona ospedale. Posizione unica per parco, auto e seguito. Nel parco la distanza di invito di Mia arriva a 230 unità per raggiungere la strada, altrove 115. Nora compila rapporti in Polizia ed Elio sistema la merce al supermercato. Dopo il turno escono e rientrano autonomamente. I quattro amici e i due lavoratori alternano uscite a piedi al parco, alla spiaggia e sul prato in ordine casuale. Turni brevi di gioco, senza orologio reale o salvataggio. I lavoratori sono personaggi di ambiente, i quattro amici restano i passeggeri selezionabili.
+
+
+### 1.2.0 · P1 · 28/12/2026 · DT-030/037 e DT-045
+
+Orologio e data locali 1:1, alba e tramonto stagionali indicativi per l’Italia senza geolocalizzazione. Illuminazione graduale, lampioni, finestre e fari. Luci consente Automatica, Giorno e Notte. Dormi modifica la luce nella stanza. Traffico di prova con 3 o 4 veicoli su due circuiti urbani, rallentamento e precedenza agli incroci comuni, controlli di distanza da auto e pedoni. Inversione di emergenza per ostacoli persistenti. Percorsi e velocità semplificati, senza simulazione completa di viabilità o orari di lavoro. 👤 Collaudo utente. Nessun servizio esterno.
