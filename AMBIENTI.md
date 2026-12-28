@@ -88,3 +88,5 @@ Mia inizia al Parco dei sogni, poi rientra in zona ospedale. Posizione unica per
 ### 1.1.9 · P1 · 28/12/2026 · BUG-009
 
 B5 · Baia delle stelle. Ogni personaggio nuota in base alla propria posizione, con bracciate alternate e increspature. Corpo immerso nascosto anche per il giocatore. La tavola resta riservata al giocatore. Ripresa della camminata a riva.
+
+🟢 PASS utente · 28/12/2026 · Nuoto e ritorno a riva alla Baia delle stelle. BUG-009 chiuso nella 1.1.9.

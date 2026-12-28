@@ -58,4 +58,6 @@ BUG-008 · Mia al parco era disegnata separatamente dalla posizione davanti all�
 
 ### 1.1.9 · P1 · 28/12/2026 · BUG-009
 
-Il disegno del nuoto era limitato al giocatore e la sovrapposizione di un’onda lasciava visibili le scarpe. Corretto con controllo individuale e ritaglio alla linea dell’acqua. 👤 Collaudo utente.
+Il disegno del nuoto era limitato al giocatore e la sovrapposizione di un’onda lasciava visibili le scarpe. Corretto con controllo individuale e ritaglio alla linea dell’acqua.
+
+🟢 PASS utente · 28/12/2026 · Nuoto e ritorno a riva alla Baia delle stelle. BUG-009 chiuso nella 1.1.9.
