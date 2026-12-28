@@ -154,3 +154,8 @@ In auto tenere premuto Accelera o Maiusc per aumentare la velocità da 285 a 428
 Aspetta qui porta gli amici dalla carreggiata al marciapiede prima della sosta di 25–55 secondi. Gesti casuali durante la sosta e nel tempo libero. Al Parco dei sogni Mia palleggia e un bambino alterna corsa e ballo. In Auto, Fai salire mostra gli amici entro 115 unità se il posto è libero. Fai scendere libera il posto senza far uscire il conducente. Scendi resta disponibile. P1 aperto. Seguono orologio locale e ciclo giorno-notte DT-030/037, traffico DT-045.
 
 🚀 1.1.7 · [Deploy 0112921](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52313727633) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52313907910). 👤 In attesa del collaudo utente.
+
+
+### 1.1.8 · P1 · 28/12/2026 · DT-042, DT-047 e DT-048
+
+Mia inizia al Parco dei sogni, poi rientra in zona ospedale. Posizione unica per parco, auto e seguito. Nel parco la distanza di invito di Mia arriva a 230 unità per raggiungere la strada, altrove 115. Nora compila rapporti in Polizia ed Elio sistema la merce al supermercato. Dopo il turno escono e rientrano autonomamente. I quattro amici e i due lavoratori alternano uscite a piedi al parco, alla spiaggia e sul prato in ordine casuale. Turni brevi di gioco, senza orologio reale o salvataggio. I lavoratori sono personaggi di ambiente, i quattro amici restano i passeggeri selezionabili. P1 aperto. Seguono ciclo giorno-notte DT-030/037, traffico DT-045 e sincronizzazione completa P8.

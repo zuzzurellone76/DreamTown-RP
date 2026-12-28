@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.1.7</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.1.8</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -11,8 +11,8 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 }
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}</style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.1.7</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.1.7"></script><script src="graphics.js?v=1.1.7"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.1.8</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.1.8"></script><script src="graphics.js?v=1.1.8"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -181,7 +181,7 @@ function use(i){
   })
  })
 }
-// 1.1.7 · Stato della partita, conservato durante gli spostamenti
+// 1.1.8 · Stato della partita, conservato durante gli spostamenti
 const bagItems=[],fridge=['🍏','🥕','🥛'];
 let held='',tv=false,watered=false,roomKey=0,unlocked=false,shoes='white';
 function inventory(){
@@ -361,6 +361,50 @@ function badge(i,u,z){
  if(r===12&&i===1)label=unlocked?'101 🔓':'101 🔒'
  if(r===9&&objects[r][i]===fed)label='💗'
  if(label){round(u-42,z+23,84,21,'#244061',9);text(label,u,z+34,13)}
+}
+// Percorso continuo fra marciapiede, porta, corsia libera e postazione.
+const staff=[
+ {name:'Nora',room:8,face:5,clock:0,period:102},
+ {name:'Elio',room:10,face:6,clock:1,period:119}
+]
+function shiftState(worker){
+ const time=Math.min(worker.clock,worker.period-worker.clock)
+ const side=worker.room===8?-1:1
+ if(time<4)return {outside:true,x:side*120*(1-time/4),y:24*Math.min(1,4-time)}
+ const route=[[270,514],[270,403],[270+90*side,403],[270+90*side,222]]
+ let left=(time-4)*105
+ for(let j=1;j<route.length;j++){
+  const [a,b]=route[j-1],[u,z]=route[j],d=Math.hypot(u-a,z-b)
+  if(left<d)return {x:a+(u-a)*left/d,y:b+(z-b)*left/d}
+  left-=d
+ }
+ return {x:270+90*side,y:222,working:true}
+}
+function drawWorker(worker,u=0,z=0){
+ const state=shiftState(worker)
+ if(state.outside?r>=0:r!==worker.room)return
+ const police=worker.room===8,t=worker.clock
+ ctx.save();ctx.translate(u+state.x,z+state.y)
+ oval(0,3,20,6,'#183d5033')
+ const phase=t%3/3
+ doll(ctx,worker.face,state.working?0:5*Math.sin(t*13),{look:state.working?2*Math.sin(t*3):0,lift:state.working?.5+.35*Math.sin(phase*Math.PI*2):0})
+ if(police){
+  round(-18,-69,36,10,'#163760',5);round(-14,-61,28,4,'#102542',2);text('⭐',0,-65,9)
+ }else{round(-13,-32,26,18,'#147562',3);rect(2,-30,9,5,'white')}
+ round(-29,-94,58,18,'#23384edc',9);text(worker.name,0,-85,12)
+ if(state.working){
+  round(-35,-16,70,21,'#965934',5);round(-38,-19,76,7,'#e3ac77',3)
+  if(police){
+   round(-17,-34,34,25,'#fff9e5',2)
+   for(let j=0;j<3;j++)rect(-13,-29+j*6,24*Math.max(0,Math.min(1,3*phase-j)),2,'#445672')
+   text('✏️',-6+24*((3*phase)%1),-35+6*Math.floor(phase*3),17)
+  }else{
+   text('📦',-23,-24,23);text('🧺',23,-23,24)
+   const f=Math.min(1,phase*1.35)
+   text(['🍎','🍐','🍊'][Math.floor(t/3)%3],-23+46*f,-30-72*f*(1-f),17)
+  }
+ }
+ ctx.restore()
 }
 function scenery(t){
  if(r===0&&tv){text('🐥',270+Math.sin(t/350)*9,138,20)}
@@ -649,8 +693,71 @@ function fitting(i,s){
 let patient='',chart='',fed='',deposit=0,solved=false,ticket=false,film=0,secret=0,crowned=false
 const clues=new Set()
 function waitTime(random=Math.random()){return 25+Math.floor(random*31)}
-const people=friends.map((_,i)=>({x:i*CELL+82,y:332,home:i*CELL+82,wait:null,path:null}))
+const people=friends.map((_,i)=>({x:i*CELL+82,y:332,home:i*CELL+82,homeY:332,wait:null,path:null}))
 // I corridoi fra gli edifici restano liberi anche ai bordi del mondo.
+// Mia ha una sola posizione, condivisa da parco, chat, seguito e auto.
+const parkSpot={x:CENTER+78,y:4*CELL+211}
+people.forEach((p,i)=>Object.assign(p,{base:[p.x,p.y],pause:18+i*19,stops:[]}))
+Object.assign(people[2],parkSpot,{home:parkSpot.x,homeY:parkSpot.y,visit:'park',pause:90})
+function nextStop(p,id){
+ if(!p.stops.length){
+  p.stops=['park','beach','grass']
+  for(let n=2;n>0;n--){
+   const j=Math.floor(Math.random()*(n+1))
+   ;[p.stops[n],p.stops[j]]=[p.stops[j],p.stops[n]]
+  }
+ }
+ const kind=p.stops.pop()
+ const shift=(id-2)*28
+ const loc=kind==='park'?(id===2?[parkSpot.x,parkSpot.y]:[175+shift,2162]):
+  kind==='beach'?[640+shift,2140]:[CENTER+(2+id%2)*CELL+(id%3-1)*62,2145]
+ setDestination(p,kind,loc,25+Math.random()*35)
+}
+function setDestination(p,kind,[a,b],pause){
+ Object.assign(p,{visit:kind,home:a,homeY:b,wait:0,path:null,pause,gesture:null})
+}
+function atStop(p){return p.x===p.home&&p.y===p.homeY}
+function routines(dt){
+ people.forEach((p,i)=>{
+  if(i===rider||i===following||p.curb||!atStop(p)||lesson?.mode==='ball'&&i===2)return
+  if((p.pause-=dt)>0)return
+  if(p.visit)setDestination(p,null,p.base,65+Math.random()*85)
+  else nextStop(p,i)
+ })
+ for(const [i,p] of staff.entries()){
+  if(!p.away){
+   p.clock+=dt
+   if(p.clock<p.period)continue
+   p.clock=0
+   const [u,z]=pos(p.room),q=shiftState(p)
+   p.x=u+q.x;p.y=z+q.y;p.base=[p.x,p.y];p.away=true;p.stops??=[]
+   nextStop(p,i+4)
+  }else if(atStop(p)&&(p.pause-=dt)<=0){
+   if(p.visit)setDestination(p,null,p.base,0)
+   else p.away=false
+  }
+ }
+}
+function pastime(p,t){
+ if(!p.visit||!atStop(p))return false
+ if(p.visit==='beach'){
+  const f=(Math.sin(t/680)+1)/2
+  text('🐚',25,-6-27*f,17)
+ }else if(p.visit==='grass'){
+  text('🌼',27,-13,17)
+ }else{
+  const f=t%950/950
+  text('🏀',-25,-9-145*f*(1-f),18)
+ }
+ return true
+}
+function miaPlaying(){
+ const p=people[2]
+ return rider!==2&&following!==2&&p.visit==='park'&&atStop(p)
+}
+function pickupRange(i){
+ return i===2&&miaPlaying()?230:115
+}
 function restPose(p,dt,waiting){
  p.resting=true
  if(!p.gesture||p.gesture.waiting!==waiting||p.gesture.time>=p.gesture.duration){
@@ -674,7 +781,7 @@ function animateFriend(n,kind,time){
  ctx.restore()
 }
 function returnStep(dt){
- for(const [i,p] of people.entries()){
+ for(const [i,p] of people.concat(staff.filter(q=>q.away)).entries()){
   p.walking=false
   p.resting=false
   if(i===following||i===rider){p.curb=null;p.wait=null;p.path=null;continue}
@@ -685,7 +792,7 @@ function returnStep(dt){
    else{p.x=wrap(p.x+step*dx/d,WIDTH);p.y=wrap(p.y+step*dy/d,HEIGHT);p.walking=true}
    continue
   }
-  if(p.x===p.home&&p.y===332){restPose(p,dt,false);continue}
+  if(p.x===p.home&&p.y===p.homeY){restPose(p,dt,false);continue}
   if(p.wait===null)p.wait=waitTime()
   if(p.wait>0){p.wait-=dt;restPose(p,dt,true);continue}
   if(!p.path){
@@ -694,7 +801,8 @@ function returnStep(dt){
    p.path=[]
    if(p.y-row<=75)p.path.push([p.x,row+52])
    else if(p.y-row>=296)p.path.push([p.x,row+332])
-   p.path.push([lane,p.path.length?p.path[0][1]:p.y],[lane,332],[p.home,332])
+   p.path.push([lane,p.path.length?p.path[0][1]:p.y],[lane,p.homeY-wrap(p.homeY,CELL)+332],[p.home,p.homeY-wrap(p.homeY,CELL)+332])
+   if(p.homeY%CELL!==332)p.path.push([p.home,p.homeY])
   }
   const [a,b]=p.path[0],dx=offset(a,p.x,WIDTH),dy=offset(b,p.y,HEIGHT)
   const d=Math.hypot(dx,dy),step=96*dt
@@ -708,7 +816,7 @@ function returnStep(dt){
 let following=-1
 const offset=(a,b,m)=>wrap(a-b+m/2,m)-m/2
 function distanceTo(p){return Math.hypot(offset(p.x,x,WIDTH),offset(p.y,y,HEIGHT))}
-function nearby(i){return r<0&&!car&&distanceTo(people[i])<=115}
+function nearby(i){return r<0&&!car&&distanceTo(people[i])<=pickupRange(i)}
 // Il bordo stradale è compreso tra 54 e 72 unità dal centro.
 // Cerca anche in diagonale per uscire dagli incroci e dai raccordi.
 function curbAt(x0,y0){
@@ -753,7 +861,7 @@ function garageMenu(){
  if(r>=0)return say('Esci prima in strada')
  menu(car?'🚗 In viaggio':'Scegli un veicolo')
  if(car){
-  const available=i=>car&&rider<0&&distanceTo(people[i])<=115
+  const available=i=>car&&rider<0&&distanceTo(people[i])<=pickupRange(i)
   if(rider>=0)btn(main,'Fai scendere '+friends[rider],()=>{dropPassenger();garageMenu()})
   else friends.forEach((name,i)=>{
    if(available(i))btn(main,'Fai salire '+name,()=>{
@@ -806,6 +914,7 @@ function garden(u,z,t,test){
   for(const j of [-24,24])rect(a+j,b-120,3,101,'#40556d')
   round(a-32,b-20,65,10,'#ed5f6b')
  }
+ if(miaPlaying()){
  const free=lesson?.mode!=='ball',phase=t%880/880
  ctx.save();ctx.translate(u+78,b-14)
  doll(ctx,2,free?6*Math.cos(phase*Math.PI*2):0)
@@ -815,6 +924,8 @@ function garden(u,z,t,test){
   ctx.translate(-23,-10-48*height);ctx.rotate(t/360);text('⚽',0,0,22)
  }
  ctx.restore()
+ round(u+49,b-118,58,19,'#23384edc',9);text('Mia',u+78,b-109,12)
+ }
  const cycle=t%11000,run=cycle<7200
  const dx=run?-85*Math.cos(cycle*Math.PI/3600):-85
  ctx.save();ctx.translate(u+dx,z+12);ctx.scale(.8,.8)
@@ -823,7 +934,7 @@ function garden(u,z,t,test){
  ctx.restore()
  if(car)return
  test(a,b,'Dondolati',()=>{x=CENTER-55;y=4*CELL+225;beginActivity('🪑','Altalena','swing','🌳',()=>{});lesson.duration=6000})
- test(u+72,b+10,'⚽ Gioca con Mia',()=>{x=CENTER+25;y=4*CELL+255;beginActivity('⚽','Passa a Mia','ball','⚽',()=>{})})
+ if(miaPlaying())test(u+72,b+10,'⚽ Gioca con Mia',()=>{x=CENTER+25;y=4*CELL+255;beginActivity('⚽','Passa a Mia','ball','⚽',()=>{})})
 }
 let surf=false
 function afloat(){return r<0&&!car&&x>CELL+CENTER-148&&x<CELL+CENTER+148&&y>4*CELL+40&&y<4*CELL+202}
@@ -866,7 +977,7 @@ if(pedalButton.textContent!==label)pedalButton.textContent=label
 pedalButton.classList.toggle('fast',!!car&&drivingSpeed()>285)
 let speed=dt*(car?drivingSpeed():145),a=x+speed*(v+(keys.ArrowRight||0)-(keys.ArrowLeft||0)),b=y+speed*(w+(keys.ArrowDown||0)-(keys.ArrowUp||0));let ox=x,oy=y;
 if(car)drive(a,b);else{if(!block(a,y))x=a;if(!block(x,b))y=b}
-if(!box.open)returnStep(dt)
+if(!box.open){routines(dt);returnStep(dt)}
 moving=x!==ox||y!==oy;lessonTick(t,moving||v||w||Object.values(keys).some(Boolean));
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;heading=Math.atan2(y-oy,x-ox)+Math.PI/2;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
@@ -895,22 +1006,26 @@ for(let j of rows)for(let i of cols){
  if(id==null){if(wrap(j,ROWS)===4&&wrap(i,COLS)===0)garden(u,z,t,test);else if(wrap(j,ROWS)===4&&wrap(i,COLS)===1)beach(u,z,t,test);else park(u,z,t);continue}
  ctx.save();ctx.translate(u,z);facade(id,places[id],t);ctx.restore();
  for(const side of [-1,1])planted(u+side*132,z+13,t,.8)
+ for(const worker of staff)if(!worker.away&&worker.room===id)drawWorker(worker,u,z)
  if(car)test(u,z+105,'🚗 Scendi',()=>{leaveCar();stop()});else test(u,z,'🚪 Entra',()=>{following=-1;r=id;x=270;y=420;car='';rider=-1;say('Avvicinati agli oggetti!')});
  if(dark)lights.push([u,z]);
  }
  followStep(dt)
- for(const [col,p] of people.entries()){
-  if(col===rider)continue
-  const px=x+offset(p.x,x,WIDTH),py=y+offset(p.y,y,HEIGHT),n=friends[col];
+ for(const [col,p] of people.concat(staff.filter(q=>q.away)).entries()){
+  if(col===rider||(col===2&&miaPlaying()))continue
+  const px=x+offset(p.x,x,WIDTH),py=y+offset(p.y,y,HEIGHT),n=friends[col]||p.name;
   if(px<L||px>R||py<T||py>B)continue
   ctx.save();ctx.translate(px,py);oval(0,0,21,6,'#183d5033');
   ctx.translate(0,Math.sin(t/500+col)*1.5);const g=p.resting&&col!==following?p.gesture:null
-  animateFriend(col,p.walking||col===following&&moving?'walk':g?.kind,g?g.time:t/1000);
+  const relaxing=col!==following&&pastime(p,t)
+  const kind=relaxing?(p.visit==='grass'?'dance':p.visit==='beach'?'look':'tap'):g?.kind
+  animateFriend(p.face??col,p.walking||col===following&&moving?'walk':kind,relaxing?t/1000:g?g.time:t/1000);
   round(-31,-106,62,21,'#23384edc',10);text(n,0,-96,12);ctx.restore();
-  if(!car)test(px,py,'💬 '+n,()=>chat(col))
+  if(!car&&col<friends.length)test(px,py,'💬 '+n,()=>chat(col))
  }
 if(dark)shade=()=>{rect(L,T,R-L,B-T,'#13224f66');for(let [u,z] of lights)glow(u,z,92)}
 }else{rect(0,0,540,545,'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',()=>travel(r));objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);text(itemFace(i,o)??(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o),u,z,40);badge(i,u,z);test(u,z,(r===12&&i===1&&!unlocked?'🚪':o)+' Usa',()=>use(i))})}
+if(r>=0)for(const worker of staff)if(!worker.away)drawWorker(worker)
 scenery(t);oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
 if(!afloat())surf=false;if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);if(shoes!=='white')for(let sign of [-1,1])round(sign*8-7,(moving?Math.sin(stride)*5*sign:0)-2,16,6,shoes,2);if(held)text(held,21,-20,22);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore()
 if(r<0)for(const [a,b,s] of crowns){

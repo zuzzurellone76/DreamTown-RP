@@ -49,3 +49,8 @@ BUG-006 · Nella 1.1.5 lo spostamento fisso di 48 unità poteva lasciare il pass
 ### 1.1.7 · P1 · 28/12/2026 · DT-047 e DT-042
 
 BUG-007 · Aspetta qui cancellava il percorso in strada. Ora usa la ricerca del bordo stradale già usata per la discesa. 👤 Collaudo utente.
+
+
+### 1.1.8 · P1 · 28/12/2026 · DT-042, DT-047 e DT-048
+
+BUG-008 · Mia al parco era disegnata separatamente dalla posizione davanti all’ospedale. Ora il gioco con la palla e la salita in auto consultano lo stesso personaggio. 👤 Collaudo utente.

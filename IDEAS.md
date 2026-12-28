@@ -213,3 +213,8 @@ DT-046 · Acceleratore contestuale collegato a DT-017. Estensione DT-042 per dis
 ### 1.1.7 · P1 · 28/12/2026 · DT-047 e DT-042
 
 DT-047 · Animazioni spontanee e in attesa. Estensioni DT-042 per fermata e salita. Priorità proposta alta, nessun costo esterno. 👤 Collaudo utente. Aspetta qui porta gli amici dalla carreggiata al marciapiede prima della sosta di 25–55 secondi. Gesti casuali durante la sosta e nel tempo libero. Al Parco dei sogni Mia palleggia e un bambino alterna corsa e ballo. In Auto, Fai salire mostra gli amici entro 115 unità se il posto è libero. Fai scendere libera il posto senza far uscire il conducente. Scendi resta disponibile.
+
+
+### 1.1.8 · P1 · 28/12/2026 · DT-042, DT-047 e DT-048
+
+DT-048 · Prima routine autonoma di lavoro e svago collegata a DT-042/047. Priorità proposta alta, nessun servizio esterno. 👤 Collaudo utente. Mia inizia al Parco dei sogni, poi rientra in zona ospedale. Posizione unica per parco, auto e seguito. Nel parco la distanza di invito di Mia arriva a 230 unità per raggiungere la strada, altrove 115. Nora compila rapporti in Polizia ed Elio sistema la merce al supermercato. Dopo il turno escono e rientrano autonomamente. I quattro amici e i due lavoratori alternano uscite a piedi al parco, alla spiaggia e sul prato in ordine casuale. Turni brevi di gioco, senza orologio reale o salvataggio. I lavoratori sono personaggi di ambiente, i quattro amici restano i passeggeri selezionabili.
