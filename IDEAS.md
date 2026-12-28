@@ -411,3 +411,7 @@ Prima tranche P1 implementata e collaudata automaticamente: voce entro 150 unit�
 
 ### DT-063 · Villa segreta e geometrie impossibili · 28/12/2026
 💡 Richiesta utente: interni fantascientifici molto più grandi dell'edificio esterno e accessi a luoghi improbabili. Proposte da valutare: corridoio infinito, porte/portali verso isole sospese e pianeti, antigravità, laboratorio del tempo con scenari alternativi, foresta interna e città sommersa; esplorazione non spaventosa, enigmi e sblocco progressivo. Conservare missione chiave/diario/gemma/corona e premio unico. P2 predisposizione ambienti indipendenti e transizioni con ID (DT-053), P6 proposta prototipo villa, P9 mondi aggiuntivi; priorità normale proposta, complessità alta, costo esterno stimato zero con grafica e contenuti originali locali. Uscita sempre disponibile, ritorno alla porta corretta, nessuna perdita di inventario o progressi, caricamento selettivo e prestazioni mobile. Test transizioni, ritorno, salvataggio, enigmi, premio unico e regressione. Idee e pianificazione da approvare; nessuno sviluppo avviato.
+
+
+### DT-063 · Approvazione 28/12/2026
+🔵 Utente approva sviluppo e pianificazione P2/P6/P9 della villa impossibile, priorità normale. Conservare missione esistente, prevedere portali, mondi originali e ritorno sicuro. Diario dell'esploratore proposto come estensione per mappe, indizi, creature e scoperte persistenti; dettagli da definire. Nessuna spesa autorizzata; implementazione e test da eseguire.
