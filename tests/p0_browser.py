@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.6' in p.title();assert not errors,errors
+ assert '1.1.7' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -44,9 +44,22 @@ with sync_playwright() as pw:
  x=initial
  return ok
  }""")
- ev("chat(1)")
+ ev("x=415;y=415;people[1].x=415;people[1].y=415;chat(1)")
  p.get_by_text("Aspetta qui",exact=True).tap()
  assert ev("following===-1&&crowns.length>0")
+ p.wait_for_function("!people[1].curb&&people[1].resting")
+ assert ev("""()=>{
+ const q=people[1],a=q.x,b=q.y,first=q.gesture.kind
+ if(closestRoad(a,b).distance<61||q.wait<23||!q.gesture.waiting)return false
+ for(let j=0;j<125&&q.gesture.kind===first;j++)returnStep(.04)
+ if(q.gesture.kind===first||q.x!==a||q.y!==b)return false
+ for(const kind of ['dance','tap','look','sway','wave','walk'])animateFriend(1,kind,.45)
+ for(const t of [50,440,8120])garden(180,2190,t,()=>{})
+ return true
+ }""")
+ ev("chat(1)")
+ p.get_by_text("Seguimi",exact=True).tap()
+ assert ev("following===1&&!people[1].curb&&!people[1].gesture")
  ev("travel(0);garageMenu();run(-1,-1,'🚗')")
  assert ev("main.innerText.includes('Sofia')&&!main.innerText.includes('Leo')&&!main.innerText.includes('Mia')&&!main.innerText.includes('Emma')")
  ev("closeBox()")
@@ -292,4 +305,17 @@ with sync_playwright() as pw:
  }""")
  p.get_by_text('⬆️ Salta',exact=True).tap()
  assert ev("hop>performance.now()")
+ assert not errors,errors
+
+ ev("travel(3);boardCar('🚙',0);x=1492;y=415;garageMenu()")
+ assert ev("main.innerText.includes('Scendi')&&main.innerText.split('Fai salire').length===2")
+ p.get_by_text("Fai salire Emma",exact=True).tap()
+ assert ev("car==='🚙'&&rider===3&&x===1492&&y===415")
+ ev("garageMenu()")
+ assert ev("!main.innerText.includes('Fai salire')")
+ p.get_by_text("Fai scendere Emma",exact=True).tap()
+ assert ev("car==='🚙'&&rider===-1&&people[3].curb!==null")
+ p.get_by_text("Scendi",exact=True).tap()
+ p.wait_for_function("!people[3].curb")
+ assert ev("!car&&closestRoad(people[3].x,people[3].y).distance>=61")
  assert not errors,errors

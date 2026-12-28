@@ -73,3 +73,8 @@ Auto mostra solo gli amici entro 115 unità e Solo io. Dopo 30 secondi di gioco 
 ### 1.1.6 · P1 · 28/12/2026 · DT-046 e DT-042
 
 In auto tenere premuto Accelera o Maiusc per aumentare la velocità da 285 a 428 unità/s. A piedi torna Salta. Alla discesa il passeggero cammina verso il marciapiede più vicino (banchina fuori città). Solo dopo l’arrivo attende 40 ± 15 secondi di gioco attivo, estratti a ogni sosta fra 25 e 55 inclusi, poi rientra. Anche la fine del seguito usa il nuovo intervallo. I menu sospendono il tempo. Verifica manuale suggerita all’incrocio presso l’ospedale.
+
+
+### 1.1.7 · P1 · 28/12/2026 · DT-047 e DT-042
+
+Aspetta qui porta gli amici dalla carreggiata al marciapiede prima della sosta di 25–55 secondi. Gesti casuali durante la sosta e nel tempo libero. Al Parco dei sogni Mia palleggia e un bambino alterna corsa e ballo. In Auto, Fai salire mostra gli amici entro 115 unità se il posto è libero. Fai scendere libera il posto senza far uscire il conducente. Scendi resta disponibile. Il bambino sul prato è una comparsa. I palleggi autonomi si sospendono durante la partita.

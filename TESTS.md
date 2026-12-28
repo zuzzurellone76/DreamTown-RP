@@ -98,3 +98,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 🟢 [PASS Node e Playwright Chromium touch 390×844](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52308276488) su cfab9fe. Regressione ambienti, guida, chat, pressione e rilascio con puntatore, Maiusc, ritorno a Salta, discesa su rettilinei, incroci e raccordi, attesa simulata e ripartenza, limiti 25/40/55. ⚪ Da verificare su iPhone con joystick e acceleratore simultanei.
 
 🚀 1.1.6 · [Deploy b564d3f](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52308456926) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52308631285). 👤 In attesa del collaudo utente.
+
+
+### 1.1.7 · P1 · 28/12/2026 · DT-047 e DT-042
+
+🟢 [PASS Node e Playwright Chromium touch 390×844](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52313415844) su 4569ef9. Attesa da incrocio, cambio di gesto, ripresa del seguito, disegno animazioni, parco e gioco con Mia, salita e discesa di Emma a veicolo fermo, posto occupato, regressione guida, ambienti e chat. 👤 Da confermare su iPhone la resa visiva.

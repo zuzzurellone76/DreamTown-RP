@@ -44,3 +44,8 @@ BUG-005 · 1.1.4. Gli alberi delle facciate erano disegnati in un unico passaggi
 ### 1.1.6 · P1 · 28/12/2026 · DT-046 e DT-042
 
 BUG-006 · Nella 1.1.5 lo spostamento fisso di 48 unità poteva lasciare il passeggero sulla carreggiata. Ora la ricerca radiale usa la distanza dagli assi stradali anche agli incroci. 👤 Collaudo utente.
+
+
+### 1.1.7 · P1 · 28/12/2026 · DT-047 e DT-042
+
+BUG-007 · Aspetta qui cancellava il percorso in strada. Ora usa la ricerca del bordo stradale già usata per la discesa. 👤 Collaudo utente.

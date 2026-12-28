@@ -2,7 +2,7 @@ name: DreamTown P1 - collaudo
 on:
   push:
     branches:
-      - fix/p1-116
+      - fix/p1-117
   workflow_dispatch:
 permissions:
   contents: read
