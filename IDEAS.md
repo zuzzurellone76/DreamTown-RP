@@ -359,3 +359,32 @@ Richiesta utente: riporre surf e altri oggetti nello zaino con una sola sequenza
 
 ### Attività spontanee e scoperta della città · 28/12/2026
 Utente approva tutte e tre le proposte: DT-054 attività spontanee dei PNG (partite al parco, picnic, feste in spiaggia) con adesione facoltativa, P8/P9; DT-027 esplorazione bosco, campeggio, sentieri e caccia ai tesori della natura, dipendenza DT-014 mappa 10×10; DT-057 nuova bacheca cittadina con inviti, oggetti smarriti e piccoli incarichi gentili, solo contenuti di gioco, P8/P9. Priorità normale proposta, complessità media, costo esterno stimato zero. Test partecipazione/rifiuto, raggiungibilità, inventario, assenza ripetizioni e persistenza. Concetti approvati, sviluppo e collaudo da eseguire; nessuna nuova edificazione autorizzata.
+
+
+## Consolidamento brainstorming · 28/12/2026
+
+Decisioni di prodotto confermate dall'utente; collocazione tecnica e priorità qui proposte. Nessuna implementazione o prova attestata. Tutte le funzioni sono locali, con costo esterno stimato 0 € (fattibilità e prestazioni da verificare); nessuna spesa o servizio esterno autorizzato.
+
+### DT-021 / DT-044 / DT-055 · Personalizzazione avatar
+🔵 Requisito richiesto. P1 resa grafica, P2 persistenza, P4 catalogo completo. Priorità alta proposta. Corporatura, altezza, proporzioni, muscolatura e forme liberamente combinabili indipendentemente dal genere; viso, occhi, lentiggini ed espressioni come opzioni proposte. Vestiti adattati alla corporatura, nessun vantaggio/svantaggio o giudizio sul corpo. Integra capi modulari, temi, guardaroba e parrucchiere. Complessità alta; test combinazioni, animazioni, abiti, salvataggio e mobile.
+
+### DT-023 / DT-034 · Personalizzazione veicoli
+🔵 Requisito richiesto. P3 base e P9 officina evoluta, priorità normale proposta. Colori scelti dal giocatore, LED decorativi, decorazioni anteriori e posteriori, senza oscurare vetri, fari o segnalazioni; anteprima presso officina/concessionario, salvataggio per veicolo. Complessità media; dipende da proprietà, rendering ed economia. Test visibilità, guida, collisioni, persistenza.
+
+### DT-035 · Autobus giocabile
+🔵 Concetto approvato. P3, priorità normale proposta. Fermate, orari, biglietti virtuali, salita e discesa a fermate sicure, altri passeggeri e visuale durante il tragitto; P8 routine PNG. Dipende da mappa, traffico, percorsi e salvataggi. Complessità alta; test percorso, attesa, pagamento unico, discesa e regressione.
+
+### DT-058 · Scuola guida e patente virtuale
+🔵 Concetto approvato. P3, priorità normale proposta. Lezioni e prova pratica/teorica ludica ripetibile, segnaletica, precedenze e parcheggio; patente virtuale persistente, feedback educativo senza penalità sproporzionate. Integra DT-035/050/052. Complessità media-alta; test prove, ripetizione, attestato e guida. Regole di accesso alla guida esistente da definire senza regressioni.
+
+### DT-059 · Viaggi, vacanze e aeroporto
+🔵 Concetto approvato. P9 dopo mappa DT-014, trasporti P3, hotel DT-053 e inventario P2. Priorità normale proposta. Preparare valigia, acquistare biglietti virtuali, check-in, imbarco, volo simulato, arrivo in destinazioni originali, soggiorno e ritorno; aeroporto richiesto, ubicazione e dimensioni da definire. Complessità alta; test bagagli, biglietti, transizioni, ritorno, salvataggio e prestazioni. Nessun servizio di viaggio reale.
+
+### DT-060 · Centro fotografico e album virtuale
+🔵 Concetto approvato. P9, priorità normale proposta. Foto di scena con avatar e amici PNG, pose, album e fotografie esponibili in camera. Integra DT-026/039/054; solo immagini del gioco, locali, senza fotocamera reale o condivisione esterna. Complessità media; test scatto, salvataggio, esposizione, cancellazione e spazio locale.
+
+### DT-038 · Spettacoli interattivi
+🔵 Concetto approvato. P9, priorità normale proposta. Concerti, saggi di danza, sfilate, costumi, musica originale, scenografie, inviti e pubblico PNG; integra DT-054/055. Complessità alta; test partecipazione, animazioni, audio, inviti e interruzione.
+
+### Consolidamento DT-051 / DT-052
+Un unico filone di sviluppo scolastico sotto DT-052, con DT-051 mantenuto come riferimento storico collegato (non cancellato). Conservare tutte le materie e tipologie già proposte, distinguendo quelle approvate dalle estensioni ancora da confermare; P1 varietà, P2 storico, P5 progressione. Nessun doppio sviluppo.
