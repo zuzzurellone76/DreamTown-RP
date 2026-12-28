@@ -306,3 +306,16 @@ with sync_playwright() as pw:
  p.get_by_text('⬆️ Salta',exact=True).tap()
  assert ev("hop>performance.now()")
  assert not errors,errors
+
+ ev("travel(3);boardCar('🚙',0);x=1492;y=415;garageMenu()")
+ assert ev("main.innerText.includes('Scendi')&&main.innerText.split('Fai salire').length===2")
+ p.get_by_text("Fai salire Emma",exact=True).tap()
+ assert ev("car==='🚙'&&rider===3&&x===1492&&y===415")
+ ev("garageMenu()")
+ assert ev("!main.innerText.includes('Fai salire')")
+ p.get_by_text("Fai scendere Emma",exact=True).tap()
+ assert ev("car==='🚙'&&rider===-1&&people[3].curb!==null")
+ p.get_by_text("Scendi",exact=True).tap()
+ p.wait_for_function("!people[3].curb")
+ assert ev("!car&&closestRoad(people[3].x,people[3].y).distance>=61")
+ assert not errors,errors

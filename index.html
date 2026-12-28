@@ -725,14 +725,18 @@ function curbAt(x0,y0){
  }
  return target
 }
-function leaveCar(){
- following=-1;pedal=null
+function dropPassenger(){
  if(car&&rider>=0){
   const p=people[rider]
   p.wait=null;p.path=null;p.x=x;p.y=y
   p.curb=curbAt(x,y)
  }
- car='';rider=-1
+ rider=-1
+}
+function leaveCar(){
+ following=-1;pedal=null
+ dropPassenger()
+ car=''
 }
 function followStep(dt){
  if(following<0||car||r>=0)return
@@ -748,7 +752,19 @@ let rider=-1,steer=0
 function garageMenu(){
  if(r>=0)return say('Esci prima in strada')
  menu(car?'🚗 In viaggio':'Scegli un veicolo')
- if(car)return btn(main,'Scendi',()=>{leaveCar();closeBox();say('A piedi')})
+ if(car){
+  const available=i=>car&&rider<0&&distanceTo(people[i])<=115
+  if(rider>=0)btn(main,'Fai scendere '+friends[rider],()=>{dropPassenger();garageMenu()})
+  else friends.forEach((name,i)=>{
+   if(available(i))btn(main,'Fai salire '+name,()=>{
+    if(!available(i))return garageMenu()
+    rider=i
+    Object.assign(people[i],{curb:null,path:null,wait:null,gesture:null,resting:false,walking:false})
+    closeBox();say(name+' a bordo!')
+   })
+  })
+  return btn(main,'Scendi',()=>{leaveCar();closeBox();say('A piedi')})
+ }
  grid(['🚗','🚙','🚕','🛻'],(i,a)=>{
   menu('Con chi viaggi?','<small>Partenza dalla strada più vicina · Auto per scendere</small>')
   const seats=[-1,...people.map((_,k)=>k).filter(nearby)]
