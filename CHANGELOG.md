@@ -106,3 +106,7 @@ Chat limitata alla prossimità e allo stesso ambiente, passeggero in auto; inter
 
 ### 29/12/2026 · 1.2.4 · riscontro utente
 🟢 PASS generale. Registrate integrazioni DT-041/053 e nuova DT-065 per comandi acquatici e attività della Baia delle stelle B5. Solo documentazione, nessuna modifica al gioco.
+
+
+### 29/12/2026 · Approvazione pacchetto spiaggia e nuove proposte bosco
+🔵 Approvazione DT-041/053/065 registrata; nuova DT-066 (raccolta ed esplorazione nel bosco) proposta, integrata con DT-027. Solo documentazione, nessuna modifica al gioco.

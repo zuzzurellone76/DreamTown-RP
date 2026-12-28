@@ -398,3 +398,10 @@ P3 precedenze e percorsi mezzi di emergenza; P5 incarichi giocabili DT-056; P8 e
 
 ### 29/12/2026 · 1.2.4 · PASS generale utente e nuove richieste
 🟢 PASS generale utente 1.2.4, screenshot da iPhone in B5. Non è un'attestazione di ogni prova singola. Richiesti ampliamento dei dialoghi professionali DT-041/053 e comandi contestuali acqua/attività condivise in spiaggia DT-065. Il tasto Salta è visibile durante il nuoto, da adattare al contesto. Proposta P1 priorità alta: dialoghi professionali, Nuota/Schizza, castello di sabbia e prime attività condivise nella revisione DT-055; P5 missioni professionali DT-056; P8/P9 giochi, relax, inviti spontanei ed estensioni della spiaggia. Dettagli in IDEAS.md e AMBIENTI.md, nuovi ampliamenti da approvare; gioco invariato, nessun servizio esterno o costo autorizzato.
+
+
+### 29/12/2026 · DT-041/053/065 · Approvazione cumulativa
+🔵 Pacchetto approvato integralmente: P1 dialoghi professionali, comandi contestuali acqua e castelli di sabbia/prime attività condivise; P5 incarichi; P8/P9 attività sociali, sport, relax, giochi acquatici e ulteriori attività della Baia delle stelle. Priorità alta P1, normale per estensioni. Sviluppo autorizzato, implementazione e collaudo da eseguire.
+
+### DT-066 · Attività naturalistiche del bosco · proposta 29/12/2026
+Integra DT-027 già approvata. P3 sentieri coerenti con mappa 10×10; P2 predisposizione inventario/diario, P8 inviti e routine, P9 raccolta di funghi immaginari e fiori, esplorazione, osservazione animali, fotografia, tesori naturali, picnic/campeggio e cura del bosco. Priorità normale proposta, costo esterno stimato zero. Dettagli in IDEAS.md; nuovi ampliamenti da approvare, non implementati.

@@ -176,3 +176,10 @@ In acqua: joystick direzionale, Nuota e Schizza; su tavola Surfa; a terra Salta.
 
 ### Dialoghi dei lavoratori · DT-041/053 — proposta 29/12/2026
 Ampliare temi di Polizia (pattuglie, informazioni città, oggetti smarriti, indagini) e Supermercato (prodotti, prezzi, posizione, offerte); in futuri ruoli già previsti aggiungere Ospedale (visite/assistenza simulata), Pizzeria (ordini, ingredienti, consegne). Non promettere azioni non implementate. Collegare richiesta di aiuto a incarichi P5. Proposta da approvare.
+
+
+### DT-065 · Baia delle stelle B5 · approvazione 29/12/2026
+🔵 Pacchetto approvato integralmente, incluso ampliamento dialoghi lavoratori DT-041/053. P1/P5/P8/P9 secondo roadmap, sviluppo e collaudo da eseguire.
+
+### DT-066 · Bosco · proposta 29/12/2026
+Lotti boschivi con sentieri, radure e punti di raccolta: funghi immaginari e fiori, pigne/foglie, osservazione fauna e tracce, foto, tesori naturali e diario, picnic/campeggio, raccolta rifiuti e salvaguardia dell'ambiente. Oggetti raccoglibili visibili, cestino e zaino, animazioni, ricrescita stagionale, rispetto animali, attività condivise su consenso. Nessuna identificazione/consumo di funghi selvatici reali. P9 dopo mappa DT-014 e persistenza P2, nuove estensioni da approvare.
