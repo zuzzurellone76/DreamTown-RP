@@ -126,3 +126,7 @@ Richiesta utente: cappelli realmente visibili sulla testa dell'avatar, scelta fr
 
 ### DT-055 / Boutique · Abbigliamento modulare · 28/12/2026
 Richiesta utente: scelta indipendente di jeans, pantaloni, gonne, magliette a maniche lunghe/corte, senza maniche e con motivi differenti (cuore, altre immagini, tinta unita). Accessori e capi realmente visibili sull'avatar, combinabili liberamente senza vincoli di genere; anteprima allo specchio e persistenza del completo. Proposta: integrare revisione grafica P1 e ampliare catalogo boutique nelle successive evoluzioni, priorità alta proposta, costo esterno stimato zero. Test combinazioni, movimento, animazioni, salvataggio e touch. Implementazione e collaudo da eseguire.
+
+
+### DT-055 · Guardaroba e completi salvati · 28/12/2026
+Utente approva la possibilità di salvare più completi nell'armadio di casa e cambiarsi quando desidera. Integra abbigliamento modulare, boutique, inventario e persistenza P2; proposta di nomi personalizzati e anteprima allo specchio. Priorità alta proposta, revisione grafica P1 e persistenza P2; costo esterno stimato zero. Implementazione e collaudo da eseguire.
