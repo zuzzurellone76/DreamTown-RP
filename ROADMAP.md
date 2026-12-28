@@ -234,3 +234,7 @@ Utente approva DT-053 e la pianificazione proposta: P1 interazioni contestuali c
 ### DT-054 · Iniziativa sociale e visite spontanee · 28/12/2026
 
 Utente approva il concetto di visite spontanee dei PNG con campanello. Integra DT-038/040/041/042/050/053: inviti reciproci, appuntamenti, regali virtuali, memoria esperienze e disponibilità. Visite con consenso, possibilità di rifiutare o rimandare senza penalità, protezioni minori invariate. Proposta P8, priorità normale; dipende da routine, relazioni persistenti, accessi alle abitazioni e dialoghi. Complessità media-alta, costo esterno stimato zero. Test consenso, rifiuto, orari, accessi e assenza di visite ripetitive. Concetto approvato, pianificazione e sviluppo specifico da confermare.
+
+### DT-054 · Estensione trasporto sociale · 28/12/2026
+
+Richiesta utente: dopo accettazione invito, PNG raggiunge il giocatore in auto, lo fa salire come passeggero e guida verso destinazione concordata (es. cinema), parcheggia e partecipa all'attività; possibile ritorno a casa. Consenso esplicito, interruzione e discesa sicura, protezioni minori DT-050. Integra DT-042/045/034/035/038/054: P3 predisporre guida autonoma con passeggero, P8 inviti e tragitti programmati, P9 destinazioni ludiche disponibili e approvate. Nessuna nuova edificazione autorizzata. Priorità proposta normale, complessità alta, costo esterno stimato zero. Test invito, rifiuto, arrivo, guida, parcheggio, discesa e regressione. Pianificazione proposta, non implementato.
