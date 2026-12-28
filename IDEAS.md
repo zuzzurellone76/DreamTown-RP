@@ -355,3 +355,7 @@ Utente approva animazioni di lavaggio, taglio e asciugatura dei capelli presso i
 
 ### DT-055 · Animazione zaino non ripetitiva · 28/12/2026
 Richiesta utente: riporre surf e altri oggetti nello zaino con una sola sequenza animata per azione, senza ripetizioni automatiche. Proposta: bloccare input duplicati durante la transizione, aggiornare inventario una sola volta, estrazione analoga, interruzione coerente. Priorità alta proposta, revisione interazioni P1 e inventario P2. Test tap ripetuti, fine animazione, assenza duplicazioni e regressioni. Costo esterno zero stimato; sviluppo e collaudo da eseguire.
+
+
+### Attività spontanee e scoperta della città · 28/12/2026
+Utente approva tutte e tre le proposte: DT-054 attività spontanee dei PNG (partite al parco, picnic, feste in spiaggia) con adesione facoltativa, P8/P9; DT-027 esplorazione bosco, campeggio, sentieri e caccia ai tesori della natura, dipendenza DT-014 mappa 10×10; DT-057 nuova bacheca cittadina con inviti, oggetti smarriti e piccoli incarichi gentili, solo contenuti di gioco, P8/P9. Priorità normale proposta, complessità media, costo esterno stimato zero. Test partecipazione/rifiuto, raggiungibilità, inventario, assenza ripetizioni e persistenza. Concetti approvati, sviluppo e collaudo da eseguire; nessuna nuova edificazione autorizzata.
