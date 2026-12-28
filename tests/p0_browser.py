@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.2.3' in p.title();assert not errors,errors
+ assert '1.2.4' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -222,6 +222,8 @@ with sync_playwright() as pw:
  print('PASS regressione')
  p.set_viewport_size({'width':390,'height':844})
  p.reload()
+ # DT-049: the old dialogue regression now places both speakers in voice range.
+ ev('people[1].x=x+45;people[1].y=y')
  p.get_by_text('Chat',exact=False).first.tap()
  def ask(msg,expected):
   p.locator('form input').fill(msg)
@@ -612,3 +614,48 @@ with sync_playwright() as pw:
  const walker={x:1420.92,y:1272,path:[[1240,1272]]}
  return walkingClear(walker,v.x,v.y-2,v)&&!walkingClear(walker,v.x,v.y+2,v)
  }""")
+
+ # DT-049/050/053: real dialog and proximity, stable identities, public play.
+ p.reload()
+ ev("r=-1;car='';rider=-1;x=180;y=310")
+ p.get_by_role('button',name='Chat').tap()
+ assert p.get_by_role('button',name='Sofia',exact=True).count()==1
+ assert p.get_by_role('button',name='Leo',exact=True).count()==0
+ ev("x=1000;y=1400");p.wait_for_function("!box.open")
+ ev("chat()")
+ assert 'Nessun personaggio' in p.locator('main').inner_text()
+ ev("closeBox();r=-1;childClock=0;({x,y}=parkChild());chat(4)")
+ assert p.get_by_role('heading',name='💬 Lino').count()==1
+ ask('Vuoi venire in macchina con me?', 'non seguire gli sconosciuti')
+ ask('Mi segui?', 'non seguire gli sconosciuti')
+ ask('Vuoi giocare?', 'qui al parco')
+ p.get_by_role('button',name='Seguimi',exact=True).tap()
+ assert 'non seguire gli sconosciuti' in p.locator('.log').inner_text()
+ assert ev("following===-1&&rider===-1")
+ p.get_by_role('button',name='Giochiamo a palla',exact=False).tap()
+ p.wait_for_function("lesson?.partner===4")
+ assert ev("lesson.targetPoint.length===2")
+ ev("drawActivity(lesson.start+lesson.duration/2)")
+ p.keyboard.press('ArrowUp',delay=100)
+ assert ev("!lesson")
+ # Guard before opening / sending and when the environment changes.
+ ev("r=8;staff[0].clock=40;staff[0].away=false;x=180;y=222;chat(5)")
+ assert p.get_by_role('heading',name='💬 Nora').count()==1
+ assert p.get_by_role('button',name='Seguimi',exact=True).count()==0
+ ask('Cosa fai al lavoro?', 'rapporti')
+ ask('Vieni con me?', 'al lavoro')
+ ev("r=10;x=360;y=222;staff[1].clock=40;staff[1].away=false")
+ p.wait_for_function("!box.open")
+ ev("chat(6)")
+ assert p.get_by_role('heading',name='💬 Elio').count()==1
+ ask('Cosa fai?', 'merce')
+ assert ev("!canTalk(5)&&canTalk(6)")
+ ev("closeBox();r=-1;staff[1].away=true;staff[1].x=x=500;staff[1].y=y=500;staff[1].home=500;staff[1].homeY=500;staff[1].pause=100;chat(6)")
+ assert p.get_by_role('heading',name='💬 Elio').count()==1
+ ask('Vieni con me?', 'resto qui')
+ ev("closeBox();r=-1;car='🚗';rider=0;chat()")
+ assert p.get_by_role('heading',name='💬 Sofia').count()==1
+ assert ev("talkers().length===1&&canTalk(0)&&!canTalk(1)&&!canTalk(4)")
+ ask('Dove sei?', 'in auto')
+ assert not errors,errors
+ print('PASS DT-049/050/053 chat, personaggi, protezione minori e lavoro',flush=True)

@@ -1,12 +1,25 @@
 // DT-041. Solo fatti di gioco, nessuna rete. Il testo libero resta nella chat di sessione.
 const Dialoghi=(()=>{
- const profili=['leggere e dipingere','fare un giro in auto','giocare a palla','provare nuovi vestiti']
+ const profili=['leggere e dipingere','fare un giro in auto','giocare a palla','provare nuovi vestiti','giocare al parco','aiutare in città','sistemare i prodotti']
  function locale(input,c){
   const t=input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
   const has=re=>re.test(t)
   const reply=(text,topic=null)=>({text,topic,actions:[]})
   if(/[@]|https?:|www\.|(?:\d\D*){5}/i.test(input)||has(/\b(indirizzo|telefono|password|cognome|email|cellulare|numero|whatsapp)\b/))
    return reply('Teniamo per noi i dati personali. Possiamo parlare dei luoghi di DreamTown!')
+  // Il bambino può giocare in pubblico, ma non segue né sale in auto.
+  if(c.child){
+   if(has(/\b(segui|seguimi|seguire|vieni|venire|accompagni|accompagnami|accompagnare|andiamo|auto|macchina|passaggio|casa|hotel|bosco|spiaggia|cinema|pizzeria|gelateria|solo|segreto)\b/))
+    return reply('La mia mamma mi ha detto di non seguire gli sconosciuti. Possiamo giocare qui al parco.')
+   if(has(/\b(gioca|giocare|giochiamo|palla|amici|amicizia)\b/))
+    return reply('Possiamo giocare qui al parco! Scegli Giochiamo a palla.')
+  }
+  if(c.job){
+   if(has(/\b(lavoro|lavori|lavorare|mestiere|turno|cosa fai|aiuto|servizio)\b/))
+    return reply(c.job==='polizia'?'Mi occupo dei rapporti e della sicurezza del quartiere.':'Sistemo la merce e aiuto i clienti del supermercato.')
+   if(has(/\b(segui|seguimi|vieni|venire|accompagni|accompagnami|andiamo|auto|macchina|passaggio|giocare|giochiamo)\b/))
+    return reply(c.working?'Ora sono al lavoro, magari quando finisco il turno!':'Per ora resto qui, grazie del pensiero!')
+  }
   const places=c.places.concat(['Parco','Spiaggia'])
   const aliases=['villa moderna|villa','scuola|squola|scula','ospedale|dottore','casa sul mare','banca|salvadanaio','boutique|vestiti','pizzeria|pizza|piza|pizzza','casa rosa','polizia','cuccioli|animali','supermercato|spesa','gelateria|gelato|gelati|gelatto|gelto','hotel|albergo','cinema|film','parrucchiera|capelli','villa segreta|corona','parco|parko|altalena','spiaggia|spiagia|mare']
   const matches=aliases.map((a,i)=>({i,m:t.match(new RegExp('\\b('+a+')\\b'))})).filter(o=>o.m)
@@ -22,18 +35,18 @@ const Dialoghi=(()=>{
   if(has(/\b(triste|male|sola|solo triste)\b/))return reply('Mi dispiace. Ti va di raccontarmi come ti senti?')
   if(has(/\b(quanto ho|quante monete|saldo|soldi)\b/))return reply('Hai '+c.coins+' monete nel portafoglio.')
   if(has(/\b(dove sono|dove siamo)\b/))return reply('Ora ti trovi qui: '+c.here+'.')
-  if(has(/\b(dove sei|dove ti trovo)\b/))return reply(c.riding?'Sono in auto con te!':'Mi trovi vicino a '+places[c.id]+'.')
+  if(has(/\b(dove sei|dove ti trovo)\b/))return reply(c.riding?'Sono in auto con te!':'Sono qui vicino a te: '+c.here+'.')
   if(has(/\b(zaino|inventario)\b/))return reply(c.items.length?'Nel tuo zaino vedo '+c.items.join(' ')+'.':'Il tuo zaino è vuoto.')
   if(has(/\b(cosa ti piace|cosa preferisci|cosa ami)\b/))return reply('Mi piace '+profili[c.id]+'. E a te?')
   // Nessun nome estratto dalla presentazione.
   if(has(/^(?:(?:ciao+|salve|ehi|buongiorno) )?(?:io )?(?:mi chiamo|sono|il mio nome e) (?:la |il )?[a-z]+$/)&&!matches.length&&!has(/\b(in|al|qui|felice|bene|stanco|stanca|pronto|pronta|a|con)\b/))
-   return reply('Piacere di conoscerti! Sono '+c.name+'. Ti va di giocare insieme?','play')
+   return reply(c.child?'Piacere! Sono '+c.name+'. Possiamo giocare qui al parco.':c.job?'Piacere! Sono '+c.name+'.': 'Piacere di conoscerti! Sono '+c.name+'. Ti va di giocare insieme?',c.child||c.job?null:'play')
   const invite=has(/\b(vieni con me|vieni anche tu|mi accompagni|vuoi venire|andiamo insieme|giochiamo insieme|mi segui|vuoi giocare|ti va di giocare|vieni|giochiamo|andiamo)\b/)
   const yes=has(/^(si+|ok|va bene|certo|volentieri)$/)
   const carTalk=has(/\b(auto|macchina|passaggio)\b/)
   if(!matches.length&&!carTalk&&(invite||(last==='play'&&yes))){
    if(c.riding)return reply('Sono già in auto con te! Dove andiamo?','destination')
-   if(Number.isInteger(last))return reply('Vuoi andare qui: '+places[last]+'? Per portarmi in auto scegli Auto e poi '+c.name+'.',last)
+   if(Number.isInteger(last)&&!c.child&&!c.job)return reply('Vuoi andare qui: '+places[last]+'? Per portarmi in auto scegli Auto e poi '+c.name+'.',last)
    return reply('Volentieri! Dove andiamo?','destination')
   }
   if(last==='destination'&&!matches.length&&!carTalk&&has(/^(si+|ok|dove|non so|decidi tu|scegli tu|dove vuoi andare|come)$/))
@@ -43,7 +56,7 @@ const Dialoghi=(()=>{
    const place=places[id]
    const tips=['accendere la TV','leggere un libro','curare un peluche','prendere la tavola','contare le monete','provare un vestito','preparare una pizza','suonare il piano','cercare indizi','accarezzare un cucciolo','riempire il carrello','scegliere tre gusti','ritirare la chiave','timbrare il biglietto','provare un taglio','cercare la chiave','andare sull’altalena','nuotare']
    const route=c.room===id?'Sei già qui!':('Apri Mappa e scegli '+place+'.'+(id<16?' Poi premi Entra.':''))
-   if(last==='destination'&&!has(/\bdove\b/)){
+   if(last==='destination'&&!has(/\bdove\b/)&&!c.child&&!c.job){
     const ride=c.riding?'Sono già a bordo!':(c.room>=0?'Esci, poi apri Auto':'Apri Auto')+', scegli un veicolo e poi '+c.name+'.'
     return reply('Bella idea! '+place+'! '+ride,id)
    }
@@ -54,7 +67,7 @@ const Dialoghi=(()=>{
   if(has(/\b(auto|macchina|passaggio)\b/))return reply(c.riding?'Sono già a bordo!':c.room>=0?'Prima esci dall’edificio, poi apri Auto.':'Apri Auto, scegli un veicolo e poi il mio nome.')
   if(has(/\b(grazie|grazie mille)\b/))return reply('Prego!',last)
   if(has(/\b(a presto|arrivederci|buonanotte)\b/))return reply('A presto! 👋')
-  if(has(/^(ciao+|ciaoo|cia|salve|buongiorno|ehi)( sofia| leo| mia| emma)?$/))return reply('Ciao! Sono '+c.name+'. Oggi mi va di '+profili[c.id]+'.')
+  if(has(/^(ciao+|ciaoo|cia|salve|buongiorno|ehi)( sofia| leo| mia| emma| lino| nora| elio)?$/))return reply('Ciao! Sono '+c.name+'. Oggi mi va di '+profili[c.id]+'.')
   return reply('Non ho capito bene. Puoi dirlo con altre parole o indicarmi un posto sulla mappa?')
  }
  // Un futuro adattatore dovrà rispettare questo contratto. Nessuna azione è abilitata.

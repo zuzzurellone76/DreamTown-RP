@@ -7,3 +7,5 @@
 - Verificare su iPhone reale il gioco e i tre raccordi DT-014 in entrambi i sensi. Nessun test automatico sostituisce l'ascolto dei suoni o il collaudo utente.
 
 Il workflow GitHub Actions è limitato al branch P0 e non contiene alcun deploy. Usa un runner standard del repository pubblico.
+
+Per la 1.2.4: `node tests/p1-dialogue.cjs` controlla risposte contestuali, protezione del bambino e dati personali; `tests/p0_browser.py` include anche chat di prossimità, gioco pubblico e lavoratori. Workflow sul branch `develop/p1-124`. Non sostituisce collaudo su iPhone.
