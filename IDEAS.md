@@ -162,6 +162,6 @@ Correzione grafica candidata 1.1.1, [PR #1](https://github.com/zuzzurellone76/Dr
 
 💡 Patch richiesta per il prossimo aggiornamento P1. Priorità proposta 🟡 normale. Nel bosco, disegnare prima ombre e tronchi, poi il personaggio a piedi e infine le chiome sovrapposte. Il personaggio deve coprire il tronco e passare sotto il fogliame, senza cambiare percorsi o collisioni. Fattibilità alta, separando il disegno di tree in graphics.js e coordinando i livelli con il rendering esterno e DT-042. Nessun costo esterno previsto. Prova di accettazione in AMBIENTI.md.
 
-### DT-043 · Nome e soprannome del personaggio
+### DT-044 · Nome e soprannome del personaggio
 
 28/12/2026: richiesta utente di scegliere il nome all'inizio del gioco, modificarlo successivamente e impostare un soprannome facoltativo. Integra DT-003 (identità multiplayer in pausa), DT-039/040 (persistenza e personaggi multipli) e DT-041 (dialoghi). Proposta P1, priorità alta: schermata iniziale per nuovo salvataggio, modifica nelle impostazioni/profilo, nome di fantasia e soprannome opzionale usato dai PNG, identificativo interno stabile indipendente dal nome; migrazione salvataggi esistenti senza perdita di progressi. Validazione lunghezza e caratteri, invito a non usare dati personali, nessuna trasmissione esterna. Fattibilità alta, complessità bassa-media, costo esterno stimato zero. Test creazione, modifica, riapertura, reset e dialoghi. Stato idea, sviluppo specifico da approvare.
