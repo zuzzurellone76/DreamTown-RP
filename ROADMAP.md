@@ -266,3 +266,7 @@ Richiesta utente: modalità al guinzaglio con vicinanza e animazione visibile; l
 
 ### DT-024 / DT-036 · Bisogni quotidiani degli animali · 28/12/2026
 Integrare in P7 la richiesta di mangiare e bere con animazioni contestuali e ciotole interattive. Estensioni proposte: riposo, igiene, gioco, affetto, salute; autonomia nell'uso delle risorse disponibili, esigenze per specie, nessuna conseguenza irreversibile per assenza. Dipendenze inventario, ambienti, persistenza e navigazione. Priorità alta proposta, costo esterno stimato zero; test di consumo, animazioni, autonomia e salvataggio. Estensioni da confermare; nessuna implementazione.
+
+
+### DT-024 / DT-036 · Accessori per animali · 28/12/2026
+Utente favorevole all'acquisto presso il negozio animali di cucce, ciotole e giocattoli e al loro posizionamento in casa. P7, integrazione con inventario, economia, arredamento P6 e persistenza P2. Proposta: accessori riutilizzabili e spostabili, cibo consumabile, utilizzo autonomo da parte dell'animale, animazioni coerenti e verifica compatibilità per specie. Priorità alta proposta, costo esterno stimato zero; dettagli da confermare, implementazione e test non eseguiti.
