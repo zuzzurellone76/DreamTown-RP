@@ -390,3 +390,7 @@ Questa approvazione prevale sui precedenti stati di proposta per il perimetro el
 
 ### DT-064 · Emergenze cittadine simulate (proposta)
 P3 precedenze e percorsi mezzi di emergenza; P5 incarichi giocabili DT-056; P8 eventi occasionali e squadre autonome di polizia, ambulanza e pompieri. Priorità alta proposta. Eventi non traumatici con esiti positivi, nessuna ricompensa per causare incidenti. Sviluppo da approvare, costo esterno stimato zero.
+
+
+### DT-064 · Approvazione 28/12/2026
+🔵 Utente approva lo sviluppo delle emergenze cittadine simulate secondo pianificazione: P3 viabilità e precedenze, P5 professioni e interventi giocabili, P8 eventi occasionali e squadre autonome di polizia, ambulanza e pompieri. Priorità alta. Confermati tutti i requisiti registrati, inclusi esiti positivi, assenza di contenuti traumatici, nessuna ricompensa per provocare incidenti, partenza/intervento/rientro coerenti. Ubicazione caserma da definire. Costo esterno stimato zero; nessuna spesa autorizzata. Sviluppo autorizzato, implementazione e collaudo ancora da effettuare.
