@@ -305,3 +305,7 @@ Utente approva scelta di letto, mobili, colori delle pareti e decorazioni della 
 
 ### DT-030 · Temi stagionali e festività automatiche · 28/12/2026
 Richiesta utente: città tematizzata automaticamente secondo stagione e festività reali, usando la data locale già prevista. Proposte: Natale con luci e alberi, primavera con fiori, estate con spiaggia e attività all'aperto, autunno con foglie e Halloween, inverno con decorazioni e neve scenografica facoltativa. Eventi e abbigliamento a tema, senza perdere oggetti o progressi. P8 proposta, priorità normale, costo esterno stimato zero; dipendenze rendering e calendario DT-030/037. Test cambio date, riapertura, prestazioni mobile. Sviluppo e collaudo da eseguire.
+
+
+### DT-030 · Compleanni avatar e PNG · 28/12/2026
+Utente approva compleanni nel gioco con inviti, regali e candeline. Proposta: data di fantasia per avatar, feste PNG con inviti, decorazioni, torta e animazioni, fotografie virtuali locali facoltative; nessun dato anagrafico reale necessario. Integra calendario, relazioni e inventario P8/P2; priorità normale proposta, costo esterno stimato zero. Sviluppo e collaudo da eseguire.
