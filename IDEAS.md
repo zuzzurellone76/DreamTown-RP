@@ -288,3 +288,7 @@ Richiesta utente: candidarsi direttamente presso il responsabile del locale (es.
 ### DT-056 · Approvazione 28/12/2026
 
 Utente approva DT-056 e pianificazione proposta: P2 persistenza impieghi e qualifiche; P5 candidature, selezione, assunzione, apprendistato, prove pratiche ripetibili, minigiochi professionali, clienti PNG con richieste contestuali, compensi ed esperienza; P8 turni e organizzazione lavorativa. Priorità alta, integrazione DT-028/031/032/052/053/055, nessuna penalità per insuccesso o assenza. Sviluppo autorizzato; implementazione e collaudo da eseguire. Costo esterno stimato zero, nessuna spesa autorizzata.
+
+
+### DT-036 · Guinzaglio, autonomia e addestramento · 28/12/2026
+Richiesta utente: modalità al guinzaglio con vicinanza e animazione visibile; libero con esplorazione autonoma, annusare, correre e giocare; resta qui e richiamo. Evitare ostacoli e traffico, rispettare aree adatte e differenze di specie. Utente favorevole a minigiochi di addestramento: comandi progressivi (seduto, resta, vieni, riporta), premi e rinforzo positivo, nessuna punizione. P7, priorità alta proposta, integrazione DT-020/024/036/050; persistenza dei progressi P2, navigazione e collisioni. Test distanza relativa, cambio modalità, richiamo, ostacoli, progressione e salvataggio. Complessità media-alta, costo esterno stimato zero. Dettagli e priorità da confermare prima dello sviluppo; nessuna implementazione.
