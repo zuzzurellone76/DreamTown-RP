@@ -90,3 +90,5 @@ Luigi autorizza sempre la pubblicazione automatica delle versioni delle attivit�
 ### P1 · 1.1.2 · DT-041 · 28/12/2026
 
 [CI Chromium e Node PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52286557294) su c8fd4d8. Risposte locali con contesto per amico, luoghi, alcuni refusi, negazioni e chiarimenti. Prove touch simulate di chat, saldo, cambio amico, dati personali e testo HTML, regressione P0. Nessuna IA esterna o azione automatica. Memoria di sessione. Ripristino dal commit 85a5796. Collaudo utente aperto. Restano guida, audio, mobilità PNG, salvataggi e separazione comandi P1.
+
+🚀 1.1.2 pubblicata · f664f28 · [Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52286833340). Chrome desktop online PASS avvio e invito al parco con Sofia, risposta pertinente con mappa e altalena. In attesa di prova utente. Prossimo intervento P1 BUG-003.
