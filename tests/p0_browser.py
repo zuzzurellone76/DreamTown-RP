@@ -469,6 +469,8 @@ with sync_playwright() as pw:
 
  assert ev("""()=>{
  const [v,w]=[traffic[0],traffic[2]]
+ const full=traffic.splice(0,traffic.length,v,w)
+ try{
  for(const [q,phase] of [[v,886+400],[w,346]]){
   Object.assign(q,lanePoint(q,phase),{phase,sign:1,speed:0,blocked:0})
  }
@@ -479,7 +481,9 @@ with sync_playwright() as pw:
   trafficTick(.04)
   if(gap(v.x,v.y,w)<52)throw Error('intersection collision')
  }
- return v.y>990&&w.x>1400
+ if(v.y<=990||w.x<=1400)throw Error(JSON.stringify([v,w]))
+ return true
+ }finally{traffic.splice(0,traffic.length,...full)}
  }""")
  ev("lightMenu()")
  p.get_by_text("Notte",exact=True).tap()

@@ -1060,14 +1060,15 @@ function trafficTick(dt){
  for(const v of traffic){
   const junction=Math.abs(offset(v.x,415,CELL))<82&&Math.abs(offset(v.y,415,CELL))<82
   const forward=lanePoint(v,v.phase+v.sign*18)
-  const open=!giveWay(v,forward)&&clearDrive(forward.x,forward.y,v)
+  const yielding=giveWay(v,forward)
+  const open=!yielding&&clearDrive(forward.x,forward.y,v)
   const limit=(junction ? .56 : 1)*v.pace
   v.speed=open?Math.min(limit,v.speed+dt*110):Math.max(0,v.speed-dt*300)
   const phase=v.phase+v.sign*v.speed*dt,q=lanePoint(v,phase)
   if(v.speed>0&&clearDrive(q.x,q.y,v)){
    Object.assign(v,q,{phase:wrap(phase,v.size*4),blocked:0})
   }else{
-   v.speed=0;v.blocked+=dt
+   v.speed=0;v.blocked=yielding?0:v.blocked+dt
    if(v.blocked>2+v.pace/100){v.sign*=-1;v.blocked=0}
   }
  }
