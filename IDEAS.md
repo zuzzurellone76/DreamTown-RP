@@ -300,3 +300,7 @@ Integrare in P7 la richiesta di mangiare e bere con animazioni contestuali e cio
 
 ### DT-024 / DT-036 · Accessori per animali · 28/12/2026
 Utente favorevole all'acquisto presso il negozio animali di cucce, ciotole e giocattoli e al loro posizionamento in casa. P7, integrazione con inventario, economia, arredamento P6 e persistenza P2. Proposta: accessori riutilizzabili e spostabili, cibo consumabile, utilizzo autonomo da parte dell'animale, animazioni coerenti e verifica compatibilità per specie. Priorità alta proposta, costo esterno stimato zero; dettagli da confermare, implementazione e test non eseguiti.
+
+
+### DT-024 / DT-036 · Cura portatile degli animali · 28/12/2026
+Utente approva accessori acquistabili e posizionabili in casa e richiede trasporto nello zaino di cibo, acqua, ciotole portatili e accessori per nutrire e abbeverare il cane durante le uscite. P7, integrazione inventario e persistenza P2; consumo effettivo delle risorse, animazioni contestuali, accessori riutilizzabili, rispetto delle esigenze per specie. Priorità alta proposta, costo esterno stimato zero; implementazione e test da eseguire.
