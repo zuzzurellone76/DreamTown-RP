@@ -1087,6 +1087,7 @@ function trafficTick(dt){
   }
   const forward=lanePoint(v,v.phase+18)
   const yielding=giveWay(v,forward)
+  const queued=!laneFree(forward.x,forward.y,v,52)
   const open=!yielding&&clearDrive(forward.x,forward.y,v)
   const limit=(junction ? .56 : 1)*v.pace
   v.speed=open?Math.min(limit,v.speed+dt*110):Math.max(0,v.speed-dt*300)
@@ -1094,11 +1095,14 @@ function trafficTick(dt){
   if(v.speed>0&&clearDrive(q.x,q.y,v)){
    Object.assign(v,q,{phase:wrap(phase,v.size*4),blocked:0})
   }else{
-   v.speed=0;v.blocked=yielding?0:v.blocked+dt
+   v.speed=0;v.blocked=yielding||queued?0:v.blocked+dt
    if(v.blocked>2+v.pace/100){
     v.blocked=0
     const room=Math.min(34,v.phase%v.size-22)
-    if(room>2)v.reverse=room
+    if(room>2){
+     const behind=lanePoint(v,v.phase-2)
+     if(clearDrive(behind.x,behind.y,v))v.reverse=room
+    }
    }
   }
  }

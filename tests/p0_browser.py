@@ -522,7 +522,7 @@ with sync_playwright() as pw:
   const rear={...v,x:v.x-52,phase:148,pace:0}
   traffic.push(rear)
   for(let i=0;i<140;i++)trafficTick(.04)
-  if(v.phase!==200||v.angle!==Math.PI/2)throw Error('rear collision')
+  if(rear.phase!==148||v.phase!==200||v.angle!==Math.PI/2)throw Error('rear collision')
   for(let i=0;i<4*v.size;i++){
    const d=lanePoint(v,i+1).angle-lanePoint(v,i).angle
    if(Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>.04)throw Error('turn')
