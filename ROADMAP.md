@@ -355,3 +355,7 @@ Nuove strutture: ubicazione e progetto esecutivo da definire, nessuna edificazio
 - P8: amicizie e inviti autonomi dei PNG, risposte contestuali e iniziativa reciproca; priorità alta proposta.
 - P9: piscina pubblica DT-038 con nuoto condiviso e arredi interattivi; priorità normale proposta, ubicazione da definire dopo ampliamento DT-014.
 - Registrazione requisiti, non avvio sviluppo; nessun costo esterno previsto.
+
+
+### DT-061/062 · Professioni artistiche e creatori virtuali · 28/12/2026
+P5 proposta: carriera musicale e creatori di video virtuali, formazione e progressione integrate con DT-056. P9 proposta: studio musicale, concerti DT-038 e studio video DT-060/062. Priorità normale proposta; dipendenze avatar, animazioni, audio originale, persistenza, economia e ambienti. Solo identità e contenuti originali, nessuna pubblicazione esterna. Sviluppo specifico da autorizzare; costo esterno stimato zero.
