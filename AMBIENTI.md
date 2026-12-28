@@ -183,3 +183,7 @@ Ampliare temi di Polizia (pattuglie, informazioni città, oggetti smarriti, inda
 
 ### DT-066 · Bosco · proposta 29/12/2026
 Lotti boschivi con sentieri, radure e punti di raccolta: funghi immaginari e fiori, pigne/foglie, osservazione fauna e tracce, foto, tesori naturali e diario, picnic/campeggio, raccolta rifiuti e salvaguardia dell'ambiente. Oggetti raccoglibili visibili, cestino e zaino, animazioni, ricrescita stagionale, rispetto animali, attività condivise su consenso. Nessuna identificazione/consumo di funghi selvatici reali. P9 dopo mappa DT-014 e persistenza P2, nuove estensioni da approvare.
+
+
+### DT-066 · Bosco: risorse dinamiche · 29/12/2026
+🔵 Proposta del bosco approvata; piccoli gruppi di funghi immaginari, fiori, pigne e altre risorse in punti casuali idonei (mai su strade o ostacoli). La raccolta animata rimuove ogni elemento e lo trasferisce nello zaino/cestino una sola volta; gruppo esaurito invisibile, ricomparsa differita in punti idonei anche differenti, con stato persistente. Stagionalità, rarità e intervalli da calibrare, nessuna identificazione/consumo di funghi reali. Implementazione e collaudo P9, preceduti dai sistemi P2/P3.

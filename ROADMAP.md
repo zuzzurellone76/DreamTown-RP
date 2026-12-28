@@ -405,3 +405,7 @@ P3 precedenze e percorsi mezzi di emergenza; P5 incarichi giocabili DT-056; P8 e
 
 ### DT-066 · Attività naturalistiche del bosco · proposta 29/12/2026
 Integra DT-027 già approvata. P3 sentieri coerenti con mappa 10×10; P2 predisposizione inventario/diario, P8 inviti e routine, P9 raccolta di funghi immaginari e fiori, esplorazione, osservazione animali, fotografia, tesori naturali, picnic/campeggio e cura del bosco. Priorità normale proposta, costo esterno stimato zero. Dettagli in IDEAS.md; nuovi ampliamenti da approvare, non implementati.
+
+
+### DT-066 · Approvazione e integrazione 29/12/2026
+🔵 L'utente approva le attività del bosco e aggiunge risorse naturali a comparsa casuale (piccoli gruppi di funghi immaginari, fiori e altri elementi), che scompaiono dopo la raccolta. Predisporre inventario e stato persistente in P2, punti raggiungibili nella mappa P3, inviti P8 e raccolta dinamica P9; ricomparsa differita, stagionalità e frequenze da calibrare. Priorità normale, costo esterno stimato zero. Implementazione e collaudo da eseguire.

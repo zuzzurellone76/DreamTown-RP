@@ -110,3 +110,7 @@ Chat limitata alla prossimità e allo stesso ambiente, passeggero in auto; inter
 
 ### 29/12/2026 · Approvazione pacchetto spiaggia e nuove proposte bosco
 🔵 Approvazione DT-041/053/065 registrata; nuova DT-066 (raccolta ed esplorazione nel bosco) proposta, integrata con DT-027. Solo documentazione, nessuna modifica al gioco.
+
+
+### 29/12/2026 · DT-066 · Approvazione raccolta dinamica bosco
+Approvate le attività naturalistiche e richiesta aggiuntiva di risorse a comparsa casuale e scomparsa dopo raccolta. Solo aggiornamento documentazione, nessuna modifica al gioco.
