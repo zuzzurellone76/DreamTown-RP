@@ -100,3 +100,8 @@ Orologio e data locali 1:1, alba e tramonto stagionali indicativi per l’Italia
 ### 1.2.1 · P1 · 28/12/2026 · DT-045 · BUG-010
 
 Le auto automatiche mantengono il senso del circuito. Dopo un blocco prolungato arretrano gradualmente fino a 34 unità, con luci bianche e controllo dello spazio posteriore. In coda e in attesa di precedenza restano ferme. Ripartono in avanti quando il passaggio è libero. Rotazione progressiva in curva. Nessun cambio ai comandi del giocatore. Un ostacolo permanente può mantenere ferma la fila.
+
+
+### 1.2.2 · P1 · 28/12/2026 · DT-045 · BUG-011
+
+Traffico automatico. Se un ostacolo persiste, la coda arretra a partire dall’ultima auto quando possibile. Dopo la retromarcia la prima valuta un sorpasso con rientro di circa 2,35 s o un’inversione ad arco di circa 1,85 s verso la corsia opposta. Controllo del percorso prima della manovra e della distanza durante il moto. Se manca spazio resta in attesa. Comandi del giocatore invariati.

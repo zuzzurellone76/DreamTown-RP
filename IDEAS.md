@@ -223,3 +223,8 @@ DT-048 · Prima routine autonoma di lavoro e svago collegata a DT-042/047. Prior
 ### 1.2.0 · P1 · 28/12/2026 · DT-030/037 e DT-045
 
 Orologio e data locali 1:1, alba e tramonto stagionali indicativi per l’Italia senza geolocalizzazione. Illuminazione graduale, lampioni, finestre e fari. Luci consente Automatica, Giorno e Notte. Dormi modifica la luce nella stanza. Traffico di prova con 3 o 4 veicoli su due circuiti urbani, rallentamento e precedenza agli incroci comuni, controlli di distanza da auto e pedoni. Inversione di emergenza per ostacoli persistenti. Percorsi e velocità semplificati, senza simulazione completa di viabilità o orari di lavoro. 👤 Collaudo utente. Nessun servizio esterno.
+
+
+### 1.2.2 · P1 · 28/12/2026 · DT-045 · BUG-011
+
+Traffico automatico. Se un ostacolo persiste, la coda arretra a partire dall’ultima auto quando possibile. Dopo la retromarcia la prima valuta un sorpasso con rientro di circa 2,35 s o un’inversione ad arco di circa 1,85 s verso la corsia opposta. Controllo del percorso prima della manovra e della distanza durante il moto. Se manca spazio resta in attesa. Comandi del giocatore invariati. Estensione DT-045, nessun servizio esterno.

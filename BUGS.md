@@ -71,3 +71,8 @@ Durante il collaudo la cessione di precedenza prolungata poteva innescare l’in
 ### 1.2.1 · P1 · 28/12/2026 · DT-045 · BUG-010
 
 Il segno della velocità e l’orientamento venivano invertiti dopo circa tre secondi di blocco. Eliminata la rotazione di 180°. Le auto automatiche mantengono il senso del circuito. Dopo un blocco prolungato arretrano gradualmente fino a 34 unità, con luci bianche e controllo dello spazio posteriore. In coda e in attesa di precedenza restano ferme. Ripartono in avanti quando il passaggio è libero. Rotazione progressiva in curva. Nessun cambio ai comandi del giocatore. Un ostacolo permanente può mantenere ferma la fila. 👤 Collaudo utente.
+
+
+### 1.2.2 · P1 · 28/12/2026 · DT-045 · BUG-011
+
+Il blocco della retromarcia in coda impediva alla seconda auto di lasciare spazio. Introdotta retromarcia coordinata. 👤 Collaudo utente.

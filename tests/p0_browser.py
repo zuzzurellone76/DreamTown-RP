@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.2.1' in p.title();assert not errors,errors
+ assert '1.2.2' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -446,8 +446,10 @@ with sync_playwright() as pw:
  x=700;y=442
  junctions.forEach(j=>j.owner=null)
  traffic.forEach((q,i)=>{
+  const origin=i<2?442:912
+  Object.assign(q,{size:886,left:origin,top:origin,outer:false,manoeuvre:null})
   const phase=[170,1920,1020,2780][i]
-  Object.assign(q,lanePoint(q,phase),{phase,reverse:0,retreat:0,speed:0,blocked:0})
+  Object.assign(q,lanePoint(q,phase),{phase,manoeuvre:null,reverse:0,retreat:0,speed:0,blocked:0})
  })
  const v=traffic[0]
  Object.assign(v,lanePoint(v,170),{phase:170,reverse:0,retreat:0,speed:80})
@@ -477,7 +479,7 @@ with sync_playwright() as pw:
  const full=traffic.splice(0,traffic.length,v,w)
  try{
  for(const [q,phase] of [[v,886+400],[w,346]]){
-  Object.assign(q,lanePoint(q,phase),{phase,reverse:0,retreat:0,speed:0,blocked:0})
+  Object.assign(q,lanePoint(q,phase),{phase,manoeuvre:null,reverse:0,retreat:0,speed:0,blocked:0})
  }
  junctions[0].owner=null
  trafficTick(.04)
@@ -502,13 +504,13 @@ with sync_playwright() as pw:
  assert not errors,errors
 
  assert ev("""()=>{
- const full=traffic.splice(0),v={...full[0]}
+ const full=traffic.splice(0),v={...full[0],left:442,top:442,size:886,outer:false}
  traffic.push(v)
- const reset=()=>Object.assign(v,lanePoint(v,200),{phase:200,speed:0,reverse:0,retreat:0,blocked:0})
+ const reset=(phase=200)=>Object.assign(v,lanePoint(v,phase),{phase,speed:0,reverse:0,retreat:0,blocked:0,manoeuvre:null})
  try{
   reset();r=-1;car='🚗';x=v.x+60;y=v.y
   let frames=0
-  for(let i=0;i<220;i++){
+  for(let i=0;i<132;i++){
    const prev=v.x
    trafficTick(.04)
    if(v.x<prev)frames++
@@ -521,8 +523,41 @@ with sync_playwright() as pw:
   reset();x=v.x+60;y=v.y
   const rear={...v,x:v.x-52,phase:148,pace:0}
   traffic.push(rear)
-  for(let i=0;i<140;i++)trafficTick(.04)
-  if(rear.phase!==148||v.phase!==200||v.angle!==Math.PI/2)throw Error('rear collision')
+  let rearMoved=false,frontMoved=false,passed=false
+  for(let i=0;i<290;i++){
+   const prev=v.x
+   trafficTick(.04)
+   if(rear.phase<148)rearMoved=true
+   if(v.phase<200){
+    if(!rearMoved)throw Error('queue order')
+    frontMoved=true
+   }
+   if(gap(v.x,v.y,rear)<52||gap(x,y,v)<52||Math.abs(v.x-prev)>6)throw Error('unsafe pass')
+   if(v.manoeuvre?.kind==='pass')passed=true
+  }
+  if(!passed||!frontMoved||v.x<x+52||v.y!==442)throw Error('pass '+JSON.stringify([v,rear]))
+  traffic.pop()
+  reset(300);x=v.x+60;y=v.y
+  const stopX=x
+  let turned=false
+  for(let i=0;i<220;i++){
+   const prev={...v}
+   trafficTick(.04)
+   if(v.manoeuvre?.kind==='turn')turned=true
+   if(gap(v.x,v.y,prev)>6||gap(x,y,v)<52)throw Error('unsafe turn')
+  }
+  if(!turned||!v.outer||v.y!==388||v.x>=stopX-100||Math.sin(v.angle)>-.99)throw Error('turn '+JSON.stringify(v))
+  for(let k=0;k<4;k++){
+   for(const outer of [true,false]){
+    const size=outer?994:886,left=outer?388:442,phase=k*size+300
+    Object.assign(v,{outer,size,left,top:left,phase})
+    Object.assign(v,lanePoint(v,phase))
+    const m={kind:'turn',x:v.x,y:v.y,angle:v.angle,f:.999}
+    const end=manoeuvrePoint(m,1)
+    x=100;y=415;v.manoeuvre=m;advanceManoeuvre(v,.04)
+    if(gap(end.x,end.y,v)>.01||Math.cos(v.angle-end.angle)<.999)throw Error('wrong lane')
+   }
+  }
   for(let i=0;i<4*v.size;i++){
    const d=lanePoint(v,i+1).angle-lanePoint(v,i).angle
    if(Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>.04)throw Error('turn')

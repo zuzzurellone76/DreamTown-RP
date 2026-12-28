@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.2</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -12,8 +12,8 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}#clock{position:fixed;left:12px;top:56px;background:#193151ed;color:#fff;padding:6px 11px;font-size:12px;border-radius:20px;font-variant-numeric:tabular-nums;pointer-events:none}
 @media(max-height:520px){#clock{top:54px;left:12px}} </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.1</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.2.1"></script><script src="graphics.js?v=1.2.1"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.2</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.2.2"></script><script src="graphics.js?v=1.2.2"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -182,7 +182,7 @@ function use(i){
   })
  })
 }
-// 1.2.1 · Stato della partita, conservato durante gli spostamenti
+// 1.2.2 · Stato della partita, conservato durante gli spostamenti
 const bagItems=[],fridge=['🍏','🥕','🥛'];
 let held='',tv=false,watered=false,roomKey=0,unlocked=false,shoes='white';
 function inventory(){
@@ -1028,7 +1028,8 @@ function lanePoint(v,phase){
  const {left:a,top:b,size:d}=v,n=wrap(phase,4*d),h=n%d,k=Math.floor(n/d)
  // Sterzata progressiva ai quattro angoli del circuito.
  const turn=(Math.max(0,h-d+22)-Math.max(0,22-h))/44
- return {x:a+[h,d,d-h,0][k],y:b+[0,h,d,d-h][k],angle:(k+1+turn)*Math.PI/2}
+ const u=[h,d,d-h,0][k],z=[0,h,d,d-h][k],angle=(k+1+turn)*Math.PI/2
+ return v.outer?{x:a+z,y:b+u,angle:1.5*Math.PI-angle}:{x:a+u,y:b+z,angle}
 }
 circuit(442,442,886,170,'🚕',92)
 circuit(442,442,886,1920,'🚙',81)
@@ -1077,12 +1078,83 @@ function backUp(v,dt){
  v.reverse-=step;v.retreat+=step
  Object.assign(v,q,{phase:v.phase-step,speed:v.reverse>0?speed:0})
 }
+// Cerca la coda nello stesso senso. L'ultima vettura libera spazio per prima.
+function prepareReverse(v,seen=new Set()){
+ if(seen.has(v)||v.manoeuvre||v.reverse||v.retreat)return
+ seen.add(v)
+ const amount=Math.min(34,v.phase%v.size-22)
+ if(amount<=2)return
+ const rear=traffic.find(w=>w!==v&&gap(v.x,v.y,w)<91&&Math.cos(w.angle-v.angle)>.98&&
+  (v.x-w.x)*Math.sin(v.angle)-(v.y-w.y)*Math.cos(v.angle)>0)
+ if(rear){
+  if(rear.speed||rear.reverse||rear.manoeuvre)return
+  if(!rear.retreat){prepareReverse(rear,seen);return}
+ }
+ const q=lanePoint(v,v.phase-amount)
+ if(clearDrive(q.x,q.y,v)){v.reverse=amount;v.blocked=0}
+}
+function manoeuvrePoint(m,f){
+ const a=m.angle,c=Math.cos(a),s=Math.sin(a)
+ let along,left,angle
+ if(m.kind==='turn'){
+  const t=f*Math.PI
+  along=27*Math.sin(t);left=27*(1-Math.cos(t));angle=a-t
+ }else{
+  along=200*f
+  const side=along<100?1:-1,k=Math.min(1,Math.min(along,200-along)/58)
+  left=54*k*k*(3-2*k)
+  angle=a-Math.atan(side*54*6*k*(1-k)/58)
+ }
+ return {x:m.x+s*along-c*left,y:m.y-c*along-s*left,angle}
+}
+function startManoeuvre(v){
+ const h=v.phase%v.size
+ if(h<30||v.size-h<55||traffic.some(w=>w.manoeuvre&&gap(v.x,v.y,w)<360))return false
+ for(const kind of ['pass','turn']){
+  if(kind==='pass'&&h+225>v.size)continue
+  const m={kind,angle:v.angle,x:v.x,y:v.y,f:0}
+  let safe=true
+  for(let i=0;i<=100&&safe;i++){
+   const q=manoeuvrePoint(m,i/100)
+   if(!clearDrive(q.x,q.y,v)||closestRoad(q.x,q.y).distance>28.001||
+    Math.abs(offset(q.x,415,CELL))<74&&Math.abs(offset(q.y,415,CELL))<74)safe=false
+   if(traffic.some(w=>w!==v&&w.speed>0&&Math.cos(w.angle-v.angle)<-.8&&
+    gap(q.x,q.y,w)<56+w.speed*2.6))safe=false
+  }
+  if(safe){v.manoeuvre=m;v.speed=0;return true}
+ }
+ return false
+}
+function advanceManoeuvre(v,dt){
+ const m=v.manoeuvre,duration=m.kind==='turn'?1.85:2.35
+ const f=Math.min(1,m.f+dt/duration)
+ const q=manoeuvrePoint(m,f*f*(3-2*f))
+ if(!clearDrive(q.x,q.y,v)){v.speed=0;return}
+ v.speed=gap(q.x,q.y,v)/Math.max(.001,dt);Object.assign(v,q);m.f=f
+ if(f<1)return
+ if(m.kind==='turn'){
+  const delta=v.outer?-54:54,k=Math.floor(v.phase/v.size),h=v.phase%v.size
+  v.left-=delta;v.top-=delta;v.outer=!v.outer
+  v.phase=(3-k)*(v.size+2*delta)+v.size+delta-h
+  v.size+=2*delta
+ }else v.phase+=200
+ Object.assign(v,lanePoint(v,v.phase),{speed:0,retreat:0,blocked:0,manoeuvre:null})
+}
 function trafficTick(dt){
  for(const v of traffic){
+  if(v.manoeuvre){advanceManoeuvre(v,dt);continue}
   const junction=Math.abs(offset(v.x,415,CELL))<82&&Math.abs(offset(v.y,415,CELL))<82
   if(v.reverse>0){backUp(v,dt);continue}
   if(v.retreat>0){
-   if(!freeAhead(v,v.retreat+18))continue
+   if(!freeAhead(v,v.retreat+18)){
+    v.blocked+=dt
+    if(v.blocked>.65){
+     const ahead=lanePoint(v,v.phase+v.retreat+18)
+     if(laneFree(ahead.x,ahead.y,v,52))startManoeuvre(v)
+     v.blocked=0
+    }
+    continue
+   }
    v.retreat=0;v.blocked=0
   }
   const forward=lanePoint(v,v.phase+18)
@@ -1097,12 +1169,9 @@ function trafficTick(dt){
   }else{
    v.speed=0;v.blocked=yielding||queued?0:v.blocked+dt
    if(v.blocked>2+v.pace/100){
-    v.blocked=0
-    const room=Math.min(34,v.phase%v.size-22)
-    if(room>2){
-     const behind=lanePoint(v,v.phase-2)
-     if(clearDrive(behind.x,behind.y,v))v.reverse=room
-    }
+    v.blocked=2+v.pace/100-.25
+    prepareReverse(v)
+    if(v.reverse)v.blocked=0
    }
   }
  }
