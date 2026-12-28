@@ -25,3 +25,4 @@
 | 28/12/2026 | 1.1.2 · f664f28 | Pubblicata e verificata online. |
 | 28/12/2026 | 1.1.3 | BUG-004 presentazioni e inviti, auto ridotte e guida libera. CI PASS. |
 | 28/12/2026 | a123336 | Pubblicata e verificata 1.1.3. |
+| 28/12/2026 | DT-043 | Registrata patch grafica del bosco per il prossimo aggiornamento P1. Gioco invariato. |

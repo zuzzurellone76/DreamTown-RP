@@ -157,3 +157,7 @@ Correzione grafica candidata 1.1.1, [PR #1](https://github.com/zuzzurellone76/Dr
 🔴 FAIL 1.1.2 su iPhone, riprodotto in Node. Il saluto ammetteva solo alcuni nomi e l’invito richiedeva una meta. Ora la presentazione riceve un saluto senza memorizzare il nome nel contesto. L’invito generico chiede la destinazione e accetta una risposta breve. Il PNG non segue ancora a piedi. Auto al 49% delle dimensioni originarie, partenza laterale e guida libera entro il margine di sicurezza dell’asfalto.
 
 🟢 [PASS Node e Playwright Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52296951568) su d988548. Chat touch con pseudonimi, negazioni e inviti, regressione ambienti, joystick simulato con puntatore e tastiera. Separazione geometrica di due ingombri su segmenti e curve, senza traffico reale. Ripristino 2f284a1. 👤 Da confermare su iPhone. Prossimo P1 BUG-003.
+
+### DT-043 · Passaggio sotto le chiome · 28/12/2026
+
+💡 Patch richiesta per il prossimo aggiornamento P1. Priorità proposta 🟡 normale. Nel bosco, disegnare prima ombre e tronchi, poi il personaggio a piedi e infine le chiome sovrapposte. Il personaggio deve coprire il tronco e passare sotto il fogliame, senza cambiare percorsi o collisioni. Fattibilità alta, separando il disegno di tree in graphics.js e coordinando i livelli con il rendering esterno e DT-042. Nessun costo esterno previsto. Prova di accettazione in AMBIENTI.md.

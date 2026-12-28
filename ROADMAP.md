@@ -100,3 +100,7 @@ Luigi autorizza sempre la pubblicazione automatica delle versioni delle attivit�
 🟢 [PASS Node e Playwright Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52296951568) su d988548. Chat touch con pseudonimi, negazioni e inviti, regressione ambienti, joystick simulato con puntatore e tastiera. Separazione geometrica di due ingombri su segmenti e curve, senza traffico reale. Ripristino 2f284a1. 👤 Da confermare su iPhone. Prossimo P1 BUG-003.
 
 🚀 1.1.3 a123336 pubblicata. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52297341787). Attesa conferma utente.
+
+### DT-043 · Passaggio sotto le chiome · 28/12/2026
+
+Prossimo aggiornamento P1 insieme a BUG-003/DT-042. Patch grafica richiesta, da implementare e collaudare. Vedi IDEAS.md e AMBIENTI.md.
