@@ -114,3 +114,7 @@ Chat limitata alla prossimità e allo stesso ambiente, passeggero in auto; inter
 
 ### 29/12/2026 · DT-066 · Approvazione raccolta dinamica bosco
 Approvate le attività naturalistiche e richiesta aggiuntiva di risorse a comparsa casuale e scomparsa dopo raccolta. Solo aggiornamento documentazione, nessuna modifica al gioco.
+
+
+### 29/12/2026 · DT-025/031/066 · Proposta ricettario e vendita raccolto
+Conferma DT-066 e registrazione della nuova estensione di commercio, ingredienti e cucina. Solo documentazione, nessuna modifica al gioco.

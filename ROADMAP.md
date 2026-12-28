@@ -409,3 +409,7 @@ Integra DT-027 già approvata. P3 sentieri coerenti con mappa 10×10; P2 predisp
 
 ### DT-066 · Approvazione e integrazione 29/12/2026
 🔵 L'utente approva le attività del bosco e aggiunge risorse naturali a comparsa casuale (piccoli gruppi di funghi immaginari, fiori e altri elementi), che scompaiono dopo la raccolta. Predisporre inventario e stato persistente in P2, punti raggiungibili nella mappa P3, inviti P8 e raccolta dinamica P9; ricomparsa differita, stagionalità e frequenze da calibrare. Priorità normale, costo esterno stimato zero. Implementazione e collaudo da eseguire.
+
+
+### DT-025/031/066 · Vendita del raccolto e ricettario · proposta 29/12/2026
+Conferma utente sulla generazione dinamica DT-066. Nuova richiesta: vendere o cucinare il raccolto e apprendere ricette reperendo ingredienti. Integra P2 schema inventario/ricettario e transazioni, P4 commercio e cucina animata con ingredienti verificati, P5 formazione culinaria/professione cuoco, P8 pasti condivisi, P9 collegamento risorse naturali. Priorità alta proposta P4, normale successive estensioni; costo esterno stimato zero. Solo risorse virtuali appropriate, nessun denaro reale o indicazione di consumo di funghi selvatici reali. Dettagli IDEAS.md; proposta da approvare, non implementata.

@@ -187,3 +187,7 @@ Lotti boschivi con sentieri, radure e punti di raccolta: funghi immaginari e fio
 
 ### DT-066 · Bosco: risorse dinamiche · 29/12/2026
 🔵 Proposta del bosco approvata; piccoli gruppi di funghi immaginari, fiori, pigne e altre risorse in punti casuali idonei (mai su strade o ostacoli). La raccolta animata rimuove ogni elemento e lo trasferisce nello zaino/cestino una sola volta; gruppo esaurito invisibile, ricomparsa differita in punti idonei anche differenti, con stato persistente. Stagionalità, rarità e intervalli da calibrare, nessuna identificazione/consumo di funghi reali. Implementazione e collaudo P9, preceduti dai sistemi P2/P3.
+
+
+### DT-025/031/066 · Cucina, dispensa e mercato · proposta 29/12/2026
+Cucine delle abitazioni: ricettario, frigorifero/dispensa, ingredienti visibili, lavaggio/taglio/miscelazione/cottura/impiattamento e porzioni da condividere. Supermercato/mercato: acquistare ingredienti e vendere risorse naturali ammesse con quantità/prezzi virtuali. Bosco/spiaggia: raccolta dinamica; casa/picnic: consumare pietanze o decorare con fiori; Pizzeria/scuola: apprendimento e professione cuoco. Solo ingredienti virtuali abilitati alle ricette, risorse non alimentari per decorazioni o commercio; evitare indicazioni su funghi selvatici reali. P2/P4/P5/P8/P9 secondo roadmap, proposta da approvare.
