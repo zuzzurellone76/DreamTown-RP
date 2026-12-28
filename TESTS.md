@@ -117,3 +117,5 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### 1.1.9 · P1 · 28/12/2026 · BUG-009
 
 1.1.8 🔴 FAIL utente iPhone, accompagnatore in piedi sull’acqua. 1.1.9 🟢 [PASS Node e Playwright Chromium touch 390×844](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52328513726) su 759c021. Ingresso e uscita in seguito per i quattro amici, verifica pixel di testa e gambe nascoste per avatar e sei personaggi, surf e regressione generale. 👤 Da confermare su iPhone.
+
+🚀 1.1.9 · [Deploy a32c4ca](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52328743527) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52328958907). 👤 In attesa del collaudo utente.

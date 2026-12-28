@@ -64,3 +64,5 @@ Mia inizia al Parco dei sogni, poi rientra in zona ospedale. Posizione unica per
 ### 1.1.9 · P1 · 28/12/2026 · BUG-009
 
 B5 · Baia delle stelle. Ogni personaggio nuota in base alla propria posizione, con bracciate alternate e increspature. Corpo immerso nascosto anche per il giocatore. La tavola resta riservata al giocatore. Ripresa della camminata a riva. Ripristino dal commit 092f833.
+
+🚀 1.1.9 · [Deploy a32c4ca](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52328743527) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52328958907). 👤 In attesa del collaudo utente.
