@@ -320,9 +320,13 @@ with sync_playwright() as pw:
  assert ev("!car&&closestRoad(people[3].x,people[3].y).distance>=61")
  assert not errors,errors
 
- ev("Object.assign(people[2],parkSpot,{curb:null,path:null,wait:null});outing(0);garageMenu();run(-1,-1,'🚗');run(-1,-1,'Mia')")
+ ev("Object.assign(people[2],parkSpot,{curb:null,path:null,wait:null});outing(0);garageMenu()")
+ p.get_by_text("🚗",exact=True).tap()
+ p.get_by_text("Mia",exact=True).tap()
+ p.wait_for_function("rider===2")
  assert ev("rider===2&&!miaPlaying()")
- ev("garageMenu();run(-1,-1,'Scendi')")
+ ev("garageMenu()")
+ p.get_by_text("Scendi",exact=True).tap()
  assert ev("""()=>{
  for(let j=0;j<2800&&!miaPlaying();j++)returnStep(.04)
  return miaPlaying()
