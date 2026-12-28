@@ -203,3 +203,11 @@ Richiesta utente: tutti i PNG interagibili, incluso bambino al parco con gioco c
 ### DT-051 · Test scolastici variabili e progressivi · 28/12/2026
 
 Richiesta utente: maggiore differenziazione e variabilità dei test scolastici. Integra DT-012/032/050. P1 residuo, priorità alta proposta: ampliare domande per matematica, italiano, geografia, scienze, storia, inglese, musica, educazione civica; estrazione senza duplicati nella sessione, ordine risposte variabile, operazioni generate con soluzioni verificate, feedback esplicativo, contenuti adatti ai bambini. P2 memorizzare storico recente; P5 livelli progressivi, tipologie multiple (vero/falso, associazioni, completamenti), competenze e attestati; nessuna perdita di monete per errori. Complessità media, costo esterno stimato zero, nessun servizio esterno. Test correttezza, varietà, ripetizioni, accessibilità touch, regressione scuola. Richiesta registrata, collocazione e ampliamenti proposti; implementazione non attestata.
+
+### DT-050 · Approvazione 28/12/2026
+
+Utente approva tutte le estensioni educative: P1 interazioni universali e protezione minori (alta), P3 educazione stradale, P7 cura animali, P8 educazione sociale, P9 attività ludico-educative (normale). Sviluppo autorizzato, test da eseguire.
+
+### DT-052 · Variabilità test scolastici
+
+Richiesta utente: test scolastici differenziati e variabili. Integra DT-032/050. Proposta P1 banca quesiti, P5 progressione didattica: matematica, italiano, geografia, scienze, logica; quesiti e opzioni variabili, evitare ripetizioni ravvicinate, difficoltà progressiva, feedback educativo. Test correttezza, varietà e regressione. Priorità proposta normale, complessità media, costo esterno stimato zero; non implementato.
