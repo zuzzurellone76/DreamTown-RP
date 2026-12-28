@@ -147,3 +147,5 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### 1.2.3 · P1 · 28/12/2026 · DT-045 · BUG-012
 
 1.2.2 🟢 PASS utente sulle manovre, 🔴 FAIL se il giocatore si riavvicina. 1.2.3 primi due collaudi interrotti per rientro di Elio al supermercato. Corretto il caso del taxi in allontanamento. 🟢 [PASS Node e Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52346418888) su 1ea377d. Due ulteriori retromarce con blocchi di 10 s simulati, ripartenza, sorpasso interrotto, pedoni e regressione generale. 👤 Da confermare su iPhone.
+
+🚀 1.2.3 · [Deploy c36cbbb](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52347234005) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52347454368). 👤 In attesa del collaudo utente.

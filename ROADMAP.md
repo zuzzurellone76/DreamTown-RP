@@ -228,3 +228,5 @@ Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gi
 ### DT-053 · Approvazione 28/12/2026
 
 Utente approva DT-053 e la pianificazione proposta: P1 interazioni contestuali con tutti i PNG al lavoro (priorità alta); P2 sottostanze, porte, chiavi persistenti e prima camera hotel (alta); P6 abitazioni e hotel esplorabili e arredabili (normale); P8 orari e disponibilità dei lavoratori (normale). Sviluppo autorizzato, implementazione e collaudo da eseguire. Multiplayer in pausa; nessun costo esterno autorizzato.
+
+🚀 1.2.3 · [Deploy c36cbbb](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52347234005) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52347454368). 👤 In attesa del collaudo utente.
