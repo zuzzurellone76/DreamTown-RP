@@ -66,3 +66,7 @@ DT-041 approvata con priorità alta. Motore locale modulare predisposto per futu
 ### DT-042 / BUG-003 · Integrazione approvata 28/12/2026
 
 Priorità alta. P1 (1.2.0): correggere ritorno istantaneo dei PNG, posizione di discesa e navigazione base. P2 (1.3.0): persistenza di posizioni e impegni. P3 (1.4.0): mezzi autonomi. P8 (2.0.0): routine casa-lavoro/scuola, destinazioni variabili, appuntamenti e dialoghi DT-041. Collaudi intermedi per ciascun ciclo, nessun teletrasporto visibile, verifica prestazioni mobile. P0 resta primo; multiplayer in pausa.
+
+### DT-011 · Predisposizione P2P approvata 28/12/2026
+
+Autorizzata esclusivamente la predisposizione architetturale: P1 separare comandi e logica di simulazione; P2 identificativi stabili, stato serializzabile/versionato, validazione comandi e separazione dati personali/stanza; P3 movimento e veicoli predisposti alla sincronizzazione, autorità e gestione conflitti. P3.1: prototipo WebRTC a due dispositivi, da autorizzare separatamente, con verifica segnalazione/STUN/TURN, accessi parentali, disconnessione host, sospensione iPhone e costi. P4–P9 mantenere compatibilità architetturale. P10/A6 e multiplayer effettivo restano in pausa. Nessun servizio esterno, connessione multiplayer o spesa autorizzati. Test locali di serializzazione, comandi e regressione single player nei cicli P1–P3.
