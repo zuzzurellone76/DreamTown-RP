@@ -55,8 +55,11 @@ function auto(t){
  }
  ctx.restore()
 }
-function tree(a,b,t){
+function tree(a,b,t,layer=0){
+ if(layer!==2){
  oval(a+5,b,25,10,'#1c563735');round(a-5,b-36,10,38,'#855639')
+ }
+ if(layer===1)return
  a+=Math.sin(t/850+b)*1.6
  oval(a,b-42,28,29,'#29825b');oval(a-5,b-49,23,22,'#54b973');oval(a-12,b-56,11,9,'#89d879')
 }
