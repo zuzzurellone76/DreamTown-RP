@@ -294,3 +294,10 @@ Richiesta utente: scelta indipendente di jeans, pantaloni, gonne, magliette a ma
 
 ### DT-055 · Guardaroba e completi salvati · 28/12/2026
 Utente approva la possibilità di salvare più completi nell'armadio di casa e cambiarsi quando desidera. Integra abbigliamento modulare, boutique, inventario e persistenza P2; proposta di nomi personalizzati e anteprima allo specchio. Priorità alta proposta, revisione grafica P1 e persistenza P2; costo esterno stimato zero. Implementazione e collaudo da eseguire.
+
+
+### DT-056 / DT-054 · Professioni autonome dei PNG · 28/12/2026
+Utente approva dipendenti riconoscibili con professioni assegnate automaticamente dal gioco, non dal giocatore. Proposta: assegnazioni stabili, turni e sostituzioni, spostamenti casa-lavoro e tempo libero, solo personaggi adulti per i lavori. Integra P8 routine e P5 lavoro, persistenza P2; priorità alta proposta, costo esterno zero stimato. Test coerenza turni, copertura servizi e salvataggi.
+
+### DT-055 · Personalizzazione camera · 28/12/2026
+Utente approva scelta di letto, mobili, colori delle pareti e decorazioni della camera. Proposta: posizionamento con collisioni, anteprima e salvataggio, integrazione revisione ambienti e P2. Priorità normale proposta, costo esterno zero stimato. Entrambe le estensioni da sviluppare e collaudare.
