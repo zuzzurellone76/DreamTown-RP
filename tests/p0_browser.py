@@ -320,8 +320,8 @@ with sync_playwright() as pw:
  assert ev("!car&&closestRoad(people[3].x,people[3].y).distance>=61")
  assert not errors,errors
 
- ev("Object.assign(people[2],parkSpot,{curb:null,path:null,wait:null});outing(0);garageMenu()")
- p.get_by_text("🚗",exact=True).tap()
+ ev("Object.assign(people[2],parkSpot,{visit:'park',home:parkSpot.x,homeY:parkSpot.y,pause:90,curb:null,path:null,wait:null});outing(0);garageMenu()")
+ p.locator("main").get_by_text("🚗",exact=True).tap()
  p.get_by_text("Mia",exact=True).tap()
  p.wait_for_function("rider===2")
  assert ev("rider===2&&!miaPlaying()")
@@ -337,7 +337,7 @@ with sync_playwright() as pw:
  ev("leaveCar()")
  assert ev("""()=>{
  for(const [i,q] of people.entries()){
-  x=q.home;y=q.homeY
+  x=q.x;y=q.y
   if(!nearby(i))return false
  }
  for(const worker of staff){
@@ -358,5 +358,32 @@ with sync_playwright() as pw:
   worker.clock=before
  }
  travel(0);return true
+ }""")
+ assert not errors,errors
+
+ assert ev("""()=>{
+ const all=[...people,...staff]
+ for(const [i,p] of all.entries()){
+  if(i>=4){
+   p.clock=p.period-.01;routines(.02)
+   if(!p.away)return false
+  }
+  p.stops=[]
+  const seen=new Set()
+  for(let n=0;n<3;n++){
+   nextStop(p,i);seen.add(p.visit)
+   for(let j=0;j<2200&&!atStop(p);j++){
+    returnStep(.04)
+    if(outdoorBlock(p.x,p.y))throw Error('collision '+i)
+   }
+   if(!atStop(p))throw Error('route '+i+' '+JSON.stringify(p))
+   pastime(p,460)
+   setDestination(p,null,p.base,0)
+   for(let j=0;j<2200&&!atStop(p);j++)returnStep(.04)
+   if(!atStop(p))throw Error('return '+i)
+  }
+  if(seen.size!==3)return false
+ }
+ return true
  }""")
  assert not errors,errors

@@ -697,10 +697,63 @@ const people=friends.map((_,i)=>({x:i*CELL+82,y:332,home:i*CELL+82,homeY:332,wai
 // I corridoi fra gli edifici restano liberi anche ai bordi del mondo.
 // Mia ha una sola posizione, condivisa da parco, chat, seguito e auto.
 const parkSpot={x:CENTER+78,y:4*CELL+211}
-Object.assign(people[2],parkSpot,{home:parkSpot.x,homeY:parkSpot.y})
+people.forEach((p,i)=>Object.assign(p,{base:[p.x,p.y],pause:18+i*19,stops:[]}))
+Object.assign(people[2],parkSpot,{home:parkSpot.x,homeY:parkSpot.y,visit:'park',pause:90})
+function nextStop(p,id){
+ if(!p.stops.length){
+  p.stops=['park','beach','grass']
+  for(let n=2;n>0;n--){
+   const j=Math.floor(Math.random()*(n+1))
+   ;[p.stops[n],p.stops[j]]=[p.stops[j],p.stops[n]]
+  }
+ }
+ const kind=p.stops.pop()
+ const shift=(id-2)*28
+ const loc=kind==='park'?(id===2?[parkSpot.x,parkSpot.y]:[175+shift,2162]):
+  kind==='beach'?[640+shift,2140]:[CENTER+(2+id%2)*CELL+(id%3-1)*62,2145]
+ setDestination(p,kind,loc,25+Math.random()*35)
+}
+function setDestination(p,kind,[a,b],pause){
+ Object.assign(p,{visit:kind,home:a,homeY:b,wait:0,path:null,pause,gesture:null})
+}
+function atStop(p){return p.x===p.home&&p.y===p.homeY}
+function routines(dt){
+ people.forEach((p,i)=>{
+  if(i===rider||i===following||p.curb||!atStop(p)||lesson?.mode==='ball'&&i===2)return
+  if((p.pause-=dt)>0)return
+  if(p.visit)setDestination(p,null,p.base,65+Math.random()*85)
+  else nextStop(p,i)
+ })
+ for(const [i,p] of staff.entries()){
+  if(!p.away){
+   p.clock+=dt
+   if(p.clock<p.period)continue
+   p.clock=0
+   const [u,z]=pos(p.room),q=shiftState(p)
+   p.x=u+q.x;p.y=z+q.y;p.base=[p.x,p.y];p.away=true;p.stops??=[]
+   nextStop(p,i+4)
+  }else if(atStop(p)&&(p.pause-=dt)<=0){
+   if(p.visit)setDestination(p,null,p.base,0)
+   else p.away=false
+  }
+ }
+}
+function pastime(p,t){
+ if(!p.visit||!atStop(p))return false
+ if(p.visit==='beach'){
+  const f=(Math.sin(t/680)+1)/2
+  text('🐚',25,-6-27*f,17)
+ }else if(p.visit==='grass'){
+  text('🌼',27,-13,17)
+ }else{
+  const f=t%950/950
+  text('🏀',-25,-9-145*f*(1-f),18)
+ }
+ return true
+}
 function miaPlaying(){
  const p=people[2]
- return rider!==2&&following!==2&&p.x===p.home&&p.y===p.homeY
+ return rider!==2&&following!==2&&p.visit==='park'&&atStop(p)
 }
 function pickupRange(i){
  return i===2&&miaPlaying()?230:115
@@ -728,7 +781,7 @@ function animateFriend(n,kind,time){
  ctx.restore()
 }
 function returnStep(dt){
- for(const [i,p] of people.entries()){
+ for(const [i,p] of people.concat(staff.filter(q=>q.away)).entries()){
   p.walking=false
   p.resting=false
   if(i===following||i===rider){p.curb=null;p.wait=null;p.path=null;continue}
@@ -749,7 +802,7 @@ function returnStep(dt){
    if(p.y-row<=75)p.path.push([p.x,row+52])
    else if(p.y-row>=296)p.path.push([p.x,row+332])
    p.path.push([lane,p.path.length?p.path[0][1]:p.y],[lane,p.homeY-wrap(p.homeY,CELL)+332],[p.home,p.homeY-wrap(p.homeY,CELL)+332])
-   if(p.homeY!==332)p.path.push([p.home,p.homeY])
+   if(p.homeY%CELL!==332)p.path.push([p.home,p.homeY])
   }
   const [a,b]=p.path[0],dx=offset(a,p.x,WIDTH),dy=offset(b,p.y,HEIGHT)
   const d=Math.hypot(dx,dy),step=96*dt
@@ -924,7 +977,7 @@ if(pedalButton.textContent!==label)pedalButton.textContent=label
 pedalButton.classList.toggle('fast',!!car&&drivingSpeed()>285)
 let speed=dt*(car?drivingSpeed():145),a=x+speed*(v+(keys.ArrowRight||0)-(keys.ArrowLeft||0)),b=y+speed*(w+(keys.ArrowDown||0)-(keys.ArrowUp||0));let ox=x,oy=y;
 if(car)drive(a,b);else{if(!block(a,y))x=a;if(!block(x,b))y=b}
-if(!box.open){returnStep(dt);for(const worker of staff)worker.clock=(worker.clock+dt)%worker.period}
+if(!box.open){routines(dt);returnStep(dt)}
 moving=x!==ox||y!==oy;lessonTick(t,moving||v||w||Object.values(keys).some(Boolean));
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;heading=Math.atan2(y-oy,x-ox)+Math.PI/2;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
@@ -953,24 +1006,26 @@ for(let j of rows)for(let i of cols){
  if(id==null){if(wrap(j,ROWS)===4&&wrap(i,COLS)===0)garden(u,z,t,test);else if(wrap(j,ROWS)===4&&wrap(i,COLS)===1)beach(u,z,t,test);else park(u,z,t);continue}
  ctx.save();ctx.translate(u,z);facade(id,places[id],t);ctx.restore();
  for(const side of [-1,1])planted(u+side*132,z+13,t,.8)
- for(const worker of staff)if(worker.room===id)drawWorker(worker,u,z)
+ for(const worker of staff)if(!worker.away&&worker.room===id)drawWorker(worker,u,z)
  if(car)test(u,z+105,'🚗 Scendi',()=>{leaveCar();stop()});else test(u,z,'🚪 Entra',()=>{following=-1;r=id;x=270;y=420;car='';rider=-1;say('Avvicinati agli oggetti!')});
  if(dark)lights.push([u,z]);
  }
  followStep(dt)
- for(const [col,p] of people.entries()){
+ for(const [col,p] of people.concat(staff.filter(q=>q.away)).entries()){
   if(col===rider||(col===2&&miaPlaying()))continue
-  const px=x+offset(p.x,x,WIDTH),py=y+offset(p.y,y,HEIGHT),n=friends[col];
+  const px=x+offset(p.x,x,WIDTH),py=y+offset(p.y,y,HEIGHT),n=friends[col]||p.name;
   if(px<L||px>R||py<T||py>B)continue
   ctx.save();ctx.translate(px,py);oval(0,0,21,6,'#183d5033');
   ctx.translate(0,Math.sin(t/500+col)*1.5);const g=p.resting&&col!==following?p.gesture:null
-  animateFriend(col,p.walking||col===following&&moving?'walk':g?.kind,g?g.time:t/1000);
+  const relaxing=col!==following&&pastime(p,t)
+  const kind=relaxing?(p.visit==='grass'?'dance':p.visit==='beach'?'look':'tap'):g?.kind
+  animateFriend(p.face??col,p.walking||col===following&&moving?'walk':kind,relaxing?t/1000:g?g.time:t/1000);
   round(-31,-106,62,21,'#23384edc',10);text(n,0,-96,12);ctx.restore();
-  if(!car)test(px,py,'💬 '+n,()=>chat(col))
+  if(!car&&col<friends.length)test(px,py,'💬 '+n,()=>chat(col))
  }
 if(dark)shade=()=>{rect(L,T,R-L,B-T,'#13224f66');for(let [u,z] of lights)glow(u,z,92)}
 }else{rect(0,0,540,545,'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',()=>travel(r));objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);text(itemFace(i,o)??(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o),u,z,40);badge(i,u,z);test(u,z,(r===12&&i===1&&!unlocked?'🚪':o)+' Usa',()=>use(i))})}
-if(r>=0)for(const worker of staff)drawWorker(worker)
+if(r>=0)for(const worker of staff)if(!worker.away)drawWorker(worker)
 scenery(t);oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
 if(!afloat())surf=false;if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);if(shoes!=='white')for(let sign of [-1,1])round(sign*8-7,(moving?Math.sin(stride)*5*sign:0)-2,16,6,shoes,2);if(held)text(held,21,-20,22);text(pet,-36,-8+(moving?Math.sin(stride)*4:0),30)}ctx.restore()
 if(r<0)for(const [a,b,s] of crowns){
