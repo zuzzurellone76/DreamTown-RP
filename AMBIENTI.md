@@ -153,3 +153,7 @@ Proposta P9: studio musicale con microfono, strumenti, prove e registrazione sim
 - Polizia / Supermercato: Nora ed Elio sono interlocutori anche durante il turno; avvicinarsi alla postazione e usare Chat o interazione 💬. Rispondono sul lavoro e rifiutano di seguire il giocatore.
 - Auto: unica chat disponibile con il passeggero a bordo. Nessuna chat fra ambienti diversi. Le comparse delle animazioni preesistenti non costituiscono ulteriori interlocutori indipendenti.
 - Da completare: surf condiviso, equipaggiamento separato, nuove interazioni sociali e revisione ambienti successivi.
+
+
+### DT-063 · Villa segreta impossibile · approvata 28/12/2026
+Esterno invariato, salone e ambienti interni indipendenti dalla superficie esterna; corridoio infinito, portali, antigravità, laboratorio del tempo, foresta interna, città sommersa e mondi originali da sviluppare progressivamente P6/P9 dopo predisposizione P2. Conservare chiave, diario, gemma e corona con premio unico; diario esploratore proposto. Uscita sempre disponibile, ritorno alla porta corretta, nessuna perdita di progressi. Test transizioni, enigmi, salvataggi, collisioni e prestazioni touch. Non ancora realizzata.
