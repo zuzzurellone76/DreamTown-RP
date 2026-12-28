@@ -73,3 +73,5 @@ B5 · Baia delle stelle. Ogni personaggio nuota in base alla propria posizione, 
 ### 1.2.0 · P1 · 28/12/2026 · DT-030/037 e DT-045
 
 Orologio e data locali 1:1, alba e tramonto stagionali indicativi per l’Italia senza geolocalizzazione. Illuminazione graduale, lampioni, finestre e fari. Luci consente Automatica, Giorno e Notte. Dormi modifica la luce nella stanza. Traffico di prova con 3 o 4 veicoli su due circuiti urbani, rallentamento e precedenza agli incroci comuni, controlli di distanza da auto e pedoni. Inversione di emergenza per ostacoli persistenti. Percorsi e velocità semplificati, senza simulazione completa di viabilità o orari di lavoro. Ripristino dal commit c4d1515.
+
+🚀 1.2.0 · [Deploy e8e4591](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52331367414) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52331533545). 👤 In attesa del collaudo utente.
