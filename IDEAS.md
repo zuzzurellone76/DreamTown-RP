@@ -331,3 +331,7 @@ Utente approva dipendenti riconoscibili con professioni assegnate automaticament
 
 ### DT-055 · Personalizzazione camera · 28/12/2026
 Utente approva scelta di letto, mobili, colori delle pareti e decorazioni della camera. Proposta: posizionamento con collisioni, anteprima e salvataggio, integrazione revisione ambienti e P2. Priorità normale proposta, costo esterno zero stimato. Entrambe le estensioni da sviluppare e collaudare.
+
+
+### DT-030 · Temi stagionali e festività automatiche · 28/12/2026
+Richiesta utente: città tematizzata automaticamente secondo stagione e festività reali, usando la data locale già prevista. Proposte: Natale con luci e alberi, primavera con fiori, estate con spiaggia e attività all'aperto, autunno con foglie e Halloween, inverno con decorazioni e neve scenografica facoltativa. Eventi e abbigliamento a tema, senza perdere oggetti o progressi. P8 proposta, priorità normale, costo esterno stimato zero; dipendenze rendering e calendario DT-030/037. Test cambio date, riapertura, prestazioni mobile. Sviluppo e collaudo da eseguire.
