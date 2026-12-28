@@ -224,3 +224,7 @@ Richiesta utente: ambienti interni distinti nelle case e hotel; chiave hotel abi
 ### 1.2.3 · P1 · 28/12/2026 · DT-045 · BUG-012
 
 Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gioco attivo. Può ripetere la retromarcia, liberare la precedenza o ripercorrere gradualmente una manovra interrotta. Se non c’è spazio attende. Il traffico anticipa il passo dei pedoni consentendo ai mezzi di allontanarsi. P1 aperto. Viabilità completa prevista in P3.
+
+### DT-053 · Approvazione 28/12/2026
+
+Utente approva DT-053 e la pianificazione proposta: P1 interazioni contestuali con tutti i PNG al lavoro (priorità alta); P2 sottostanze, porte, chiavi persistenti e prima camera hotel (alta); P6 abitazioni e hotel esplorabili e arredabili (normale); P8 orari e disponibilità dei lavoratori (normale). Sviluppo autorizzato, implementazione e collaudo da eseguire. Multiplayer in pausa; nessun costo esterno autorizzato.
