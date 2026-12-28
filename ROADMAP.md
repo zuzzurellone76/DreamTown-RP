@@ -349,3 +349,9 @@ Indice per dipendenze, non sostituisce lo storico né attesta nuove release. Le 
 | P3.1 / P10 | Prototipo P2P e multiplayer restano in pausa fino ad autorizzazione separata. |
 
 Nuove strutture: ubicazione e progetto esecutivo da definire, nessuna edificazione automatica dei lotti liberi. Priorità alta proposta per avatar e revisione esistente; normale per nuove attività. Prima di ogni sviluppo verificare dipendenze, autorizzazioni e regressioni. Nessuna spesa esterna autorizzata. Dettagli e criteri in IDEAS.md.
+
+### Integrazioni richieste 28/12/2026
+- P2: predisporre persistenza delle relazioni e degli inviti DT-041/054.
+- P8: amicizie e inviti autonomi dei PNG, risposte contestuali e iniziativa reciproca; priorità alta proposta.
+- P9: piscina pubblica DT-038 con nuoto condiviso e arredi interattivi; priorità normale proposta, ubicazione da definire dopo ampliamento DT-014.
+- Registrazione requisiti, non avvio sviluppo; nessun costo esterno previsto.
