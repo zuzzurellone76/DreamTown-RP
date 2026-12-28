@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.9' in p.title();assert not errors,errors
+ assert '1.2.0' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -415,5 +415,54 @@ with sync_playwright() as pw:
   ctx.restore()
   return !inBay(502,1920)&&inBay(650,2000)
  }finally{swimmer=original;window.requestAnimationFrame=raf;following=-1}
+ }""")
+ assert not errors,errors
+
+ session=p.context.new_cdp_session(p)
+ session.send('Emulation.setTimezoneOverride',{'timezoneId':'Europe/Rome'})
+ assert ev("""()=>{
+ lightMode=0
+ syncClock(new Date('2026-03-29T00:59:00Z'))
+ if(!$('#clock').textContent.includes('01:59'))return false
+ syncClock(new Date('2026-03-29T01:00:00Z'))
+ if(!$('#clock').textContent.includes('03:00'))return false
+ syncClock(new Date('2026-12-31T23:00:00Z'))
+ if(!dark||!$('#clock').textContent.includes('00:00 · 01/01'))return false
+ syncClock(new Date(2026,5,21,12))
+ if(dark||night!==0)return false
+ if(localSky(new Date(2026,5,21,19)).level>=localSky(new Date(2026,11,21,19)).level)return false
+ for(let m=1;m<1440;m++){
+ const level=i=>localSky(new Date(2026,11,21,0,i)).level
+ if(Math.abs(level(m)-level(m-1))>.02)return false
+ }
+ return true
+ }""")
+ session.send('Emulation.setTimezoneOverride',{'timezoneId':'America/New_York'})
+ assert ev("()=>{syncClock(new Date('2026-12-31T23:00:00Z'));return $('#clock').textContent.includes('18:00 · 31/12')}")
+ ev("window.dispatchEvent(new Event('pageshow'))")
+ assert ev("Math.abs(new Date($('#clock').dateTime)-Date.now())<2000")
+ assert ev("""()=>{
+ r=-1;following=-1;car='';rider=-1;stop()
+ x=700;y=442
+ const v=traffic[0]
+ Object.assign(v,lanePoint(v,170),{phase:170,sign:1,speed:80})
+ for(let i=0;i<60;i++){trafficTick(.04);if(gap(x,y,v)<41)throw Error('pedestrian')}
+ if(v.speed!==0)throw Error('yield')
+ car='🚗';x=v.x+54;y=v.y
+ drive(x-17,y)
+ if(gap(x,y,v)<52)throw Error('boost collision')
+ car='';x=180;y=310
+ const distances=traffic.map(()=>0)
+ for(let i=0;i<2000;i++){
+ const before=traffic.map(q=>[q.x,q.y])
+ trafficTick(.04)
+ traffic.forEach((q,j)=>{
+ const step=gap(...before[j],q)
+ if(step>4.1||!laneFree(q.x,q.y,q,52)||closestRoad(q.x,q.y).distance>28.01)throw Error('geometry '+j)
+ distances[j]+=step
+ })
+ }
+ if(distances.some(d=>d<500))throw Error('stuck '+distances)
+ return true
  }""")
  assert not errors,errors
