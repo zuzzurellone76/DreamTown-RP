@@ -149,3 +149,7 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 1.2.2 🟢 PASS utente sulle manovre, 🔴 FAIL se il giocatore si riavvicina. 1.2.3 primi due collaudi interrotti per rientro di Elio al supermercato. Corretto il caso del taxi in allontanamento. 🟢 [PASS Node e Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52346418888) su 1ea377d. Due ulteriori retromarce con blocchi di 10 s simulati, ripartenza, sorpasso interrotto, pedoni e regressione generale. 👤 Da confermare su iPhone.
 
 🚀 1.2.3 · [Deploy c36cbbb](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52347234005) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52347454368). 👤 In attesa del collaudo utente.
+
+### 1.2.4 · P1 · 28/12/2026 · DT-049/050/053
+
+🟢 [PASS Node e Playwright Chromium touch 390×844](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52360777389) commit 0f02705. Geometria 15.746 campioni e 592 alberi; raccordi nei due sensi, ambienti, scuola, traffico, dialoghi DT-041 e BUG-004. Nuovi test: filtro vicino/lontano, chiusura dialogo dopo cambio ambiente, nessuna chat remota, dialoghi con Lino e rifiuto di seguirlo/trasportarlo, gioco pubblico e interruzione, Nora in Polizia ed Elio al supermercato/fuori turno, chat con solo passeggero; test risposte Node e protezione dati. Il Chromium locale non è installato integralmente; verifica browser eseguita sul runner CI. ⚪ Ascolto non eseguito; 👤 iPhone reale e distanza vocale da confermare.

@@ -403,3 +403,7 @@ Richiesta utente: i PNG decidono autonomamente se accettare amicizia e inviti a 
 💡 Richiesta utente: YouTuber immaginari e professione di creatore di video, studio, registrazione di scene virtuali e popolarità esclusivamente nel gioco. Integra DT-056/060; P5 professione, P9 studio, priorità normale proposta, complessità media-alta, costo esterno stimato zero. Nessuna videocamera reale, piattaforma esterna o pubblicazione reale. Test registrazione simulata, salvataggio locale e privacy.
 
 Regola confermata dall'utente per entrambe: nomi, identità, grafica, abiti, musica, coreografie e contenuti originali; non riprodurre artisti, gruppi o creator reali, né usare nomi o marchi reali come identità dei PNG. Eventuali nomi di fantasia da verificare prima dell'uso definitivo. Registrazione idee, non autorizzazione allo sviluppo specifico.
+
+### DT-049/050/053 · Avanzamento 1.2.4 · 28/12/2026
+
+Prima tranche P1 implementata e collaudata automaticamente: voce entro 150 unità nello stesso ambiente, dialoghi con sette PNG (quattro amici, Lino e due lavoratori), rifiuto del bambino agli inviti di accompagnamento e gioco pubblico animato con Lino, interazioni sul lavoro contestuali. In auto chat solo con il passeggero. Non ancora implementati surf in compagnia, equipaggiamento individuale, relazioni persistenti, sottostanze o nuovi lavori. I lavoratori per ora non sono selezionabili come accompagnatori neppure a turno concluso. Stato: 👤 collaudo utente della tranche. Nessun costo esterno.

@@ -96,3 +96,7 @@ Traffico automatico. Se un ostacolo persiste, la coda arretra a partire dall’u
 Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gioco attivo. Può ripetere la retromarcia, liberare la precedenza o ripercorrere gradualmente una manovra interrotta. Se non c’è spazio attende. Il traffico anticipa il passo dei pedoni consentendo ai mezzi di allontanarsi. Ripristino dal commit cf920a7.
 
 🚀 1.2.3 · [Deploy c36cbbb](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52347234005) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52347454368). 👤 In attesa del collaudo utente.
+
+### 1.2.4 · P1 · 28/12/2026 · DT-049/050/053 (prima tranche)
+
+Chat limitata alla prossimità e allo stesso ambiente, passeggero in auto; interazione con Lino al parco (gioco pubblico a palla, rifiuto di accompagnamento) e dialoghi contestuali con i due lavoratori in sede e all'esterno. Nessun nuovo servizio, nessun costo. Collaudo automatico riuscito, collaudo iPhone aperto. Ripristino: 66694cf (versione 1.2.3).

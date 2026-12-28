@@ -146,3 +146,10 @@ Nuovo ambiente richiesto, ubicazione da definire in P9: vasca, scivoli, trampoli
 
 ### DT-061/062 · Studi creativi e palco · 28/12/2026
 Proposta P9: studio musicale con microfono, strumenti, prove e registrazione simulata, palco DT-038 con coreografie e pubblico; studio video con scenografie e riprese esclusivamente virtuali. Personaggi e contenuti originali, nessuna acquisizione di immagini reali o condivisione esterna. Ubicazioni da definire; test animazioni, audio, interruzione, persistenza e touch. Non realizzati.
+
+### 1.2.4 · Chat di prossimità e interazioni PNG
+
+- Esterni: quattro amici, Lino al Parco dei sogni e lavoratori in passeggiata; chat entro 150 unità. Lino gioca a palla in pubblico, rifiuta l'accompagnamento e non compare in Auto.
+- Polizia / Supermercato: Nora ed Elio sono interlocutori anche durante il turno; avvicinarsi alla postazione e usare Chat o interazione 💬. Rispondono sul lavoro e rifiutano di seguire il giocatore.
+- Auto: unica chat disponibile con il passeggero a bordo. Nessuna chat fra ambienti diversi. Le comparse delle animazioni preesistenti non costituiscono ulteriori interlocutori indipendenti.
+- Da completare: surf condiviso, equipaggiamento separato, nuove interazioni sociali e revisione ambienti successivi.
