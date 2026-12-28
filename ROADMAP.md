@@ -42,7 +42,7 @@ Scelte progettuali registrate in IDEAS.md; cicli P0–P9 autorizzati dall’uten
 | Ciclo | Versione obiettivo | Perimetro | Priorità proposta | Condizione di uscita |
 | --- | --- | --- | --- | --- |
 | P0 | 1.1.1 | BUG-002, DT-015; completare collaudo DT-014 e A2–A5 | Alta | Raccordi continui e regressione, riscontro utente |
-| P1 | 1.2.0 | DT-016/017, DT-013 | Alta | Due auto simulate senza incastri, touch e tastiera, audio distinguibile |
+| P1 | 1.2.0 | DT-016/017, DT-013, DT-041 (dialoghi contestuali e interfaccia futura IA) | Alta | Due auto simulate senza incastri, touch e tastiera, audio distinguibile, dialoghi pertinenti e regressione |
 | P2 | 1.3.0 | DT-039, basi DT-031/040: schema versionato, identità, proprietà, inventario, saldi, backup | Alta | Ripristino, migrazione, nessun duplicato, saldo coerente |
 | P3 | 1.4.0 | DT-018/019/034/035: parcheggi, bici, concessionario, usato, circolazione, energia, trasporto pubblico | Alta | Veicoli persistenti, transazioni e percorsi verificati |
 | P4 | 1.5.0 | DT-021/022/025/031: commercio, guardaroba, spesa e cucina | Normale | Acquisti e inventario persistenti, interazioni per locale |
@@ -58,3 +58,7 @@ P2 deve predisporre fin dall'inizio le entità familiari e la dotazione iniziale
 ## Registri
 
 [Idee](IDEAS.md) · [Ambienti](AMBIENTI.md) · [Collaudi](TESTS.md) · [Anomalie](BUGS.md) · [Costi](COSTI.md) · [Storico](CHANGELOG.md) · [Istruzioni](AGENTS.md)
+
+### Integrazione P1 · 28/12/2026
+
+DT-041 approvata con priorità alta. Motore locale modulare predisposto per futura IA, senza attivare servizi esterni. P0 resta il primo ciclo; multiplayer in pausa.
