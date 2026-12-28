@@ -140,3 +140,5 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### 1.2.2 · P1 · 28/12/2026 · DT-045 · BUG-011
 
 1.2.1 riscontro utente positivo sulla prima retromarcia, seconda auto ferma. 1.2.2 primo test di precedenza fallito per corsia residua, ripristinata nella preparazione del test. 🟢 [PASS Node e Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52335142217) su 768075b. Coda, sorpasso e rientro, inversione, raccordo delle due corsie sugli otto orientamenti, regressione generale. Simulazione separata semplificata C3 con due veicoli, coda e doppia inversione, distanza minima 54 unità. 👤 Da confermare su iPhone.
+
+🚀 1.2.2 · [Deploy 1bb75e3](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52335406325) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52335617580). 👤 In attesa del collaudo utente.
