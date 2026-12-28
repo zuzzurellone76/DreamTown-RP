@@ -11,7 +11,7 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 }
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}#clock{position:fixed;left:12px;top:56px;background:#193151ed;color:#fff;padding:6px 11px;font-size:12px;border-radius:20px;font-variant-numeric:tabular-nums;pointer-events:none}
-@media(max-height:520px){#clock{top:auto;bottom:10px;left:auto;right:12px}} </style>
+@media(max-height:520px){#clock{top:54px;left:12px}} </style>
 <canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
 <script src="dialoghi.js?v=1.2.0"></script><script src="graphics.js?v=1.2.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
@@ -154,11 +154,11 @@ function use(i){
  const reward=job?' · +10 💵':'';
  act(title+reward,mode,icon,()=>{
   if(job)coins+=10;
-  if(mode==='sleep')syncClock();
+  if(mode==='sleep'){if(dimRooms.has(r))dimRooms.delete(r);else dimRooms.add(r)}
   if(mode==='wear'&&['👒','👑','🎀','🌸'].includes(icon))hat=icon;
   if(icon==='👗')shirt='#b482ea';
   if(mode==='style'&&i!==3)cut=(cut+1)%3;
-  say(mode==='sleep'?(dark?'Buonanotte 🌙':'Buongiorno ☀️'):r===4&&i===0?'Saldo · '+coins+' 💵':icon+' Fatto!'+reward)
+  say(mode==='sleep'?(dimRooms.has(r)?'Buonanotte 🌙':'Buongiorno ☀️'):r===4&&i===0?'Saldo · '+coins+' 💵':icon+' Fatto!'+reward)
  });
  if(paid)add('Acquista '+o+' · 5 💵',()=>{
   if(coins<5)return say('Servono 5 monete');
@@ -993,6 +993,7 @@ function district(){
 }
 let last=0;
 // Ora civile del dispositivo. Modello stagionale indicativo per l'Italia.
+const dimRooms=new Set()
 let lightMode=0,night=0,dusk=0,lastClock=-Infinity
 function localSky(date){
  const hour=date.getHours()+date.getMinutes()/60+date.getSeconds()/3600
@@ -1147,6 +1148,7 @@ if(r<0)for(const [a,b,s] of crowns){
  tree(0,0,t,2);ctx.restore()
 } 
 if(shade)shade()
+if(r>=0&&dimRooms.has(r))rect(0,0,540,545,"#09194155")
 $('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?district():places[r];requestAnimationFrame(frame)}
 function move(e){let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;const pedalButton=$('#jump')
