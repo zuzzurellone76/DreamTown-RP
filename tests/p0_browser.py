@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.8' in p.title();assert not errors,errors
+ assert '1.1.9' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -385,5 +385,35 @@ with sync_playwright() as pw:
   if(seen.size!==3)return false
  }
  return true
+ }""")
+ assert not errors,errors
+
+ assert ev("""()=>{
+ outing(1)
+ const original=swimmer,raf=window.requestAnimationFrame,seen=[]
+ try{
+  window.requestAnimationFrame=()=>{}
+  swimmer=(t,id=-1)=>{seen.push(id);original(t,id)}
+  for(const i of [0,1,2,3]){
+   const q=people[i]
+   following=i;x=650;y=1990;q.x=650;q.y=2090
+   for(let j=0;j<20;j++)followStep(.04)
+   seen.length=0;frame(performance.now())
+   if(!seen.includes(i)||!seen.includes(-1))throw Error('swim '+i)
+   y=2160
+   for(let j=0;j<25;j++)followStep(.04)
+   seen.length=0;frame(performance.now())
+   if(seen.includes(i)||seen.includes(-1))throw Error('shore '+i)
+  }
+  ctx.save();ctx.setTransform(1,0,0,1,0,0)
+  for(const id of [-1,0,1,2,3,5,6]){
+   ctx.clearRect(0,0,150,180)
+   ctx.save();ctx.translate(75,100);original(380,id);ctx.restore()
+   if(ctx.getImageData(30,118,90,45).data.some(v=>v))throw Error('feet '+id)
+   if(!ctx.getImageData(62,70,26,25).data.some(v=>v))throw Error('head '+id)
+  }
+  ctx.restore()
+  return !inBay(502,1920)&&inBay(650,2000)
+ }finally{swimmer=original;window.requestAnimationFrame=raf;following=-1}
  }""")
  assert not errors,errors
