@@ -182,3 +182,5 @@ Orologio e data locali 1:1, alba e tramonto stagionali indicativi per l’Italia
 ### 1.2.1 · P1 · 28/12/2026 · DT-045 · BUG-010
 
 Le auto automatiche mantengono il senso del circuito. Dopo un blocco prolungato arretrano gradualmente fino a 34 unità, con luci bianche e controllo dello spazio posteriore. In coda e in attesa di precedenza restano ferme. Ripartono in avanti quando il passaggio è libero. Rotazione progressiva in curva. Nessun cambio ai comandi del giocatore. Un ostacolo permanente può mantenere ferma la fila. P1 aperto. Percorsi alternativi e gestione estesa delle code in P3.
+
+🚀 1.2.1 · [Deploy 5910482](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52333079165) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52333301722). 👤 In attesa del collaudo utente.

@@ -133,3 +133,5 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### 1.2.1 · P1 · 28/12/2026 · DT-045 · BUG-010
 
 1.2.0 🔴 FAIL utente, inversione istantanea nella stessa corsia. Prima prova 1.2.1 fallita per arretramento anche del secondo veicolo, corretto. 🟢 [PASS Node e Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52332728634) su f45f19f. Spostamento per fotogramma, orientamento, attesa, ripartenza, due veicoli in coda, continuità angolare, precedenze e regressione generale. 👤 Da confermare su iPhone.
+
+🚀 1.2.1 · [Deploy 5910482](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52333079165) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52333301722). 👤 In attesa del collaudo utente.
