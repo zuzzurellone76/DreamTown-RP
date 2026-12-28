@@ -110,3 +110,5 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### 1.1.8 · P1 · 28/12/2026 · DT-042, DT-047 e DT-048
 
 1.1.7 🟢 PASS utente generale con eccezione 🔴 BUG-008 Mia. 1.1.8 primi due tentativi interrotti per helper perso al reload e selettore ambiguo nel test, corretti con tocchi nel menu. 🟢 [PASS Node e Playwright Chromium touch 390×844](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52323060420) su d1435ad. Invito Mia alla partenza e da auto, rientro al parco, prossimità dei quattro amici, itinerari simulati di andata e ritorno per sei personaggi su tre mete, ingresso e lavoro nelle due sedi, regressione guida, ambienti e chat. 👤 Da confermare su iPhone.
+
+🚀 1.1.8 · [Deploy e0433a3](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52323381933) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52323565892). 👤 In attesa del collaudo utente.
