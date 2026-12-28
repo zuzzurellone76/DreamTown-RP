@@ -89,3 +89,8 @@ Le auto automatiche mantengono il senso del circuito. Dopo un blocco prolungato 
 Traffico automatico. Se un ostacolo persiste, la coda arretra a partire dall’ultima auto quando possibile. Dopo la retromarcia la prima valuta un sorpasso con rientro di circa 2,35 s o un’inversione ad arco di circa 1,85 s verso la corsia opposta. Controllo del percorso prima della manovra e della distanza durante il moto. Se manca spazio resta in attesa. Comandi del giocatore invariati. Ripristino dal commit 63ca6b6.
 
 🚀 1.2.2 · [Deploy 1bb75e3](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52335406325) riuscito. [Regressione Chromium online PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52335617580). 👤 In attesa del collaudo utente.
+
+
+### 1.2.3 · P1 · 28/12/2026 · DT-045 · BUG-012
+
+Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gioco attivo. Può ripetere la retromarcia, liberare la precedenza o ripercorrere gradualmente una manovra interrotta. Se non c’è spazio attende. Il traffico anticipa il passo dei pedoni consentendo ai mezzi di allontanarsi. Ripristino dal commit cf920a7.

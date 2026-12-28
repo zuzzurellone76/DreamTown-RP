@@ -76,3 +76,8 @@ Il segno della velocità e l’orientamento venivano invertiti dopo circa tre se
 ### 1.2.2 · P1 · 28/12/2026 · DT-045 · BUG-011
 
 Il blocco della retromarcia in coda impediva alla seconda auto di lasciare spazio. Introdotta retromarcia coordinata. 👤 Collaudo utente.
+
+
+### 1.2.3 · P1 · 28/12/2026 · DT-045 · BUG-012
+
+Il controllo della distanza già percorsa impediva una seconda retromarcia e mancava il recupero a metà manovra. Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gioco attivo. Può ripetere la retromarcia, liberare la precedenza o ripercorrere gradualmente una manovra interrotta. Se non c’è spazio attende. Il traffico anticipa il passo dei pedoni consentendo ai mezzi di allontanarsi. 👤 Collaudo utente.

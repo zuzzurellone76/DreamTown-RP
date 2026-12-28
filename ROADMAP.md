@@ -219,3 +219,8 @@ Utente approva DT-052 e pianificazione proposta: P1 ampliamento e diversificazio
 ### DT-053 · Sottostanze e interazioni con lavoratori · 28/12/2026
 
 Richiesta utente: ambienti interni distinti nelle case e hotel; chiave hotel abilita accesso a camera dedicata; interagire anche con PNG al lavoro. Integra DT-012/026/033/041/042/048/050. Proposta P1 priorità alta: dialoghi contestuali con tutti i lavoratori, servizi e rifiuto temporaneo di accompagnamento durante turno; P2 priorità alta: struttura ambienti/porte con ID, accessi e chiavi persistenti, prototipo camera hotel; P6 priorità normale: sottostanze abitazioni, hotel completo, arredi e accessi coerenti con proprietà. P8 routine e disponibilità lavoratori. Ambienti dedicati con oggetti interattivi, transizioni e ritorno alla porta corretta; rispetto privacy e accessi, nessuna duplicazione PNG. Dipendenze inventario, navigazione, salvataggi, collisioni e servizi. Test chiave valida/non valida, ingresso/uscita, salvataggio, interazioni lavoratori e regressione. Complessità alta, costo esterno stimato zero. Pianificazione proposta, implementazione da eseguire.
+
+
+### 1.2.3 · P1 · 28/12/2026 · DT-045 · BUG-012
+
+Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gioco attivo. Può ripetere la retromarcia, liberare la precedenza o ripercorrere gradualmente una manovra interrotta. Se non c’è spazio attende. Il traffico anticipa il passo dei pedoni consentendo ai mezzi di allontanarsi. P1 aperto. Viabilità completa prevista in P3.

@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.2.2' in p.title();assert not errors,errors
+ assert '1.2.3' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -380,7 +380,7 @@ with sync_playwright() as pw:
    pastime(p,460)
    setDestination(p,null,p.base,0)
    for(let j=0;j<2200&&!atStop(p);j++)returnStep(.04)
-   if(!atStop(p))throw Error('return '+i)
+   if(!atStop(p))throw Error('return '+i+' '+JSON.stringify([p,traffic]))
   }
   if(seen.size!==3)return false
  }
@@ -566,3 +566,49 @@ with sync_playwright() as pw:
  }finally{traffic.splice(0,traffic.length,...full);car=''}
  }""")
  assert not errors,errors
+
+ assert ev("""()=>{
+ const full=traffic.splice(0)
+ const v={left:442,top:442,size:886,phase:450,pace:92,reverse:0,blocked:0,speed:0,retreat:0}
+ traffic.push(v)
+ const tick=n=>{for(let i=0;i<n;i++){
+  const prev={...v}
+  trafficTick(.04)
+  if(gap(v.x,v.y,prev)>6||gap(x,y,v)<52)throw Error('unsafe recovery')
+ }}
+ try{
+  Object.assign(v,lanePoint(v,v.phase))
+  r=-1;car='🚗';x=v.x+60;y=v.y
+  tick(80)
+  while(v.reverse>0)tick(1)
+  if(!v.retreat)throw Error('first reverse')
+  for(let n=0;n<2;n++){
+   x=v.x+54
+   const phase=v.phase
+   tick(249)
+   if(v.phase!==phase||v.reverse)throw Error('early')
+   tick(2)
+   if(v.phase>=phase)throw Error('no retry '+JSON.stringify(v))
+   while(v.reverse>0)tick(1)
+  }
+  x=180;y=415
+  tick(40)
+  if(!v.speed||v.retreat)throw Error('restart')
+  Object.assign(v,lanePoint(v,200),{phase:200,still:0,speed:0})
+  if(!startManoeuvre(v))throw Error('pass setup')
+  tick(21)
+  x=v.x+52;y=v.y
+  tick(251)
+  if(!v.manoeuvre?.undo)throw Error('no rollback')
+  tick(50)
+  if(v.manoeuvre||Math.abs(v.y-442)>.01)throw Error('return to lane')
+  return true
+ }finally{traffic.splice(0,traffic.length,...full);car=''}
+ }""")
+ assert not errors,errors
+
+ assert ev("""()=>{
+ const q=staff[1],v={x:1382,y:1256.93}
+ const walker={x:1420.92,y:1272,path:[[1240,1272]]}
+ return walkingClear(walker,v.x,v.y-2,v)&&!walkingClear(walker,v.x,v.y+2,v)
+ }""")

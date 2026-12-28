@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.2</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.3</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -12,8 +12,8 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}#clock{position:fixed;left:12px;top:56px;background:#193151ed;color:#fff;padding:6px 11px;font-size:12px;border-radius:20px;font-variant-numeric:tabular-nums;pointer-events:none}
 @media(max-height:520px){#clock{top:54px;left:12px}} </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.2</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.2.2"></script><script src="graphics.js?v=1.2.2"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.3</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.2.3"></script><script src="graphics.js?v=1.2.3"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -182,7 +182,7 @@ function use(i){
   })
  })
 }
-// 1.2.2 · Stato della partita, conservato durante gli spostamenti
+// 1.2.3 · Stato della partita, conservato durante gli spostamenti
 const bagItems=[],fridge=['🍏','🥕','🥛'];
 let held='',tv=false,watered=false,roomKey=0,unlocked=false,shoes='white';
 function inventory(){
@@ -1039,10 +1039,19 @@ function gap(a,b,q){return Math.hypot(offset(a,q.x,WIDTH),offset(b,q.y,HEIGHT))}
 function laneFree(a,b,except,radius){
  return traffic.every(q=>q===except||gap(a,b,q)>=radius)
 }
+// Lascia libero anche il prossimo passo di chi sta attraversando.
+function walkingClear(p,a,b,anticipate){
+ if(gap(a,b,p)<41)return false
+ const dest=p.curb||p.path?.[0]
+ if(!anticipate||!dest||gap(a,b,p)>gap(anticipate.x,anticipate.y,p))return true
+ const dx=offset(dest[0],p.x,WIDTH),dy=offset(dest[1],p.y,HEIGHT)
+ const f=Math.min(1,10/Math.max(1,Math.hypot(dx,dy)))
+ return gap(a,b,{x:p.x+dx*f,y:p.y+dy*f})>=41
+}
 function clearDrive(a,b,except=null,passenger=rider){
  if(!laneFree(a,b,except,52))return false
  if(except&&r<0&&Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<(car?52:41))return false
- return people.every((p,i)=>i===passenger||gap(a,b,p)>=41)&&staff.every(p=>!p.away||gap(a,b,p)>=41)
+ return people.every((p,i)=>i===passenger||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo?except:null))&&staff.every(p=>!p.away||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo?except:null))
 }
 function pedestrianFree(a,b){
  return laneFree(a,b,null,41)&&(!car||Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))>=41)
@@ -1079,8 +1088,8 @@ function backUp(v,dt){
  Object.assign(v,q,{phase:v.phase-step,speed:v.reverse>0?speed:0})
 }
 // Cerca la coda nello stesso senso. L'ultima vettura libera spazio per prima.
-function prepareReverse(v,seen=new Set()){
- if(seen.has(v)||v.manoeuvre||v.reverse||v.retreat)return
+function prepareReverse(v,seen=new Set(),retry=false){
+ if(seen.has(v)||v.manoeuvre||v.reverse||(!retry&&v.retreat))return
  seen.add(v)
  const amount=Math.min(34,v.phase%v.size-22)
  if(amount<=2)return
@@ -1088,10 +1097,13 @@ function prepareReverse(v,seen=new Set()){
   (v.x-w.x)*Math.sin(v.angle)-(v.y-w.y)*Math.cos(v.angle)>0)
  if(rear){
   if(rear.speed||rear.reverse||rear.manoeuvre)return
-  if(!rear.retreat){prepareReverse(rear,seen);return}
+  if(!rear.retreat||retry&&gap(v.x,v.y,rear)<52+amount){prepareReverse(rear,seen,retry);return}
  }
  const q=lanePoint(v,v.phase-amount)
- if(clearDrive(q.x,q.y,v)){v.reverse=amount;v.blocked=0}
+ if(clearDrive(q.x,q.y,v)){
+  v.reverse=amount;v.blocked=0
+  if(retry)v.retreat=0
+ }
 }
 function manoeuvrePoint(m,f){
  const a=m.angle,c=Math.cos(a),s=Math.sin(a)
@@ -1127,10 +1139,14 @@ function startManoeuvre(v){
 }
 function advanceManoeuvre(v,dt){
  const m=v.manoeuvre,duration=m.kind==='turn'?1.85:2.35
- const f=Math.min(1,m.f+dt/duration)
+ const f=m.undo?Math.max(0,m.f-dt/(duration*2)):Math.min(1,m.f+dt/duration)
  const q=manoeuvrePoint(m,f*f*(3-2*f))
  if(!clearDrive(q.x,q.y,v)){v.speed=0;return}
  v.speed=gap(q.x,q.y,v)/Math.max(.001,dt);Object.assign(v,q);m.f=f
+ if(m.undo){
+  if(f===0)Object.assign(v,{manoeuvre:null,speed:0,blocked:0,retreat:0})
+  return
+ }
  if(f<1)return
  if(m.kind==='turn'){
   const delta=v.outer?-54:54,k=Math.floor(v.phase/v.size),h=v.phase%v.size
@@ -1140,8 +1156,23 @@ function advanceManoeuvre(v,dt){
  }else v.phase+=200
  Object.assign(v,lanePoint(v,v.phase),{speed:0,retreat:0,blocked:0,manoeuvre:null})
 }
+// Tempo fermo separato dai controlli periodici di sorpasso e precedenza.
+function recoverTraffic(v){
+ v.still=0
+ for(const j of junctions)if(j.owner===v)j.owner=null
+ if(v.manoeuvre){
+  const m=v.manoeuvre
+  m.undo=!m.undo
+  return
+ }
+ if(v.reverse||freeAhead(v,18)&&!v.retreat)return
+ prepareReverse(v,new Set(),true)
+ if(!v.reverse&&!v.retreat)startManoeuvre(v)
+}
 function trafficTick(dt){
  for(const v of traffic){
+  const a=v.x,b=v.y
+  try{
   if(v.manoeuvre){advanceManoeuvre(v,dt);continue}
   const junction=Math.abs(offset(v.x,415,CELL))<82&&Math.abs(offset(v.y,415,CELL))<82
   if(v.reverse>0){backUp(v,dt);continue}
@@ -1174,12 +1205,16 @@ function trafficTick(dt){
     if(v.reverse)v.blocked=0
    }
   }
+  }finally{
+   v.still=(a===v.x&&b===v.y)?(v.still||0)+dt:0
+   if(v.still>=10-1e-8)recoverTraffic(v)
+  }
  }
 }
 function drawTraffic(t){
  for(const v of traffic){
   ctx.save();ctx.translate(x+offset(v.x,x,WIDTH),y+offset(v.y,y,HEIGHT))
-  ctx.scale(carScale,carScale);auto(t,v.model,v.angle,v.speed>0,v.reverse>0);ctx.restore()
+  ctx.scale(carScale,carScale);auto(t,v.model,v.angle,v.speed>0,v.reverse>0||v.manoeuvre?.undo);ctx.restore()
  }
 }
 function frame(t){
