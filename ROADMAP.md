@@ -313,3 +313,7 @@ Utente approva compleanni nel gioco con inviti, regali e candeline. Proposta: da
 
 ### DT-055 / DT-030 · Ricerca abbigliamento per tema · 28/12/2026
 Utente richiede ricerca dei capi avatar per temi Natale, Halloween, primavera e altre stagioni. Integra catalogo boutique, abbigliamento modulare e guardaroba: filtri per tema, capi visibili e combinabili, conservazione e uso anche fuori stagione proposti. Dipendenze P2 persistenza e P8 calendario; priorità normale proposta, costo esterno stimato zero. Sviluppo e collaudo da eseguire.
+
+
+### DT-055 / DT-030 · Acconciature e cosmetici a tema · 28/12/2026
+Utente approva acconciature, trucchi e smalti coordinati ai temi stagionali. Proposta: personalizzazione presso parrucchiere e centro estetico, anteprima, colori e motivi liberamente combinabili, persistenza P2 e temi P8, senza vincoli di genere. Priorità normale proposta, costo esterno stimato zero. Sviluppo e collaudo da eseguire.
