@@ -65,3 +65,7 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 ### 28/12/2026 · P0 chiuso · 1.1.1
 
 🟢 PASS utente generale sul collaudo proposto della 1.1.1, inclusa la correzione BUG-002 (DT-015). Dispositivo, ascolto e singole prove DT-014/A2–A5 non specificati. Supera le precedenti note di attesa per P0. P1 avviato con DT-041 come prima release intermedia.
+
+### P1 · 1.1.2 · DT-041 · 28/12/2026
+
+[CI Chromium e Node PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52286557294) su c8fd4d8. Risposte locali con contesto per amico, luoghi, alcuni refusi, negazioni e chiarimenti. Prove touch simulate di chat, saldo, cambio amico, dati personali e testo HTML, regressione P0. Nessuna IA esterna o azione automatica. Memoria di sessione. Ripristino dal commit 85a5796. Collaudo utente aperto. Restano guida, audio, mobilità PNG, salvataggi e separazione comandi P1.

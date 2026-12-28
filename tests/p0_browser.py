@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.1.1' in p.title();assert not errors,errors
+ assert '1.1.2' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -152,3 +152,28 @@ with sync_playwright() as pw:
   assert ev('!box.open')
  assert not errors,errors
  print('PASS regressione')
+ p.set_viewport_size({'width':390,'height':844})
+ p.reload()
+ p.get_by_text('Chat',exact=False).first.tap()
+ def ask(msg,expected):
+  p.locator('form input').fill(msg)
+  p.get_by_text('Invia',exact=True).tap()
+  answer=p.locator('.log').inner_text().splitlines()[-1]
+  assert expected in answer,(msg,answer)
+ ask('Ciao, come stai?', 'Sto bene')
+ ask('Andiamo a prendere un gelatto?', 'Gelateria')
+ ask('Dove?', 'Gelateria')
+ p.get_by_text('Leo',exact=True).tap()
+ ask('Dove?', 'Non ho capito')
+ p.get_by_text('Sofia',exact=True).tap()
+ ask('E poi?', 'tre gusti')
+ ask('Non voglio il gelato','cambiamo')
+ ask('Dove?', 'Non ho capito')
+ ask('Come ti chiami?', 'Sofia')
+ ask('Quante monete ho?', '250')
+ ask('Come faccio a prendere la pizza?', 'Pizzeria')
+ ask('Il tuo telefono?', 'dati personali')
+ ask('<b>xyz</b>', 'Non ho capito')
+ assert not p.locator('.log b').count()
+ assert not errors,errors
+ print('PASS DT-041')

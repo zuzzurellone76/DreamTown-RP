@@ -21,3 +21,4 @@
 | 28/12/2026 | 1.1.1 candidata · P0 · b584bf4 | DT-015/BUG-002: composizione dei raccordi per strati e atlante. [PR #1](https://github.com/zuzzurellone76/DreamTown-RP/pull/1); Node e [regressione Chromium](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52274457811) PASS. Non pubblicata; main 1.1.0. In attesa di autorizzazione deploy e collaudo iPhone. |
 | 28/12/2026 | Deploy 1.1.1 · f78192c | Autorizzazione permanente al deploy automatico registrata in AGENTS.md. [GitHub Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52279939673); verifica avvio, mappa e raccordo F6 online. Collaudo utente iPhone ancora aperto. |
 | 28/12/2026 | P0 · 1.1.1 | PASS utente generale. Avvio P1. |
+| 28/12/2026 | P1 · 1.1.2 | DT-041 dialoghi locali e test touch superati. |
