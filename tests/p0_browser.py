@@ -446,6 +446,8 @@ with sync_playwright() as pw:
  x=700;y=442
  junctions.forEach(j=>j.owner=null)
  traffic.forEach((q,i)=>{
+  const origin=i<2?442:912
+  Object.assign(q,{size:886,left:origin,top:origin,outer:false,manoeuvre:null})
   const phase=[170,1920,1020,2780][i]
   Object.assign(q,lanePoint(q,phase),{phase,manoeuvre:null,reverse:0,retreat:0,speed:0,blocked:0})
  })
@@ -502,7 +504,7 @@ with sync_playwright() as pw:
  assert not errors,errors
 
  assert ev("""()=>{
- const full=traffic.splice(0),v={...full[0]}
+ const full=traffic.splice(0),v={...full[0],left:442,top:442,size:886,outer:false}
  traffic.push(v)
  const reset=(phase=200)=>Object.assign(v,lanePoint(v,phase),{phase,speed:0,reverse:0,retreat:0,blocked:0,manoeuvre:null})
  try{
