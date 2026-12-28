@@ -551,7 +551,7 @@ function closestRoad(a,b){
  }
  return {px,py,angle,distance:Math.sqrt(best)}
 }
-function boardCar(a,j){
+function boardCar(model,j){
  const p=closestRoad(x,y)
  heading=p.angle
  let a=wrap(p.px+27*Math.cos(heading),WIDTH),b=wrap(p.py+27*Math.sin(heading),HEIGHT)
@@ -560,7 +560,7 @@ function boardCar(a,j){
   if(!clearDrive(a,b,null,j-1))return say('Strada occupata. Attendi un momento.')
  }
  x=a;y=b
- car=a;rider=j-1;surf=false;say(a+' '+(friends[rider]||'In viaggio'))
+ car=model;rider=j-1;surf=false;say(model+' '+(friends[rider]||'In viaggio'))
 }
 // DT-016/017: il disco di raggio 26 contiene carrozzeria e specchietti a ogni angolo.
 const carScale=.49,carRadius=26
