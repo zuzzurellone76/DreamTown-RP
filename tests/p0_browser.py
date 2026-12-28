@@ -606,3 +606,9 @@ with sync_playwright() as pw:
  }finally{traffic.splice(0,traffic.length,...full);car=''}
  }""")
  assert not errors,errors
+
+ assert ev("""()=>{
+ const q=staff[1],v={x:1382,y:1256.93}
+ const walker={x:1420.92,y:1272,path:[[1240,1272]]}
+ return walkingClear(walker,v.x,v.y-2,v)&&!walkingClear(walker,v.x,v.y+2,v)
+ }""")

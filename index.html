@@ -1043,7 +1043,7 @@ function laneFree(a,b,except,radius){
 function walkingClear(p,a,b,anticipate){
  if(gap(a,b,p)<41)return false
  const dest=p.curb||p.path?.[0]
- if(!anticipate||!dest)return true
+ if(!anticipate||!dest||gap(a,b,p)>gap(anticipate.x,anticipate.y,p))return true
  const dx=offset(dest[0],p.x,WIDTH),dy=offset(dest[1],p.y,HEIGHT)
  const f=Math.min(1,10/Math.max(1,Math.hypot(dx,dy)))
  return gap(a,b,{x:p.x+dx*f,y:p.y+dy*f})>=41
@@ -1051,7 +1051,7 @@ function walkingClear(p,a,b,anticipate){
 function clearDrive(a,b,except=null,passenger=rider){
  if(!laneFree(a,b,except,52))return false
  if(except&&r<0&&Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<(car?52:41))return false
- return people.every((p,i)=>i===passenger||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo))&&staff.every(p=>!p.away||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo))
+ return people.every((p,i)=>i===passenger||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo?except:null))&&staff.every(p=>!p.away||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo?except:null))
 }
 function pedestrianFree(a,b){
  return laneFree(a,b,null,41)&&(!car||Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))>=41)
