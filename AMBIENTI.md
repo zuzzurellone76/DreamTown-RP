@@ -118,3 +118,7 @@ Richiesta utente: rendere realistiche le attività nei locali attuali e futuri; 
 ### DT-055 · Approvazione 28/12/2026
 
 Utente approva DT-055 e la revisione di tutti gli ambienti esistenti, uno alla volta, a partire da P1 con priorità alta. Verificare coerenza ambientale, prossimità, orari e stato corrente, inventario, animazioni e continuità delle attività; ricollocare la raccolta dei cocchi presso le palme della spiaggia. Conservare funzionalità e progressi, collaudare ogni ambiente e regressione generale. Applicare gli stessi criteri ai futuri cicli P4/P6/P8/P9. Sviluppo autorizzato; implementazione e collaudo da eseguire. Nessuna spesa autorizzata.
+
+
+### DT-055 · Realismo grafico di oggetti e avatar · 28/12/2026
+Richiesta utente: cappelli realmente visibili sulla testa dell'avatar, scelta fra modelli; letti e altri arredi riconoscibili senza riquadri grafici artificiali. P1 revisione ambienti, priorità alta proposta; integra boutique e personalizzazione, animazioni e interazioni contestuali. Proposta: sagome trasparenti, livelli di disegno coerenti, avatar disteso sul letto, seduto su sedie, accessori indossati durante il movimento; mantenere aree interattive invisibili e feedback discreto. Verificare touch, collisioni, leggibilità e prestazioni. Costo esterno stimato zero; implementazione e collaudo da eseguire.
