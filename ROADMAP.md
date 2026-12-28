@@ -321,3 +321,7 @@ Utente approva acconciature, trucchi e smalti coordinati ai temi stagionali. Pro
 
 ### DT-055 · Animazioni parrucchiere · 28/12/2026
 Utente approva animazioni di lavaggio, taglio e asciugatura dei capelli presso il parrucchiere. Proposta: poltrona, strumenti visibili, colorazione, specchio, interruzione sicura e conferma del risultato; estendere analogamente al centro estetico previa approvazione. Integra revisione ambienti e persistenza avatar P2; priorità alta proposta, costo esterno stimato zero. Sviluppo e collaudo da eseguire.
+
+
+### DT-055 · Animazione zaino non ripetitiva · 28/12/2026
+Richiesta utente: riporre surf e altri oggetti nello zaino con una sola sequenza animata per azione, senza ripetizioni automatiche. Proposta: bloccare input duplicati durante la transizione, aggiornare inventario una sola volta, estrazione analoga, interruzione coerente. Priorità alta proposta, revisione interazioni P1 e inventario P2. Test tap ripetuti, fine animazione, assenza duplicazioni e regressioni. Costo esterno zero stimato; sviluppo e collaudo da eseguire.
