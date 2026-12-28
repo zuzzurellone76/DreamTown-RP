@@ -1031,7 +1031,7 @@ function lanePoint(v,phase){
 circuit(442,442,886,170,'🚕',92)
 circuit(442,442,886,1920,'🚙',81)
 circuit(912,912,886,1020,'🛻',88)
-circuit(912,912,886,2780,'🚗',98)
+if(Math.random()<.75)circuit(912,912,886,2780,'🚗',98)
 function gap(a,b,q){return Math.hypot(offset(a,q.x,WIDTH),offset(b,q.y,HEIGHT))}
 function laneFree(a,b,except,radius){
  return traffic.every(q=>q===except||gap(a,b,q)>=radius)
@@ -1044,12 +1044,24 @@ function clearDrive(a,b,except=null,passenger=rider){
 function pedestrianFree(a,b){
  return laneFree(a,b,null,41)&&(!car||Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))>=41)
 }
+// Prenotazione degli incroci comuni. A parità prevale l'ordine di arrivo nel ciclo.
+const junctions=[[1328,912],[912,1328]].map(([x,y])=>({x,y,owner:null}))
+function giveWay(v,next){
+ for(const j of junctions){
+  const d=gap(v.x,v.y,j)
+  if(j.owner&&(gap(j.owner.x,j.owner.y,j)>88||j.owner.blocked>1.5))j.owner=null
+  if(d>88||gap(next.x,next.y,j)>=d)continue
+  if(!j.owner)j.owner=v
+  if(j.owner!==v&&d>52)return true
+ }
+ return false
+}
 function trafficTick(dt){
  for(const v of traffic){
   const junction=Math.abs(offset(v.x,415,CELL))<82&&Math.abs(offset(v.y,415,CELL))<82
   const forward=lanePoint(v,v.phase+v.sign*18)
-  const open=clearDrive(forward.x,forward.y,v)
-  const limit=(junction?.56:1)*v.pace
+  const open=!giveWay(v,forward)&&clearDrive(forward.x,forward.y,v)
+  const limit=(junction ? .56 : 1)*v.pace
   v.speed=open?Math.min(limit,v.speed+dt*110):Math.max(0,v.speed-dt*300)
   const phase=v.phase+v.sign*v.speed*dt,q=lanePoint(v,phase)
   if(v.speed>0&&clearDrive(q.x,q.y,v)){

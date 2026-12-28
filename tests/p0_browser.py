@@ -466,3 +466,28 @@ with sync_playwright() as pw:
  return true
  }""")
  assert not errors,errors
+
+ assert ev("""()=>{
+ const [v,w]=[traffic[0],traffic[2]]
+ for(const [q,phase] of [[v,886+400],[w,346]]){
+  Object.assign(q,lanePoint(q,phase),{phase,sign:1,speed:0,blocked:0})
+ }
+ junctions[0].owner=null
+ trafficTick(.04)
+ if(junctions[0].owner!==v||w.speed!==0||v.speed<=0)throw Error('priority')
+ for(let j=0;j<175;j++){
+  trafficTick(.04)
+  if(gap(v.x,v.y,w)<52)throw Error('intersection collision')
+ }
+ return v.y>990&&w.x>1400
+ }""")
+ ev("lightMenu()")
+ p.get_by_text("Notte",exact=True).tap()
+ assert ev("dark&&night===1")
+ ev("lightMenu()")
+ p.get_by_text("Giorno",exact=True).tap()
+ assert ev("!dark&&night===0")
+ ev("lightMenu()")
+ p.get_by_text("Automatica",exact=True).tap()
+ assert ev("lightMode===0")
+ assert not errors,errors
