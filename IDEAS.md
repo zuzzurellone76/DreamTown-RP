@@ -308,3 +308,7 @@ Utente approva accessori acquistabili e posizionabili in casa e richiede traspor
 
 ### DT-014 · Espansione modulare della mappa · 28/12/2026
 Utente propone ulteriore ampliamento per nuovi ambienti. Proposta da valutare: 8×8 (64 lotti rispetto a 36, +28), conservare lotti e coordinate esistenti, aggiungere aree ai bordi, lasciare nuovi lotti prevalentemente liberi; quartieri sport, natura, commercio, svago e animali secondo idee già approvate. Proposta priorità normale, fase da concordare dopo verifica viabilità P1 e prima delle espansioni ambientali; dipendenze navigazione PNG, traffico, salvataggi, rendering e prestazioni iPhone. Verificare bordi, raccordi, collisioni, migrazione e regressioni. Costo esterno stimato zero, complessità media-alta. Nessuna nuova edificazione o sviluppo autorizzati.
+
+
+### DT-014 · Scelta dimensione 10×10 · 28/12/2026
+Utente sceglie 10×10 anziché 8×8: 100 lotti totali, 64 aggiuntivi rispetto a 6×6, prevalentemente liberi. Conservare città, bosco e strade esistenti; estendere il bosco con strade immerse nel verde, incroci e diramazioni coerenti, senza edificare automaticamente. Priorità normale proposta, dopo stabilizzazione viabilità; verificare rendering selettivo, navigazione, traffico, salvataggi e prestazioni mobile. Dimensione approvata; tracciato e calendario da definire, implementazione e collaudo non eseguiti. Costo esterno stimato zero.
