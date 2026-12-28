@@ -11,3 +11,7 @@ Segnalato durante A5. In prossimità delle facciate la posizione degli alberi in
 ## BUG-003 · PNG torna istantaneamente alla posizione iniziale · Aperto
 
 28/12/2026 · Segnalazione utente: dopo un viaggio in auto con un PNG, alla discesa il personaggio ritorna immediatamente alla posizione originaria. Atteso: posizione di discesa conservata e successivo movimento coerente. Versione/dispositivo da confermare, riproduzione tecnica non ancora eseguita. Collegato a DT-042.
+
+### BUG-003 · Approvazione 28/12/2026
+
+Correzione autorizzata, priorità alta, ciclo P1. Anomalia ancora aperta; riproduzione e collaudo non eseguiti.
