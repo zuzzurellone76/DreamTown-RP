@@ -134,3 +134,8 @@ Utente approva la possibilità di salvare più completi nell'armadio di casa e c
 
 ### DT-055 · Animazioni parrucchiere · 28/12/2026
 Utente approva animazioni di lavaggio, taglio e asciugatura dei capelli presso il parrucchiere. Proposta: poltrona, strumenti visibili, colorazione, specchio, interruzione sicura e conferma del risultato; estendere analogamente al centro estetico previa approvazione. Integra revisione ambienti e persistenza avatar P2; priorità alta proposta, costo esterno stimato zero. Sviluppo e collaudo da eseguire.
+
+
+## Ambienti futuri · consolidamento 28/12/2026
+
+Concetti approvati, ubicazioni da definire, nessuna realizzazione attestata. DT-014: mappa 10×10 con 64 nuovi lotti prevalentemente liberi, bosco e strade ramificate. DT-035: fermate autobus e salita/discesa sicura. DT-058: scuola guida e prove virtuali. DT-059: aeroporto con check-in, bagagli, imbarco e destinazioni originali. DT-060: centro fotografico e album locale. DT-038: palco per danza, concerti e sfilate. DT-023/034: officina con colori, LED e decorazioni veicoli. DT-021/055: boutique con capi adattabili a ogni corporatura. Definire ogni ambiente e collaudarlo separatamente; conservare lotti esistenti e funzionalità.
