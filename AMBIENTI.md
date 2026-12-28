@@ -142,3 +142,7 @@ Concetti approvati, ubicazioni da definire, nessuna realizzazione attestata. DT-
 
 ### Piscina pubblica — DT-038 (28/12/2026)
 Nuovo ambiente richiesto, ubicazione da definire in P9: vasca, scivoli, trampolini, lettini e spogliatoi; nuoto individuale e con PNG consenzienti. Animazioni, collisioni, ingresso/uscita sicuri, interruzione, privacy negli spogliatoi e protezioni DT-050. Test touch e regressione; non ancora realizzato.
+
+
+### DT-061/062 · Studi creativi e palco · 28/12/2026
+Proposta P9: studio musicale con microfono, strumenti, prove e registrazione simulata, palco DT-038 con coreografie e pubblico; studio video con scenografie e riprese esclusivamente virtuali. Personaggi e contenuti originali, nessuna acquisizione di immagini reali o condivisione esterna. Ubicazioni da definire; test animazioni, audio, interruzione, persistenza e touch. Non realizzati.
