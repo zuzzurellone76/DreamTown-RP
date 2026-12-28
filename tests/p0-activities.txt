@@ -1,0 +1,42 @@
+# Villa
+run(0,0,'Accendi',true);return !tv
+run(0,0,'Accendi');return tv
+run(0,1,'Spegni');run(0,3,'Annaffia');run(0,6,'doccia');run(0,7,'🍏');return !tv&&watered&&bagItems.includes('🍏')
+run(0,7,'Riponi');return fridge.length===3
+# Casa rosa
+run(7,1,'piano',true);let old=cut;run(7,4,'Pettinati');run(7,5,'Coccola');return old!==cut&&!lesson
+# Mare
+run(3,1,'Ascolta');run(3,1,'Metti');run(3,1,'Riponi');run(3,3,'Metti');return bagItems.join('')==='🏄'
+# Hotel
+run(12,0,'ritira');run(12,1,'102');return !unlocked
+run(12,1,'101');run(12,1,'Dormi');run(12,0,'Restituisci');return !unlocked&&!roomKey&&dark
+# Supermercato
+run(10,0,'Metti');run(10,3,'Togli');return !cart.length&&!itemFace(0,'🍎')
+run(10,4,'Metti');run(10,3,'cassa');run(10,-1,'Paga',true);return coins===250&&cart.length===1
+run(10,3,'cassa');run(10,-1,'Paga');return coins===245&&!cart.length&&bagItems.includes('🥛')
+# Pizzeria
+for(let a of ['Stendi','pomodoro','Inforna'])run(6,0,a);for(let n=4;n;n--){run(6,2,'Servi');run(6,-1,'Sofia');if(slices!==n-1)return false}return !dough
+# Gelateria
+for(let a of ['+ 🍓','+ 🥭','+ 🍫','Decora'])run(11,0,a);scenery(0);run(11,0,'Assaggia');return scoops.join('')==='🍓🥭'&&!decor
+# Boutique
+let old=shirt;run(5,0,'Prova');run(5,-1,'Annulla');return shirt===old
+run(5,2,'Prova');run(5,-1,'Conferma');run(5,5,'pacchetto');return outfit.shoes==='#ff7499'
+# Parrucchiera
+let old=cut;run(14,3,'shampoo');run(14,0,'Spunta');run(14,-1,'Annulla');return cut===old
+run(14,0,'Spunta');run(14,-1,'Codini');run(14,-1,'Conferma');return cut===2
+# Ospedale
+run(2,1,'peluche');run(2,3,'⭐');if(chart!=='🧸 ⭐')return false;run(2,1,'Chiedi');run(2,-1,'Visita');return patient==='Sofia'
+# Cuccioli
+run(9,1,'mangiare');run(9,1,'Porta');run(9,3,'Porta');return fed==='🐱'&&pet==='🐹'
+# Banca
+let old=coins;useBank: {travel(4);r=4;use(2);let el=main.querySelector('button');el.click();el.click();lessonTick(lesson.start+5000,false)}return deposit===10&&coins===old-10
+run(4,0,'Preleva');return !deposit&&coins===245
+# Polizia
+run(8,2,'Cerca');let old=coins;run(8,2,'Cerca');if(coins!==old)return false;run(8,1,'mappa');run(8,0,'🐶');return solved
+# Cinema
+run(13,2,'Timbra');run(13,3,'Consegna',true);let end=film;scenery(0);travel(13);return ticket&&!lesson&&film===end&&film>0
+# Villa segreta
+run(15,5,'Cerca');run(15,2,'Leggi');run(15,1,'⭐');run(15,0,'Indossa');run(15,0,'Indossa');return bagItems.filter(a=>a==='👑').length===1
+# Auto
+travel(0);garageMenu();run(-1,-1,'🚗');run(-1,-1,'Leo');vehicle(0);return rider===1&&car==='🚗'
+x=WIDTH-1;y=885;keys.ArrowRight=1;return true

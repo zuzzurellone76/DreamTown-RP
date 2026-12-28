@@ -1,0 +1,9 @@
+# Collaudo DreamTown RP · P0 (1.1.1)
+
+- `node tests/p0-road-geometry.cjs` — test geometrico del codice reale in Node, con modello semplificato Canvas. Non sostituisce Chromium.
+- `python -m pip install playwright==1.51.0`
+- `python -m playwright install chromium`
+- `python tests/p0_browser.py` — regressione su Chromium via Playwright (touch simulato 390×844, tastiera, 16 ambienti, attività A2–A5, canvas e raccordi). Impostare `CHROMIUM_PATH` solo se si usa un browser già installato.
+- Verificare su iPhone reale il gioco e i tre raccordi DT-014 in entrambi i sensi. Nessun test automatico sostituisce l'ascolto dei suoni o il collaudo utente.
+
+Il workflow GitHub Actions è limitato al branch P0 e non contiene alcun deploy. Usa un runner standard del repository pubblico.
