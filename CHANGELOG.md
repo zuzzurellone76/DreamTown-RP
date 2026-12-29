@@ -189,3 +189,10 @@ Griglia 10×10 (100 lotti, 64 aggiunti senza edifici), coordinate dei 36 lotti e
 🟢 PASS utente DT-014 riferito alla 1.3.1, screenshot del 29/12/2026 con atlante 10×10 e 100 lotti visibili in ambiente iPhone. Collaudo generale accettato; singole manovre e FPS non misurati.
 
 Aggiornata pianificazione: DT-068 click/tap atlante nella prossima release; curve extraurbane DT-014/015; DT-069 fattorie; DT-040 residenze; DT-033 lotti acquistabili/costruzione/trasloco. Solo documentazione, gioco invariato 1.3.1.
+
+
+### 29/12/2026 · DT-068 P1 · 1.3.2
+
+In esterno, tocca lo scenario o un punto dell’atlante per partire. La linea tratteggiata indica il tragitto e il cerchio rosa la meta. Un altro tocco cambia destinazione. Joystick, frecce o apertura di un menu interrompono il viaggio. A piedi si raggiunge la porta se si seleziona un edificio. In auto il punto viene proiettato sulla strada. Il traffico può interrompere il tragitto dopo 12 secondi di blocco.
+
+Ricerca A* su griglia periodica a 8 direzioni con semplificazione dei segmenti. La lunghezza è approssimata. Restano le collisioni del gioco, gli alberi scenici, il seguito esistente e i pulsanti di viaggio rapido precedenti. Per partire occorre essere fuori e sulla terraferma. Transizioni interne, conversione delle scorciatoie, gestione completa dei mezzi e dei compagni nelle fasi successive. Prossimo intervento cartografico previsto sulle curve extraurbane e sul popolamento esterno. Ripristino della 1.3.1 da ff1c624c067f3dca1e1e167940ecba00a3dfcc2f.

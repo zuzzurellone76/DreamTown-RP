@@ -223,3 +223,11 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 🟢 PASS utente DT-014 riferito alla 1.3.1, screenshot del 29/12/2026 con atlante 10×10 e 100 lotti visibili in ambiente iPhone. Collaudo generale accettato; singole manovre e FPS non misurati.
 
 Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport e bordo), percorso del giocatore visibile senza salti, interruzione, ostacoli e auto, continuità raster e geometrica delle curve, corsie, traffico e PNG, titolarità e accesso delle residenze, fattorie raggiungibili lontane dal centro, conservazione dei lotti/16 edifici, regressione mobile. Per acquisto e trasloco: saldo, proprietà, doppio acquisto impossibile, annulla, salvataggi e migrazione. Nessun nuovo codice sviluppato né test eseguito in questo aggiornamento documentale.
+
+
+### 29/12/2026 · DT-068 P1 · 1.3.2 · 8f71d33
+- 🟢 PASS Node locale, geometria (25.904 campioni), dialoghi, accompagnatori, interni, tests/dt068.cjs. Percorsi ai 16 ingressi, aggiramento della baia, destinazione in acqua rifiutata, bordo, interruzione, auto su quattro tragitti, attesa e ripresa con ostacolo controllato per pedone e passeggero. Posizioni simulate.
+- 🟢 PASS Playwright locale Chromium 131.0.6778.0, tests/dt068.py. Tocco su atlante 390×844 e 844×390, mouse 1280×720, destinazione scalata, interruzione con freccia e joystick, arrivo da clic sul mondo. PASS spiaggia, interni, accompagnatori dopo correzione del test sulla sabbia.
+- 🔴 Due FAIL della prova di discesa temporizzata con traffico casuale. PASS alla ripetizione del blocco a strada libera con successivo ripristino del traffico, comprese le prove specifiche di traffico. Vedi BUGS.md.
+- ⚪ Safari su iPhone fisico, ascolto ed esito utente non verificati. Nessun esito GitHub Actions attribuito ai test locali.
+- 🟢 PASS finale integrale tests/p0_browser.py su Chromium locale dopo separazione delle prove. Raster, raccordi, scuola, 16 edifici, comandi, inventario, traffico, dialoghi, sicurezza minori e lavoro.

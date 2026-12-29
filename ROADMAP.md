@@ -4,7 +4,7 @@ Aggiornamento del 28/12/2026 · [Gioca](https://zuzzurellone76.github.io/DreamTo
 
 ## DT-014 · Mappa e viabilità
 
-**🚀 DT-014 · 1.3.1 pubblicata (29/12/2026):** ampliamento 6×6 → 10×10, PASS automatico, verifica online e 🟢 PASS utente generale. Prossimo: DT-068 con tap/click sull’atlante. Preservare i 36 lotti e le posizioni esistenti, aggiungere 64 lotti prevalentemente liberi; estendere e raccordare le strade boschive, verificare continuità, accessibilità, navigazione, collisioni, traffico, prestazioni touch/iPhone, regressioni e ripristino. Il collaudo utente mirato della 1.2.7 rimane aperto. Le altre attività approvate non vengono annullate.
+**🚀 DT-014 · 1.3.1 pubblicata (29/12/2026):** ampliamento 6×6 → 10×10, PASS automatico, verifica online e 🟢 PASS utente generale. DT-068 P1 nella candidata 1.3.2, vedi in fondo. Preservare i 36 lotti e le posizioni esistenti, aggiungere 64 lotti prevalentemente liberi; estendere e raccordare le strade boschive, verificare continuità, accessibilità, navigazione, collisioni, traffico, prestazioni touch/iPhone, regressioni e ripristino. Il collaudo utente mirato della 1.2.7 rimane aperto. Le altre attività approvate non vengono annullate.
 
 [1.1.1](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.1) · Pubblicata e verificata online. Transito F6–A1 confermato dall’utente nella 1.1.0; correzione BUG-002 con PASS automatico e verifica visiva F6 in Chrome desktop, in attesa di conferma su iPhone. Provare le tre diramazioni del bosco, le svolte e la discesa dall’auto. Vedi [Ambienti](AMBIENTI.md). A6 resta in pausa.
 
@@ -511,3 +511,11 @@ Griglia 10×10 (100 lotti, 64 aggiunti senza edifici), coordinate dei 36 lotti e
 Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport e bordo), percorso del giocatore visibile senza salti, interruzione, ostacoli e auto, continuità raster e geometrica delle curve, corsie, traffico e PNG, titolarità e accesso delle residenze, fattorie raggiungibili lontane dal centro, conservazione dei lotti/16 edifici, regressione mobile. Per acquisto e trasloco: saldo, proprietà, doppio acquisto impossibile, annulla, salvataggi e migrazione. Nessun nuovo codice sviluppato né test eseguito in questo aggiornamento documentale.
 
 Sequenza: prossimo aggiornamento DT-068 con atlante interattivo; poi/insieme ove non ostacoli il collaudo, curve extraurbane e popolamento esterno (P1/P3). P2 predisposizione dati; P6 acquisto/costruzione/trasloco; P8 routine e famiglie, P4/P5/P7/P9 evoluzione fattorie. Non rinviare le altre attività P1 già approvate.
+
+
+### 29/12/2026 · DT-068 P1 · 1.3.2
+
+In esterno, tocca lo scenario o un punto dell’atlante per partire. La linea tratteggiata indica il tragitto e il cerchio rosa la meta. Un altro tocco cambia destinazione. Joystick, frecce o apertura di un menu interrompono il viaggio. A piedi si raggiunge la porta se si seleziona un edificio. In auto il punto viene proiettato sulla strada. Il traffico può interrompere il tragitto dopo 12 secondi di blocco.
+
+Ricerca A* su griglia periodica a 8 direzioni con semplificazione dei segmenti. La lunghezza è approssimata. Restano le collisioni del gioco, gli alberi scenici, il seguito esistente e i pulsanti di viaggio rapido precedenti. Per partire occorre essere fuori e sulla terraferma. Transizioni interne, conversione delle scorciatoie, gestione completa dei mezzi e dei compagni nelle fasi successive. Prossimo intervento cartografico previsto sulle curve extraurbane e sul popolamento esterno. Ripristino della 1.3.1 da ff1c624c067f3dca1e1e167940ecba00a3dfcc2f.
+🟢 Collaudo automatico locale superato. Attesa verifica online e collaudo utente.
