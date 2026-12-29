@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.3.1' in p.title();assert not errors,errors
+ assert '1.3.2' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -302,6 +302,8 @@ with sync_playwright() as pw:
  assert ev("drivingSpeed()===428")
  p.keyboard.up('Shift')
  assert ev("""()=>{
+ // Isolate curb timing from random traffic. Traffic interaction is tested separately below.
+ const savedCars=traffic.splice(0);try{
  for(const [a,b] of [[885,415],[885,388],[912,250],[250,415],[2819,885],[1355,2819],corner]){
   x=a;y=b;car='🚗';rider=1;leaveCar()
   const p=people[1]
@@ -321,6 +323,7 @@ with sync_playwright() as pw:
   for(let i=0;i<10;i++)returnStep(.04)
   if(p.x===u&&p.y===z)return false
  }
+ }finally{traffic.push(...savedCars)}
  return true
  }""")
  p.get_by_text('⬆️ Salta',exact=True).tap()
@@ -677,3 +680,4 @@ with sync_playwright() as pw:
  ask('Dove sei?', 'in auto')
  assert not errors,errors
  print('PASS DT-049/050/053 chat, personaggi, protezione minori e lavoro',flush=True)
+

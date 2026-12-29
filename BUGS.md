@@ -95,3 +95,7 @@ Il controllo della distanza già percorsa impediva una seconda retromarcia e man
 
 ### 1.2.7 · Correzioni BUG-014 e BUG-015
 🟢 Collaudo automatico [PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504322944): nel surf un solo modello dell'avatar con due braccia in posa bilanciata; disegno dei personaggi in ordine crescente della profondità dei piedi, allontanamento a distanza ravvicinata e chiome preservate. Durante la prima regressione rilevata interferenza con routine dei lavoratori, rimossa distinguendo sede lavorativa da spazio dei quattro amici; prova aggiunta e regressione completa ripetuta. 👤 Collaudo iPhone aperto.
+
+
+### DT-068 · 1.3.2 · 29/12/2026 · Variabilità dei test
+Timeout del gesto sulla sabbia e due FAIL della prova temporizzata di discesa in presenza di traffico casuale. Il comando sulla spiaggia ora termina alla coordinata di arrivo. Verifica dei tempi del marciapiede a strada libera separata da una prova Node con ostacolo fermo, attesa e ripresa dopo rimozione. Il modello non esclude altri blocchi con traffico casuale. Da controllare manualmente agli incroci.
