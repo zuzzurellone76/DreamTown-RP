@@ -178,3 +178,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 
 ### 1.2.5 · Riscontro utente · 29/12/2026
 🟢 PASS generale comunicato dall'utente. Nuova richiesta migliorativa: accompagnatori reattivi durante seguito e sosta, con schizzi, surf e gesti contestuali (DT-049/042/047). Non è un FAIL della versione né una conferma di prove singole non documentate; nuove verifiche da effettuare dopo implementazione.
+
+### 1.2.6 · Candidata P1
+- 🟢 PASS locale Node: geometria 15.746 campioni e 592 alberi; dialoghi; nuovo test modello completo per quattro amici, spruzzi, evitamento, surf, riva, marciapiede, parco/prato/bosco, interruzione, passeggero e inventario invariato.
+- ⚪ NON ESEGUITO locale Chromium: binario non presente nell'ambiente. Suite touch 390×844, spiaggia e regressione completa affidate al workflow GitHub Actions sul branch develop/p1-126.
+- 👤 Collaudo iPhone reale e ascolto del fischio da svolgere.

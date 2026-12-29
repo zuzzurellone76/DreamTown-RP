@@ -149,3 +149,6 @@ DT-065/055/041/053: spiaggia interattiva e comandi acquatici; castello progressi
 
 ### 29/12/2026 · DT-049/042/047 approvata
 Approvata e prioritaria l'estensione delle reazioni contestuali e del seguito attivo. Solo documentazione, nessuna modifica al gioco.
+
+### 1.2.6 · Candidata P1 · 29/12/2026
+DT-049/042/047: accompagnatori reattivi durante seguito e sosta, surf con tavola propria, risposta variabile agli spruzzi, ritorno a riva, attesa sicura e gesti contestuali, commenti passeggero. Stato di sessione; nessuna spesa. Collaudo e deploy da verificare.

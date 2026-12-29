@@ -219,3 +219,6 @@ Baia delle stelle: amico al seguito nuota, reagisce a Schizza giocando oppure pr
 
 
 🔵 29/12/2026: approvazione DT-049/042/047 e sviluppo secondo P1/P2/P8/P9; collaudo da eseguire.
+
+### Accompagnatori · 1.2.6 candidata
+🧪 Baia delle stelle: splash di risposta o allontanamento breve, tavola propria con colore individuale e distanza, nuoto e ritorno a terra. Strada: brevi gesti e marciapiede durante l'attesa; fischio non musicale discreto e non ripetitivo (audio già attivo). Parco/prati/bosco/spiaggia: gesti e oggetti virtuali di svago (palla, libro, fiore, conchiglia; nessuna raccolta reale nell'inventario), osservazione e partecipazione esplicita ad attività disponibili. Auto: sguardi, saluti e commenti del passeggero. Interruzioni coerenti con movimento, percorso e modalità. Interazioni negli interni rinviate al motore ambienti/porte P2 e attività successive. Test in corso.

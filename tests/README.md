@@ -11,3 +11,5 @@ Il workflow GitHub Actions è limitato al branch P0 e non contiene alcun deploy.
 Per la 1.2.4: `node tests/p1-dialogue.cjs` controlla risposte contestuali, protezione del bambino e dati personali; `tests/p0_browser.py` include anche chat di prossimità, gioco pubblico e lavoratori. Workflow sul branch `develop/p1-124`. Non sostituisce collaudo su iPhone.
 
 Per la 1.2.5: `python tests/p1_beach.py` verifica comandi touch contestuali, surf, schizzi, castello progressivo, interruzione, gioco con un amico, raccolta unica, inventario e dialoghi. Il workflow esegue entrambe le suite Chromium e le prove Node sul branch develop/p1-125.
+
+1.2.6: `node tests/p1-companion.cjs` modello JS del codice reale per reazioni e seguito dei quattro amici; `python tests/p1_companion.py` prova Chromium touch, surf, spruzzi, riva, gesti, marciapiede, interruzione, passeggero. Workflow develop/p1-126 include anche tutte le prove precedenti.

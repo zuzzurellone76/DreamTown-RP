@@ -498,3 +498,6 @@ Richiesta utente: estendere il modello educativo DT-067 alle altre azioni. Integ
 
 ### DT-049/042/047 · Approvazione accompagnatori reattivi · 29/12/2026
 🔵 Approvato il pacchetto completo proposto: risposta contestuale autonoma agli spruzzi, surf con tavola individuale, gesti spontanei e attesa attiva, partecipazione alle attività disponibili con autonomia e consenso. P1 priorità alta, prima dell'ampliamento scuola; P2 inventari persistenti, P8/P9 estensioni ambientali e sociali. Nessun costo esterno. Collaudi da eseguire.
+
+### DT-049/042/047 · Avanzamento candidata 1.2.6
+🧪 Implementazione P1 delle reazioni contestuali e del surf individuale, attesa attiva, gesti e commenti passeggero; non modifica inventario/saldo. Collaudi da concludere. Per gli accompagnatori negli interni e per inventari e attività future restano le dipendenze P2/P8/P9.

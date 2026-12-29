@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.5</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.6</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -12,8 +12,8 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}#clock{position:fixed;left:12px;top:56px;background:#193151ed;color:#fff;padding:6px 11px;font-size:12px;border-radius:20px;font-variant-numeric:tabular-nums;pointer-events:none}
 @media(max-height:520px){#clock{top:54px;left:12px}} </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.5</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.2.5"></script><script src="graphics.js?v=1.2.5"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.6</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.2.6"></script><script src="graphics.js?v=1.2.6"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -73,7 +73,7 @@ function chat(i){
  const working=i>=5&&!staff[i-5].away
  if(i<friends.length&&!car&&(nearby(i)||following===i))btn(main,following===i?'Aspetta qui':'Seguimi',()=>{
   if(!canTalk(i))return say('Avvicinati prima!')
-  people[i].curb=null;people[i].wait=null;people[i].path=null;following=following===i?-1:i;const p=people[i];p.gesture=null;if(following<0&&closestRoad(p.x,p.y).distance<=54)p.curb=curbAt(p.x,p.y);closeBox();say(following<0?(p.curb?'Ti aspetto a bordo strada!':'Ti aspetto qui!'):'Ti seguo fino alla porta!')
+  people[i].curb=null;people[i].wait=null;people[i].path=null;following=following===i?-1:i;resetCompanion();if(following>=0){try{sound??=new AudioContext();sound.resume().catch(()=>{})}catch{}}const p=people[i];p.gesture=null;if(following<0&&closestRoad(p.x,p.y).distance<=54)p.curb=curbAt(p.x,p.y);closeBox();say(following<0?(p.curb?'Ti aspetto a bordo strada!':'Ti aspetto qui!'):'Ti seguo fino alla porta!')
  })
  if(i<friends.length&&beachDry(x,y)&&r<0&&!car&&beachPartner(i)){
   if(nearBeachSpot(castleSpot)&&castleLevel<3)btn(main,'🏰 Costruiamo insieme',()=>startBeachCastle(i));
@@ -861,6 +861,11 @@ function animateFriend(n,kind,time){
  else if(kind==='tap')step=3*Math.max(0,beat)
  else if(kind==='sway')ctx.rotate(.055*Math.sin(time*3))
  else if(kind==='walk')step=5*beat
+ else if(kind==='stretch')lift=.9+.65*Math.sin(time*2.7)
+ else if(kind==='whistle'){look=2*Math.sin(time*3);lift=.18+.16*wave}
+ else if(kind==='read'||kind==='shell'||kind==='flower'){look=3*Math.sin(time*2);lift=.5+.3*wave}
+ else if(kind==='ball'){step=beat*3;lift=.7+.3*wave}
+ else if(kind==='watch'||kind==='comment')look=2*Math.sin(time*3)
  doll(ctx,n,step,{lift,look})
  ctx.restore()
 }
@@ -949,26 +954,191 @@ function curbAt(x0,y0){
 }
 function dropPassenger(){
  if(car&&rider>=0){
-  const p=people[rider]
+  resetCompanion();const p=people[rider]
   p.wait=null;p.path=null;p.x=x;p.y=y
   p.curb=curbAt(x,y)
  }
  rider=-1
 }
 function leaveCar(){
- following=-1;pedal=null
+ following=-1;resetCompanion();pedal=null
  dropPassenger()
  car=''
 }
+// DT-049/042/047 · Reazioni contestuali. Lo stato appartiene all'accompagnatore
+// effettivo, non alla routine autonoma degli altri PNG. Nessun oggetto del giocatore.
+let companion=null,lastWhistle=-Infinity
+const companionPrefs=[.80,.38,.62,.72]
+const companionBoards=['#e97caa','#4a9ee8','#ad82e7','#39c5ac']
+function resetCompanion(){companion=null}
+function companionIndex(){return car?rider:r<0?following:-1}
+function companionFor(id){
+ return companion&&companion.id===id&&id===companionIndex()&&(companion.role===(car?'car':'follow'))?companion:null
+}
+function companionZone(p){
+ if(inBay(p.x,p.y))return 'water'
+ if(beachDry(p.x,p.y))return 'beach'
+ const i=Math.floor(wrap(p.x+55,WIDTH)/CELL),j=Math.floor(wrap(p.y+55,HEIGHT)/CELL)
+ if(closestRoad(p.x,p.y).distance<76)return 'street'
+ if(isWood(i,j))return 'wood'
+ if(j===4&&i===0)return 'park'
+ if(tile(i,j)==null)return 'grass'
+ return 'street'
+}
+function ensureCompanion(){
+ const id=companionIndex()
+ if(id<0||id>=friends.length){resetCompanion();return null}
+ const role=car?'car':'follow',zone=role==='car'?'car':companionZone(people[id])
+ if(!companionFor(id))companion={id,role,zone,idle:0,gesture:null,reaction:null,curb:null,curbVia:null,curbStall:0,curbTried:false,pauseOnCurb:false,lastKind:null,lastSplash:-Infinity}
+ if(companion.zone!==zone){Object.assign(companion,{zone,idle:0,gesture:null,reaction:null,curb:null,curbVia:null,curbStall:0,curbTried:false,pauseOnCurb:false})}
+ return companion
+}
+function whistleOnce(){
+ // Un singolo fischio non musicale, breve e tenue. Solo audio già attivato dall'utente.
+ if(!sound||sound.state!=='running'||performance.now()-lastWhistle<18000)return
+ lastWhistle=performance.now();try{
+  const o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime
+  o.type='sine';o.frequency.setValueAtTime(960,t);o.frequency.exponentialRampToValueAtTime(1120,t+.12);o.frequency.exponentialRampToValueAtTime(920,t+.32)
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.017,t+.055);g.gain.exponentialRampToValueAtTime(.0001,t+.32)
+  o.connect(g);g.connect(sound.destination);o.start(t);o.stop(t+.34)
+ }catch{}
+}
+const companionPools={
+ street:['look','wave','stretch','whistle'],
+ beach:['shell','look','read','wave'],
+ park:['ball','wave','stretch','look'],
+ grass:['flower','read','look','stretch'],
+ wood:['look','flower','watch','stretch'],
+ car:['look','comment','wave']
+}
+function nextCompanionGesture(c,rand=Math.random){
+ let pool=companionPools[c.zone]||companionPools.street
+ if(c.zone==='street'&&closestRoad(people[c.id].x,people[c.id].y).distance<=54)pool=['look','wave']
+ if(c.role==='follow'&&lesson&&!beachBusy(c.id))pool=['watch','wave','look']
+ let choices=pool.filter(k=>k!==c.lastKind)
+ const kind=choices[Math.min(choices.length-1,Math.floor(rand()*choices.length))]||'look'
+ c.lastKind=kind;c.gesture={kind,time:0,duration:2.5+rand()*2.5}
+ if(kind==='whistle')whistleOnce()
+}
+function companionTick(dt,playerMoving=false){
+ const c=ensureCompanion();if(!c||box.open)return
+ const p=people[c.id]
+ if(c.role==='car'){
+  if(!c.gesture)nextCompanionGesture(c)
+  else if((c.gesture.time+=dt)>=c.gesture.duration)nextCompanionGesture(c)
+  return
+ }
+ if(playerMoving||beachBusy(c.id)){
+  Object.assign(c,{idle:0,gesture:null,reaction:null,curb:null,curbVia:null,curbStall:0,curbTried:false,pauseOnCurb:false})
+  return
+ }
+ if(c.zone==='water'){
+  c.gesture=null;c.idle=0;c.curb=null;c.pauseOnCurb=false
+  if(!afloat()||surf){c.reaction=null;return}
+  if(c.reaction){c.reaction.time+=dt;if(c.reaction.time>=c.reaction.duration)c.reaction=null}
+  return
+ }
+ c.reaction=null
+ if(afloat()){c.idle=0;c.gesture=null;return}
+ c.idle+=dt
+ const pRoad=closestRoad(p.x,p.y).distance,playerRoad=closestRoad(x,y).distance
+ if(c.idle>.9&&pRoad<=54&&!c.curbTried){
+  c.curbTried=true;c.curb=curbAt(p.x,p.y)
+ }
+ if(c.curb&&gap(c.curb[0],c.curb[1],p)<1){c.curb=null;c.curbVia=null;c.pauseOnCurb=true}
+ // A sosta in strada non rincorre il giocatore dalla banchina alla carreggiata.
+ if(c.idle>.9&&playerRoad<=54&&pRoad>=61&&distanceTo(p)<130)c.pauseOnCurb=true
+ if(c.curb||(!c.pauseOnCurb&&distanceTo(p)>60)||c.idle<.5){c.gesture=null;return}
+ if(!c.gesture)nextCompanionGesture(c)
+ else if((c.gesture.time+=dt)>=c.gesture.duration)nextCompanionGesture(c)
+}
+function companionSurf(id){
+ return id>=0&&id<friends.length&&id===following&&r<0&&!car&&afloat()&&surf&&inBay(people[id].x,people[id].y)
+}
+function safeCompanionPoint(a,b,wet){
+ return !outdoorBlock(a,b)&&pedestrianFree(a,b)&&(wet===undefined||inBay(a,b)===wet)
+}
+function companionMove(p,tx,ty,dt,spacing=0,wet){
+ const dx=offset(tx,p.x,WIDTH),dy=offset(ty,p.y,HEIGHT),d=Math.hypot(dx,dy)
+ if(d<=spacing+.001)return false
+ const f=Math.min(d-spacing,215*dt)/d,a=wrap(p.x+dx*f,WIDTH),b=wrap(p.y+dy*f,HEIGHT),ox=p.x,oy=p.y
+ // Il segmento in acqua resta in una baia convessa. In terra conserviamo il
+ // controllo assi e collisioni del seguito di base.
+ if(wet!==undefined){if(safeCompanionPoint(a,b,wet)){p.x=a;p.y=b}}
+ else{
+  if(safeCompanionPoint(a,p.y)){p.x=a}
+  if(safeCompanionPoint(p.x,b)){p.y=b}
+ }
+ p.walking=p.x!==ox||p.y!==oy
+ return p.walking
+}
+function shoreTarget(p,wet,board=false){
+ const angle=Math.atan2(offset(p.y,y,HEIGHT),offset(p.x,x,WIDTH)),radius=board?[92,82,65]:[49,36,24]
+ let best=null,score=Infinity
+ for(const dist of radius)for(const delta of [0,Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2,Math.PI,3*Math.PI/4,-3*Math.PI/4]){
+  const a=wrap(x+dist*Math.cos(angle+delta),WIDTH),b=wrap(y+dist*Math.sin(angle+delta),HEIGHT)
+  if(!safeCompanionPoint(a,b,wet))continue
+  const cost=gap(a,b,p)+Math.abs(dist-radius[0])*2+Math.abs(delta)*2
+  if(cost<score){score=cost;best=[a,b]}
+ }
+ return best
+}
+function avoidSplashTarget(p){
+ const angle=Math.atan2(offset(p.y,y,HEIGHT),offset(p.x,x,WIDTH))
+ for(const delta of [0,Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2])for(const length of [38,26]){
+  const a=wrap(p.x+length*Math.cos(angle+delta),WIDTH),b=wrap(p.y+length*Math.sin(angle+delta),HEIGHT)
+  if(safeCompanionPoint(a,b,true)&&Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<120)return [a,b]
+ }
+ return null
+}
+function companionSplash(rand=Math.random){
+ const p=people[following]
+ if(!p||!afloat()||surf||!inBay(p.x,p.y)||distanceTo(p)>115)return false
+ const c=ensureCompanion(),now=performance.now()
+ if(!c||now-c.lastSplash<1800)return false
+ const target=rand()>=companionPrefs[c.id]?avoidSplashTarget(p):null
+ c.lastSplash=now;c.reaction={kind:target?'avoid':'splash',target,time:0,delay:.18+rand()*.16,duration:target?1.8:1.25}
+ return true
+}
+function companionFx(id){
+ const c=companionFor(id),q=c?.reaction
+ return q&&c.zone==='water'&&!companionSurf(id)&&q.time>=q.delay?q:null
+}
 function followStep(dt){
  if(following<0||car||r>=0||beachBusy(following))return
- const p=people[following],d=distanceTo(p)
- if(d<=49)return
- const f=Math.min(d-49,215*dt)/d
- const a=wrap(p.x+offset(x,p.x,WIDTH)*f,WIDTH),b=wrap(p.y+offset(y,p.y,HEIGHT)*f,HEIGHT)
- if(!block(a,p.y)&&pedestrianFree(a,p.y))p.x=a
- if(!block(p.x,b)&&pedestrianFree(p.x,b))p.y=b
- if(d>180||(block(a,p.y)&&block(p.x,b))){following=-1;say('Ti aspetto qui!')}
+ const p=people[following],d=distanceTo(p),c=companionFor(following)
+ if(d>180){following=-1;resetCompanion();say('Ti aspetto qui!');return}
+ if(c?.curb){
+  const target=c.curbVia||c.curb,moved=companionMove(p,...target,dt)
+  if(c.curbVia&&gap(target[0],target[1],p)<1)c.curbVia=null
+  c.curbStall=moved?0:(c.curbStall||0)+dt
+  if(c.curbStall>=1.8){c.curbStall=0;c.curbVia=pedestrianDetour(p,...c.curb)}
+  return
+ }
+ if(c?.pauseOnCurb)return
+ const wet=afloat(),friendWet=inBay(p.x,p.y),reaction=companionFx(following)
+ if(wet&&friendWet&&reaction?.kind==='avoid'){
+  companionMove(p,...reaction.target,dt,0,true);return
+ }
+ const board=wet&&surf
+ if(wet!==friendWet||board&&d<83){
+  const target=shoreTarget(p,wet,board)
+  if(target){companionMove(p,...target,dt,0,wet===friendWet?wet:undefined);return}
+ }
+ const spacing=board?87:49
+ if(d<=spacing)return
+ const f=Math.min(d-spacing,215*dt)/d,a=wrap(p.x+offset(x,p.x,WIDTH)*f,WIDTH),b=wrap(p.y+offset(y,p.y,HEIGHT)*f,HEIGHT)
+ if(block(a,p.y)&&block(p.x,b)){following=-1;resetCompanion();say('Ti aspetto qui!');return}
+ companionMove(p,x,y,dt,spacing,wet&&friendWet?true:undefined)
+}
+function drawCompanionGesture(id,g){
+ if(!g)return
+ const t=g.time,phase=t*5%1
+ if(g.kind==='whistle'){text('♪',31+4*Math.sin(t*5),-58-18*phase,17,'#e6fbff')}
+ if(g.kind==='shell')text('🐚',25,-23-9*Math.sin(t*4),20)
+ if(g.kind==='flower')text('🌼',25,-21-6*Math.sin(t*4),22)
+ if(g.kind==='read')text('📖',0,-24,24)
+ if(g.kind==='ball')text('⚽',-26,-9-36*4*phase*(1-phase),21)
 }
 let rider=-1,steer=0
 function garageMenu(){
@@ -980,7 +1150,7 @@ function garageMenu(){
   else friends.forEach((name,i)=>{
    if(available(i))btn(main,'Fai salire '+name,()=>{
     if(!available(i))return garageMenu()
-    rider=i
+    rider=i;resetCompanion()
     Object.assign(people[i],{curb:null,path:null,wait:null,gesture:null,resting:false,walking:false})
     closeBox();say(name+' a bordo!')
    })
@@ -993,7 +1163,7 @@ function garageMenu(){
   grid(seats.map(k=>k<0?'Solo io':friends[k]),slot=>{
    const j=seats[slot]+1
    if(j&&!nearby(j-1)){closeBox();return say(friends[j-1]+' è distante. Avvicinati prima!')}
-   following=-1
+   following=-1;resetCompanion()
    beginActivity(a,'Sali a bordo','drive',a,()=>{if(!j||nearby(j-1))boardCar(a,j)})
    lesson.duration=950
   })
@@ -1003,14 +1173,20 @@ function vehicle(t){
  ctx.save();ctx.scale(carScale,carScale);auto(t);ctx.save();ctx.rotate(heading)
  round(-19,-24,38,23,'#c7ebff',6)
  for(let j=0;j<(rider<0?1:2);j++){
-  ctx.save();ctx.translate(j?9:-9,-6);ctx.scale(.21,.21);doll(ctx,j?rider:-1);ctx.restore()
+  ctx.save();ctx.translate(j?9:-9,-6);ctx.scale(.21,.21);const g=j?companionFor(rider)?.gesture:null;doll(ctx,j?rider:-1,0,{look:g?3*Math.sin(g.time*3):0,lift:g?.kind==='wave'?1.5:0});ctx.restore()
  }
  ctx.translate(-9,-7);ctx.rotate(steer)
  oval(0,0,6,6,'#253951');oval(0,0,4,4,'#a4ced5');rect(-5,-1,10,2,'#253951')
  for(let j of [-5,5])oval(j,0,2,2,skin)
  ctx.restore()
  ctx.restore()
- if(rider>=0){round(-39,-51,78,21,'#244061',9);text(friends[rider],0,-40,13)}
+ if(rider>=0){round(-39,-51,78,21,'#244061',9);text(friends[rider],0,-40,13)
+  const g=companionFor(rider)?.gesture
+  if(g?.kind==='comment'&&g.time<2.8){
+   const lines=['Che bel giro!','Guarda che strada!','Mi piace viaggiare!','Che panorama!']
+   round(-65,-82,130,23,'#f8f6e8ed',10);text(lines[rider],0,-70,11,'#23384e')
+  }
+ }
 }
 function outing(i){
  finishLesson();leaveCar();r=-1;x=CENTER+i*CELL;y=4*CELL+290
@@ -1122,13 +1298,13 @@ function drawSandCastle(a,b,stage){
  if(stage===3){round(a-8,b-8,16,15,'#986b3e',7);rect(a-1,b-43,2,20,'#986b3e');rect(a+1,b-43,15,8,'#ef6c93');text('🐚',a+17,b+1,13)}
 }
 function waterAction(){
- if(!afloat()){hop=performance.now()+550;return}
+ if(!afloat()){if(companion){companion.gesture=null;companion.idle=0}hop=performance.now()+550;return}
  strokeUntil=performance.now()+850
  say(surf?'🏄 Cavalca le onde!':'🏊 Nuota!')
 }
 function splashWater(){
  if(!afloat()||surf||box.open||performance.now()-splashStart<700)return
- splashStart=performance.now();say('💦 Schizzi d’acqua!')
+ splashStart=performance.now();companionSplash();say('💦 Schizzi d’acqua!')
 }
 function inBay(a,b){
  const dx=Math.max(0,Math.abs(a-CELL-CENTER)-136)
@@ -1160,14 +1336,15 @@ function beach(u,z,t,test){
   if(shellReady)test(sx,sy,'🐚 Raccogli',()=>collectBeach('🐚'))
  }
  round(u-95,z,190,28,'#285870',12);text('Baia delle stelle',u,z+16,16)
- if(afloat()&&bagItems.includes('🏄'))test(x,y,surf?'Nuota':'🏄 Surfa',()=>{surf=!surf})
+ if(afloat()&&bagItems.includes('🏄'))test(x,y,surf?'Nuota':'🏄 Surfa',()=>{surf=!surf;if(companion)companion.reaction=null})
 }
 function swimmer(t,id=-1){
- const phase=t/(id<0&&t<strokeUntil?130:240)+(id+1)*1.3,f=Math.sin(phase)
+ const board=id<0?surf:companionSurf(id),active=id<0||id===following&&afloat();
+ const phase=t/(active&&t<strokeUntil?130:240)+(id+1)*1.3,f=Math.sin(phase)
  ctx.save();ctx.translate(0,f*3)
- if(id<0&&surf){
-  ctx.rotate(f*.13);oval(0,0,43,9,'#ff8366');round(-32,-2,64,4,'#fff3af')
-  doll(ctx);for(let n of [-1,1])round(n*33-10,-32+f*n*5,20,8,skin)
+ if(board){
+  ctx.rotate(f*.13);oval(0,0,43,9,id<0?'#ff8366':companionBoards[id]);round(-32,-2,64,4,'#fff3af')
+  doll(ctx,id,0,{lift:.66+.22*f});for(let n of [-1,1])round(n*33-10,-32+f*n*5,20,8,personSkin(id))
  }else{
   const tone=personSkin(id)
   oval(0,1,34+2*f,8,'#ccfaff');oval(0,1,31+2*f,6,'#4fc4df')
@@ -1179,12 +1356,14 @@ function swimmer(t,id=-1){
    oval(a+n*8,b+2,2,2,'white')
   }
  }
- if(id<0&&!surf&&t-splashStart<800){
-  const k=Math.max(0,(t-splashStart)/800)
+ const reaction=id<0?null:companionFx(id),elapsed=id<0?t-splashStart:reaction?.kind==='splash'?(reaction.time-reaction.delay)*1000:Infinity
+ if(!board&&elapsed>=0&&elapsed<800){
+  const k=elapsed/800
   ctx.save();ctx.globalAlpha=1-k
   for(let n=0;n<12;n++){const th=n*Math.PI/6;oval(Math.cos(th)*(20+45*k),Math.sin(th)*(8+20*k)-Math.sin(k*Math.PI)*32,3,4,'#e1fcff')}
   ctx.restore()
  }
+ if(reaction?.kind==='avoid')text('💧',30,-25+3*f,15)
  ctx.restore()
 }
 
@@ -1431,7 +1610,8 @@ if(pedalButton.textContent!==label)pedalButton.textContent=label
 pedalButton.classList.toggle('fast',!!car&&drivingSpeed()>285)
 if(!box.open){if(lesson?.partner!==4)childClock+=dt*1000;routines(dt);returnStep(dt)}
 if(box.open&&chatActive!==null&&!canTalk(chatActive))say('Non è più a portata di voce.')
-moving=x!==ox||y!==oy;lessonTick(t,moving||v||w||Object.values(keys).some(Boolean));
+moving=x!==ox||y!==oy;const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
+if(!box.open){companionTick(dt,activeMove);followStep(dt)}
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;heading=Math.atan2(y-oy,x-ox)+Math.PI/2;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-W/scale,y-H/scale,2*W/scale,2*H/scale,r<0?'#99d6a0':'#253952');near=null;let min=85;
@@ -1460,7 +1640,7 @@ for(let j of rows)for(let i of cols){
  ctx.save();ctx.translate(u,z);facade(id,places[id],t);ctx.restore();
  for(const side of [-1,1])planted(u+side*132,z+13,t,.8)
  for(const [i,worker] of staff.entries())if(!worker.away&&worker.room===id){drawWorker(worker,u,z);const q=shiftState(worker);if(q.outside&&!car)test(u+q.x,z+q.y,'💬 '+worker.name,()=>chat(i+5))}
- if(car)test(u,z+105,'🚗 Scendi',()=>{leaveCar();stop()});else test(u,z,'🚪 Entra',()=>{following=-1;r=id;x=270;y=420;car='';rider=-1;say('Avvicinati agli oggetti!')});
+ if(car)test(u,z+105,'🚗 Scendi',()=>{leaveCar();stop()});else test(u,z,'🚪 Entra',()=>{following=-1;resetCompanion();r=id;x=270;y=420;car='';rider=-1;say('Avvicinati agli oggetti!')});
  for(const side of [-1,1]){
   const lamp=u+side*156
   round(lamp-2,z-10,4,43,'#3c5664',2)
@@ -1469,20 +1649,21 @@ for(let j of rows)for(let i of cols){
  }
  }
  drawTraffic(t)
- followStep(dt)
  for(const [col,p] of people.concat(staff.filter(q=>q.away)).entries()){
   if(col===rider||(col===2&&miaPlaying()))continue
   const px=x+offset(p.x,x,WIDTH),py=y+offset(p.y,y,HEIGHT),n=friends[col]||p.name;
   if(px<L||px>R||py<T||py>B)continue
   ctx.save();ctx.translate(px,py)
   if(inBay(p.x,p.y)){
-   swimmer(t,p.face??col);ctx.translate(0,30)
+   swimmer(t,p.face??col);if(!companionSurf(col))ctx.translate(0,30)
   }else{
   oval(0,0,21,6,'#183d5033');
   ctx.translate(0,Math.sin(t/500+col)*1.5);const g=p.resting&&col!==following?p.gesture:null
   const shared=beachBusy(col);const relaxing=!shared&&col!==following&&pastime(p,t)
-  const kind=relaxing?(p.visit==='grass'?'dance':p.visit==='beach'?'look':'tap'):g?.kind
-  animateFriend(p.face??col,shared?'tap':p.walking||col===following&&moving?'walk':kind,shared||relaxing?t/1000:g?g.time:t/1000);
+  const cg=col===following?companionFor(col)?.gesture:null
+  const kind=cg?.kind??(relaxing?(p.visit==='grass'?'dance':p.visit==='beach'?'look':'tap'):g?.kind)
+  animateFriend(p.face??col,shared?'tap':p.walking||col===following&&moving?'walk':kind,shared||relaxing?t/1000:cg?cg.time:g?g.time:t/1000);
+  if(!shared&&!p.walking&&!moving&&cg)drawCompanionGesture(col,cg)
   if(shared&&lesson.mode==='sandcastle')text('🪣',22,-15+Math.sin(t/170)*6,22)
   }
   round(-31,-106,62,21,'#23384edc',10);text(n,0,-96,12);ctx.restore();
