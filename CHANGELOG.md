@@ -126,3 +126,7 @@ Registrata estensione educativa su funghi immaginari, cucina ed emergenze simula
 
 ### 29/12/2026 · DT-067 approvata e DT-050 estesa
 Registrata approvazione della sicurezza alimentare e proposta di apprendimento contestuale in tutti gli ambienti. Solo documentazione, nessuna modifica al gioco.
+
+
+### 29/12/2026 · DT-050 · Approvazione educativa trasversale
+Approvazione registrata, ricognizione delle decisioni residue nella roadmap. Solo documentazione, nessuna modifica al gioco.

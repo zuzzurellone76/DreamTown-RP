@@ -199,3 +199,7 @@ Bosco: varianti immaginarie raccoglibili, visivamente distinte soltanto nel gioc
 
 ### DT-050/067 · Educazione contestuale in tutti gli ambienti · proposta 29/12/2026
 DT-067 approvata. Estensioni proposte: strada (attraversamenti e precedenze), spiaggia/piscina (aree sicure e bagnino), cucina (igiene e preparazione), casa (riordino e uso responsabile), negozi (budget), scuola (feedback su errori), animali (cura e rispetto), bosco/parchi (riciclo e tutela della natura), città (cortesia, oggetti smarriti, privacy). Feedback contestuale non invasivo, conseguenze reversibili e possibilità di rimediare, protezioni preventive per rischi gravi e nessun premio per incidenti. Da approvare e sviluppare secondo roadmap.
+
+
+### DT-050 · Approvazione 29/12/2026
+🔵 Approvate le estensioni educative contestuali in tutti gli ambienti, incluso diario delle esperienze. Implementazione e collaudo da eseguire nei cicli pertinenti.
