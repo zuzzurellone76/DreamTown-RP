@@ -203,3 +203,7 @@ DT-067 approvata. Estensioni proposte: strada (attraversamenti e precedenze), sp
 
 ### DT-050 · Approvazione 29/12/2026
 🔵 Approvate le estensioni educative contestuali in tutti gli ambienti, incluso diario delle esperienze. Implementazione e collaudo da eseguire nei cicli pertinenti.
+
+
+### DT-025/031/066 · Approvazione 29/12/2026
+🔵 Approvate le interazioni di cucina, dispensa, mercato, apprendimento delle ricette e vendita dei prodotti naturali ammessi, con collegamento ai lotti di raccolta, casa, picnic, scuola e attività professionali. Implementazione e collaudo nei rispettivi cicli; coerenza con DT-050/067.

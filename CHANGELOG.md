@@ -130,3 +130,7 @@ Registrata approvazione della sicurezza alimentare e proposta di apprendimento c
 
 ### 29/12/2026 · DT-050 · Approvazione educativa trasversale
 Approvazione registrata, ricognizione delle decisioni residue nella roadmap. Solo documentazione, nessuna modifica al gioco.
+
+
+### 29/12/2026 · DT-025/031/066 · Pacchetto cucina approvato
+Approvazione registrata. Ricettario, ingredienti, preparazione dei pasti e commercio autorizzati secondo roadmap; altre decisioni di dettaglio rinviate ai cicli pertinenti. Solo documentazione, nessuna modifica al gioco.
