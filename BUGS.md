@@ -84,3 +84,5 @@ Il controllo della distanza già percorsa impediva una seconda retromarcia e man
 
 ### BUG-013 · P1 · Incrocio pedonale occupato (1.2.5 candidata)
 🟠 Durante la regressione CI il lavoratore Elio è rimasto fermo sul percorso verso il parco, a fronte di un attraversamento occupato. Runner 52439694480. Aggiunta ricerca di una breve deviazione dopo 2 s di blocco, con campioni di collisione e controllo distanza dai veicoli, senza teletrasporti; il waypoint originale resta in coda. Aggiunto test deterministico su veicolo fermo e ripetizione regressione. Da verificare.
+
+🟢 BUG-013: correzione superata in [CI 52440119363](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440119363), prova mirata e regressione completa. Dieci simulazioni JS di itinerari superate. Collaudo utente ancora aperto.

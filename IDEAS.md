@@ -488,3 +488,5 @@ Richiesta utente: estendere il modello educativo DT-067 alle altre azioni. Integ
 
 ### DT-065/055/041/053 · 1.2.5 candidata
 🧪 Implementata prima tranche P1: acqua, castello di sabbia, gioco a palla con amici disponibili, cocco/conchiglia esterni e conversazioni dei lavoratori. Prove in corso; altre attività di spiaggia, missioni professionali e salvataggio persistente rimangono nei cicli approvati.
+
+🟢 1.2.5: prima tranche DT-065/055/041/053 collaudata automaticamente. Collaudo utente ed estensioni successive ancora aperti. BUG-013 corretto e verificato in CI.

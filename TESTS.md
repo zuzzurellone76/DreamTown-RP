@@ -167,3 +167,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 
 - 🟢 PASS CI [52439694480](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52439694480): Node e suite mirata DT-065/055/053.
 - 🔴 FAIL CI stessa esecuzione: regressione generale, percorso del lavoratore Elio verso il parco bloccato; gli ambienti, scuola, raccordi e le prime prove precedenti risultano passati. BUG-013, deploy sospeso; correzione in verifica.
+
+### 1.2.5 · Collaudo conclusivo · 29/12/2026
+- 🟢 PASS [GitHub Actions 52440119363](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440119363), codice collaudato ec9375388f5d482fa75505ad7f988b87aaf7f526: Node geometria e dialoghi; Playwright Chromium touch 390×844, nuove attività e comandi contestuali; test del pedone con veicolo fermo e intera regressione p0_browser.py (ambienti, scuola, traffico, avatar, chat, routine, inventario, movimento). Esito complessivo success. Correzione BUG-013 verificata.
+- 🟢 PASS aggiuntivo locale: modello JS completo, 10 semi deterministici, tutti e sei i personaggi svolgono e completano tre itinerari di andata/ritorno senza collisione edificio. Non sostituisce Chromium.
+- 👤 Collaudo utente iPhone reale e ascolto effetti ancora da eseguire.
