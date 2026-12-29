@@ -202,3 +202,4 @@ Ricerca A* su griglia periodica a 8 direzioni con semplificazione dei segmenti. 
 
 ### 29/12/2026 · DT-068 · BUG-016 · 1.3.3
 Riscontro utente 1.3.2 su iPhone positivo sulla navigazione, FAIL sui pulsanti delle destinazioni. I 16 edifici, le 7 mete del bosco, Parco e Spiaggia ora avviano un percorso come il tocco sull’atlante. Stessa gestione per libro, chiave e tavola nello zaino e per «Vai in spiaggia» nella Casa sul mare. Da un interno si raggiunge la porta prima di uscire e proseguire. In auto restano veicolo e passeggero, con arrivo sulla strada. La discesa e l’ingresso restano manuali. Dall’acqua tornare prima a riva. Restano i limiti del traffico e del seguito della 1.3.2. Ripristino dal commit 73ff0bd. Priorità successiva PET.
+🚀 29/12/2026 · 1.3.3 pubblicata c0ed083. Chrome online sulla pagina principale conferma 1.3.3 e apertura Mappa con Scuola. Verifica online del tragitto parziale per timeout del browser. PASS locale Chromium, collaudo utente aperto.
