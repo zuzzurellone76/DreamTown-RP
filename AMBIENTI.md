@@ -234,3 +234,27 @@ Richiesta utente: mantenere il seguito al passaggio delle porte, nelle 16 stanze
 
 ### DT-068 · Approvazione 29/12/2026
 🔵 Utente approva sviluppo e pianificazione della navigazione intelligente. Priorità alta. P1 tocco/click su mondo libero, percorso praticabile più breve, ostacoli e annullamento immediato tramite joystick; P2 transizioni reali tra ambienti e porte; P3 itinerari con mezzi disponibili, salita/discesa, parcheggi, corsie e precedenze; P8 integrazione completa accompagnatori consenzienti e routine PNG. I collegamenti e le destinazioni auto devono produrre tragitti reali, non salti istantanei. P9 teletrasporto sbloccabile con animazioni originali, distinto dalla navigazione ordinaria, dettagli e accessi da definire. Confermati criteri di test e dipendenze in IDEAS.md; costi esterni stimati zero, nessuna spesa autorizzata. Sviluppo autorizzato, non ancora implementato né collaudato.
+
+### DT-049/042/047 · Animazioni partecipative negli interni · proposta 29/12/2026
+Proposta da approvare: matrice ambiente × attività × ruoli compatibili, con almeno due alternative pertinenti ove sensato, oggetti virtuali e postazioni separate. Ogni riga è un obiettivo di sviluppo, non una funzionalità già disponibile; usare gli oggetti effettivamente presenti, posticipare nuove strutture alle fasi competenti.
+
+| Ambiente | Esempi di azioni dell'accompagnatore |
+| --- | --- |
+| Villa moderna | Prepara piatti simbolici, porge ingredienti, apparecchia, mescola, mangia insieme, legge o guarda TV; aspetta con discrezione per doccia/riposo. |
+| Casa rosa | Suona esercizi musicali originali senza riprodurre musica protetta, disegna, riordina/gioca con peluche, si siede, conversa. |
+| Casa sul mare | Prepara una bibita, sistema l'attrezzatura virtuale, osserva conchiglie, si rilassa, propone spiaggia. |
+| Scuola | Legge, scrive, disegna, consulta il mappamondo, studia insieme; non risponde al test al posto del giocatore. |
+| Ospedale | Attende nell'area consentita, legge, incoraggia, accompagna e rispetta la privacy; non effettua cure. |
+| Banca | Attende il turno, consulta informazioni pubbliche, simula di compilare un modulo proprio; nessun accesso al saldo del giocatore. |
+| Boutique | Sfoglia abiti, prova accessori propri dove consentito, dà un parere, aspetta il turno. |
+| Pizzeria | Aiuta con ingredienti virtuali, apparecchia, mangia insieme, aspetta l'ordinazione; nessuna duplicazione di pasti. |
+| Polizia | Guarda il materiale informativo, conversa, attende il personale; niente accessi riservati o uso di equipaggiamento professionale. |
+| Cuccioli | Accarezza o gioca con animali disponibili, osserva, aiuta a preparare accessori con consenso. |
+| Supermercato | Osserva gli scaffali, porta il proprio cestino virtuale, suggerisce un prodotto, aiuta/attende alla cassa senza acquisti impliciti. |
+| Gelateria | Sceglie un gusto, assaggia gelato virtuale proprio, conversa, aspetta il turno. |
+| Hotel | Si siede nella hall, legge, aspetta al banco o esplora gli spazi consentiti, rispetta le camere private. |
+| Cinema | Si siede in posto libero, guarda il film, mangia popcorn virtuali, ride/applaude se appropriato. |
+| Parrucchiera | Sfoglia stili, suggerisce accessori, si osserva allo specchio, aspetta il turno. |
+| Villa segreta | Legge indizi, osserva reperti, collabora alle prove consentite senza sbloccare enigmi al posto del giocatore. |
+
+P1 pilot villa/scuola e poi revisione DT-055 una location alla volta. P2/P4/P5/P7/P8/P9 estensioni coerenti con gli oggetti, le postazioni e le meccaniche effettivamente disponibili. Collaudi automatici e utente per ogni ambiente prima del successivo.
