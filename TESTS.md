@@ -254,3 +254,6 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🟢 PASS Node locale. 625 combinazioni pedonali per disponibilità del percorso e 625 in auto con campioni sull’asfalto, quattro orientamenti a B3, 25.904 campioni geometrici, dialoghi, accompagnatori e interni. Prove aggiuntive locali con arresto e ripresa per entrambe le svolte e 12 partenze a piedi con traffico simulato a B3.
 🟢 PASS Playwright e Chromium 131 locale. dt068.py con touch 390×844, 844×390 e mouse 1280×720, joystick, 25 pulsanti, Scuola, uscita e auto con passeggero. B3 con taxi controllato e tempo simulato, corsia, rallentamento in curva, attesa, attraversamento e compagno. Primo tentativo B3 fallito per vicinanza al marciapiede, corretto e ripetuto. Regressione p0_browser.py, p1_beach.py, p1_companion.py e p1_interiors.py superata.
 ⚪ Non eseguiti su iPhone fisico, FPS e ascolto. Il collaudo non copre tutte le combinazioni di traffico e partenza da posizioni manuali.
+
+
+🚀 29/12/2026 · DT-068 · 1.3.4 pubblicata su main 50cef48. 🟢 PASS avvio online su Chrome, versione 1.3.4 confermata nel titolo e nel gioco dopo ricarica. Collaudo utente iPhone aperto. Prossimo gruppo PET.
