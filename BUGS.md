@@ -111,3 +111,7 @@ Timeout del gesto sulla sabbia e due FAIL della prova temporizzata di discesa in
 
 ### 29/12/2026 · DT-068 · candidata 1.3.4
 Durante lo sviluppo, tratti lunghi interpretati dal lato opposto della mappa e interferenza tra pedone sul marciapiede e corsia a B3. Corretti i raccordi e portato il percorso pedonale da 64 a 69 unità dall’asse, mantenendo le distanze di collisione. Ripetizione positiva su percorso B3 e combinazioni tra le 25 mete.
+
+### 29/12/2026 · DT-068 · 1.3.5
+
+Segnalazione utente C3 su 1.3.4. Alternanza di accelerazione e arresto alla soglia di collisione. Corretto anticipando la frenata. 🟢 PASS automatico, da confermare su iPhone.

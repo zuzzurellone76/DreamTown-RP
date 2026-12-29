@@ -551,3 +551,7 @@ PASS locale automatico su f50c428. Da verificare fluidità, code e resa delle sv
 
 
 🚀 29/12/2026 · DT-068 · 1.3.4 pubblicata su main 50cef48. 🟢 PASS avvio online su Chrome, versione 1.3.4 confermata nel titolo e nel gioco dopo ricarica. Collaudo utente iPhone aperto. Prossimo gruppo PET.
+
+### 29/12/2026 · DT-068 · 1.3.5
+
+Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella stessa corsia e adegua la velocità al distacco, anche in arresto e ripartenza. Scelta la variante di accodamento senza sorpasso automatico del giocatore. 👤 Collaudo iPhone aperto. Ripristino 1.3.4 da 7d6394b70935e0c76884db2f132d0f25e32e85ba. Segue PET.

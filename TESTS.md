@@ -257,3 +257,7 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 
 
 🚀 29/12/2026 · DT-068 · 1.3.4 pubblicata su main 50cef48. 🟢 PASS avvio online su Chrome, versione 1.3.4 confermata nel titolo e nel gioco dopo ricarica. Collaudo utente iPhone aperto. Prossimo gruppo PET.
+
+### 29/12/2026 · DT-068 · 1.3.5
+
+1.3.4 utente positivo salvo coda C3. Riprodotto distacco sotto 60 prima della correzione. 1.3.5 🟢 PASS Node (7 suite, incluse queue.cjs con quattro direzioni a 25/60/120 Hz, arresto, ripartenza e corsia opposta). 🟢 PASS Chromium 131 Playwright, DT-068, P0, spiaggia, accompagnatori e interni. C3 390×844 con taxi a 92, velocità rilevata 92,09–93,47 nei 35 campioni sul rettilineo e rallentamento alla svolta. Dispositivo iPhone reale da verificare.
