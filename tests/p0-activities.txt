@@ -38,5 +38,6 @@ run(13,2,'Timbra');run(13,3,'Consegna',true);let end=film;scenery(0);travel(13);
 # Villa segreta
 run(15,5,'Cerca');run(15,2,'Leggi');run(15,1,'⭐');run(15,0,'Indossa');run(15,0,'Indossa');return bagItems.filter(a=>a==='👑').length===1
 # Auto
-travel(1);garageMenu();run(-1,-1,'🚗');run(-1,-1,'Leo');vehicle(0);return rider===1&&car==='🚗'
+travel(1);const initial=[x,y];garageMenu();run(-1,-1,'🚗');run(-1,-1,'Leo');return !car&&trip?.pickup?.j===2&&span(initial,[x,y])===0
 x=WIDTH-1;y=885;keys.ArrowRight=1;return true
+
