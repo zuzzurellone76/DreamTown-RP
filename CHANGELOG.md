@@ -152,3 +152,5 @@ Approvata e prioritaria l'estensione delle reazioni contestuali e del seguito at
 
 ### 1.2.6 · Candidata P1 · 29/12/2026
 DT-049/042/047: accompagnatori reattivi durante seguito e sosta, surf con tavola propria, risposta variabile agli spruzzi, ritorno a riva, attesa sicura e gesti contestuali, commenti passeggero. Stato di sessione; nessuna spesa. Collaudo e deploy da verificare.
+
+🟢 1.2.6: [collaudo automatico PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494443672), pronta alla pubblicazione. Ripristino fc6d2be5cae7c57664aca0a6889f792a2ed336be. Collaudo utente ancora aperto.

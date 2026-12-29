@@ -222,3 +222,5 @@ Baia delle stelle: amico al seguito nuota, reagisce a Schizza giocando oppure pr
 
 ### Accompagnatori · 1.2.6 candidata
 🧪 Baia delle stelle: splash di risposta o allontanamento breve, tavola propria con colore individuale e distanza, nuoto e ritorno a terra. Strada: brevi gesti e marciapiede durante l'attesa; fischio non musicale discreto e non ripetitivo (audio già attivo). Parco/prati/bosco/spiaggia: gesti e oggetti virtuali di svago (palla, libro, fiore, conchiglia; nessuna raccolta reale nell'inventario), osservazione e partecipazione esplicita ad attività disponibili. Auto: sguardi, saluti e commenti del passeggero. Interruzioni coerenti con movimento, percorso e modalità. Interazioni negli interni rinviate al motore ambienti/porte P2 e attività successive. Test in corso.
+
+🟢 1.2.6: PASS automatico Chromium (Baia delle stelle, strade, parco, prato, bosco e auto) e regressione completa. Attività interne rinviate ai cicli pertinenti; collaudo utente iPhone e ascolto da effettuare.

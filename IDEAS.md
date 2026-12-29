@@ -501,3 +501,5 @@ Richiesta utente: estendere il modello educativo DT-067 alle altre azioni. Integ
 
 ### DT-049/042/047 · Avanzamento candidata 1.2.6
 🧪 Implementazione P1 delle reazioni contestuali e del surf individuale, attesa attiva, gesti e commenti passeggero; non modifica inventario/saldo. Collaudi da concludere. Per gli accompagnatori negli interni e per inventari e attività future restano le dipendenze P2/P8/P9.
+
+🟢 Prima tranche DT-049/042/047 1.2.6: collaudo automatico superato; collaudo utente e ulteriori estensioni P2/P8/P9 aperti.

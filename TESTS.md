@@ -183,3 +183,6 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🟢 PASS locale Node: geometria 15.746 campioni e 592 alberi; dialoghi; nuovo test modello completo per quattro amici, spruzzi, evitamento, surf, riva, marciapiede, parco/prato/bosco, interruzione, passeggero e inventario invariato.
 - ⚪ NON ESEGUITO locale Chromium: binario non presente nell'ambiente. Suite touch 390×844, spiaggia e regressione completa affidate al workflow GitHub Actions sul branch develop/p1-126.
 - 👤 Collaudo iPhone reale e ascolto del fischio da svolgere.
+
+### 1.2.6 · Collaudo automatico conclusivo · 29/12/2026
+🟢 PASS [GitHub Actions 52494443672](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494443672), codice 4f5dbc932835bd5d580a3d4a9d18cb0daa9185dd: Node geometria, dialoghi, modello accompagnatori; Chromium touch 390×844, spiaggia, reazioni reali ai comandi, due tavole distinte, rientro, attività contestuali e marciapiede, interruzione e auto; intera regressione p0_browser.py PASS. Prova locale aggiuntiva JS: ingresso/uscita della baia sui quattro lati, surf e distanza. iPhone reale e ascolto del fischio non verificati.
