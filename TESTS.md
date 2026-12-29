@@ -242,3 +242,9 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🟡 PARZIALE esecuzione combinata di tests/dt068.py (timeout, blocco pulsanti verificato separatamente). Safari iPhone e conferma utente della patch da eseguire.
 🟢 PASS ripetizione integrale tests/dt068.py sulla candidata definitiva, inclusi atlante in tre formati, mouse, touch, joystick e tutti i controlli dei pulsanti. Supera il precedente esito parziale.
 🚀 29/12/2026 · 1.3.3 pubblicata c0ed083. Chrome online sulla pagina principale conferma 1.3.3 e apertura Mappa con Scuola. Verifica online del tragitto parziale per timeout del browser. PASS locale Chromium, collaudo utente aperto.
+
+
+### 29/12/2026 · DT-068 · 1.3.3 · BUG-016
+🟢 PASS generale utente su iPhone («Tutto pass»). BUG-016 chiuso. Le due schermate mostrano una nuova esigenza di educazione stradale nella navigazione automatica. Il PASS riguarda la versione attuale e non certifica le nuove regole di percorso.
+
+⚪ Nuove prove di corsia, fluidità e attraversamento sulle strisce da eseguire dopo sviluppo.

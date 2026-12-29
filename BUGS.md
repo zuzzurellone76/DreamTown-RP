@@ -103,3 +103,7 @@ Timeout del gesto sulla sabbia e due FAIL della prova temporizzata di discesa in
 
 ### BUG-016 · DT-068 · 29/12/2026
 🔴 FAIL utente 1.3.2. I pulsanti sotto l’atlante richiamavano ancora le funzioni di posizionamento istantaneo, anche con uscita forzata dal veicolo. Nella 1.3.3 le destinazioni usano navigateTo con uscita dalla stanza tramite porta. Le vecchie funzioni travel e outing restano per preparare le prove automatiche e sono scollegate dai comandi. Da confermare su iPhone.
+
+
+### 29/12/2026 · DT-068 · 1.3.3 · BUG-016
+🟢 PASS generale utente su iPhone («Tutto pass»). BUG-016 chiuso. Le due schermate mostrano una nuova esigenza di educazione stradale nella navigazione automatica. Il PASS riguarda la versione attuale e non certifica le nuove regole di percorso.

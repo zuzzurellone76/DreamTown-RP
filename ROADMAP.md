@@ -531,3 +531,15 @@ Ricerca A* su griglia periodica a 8 direzioni con semplificazione dei segmenti. 
 ### 29/12/2026 · DT-068 · BUG-016 · 1.3.3
 Riscontro utente 1.3.2 su iPhone positivo sulla navigazione, FAIL sui pulsanti delle destinazioni. I 16 edifici, le 7 mete del bosco, Parco e Spiaggia ora avviano un percorso come il tocco sull’atlante. Stessa gestione per libro, chiave e tavola nello zaino e per «Vai in spiaggia» nella Casa sul mare. Da un interno si raggiunge la porta prima di uscire e proseguire. In auto restano veicolo e passeggero, con arrivo sulla strada. La discesa e l’ingresso restano manuali. Dall’acqua tornare prima a riva. Restano i limiti del traffico e del seguito della 1.3.2. Ripristino dal commit 73ff0bd. Priorità successiva PET.
 🚀 29/12/2026 · 1.3.3 pubblicata c0ed083. Chrome online sulla pagina principale conferma 1.3.3 e apertura Mappa con Scuola. Verifica online del tragitto parziale per timeout del browser. PASS locale Chromium, collaudo utente aperto.
+
+
+### 29/12/2026 · DT-068 · 1.3.3 · BUG-016
+🟢 PASS generale utente su iPhone («Tutto pass»). BUG-016 chiuso. Le due schermate mostrano una nuova esigenza di educazione stradale nella navigazione automatica. Il PASS riguarda la versione attuale e non certifica le nuove regole di percorso.
+
+### DT-068 / DT-045 / DT-050 · Navigazione automatica ed educazione stradale · 29/12/2026
+🟠 Alta, P3 mobilità ed educazione stradale già approvate. Integrazione dei criteri richiesti. Resta primaria la gestione PET. Nessuna modifica alla guida manuale. Proposta tecnica da confermare prima dello sviluppo dell’estensione.
+
+- Auto del giocatore in automatico sulla corsia destra rispetto al verso di marcia. Calcolare il percorso su corsie direzionate. Raccordare le svolte con curve continue, rallentare prima degli incroci e ripartire gradualmente. Evitare tagli di curva, viaggi sulla mezzeria e svolte istantanee. Mostrare sulla linea guida la traiettoria effettiva. Fermarsi davanti a ostacoli e dare precedenza ai pedoni in attraversamento.
+- Pedoni e accompagnatori in automatico lungo i marciapiedi. Collegare porte, parco e spiaggia al marciapiede più vicino. Attraversare in città sulle strisce disegnate anche se il percorso è più lungo, con sosta al bordo e verifica del traffico nei due sensi. Se manca un passaggio sicuro, ricalcolare o avvisare. Mantenere liberi gli spostamenti nei prati e nel bosco. Fuori città prevedere banchine e attraversamenti sicuri dove mancano marciapiedi.
+- Usare la stessa geometria per disegno e percorsi. La 1.3.3 calcola la meta auto sull’asse della strada e consente al pedone di tagliare l’asfalto. Fattibilità medio-alta, dipendenze DT-014/015, DT-042, DT-045, DT-068. Nessun servizio esterno, costo aggiuntivo stimato zero.
+- Prove previste in B3 come nelle immagini, taxi in senso opposto, svolte a destra e sinistra, strada da attraversare con meta di fronte e strisce distanti, accompagnatore, incrocio occupato, bosco e raccordi ai bordi. Verificare i percorsi da pulsanti, atlante e scenario, interruzione manuale, fluidità su iPhone e regressione Chromium.
