@@ -4,6 +4,8 @@ Aggiornamento del 28/12/2026 · [Gioca](https://zuzzurellone76.github.io/DreamTo
 
 ## DT-014 · Mappa e viabilità
 
+**🔴 Priorità operativa primaria (29/12/2026):** prossima attività di sviluppo P1 è l'ampliamento approvato da 6×6 a 10×10, anticipato da P3. Preservare i 36 lotti e le posizioni esistenti, aggiungere 64 lotti prevalentemente liberi; estendere e raccordare le strade boschive, verificare continuità, accessibilità, navigazione, collisioni, traffico, prestazioni touch/iPhone, regressioni e ripristino. Il collaudo utente mirato della 1.2.7 rimane aperto. Le altre attività approvate non vengono annullate.
+
 [1.1.1](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.1.1) · Pubblicata e verificata online. Transito F6–A1 confermato dall’utente nella 1.1.0; correzione BUG-002 con PASS automatico e verifica visiva F6 in Chrome desktop, in attesa di conferma su iPhone. Provare le tre diramazioni del bosco, le svolte e la discesa dall’auto. Vedi [Ambienti](AMBIENTI.md). A6 resta in pausa.
 
 ### Upgrade proposti · sviluppo da autorizzare
@@ -337,9 +339,9 @@ Indice per dipendenze, non sostituisce lo storico né attesta nuove release. Le 
 
 | Ciclo | Attività consolidate |
 | --- | --- |
-| P1 | Completare stabilizzazione, dialoghi, audio, interazioni universali, scuola DT-051/052 (unico filone), revisione DT-055 ambiente per ambiente, avatar grafico, animazione zaino singola, salvataggio base. |
+| P1 | **🔴 Prima DT-014: mappa 10×10 (anticipata da P3)**; poi DT-068 navigazione base, scuola DT-051/052 (unico filone) e motore partecipativo DT-049/042/047 (pilota villa/scuola), revisione DT-055 ambiente per ambiente, stabilizzazione, dialoghi, audio, interazioni universali, avatar grafico, animazione zaino singola, salvataggio base. Ordine delle attività residue da coordinare dopo collaudo mappa. |
 | P2 | Identità, inventari individuali, salvataggi/migrazioni, qualifiche, guardaroba, sottostanze e chiavi, predisposizione P2P locale. |
-| P3 | Viabilità completa, mappa DT-014 10×10 dopo stabilizzazione (100 lotti, 64 aggiuntivi prevalentemente liberi; bosco con incroci e diramazioni), parcheggi, veicoli, autobus DT-035, scuola guida DT-058, personalizzazione veicoli base, trasporto sociale. |
+| P3 | Viabilità completa sulla mappa 10×10 (DT-014 anticipata a P1), parcheggi, veicoli, autobus DT-035, scuola guida DT-058, personalizzazione veicoli base, trasporto sociale. |
 | P4 | Economia, commercio, cucina, abiti modulari e corporature, cataloghi e guardaroba. |
 | P5 | Scuola progressiva, assunzioni DT-056, qualifiche, prove e minigiochi professionali. |
 | P6 | Case, camere hotel, arredamento e personalizzazione, proprietà e affitti. |
@@ -475,3 +477,6 @@ I cicli P0–P9 sono già autorizzati nel perimetro approvato, con collaudi inte
 
 ### DT-049/042/047 · Estensione partecipazione agli eventi interni · proposta 29/12/2026
 🟣 Da valutare/approvare, priorità alta proposta. Integra il seguito negli edifici implementato in 1.2.7: gli accompagnatori reagiscono al tipo di evento con ruoli, animazioni e iniziative variabili, raggiungendo postazioni libere e mantenendo consenso, privacy, collisioni, prospettive e ripresa del seguito; nessuna modifica a saldo o progressi del giocatore. P1: motore comune, pilota Villa moderna (colazione/domestico) e Scuola in coordinamento con DT-052, quindi completare le 16 location una alla volta nell'ambito della revisione DT-055, mantenendo DT-068 secondo sua pianificazione approvata. P2: persistenza, inventario individuale e sottostanze; P4 pasti/spesa; P5 scuola/lavori; P7 animali; P8 iniziativa e inviti sociali; P9 nuovi ambienti e svago. Matrice in AMBIENTI.md, criteri di accettazione in IDEAS.md; test per singola location e regressione completa. Nessun costo esterno previsto. Sviluppo dell'estensione da approvare; versione online invariata 1.2.7, collaudo utente mirato ancora aperto.
+
+### 29/12/2026 · Decisione utente: espansione DT-014 prioritaria e approvazione DT-049/042/047
+🔵 Approvato integralmente il pacchetto di partecipazione contestuale degli accompagnatori negli interni, matrice 16 edifici, ruoli e animazioni variabili, limiti e dipendenze P1–P9 già descritti. 🔴 DT-014 (mappa 10×10) diventa la priorità primaria e il prossimo intervento P1, anticipata da P3 prima della scuola e dell'estensione accompagnatori. Conservare tutti i lotti e le location attuali; ampliamento modulare, 100 lotti totali, 64 nuovi, prevalentemente liberi, bosco e viabilità continua con diramazioni. Mantenere la raggiungibilità senza salti artificiali, adeguare bordi, raccordi e atlante alla nuova estensione e lasciare nuove destinazioni/edificazioni alle approvazioni e cicli pertinenti. DT-068 resta approvata; dopo DT-014 coordinare navigazione e le altre attività residue P1, senza scartarle. P3 mantiene il restante perimetro di mobilità. Nessuna spesa o multiplayer. Solo aggiornamento della pianificazione; sviluppo e collaudo dell'ampliamento da eseguire; nessun PASS della 1.2.7 inferito.

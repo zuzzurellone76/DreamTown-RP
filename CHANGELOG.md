@@ -167,3 +167,6 @@ BUG-014: rimosso doppio disegno delle braccia nel surf. BUG-015: ordinamento dei
 
 ### 29/12/2026 · DT-049/042/047 · Proposta accompagnatori partecipativi negli interni
 Registrata la richiesta e la pianificazione proposta di ruoli/animazioni variabili negli eventi interni, con matrice delle 16 location e dipendenze P1–P9. Solo documentazione, nessuna modifica al gioco. Estensione da approvare.
+
+### 29/12/2026 · Priorità DT-014 e approvazione DT-049/042/047
+Registrata l'approvazione delle attività contestuali degli accompagnatori negli interni. L'utente anticipa l'espansione 10×10 della mappa da P3 al prossimo intervento P1, priorità primaria; le attività già approvate sono conservate. Solo documentazione, nessuna modifica al gioco.

@@ -258,3 +258,6 @@ Proposta da approvare: matrice ambiente × attività × ruoli compatibili, con a
 | Villa segreta | Legge indizi, osserva reperti, collabora alle prove consentite senza sbloccare enigmi al posto del giocatore. |
 
 P1 pilot villa/scuola e poi revisione DT-055 una location alla volta. P2/P4/P5/P7/P8/P9 estensioni coerenti con gli oggetti, le postazioni e le meccaniche effettivamente disponibili. Collaudi automatici e utente per ogni ambiente prima del successivo.
+
+### 29/12/2026 · DT-014 e DT-049/042/047 – Priorità approvata
+🔴 Anticipato l'ampliamento a 10×10: conservare tutti i 36 lotti esistenti, 64 nuovi prevalentemente liberi, estendere bosco, sentieri/strade e raccordi accessibili, adeguare atlante e bordi. Le nuove location restano soggette alla roadmap; nessuna edificazione automatica. Prima implementare e collaudare la mappa, poi realizzare il motore e le animazioni partecipative degli accompagnatori: 🔵 approvata l'intera matrice dei 16 interni qui sopra, con test e dipendenze già definite. Versione online invariata.
