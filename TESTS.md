@@ -174,3 +174,7 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 👤 Collaudo utente iPhone reale e ascolto effetti ancora da eseguire.
 
 - 🟢 PASS deploy [GitHub Pages 52440421510](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440421510) build, deploy e report; Chrome online: titolo/versione 1.2.5, navigazione Mappa → Spiaggia B5, Salta sulla sabbia, Nuota e Schizza in acqua, feedback al tap Schizza verificati. Non è un collaudo completo su dispositivo iPhone.
+
+
+### 1.2.5 · Riscontro utente · 29/12/2026
+🟢 PASS generale comunicato dall'utente. Nuova richiesta migliorativa: accompagnatori reattivi durante seguito e sosta, con schizzi, surf e gesti contestuali (DT-049/042/047). Non è un FAIL della versione né una conferma di prove singole non documentate; nuove verifiche da effettuare dopo implementazione.

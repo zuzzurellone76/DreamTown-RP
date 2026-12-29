@@ -212,3 +212,7 @@ DT-067 approvata. Estensioni proposte: strada (attraversamenti e precedenze), sp
 🧪 Nella Baia delle stelle joystick e Nuota/Schizza (tavola: Cavalca), castello con tre fasi visibili, secchiello e paletta animati, palla scambiata con un amico vicino e disponibile, risorse visibili rimosse e trasferite allo zaino al termine dell'animazione. Il movimento interrompe l'azione; gli amici tornano alle routine. In casa sul mare il cocco non viene raccolto: palma da annaffiare e tavola da riporre. Dialoghi lavoratori per pattuglie, indizi, oggetti smarriti, città, prodotti, prezzi, scaffali e cassa; nessun servizio fittizio dichiarato attivo. Stato di sessione, salvataggi P2. Verifica automatica in corso.
 
 🟢 1.2.5: PASS automatico Chromium (Baia delle stelle, Casa sul mare, Polizia e Supermercato) e regressione completa. Corretto BUG-013 nei trasferimenti dei PNG; collaudo iPhone reale da svolgere.
+
+
+### Accompagnatori · DT-049/042/047 · proposta 29/12/2026
+Baia delle stelle: amico al seguito nuota, reagisce a Schizza giocando oppure prendendo distanza, surfa sulla propria tavola e torna a riva. Strada: brevi gesti di attesa (saluto, guardarsi intorno, fischietto discreto) e attesa prolungata al marciapiede; parco/aree verdi/spiaggia: attività e reazioni pertinenti, senza copia meccanica, interazioni con consenso e ripresa del seguito al movimento. Da estendere agli ambienti futuri nei cicli P8/P9. Test mobile e regressione, proposta da approvare.
