@@ -115,3 +115,7 @@ Durante lo sviluppo, tratti lunghi interpretati dal lato opposto della mappa e i
 ### 29/12/2026 · DT-068 · 1.3.5
 
 Segnalazione utente C3 su 1.3.4. Alternanza di accelerazione e arresto alla soglia di collisione. Corretto anticipando la frenata. 🟢 PASS automatico, da confermare su iPhone.
+
+### 29/12/2026 · DT-068 · 1.3.6
+
+Il comando Auto assegnava direttamente le coordinate stradali al giocatore. Rimosso il salto. Verifica automatica positiva.
