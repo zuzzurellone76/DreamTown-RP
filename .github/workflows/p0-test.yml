@@ -2,7 +2,7 @@ name: DreamTown P1 - collaudo
 on:
   push:
     branches:
-      - develop/p1-124
+      - develop/p1-125
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,4 +24,5 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
+      - run: python tests/p1_beach.py
       - run: python tests/p0_browser.py

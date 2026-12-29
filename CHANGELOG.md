@@ -134,3 +134,6 @@ Approvazione registrata, ricognizione delle decisioni residue nella roadmap. Sol
 
 ### 29/12/2026 · DT-025/031/066 · Pacchetto cucina approvato
 Approvazione registrata. Ricettario, ingredienti, preparazione dei pasti e commercio autorizzati secondo roadmap; altre decisioni di dettaglio rinviate ai cicli pertinenti. Solo documentazione, nessuna modifica al gioco.
+
+### 1.2.5 · Candidata P1 · 29/12/2026
+DT-065/055/041/053: spiaggia interattiva e comandi acquatici; castello progressivo, palla sociale e raccolta, dialoghi professionali più ampi. Nessun servizio esterno. Collaudo e pubblicazione da verificare. Ripristino 3334fb4.

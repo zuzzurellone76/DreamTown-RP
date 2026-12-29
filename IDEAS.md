@@ -485,3 +485,6 @@ Richiesta utente: estendere il modello educativo DT-067 alle altre azioni. Integ
 
 ### DT-025/031/066 · Approvazione pacchetto cucina, ricette e commercio · 29/12/2026
 🔵 L'utente approva il pacchetto completo: vendita delle risorse ammesse raccolte nel bosco e negli altri ambienti, ingredienti reperibili mediante raccolta, coltivazione e acquisti, ricettario con apprendimento progressivo, dispensa/frigorifero, preparazione animata dei pasti e consumo/condivisione delle pietanze idonee. Integrati DT-067 e DT-050 per la sicurezza alimentare e l'apprendimento contestuale. P2/P4/P5/P8/P9 secondo dipendenze; priorità alta P4, normale per le successive estensioni; costo esterno stimato zero. Implementazione e collaudo ancora da eseguire.
+
+### DT-065/055/041/053 · 1.2.5 candidata
+🧪 Implementata prima tranche P1: acqua, castello di sabbia, gioco a palla con amici disponibili, cocco/conchiglia esterni e conversazioni dei lavoratori. Prove in corso; altre attività di spiaggia, missioni professionali e salvataggio persistente rimangono nei cicli approvati.

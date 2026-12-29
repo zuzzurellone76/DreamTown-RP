@@ -15,10 +15,27 @@ const Dialoghi=(()=>{
     return reply('Possiamo giocare qui al parco! Scegli Giochiamo a palla.')
   }
   if(c.job){
-   if(has(/\b(lavoro|lavori|lavorare|mestiere|turno|cosa fai|aiuto|servizio)\b/))
-    return reply(c.job==='polizia'?'Mi occupo dei rapporti e della sicurezza del quartiere.':'Sistemo la merce e aiuto i clienti del supermercato.')
    if(has(/\b(segui|seguimi|vieni|venire|accompagni|accompagnami|andiamo|auto|macchina|passaggio|giocare|giochiamo)\b/))
     return reply(c.working?'Ora sono al lavoro, magari quando finisco il turno!':'Per ora resto qui, grazie del pensiero!')
+   if(c.job==='polizia'){
+    if(has(/\b(smarrit[ioae]|pers[ioae]|trovato|ritrovato|oggetti|portafoglio)\b/))
+     return reply('Gli oggetti smarriti vanno affidati a un adulto o alla polizia. In centrale puoi archiviare gli indizi.','job-lost')
+    if(has(/\b(indagin[ei]|indizi|impronte|mistero|detective)\b/))
+     return reply('In centrale trovi la lente per cercare impronte e i documenti per archiviare gli indizi.','job-case')
+    if(has(/\b(pattuglia|pattuglie|controlli|sicurezza|traffico|strada|precedenza|semaforo|strisce|attraversare)\b/))
+     return reply('La polizia si occupa della sicurezza. Attraversa sulle strisce e aspetta che i veicoli si fermino. Puoi provare la radio in centrale.','job-road')
+    if(has(/\b(informazioni|citta|quartiere|mappa|indicazioni)\b/))
+     return reply('Apri Mappa per trovare i luoghi di DreamTown. In centrale puoi anche consultare il computer.','job-map')
+   }else{
+    if(has(/\b(prezzo|prezzi|costa|costano|quanto|sconto|sconti|offerta|offerte|pagare|pago|cassa|carrello)\b/))
+     return reply('Al supermercato i prodotti costano 5 monete ciascuno. Controlla il totale nel carrello e scegli Alla cassa quando hai finito. Per ora non ci sono offerte speciali.','job-price')
+    if(has(/\b(scaffale|scaffali|dove|trovo|reparto|posizione)\b/)&&has(/\b(mela|mele|frutta|latte|fragola|fragole|cornetti|pane|anguria|prodotti|scaffale|scaffali|reparto)\b/))
+     return reply('Mele, cornetti e anguria sono nella fila superiore; latte e fragole in quella inferiore, con il carrello vicino.','job-shelf')
+    if(has(/\b(prodotti|merce|spesa|frutta|mele|latte|fragole|anguria|cornetti|pane)\b/))
+     return reply('Sugli scaffali trovi mele, cornetti, anguria, latte e fragole. Avvicinati a un prodotto per metterlo nel carrello.','job-stock')
+   }
+   if(has(/\b(lavoro|lavori|lavorare|mestiere|turno|cosa fai|aiuto|servizio)\b/))
+    return reply(c.job==='polizia'?'Mi occupo dei rapporti e della sicurezza del quartiere. Puoi chiedermi di pattuglie, indizi, oggetti smarriti e informazioni.':'Sistemo la merce e aiuto i clienti del supermercato. Puoi chiedermi di prodotti, prezzi, scaffali e cassa.')
   }
   const places=c.places.concat(['Parco','Spiaggia'])
   const aliases=['villa moderna|villa','scuola|squola|scula','ospedale|dottore','casa sul mare','banca|salvadanaio','boutique|vestiti','pizzeria|pizza|piza|pizzza','casa rosa','polizia','cuccioli|animali','supermercato|spesa','gelateria|gelato|gelati|gelatto|gelto','hotel|albergo','cinema|film','parrucchiera|capelli','villa segreta|corona','parco|parko|altalena','spiaggia|spiagia|mare']

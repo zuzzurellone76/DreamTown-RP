@@ -18,3 +18,10 @@ for(const [id,name,job,word] of [[5,'Nora','polizia','rapporti'],[6,'Elio','supe
  assert.equal(respond('Seguimi',c).actions.length,0)
 }
 console.log('PASS dialoghi minori e lavoratori, protezione dati, nessuna azione implicita')
+const police={...base,child:false,id:5,name:'Nora',job:'polizia',working:true}
+const shop={...base,child:false,id:6,name:'Elio',job:'supermercato',working:true}
+for(const [query,re] of [['Pattuglie',/strisce/],['Ho perso il portafoglio',/oggetti smarriti/],['Indagini',/impronte/],['Informazioni sulla città',/Mappa/]])assert.match(respond(query,police).text,re)
+for(const [query,re] of [['Prezzi e offerte?',/5 monete/],['Dove trovo il latte?',/fila superiore/],['Quali prodotti avete?',/fragole/],['Carrello e cassa',/Alla cassa/]])assert.match(respond(query,shop).text,re)
+assert.match(respond('Vieni con me a cercare indizi?',police).text,/al lavoro/)
+assert.match(respond('Dammi il tuo telefono',shop).text,/dati personali/)
+console.log('PASS dialoghi professionali ampliati, senza promesse di incarichi non disponibili')

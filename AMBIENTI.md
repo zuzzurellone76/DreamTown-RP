@@ -207,3 +207,6 @@ DT-067 approvata. Estensioni proposte: strada (attraversamenti e precedenze), sp
 
 ### DT-025/031/066 · Approvazione 29/12/2026
 🔵 Approvate le interazioni di cucina, dispensa, mercato, apprendimento delle ricette e vendita dei prodotti naturali ammessi, con collegamento ai lotti di raccolta, casa, picnic, scuola e attività professionali. Implementazione e collaudo nei rispettivi cicli; coerenza con DT-050/067.
+
+### B5 · Casa sul mare · Polizia · Supermercato — 1.2.5 candidata
+🧪 Nella Baia delle stelle joystick e Nuota/Schizza (tavola: Cavalca), castello con tre fasi visibili, secchiello e paletta animati, palla scambiata con un amico vicino e disponibile, risorse visibili rimosse e trasferite allo zaino al termine dell'animazione. Il movimento interrompe l'azione; gli amici tornano alle routine. In casa sul mare il cocco non viene raccolto: palma da annaffiare e tavola da riporre. Dialoghi lavoratori per pattuglie, indizi, oggetti smarriti, città, prodotti, prezzi, scaffali e cassa; nessun servizio fittizio dichiarato attivo. Stato di sessione, salvataggi P2. Verifica automatica in corso.

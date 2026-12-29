@@ -435,3 +435,6 @@ I cicli P0–P9 sono già autorizzati nel perimetro approvato, con collaudi inte
 
 ### DT-025/031/066 · Approvazione 29/12/2026
 🔵 Approvato il pacchetto cucina, ricette e commercio. P2 inventario, ricettario e persistenza; P4 mercato, dispensa e preparazione animata; P5 apprendimento e professione cuoco; P8 pasti condivisi; P9 integrazione con raccolta dinamica, DT-067 e DT-050. Sviluppo e collaudo da eseguire nei cicli pertinenti. L'approvazione esplicita residua individuata nella ricognizione precedente è acquisita; le altre decisioni di dettaglio restano da affrontare al momento opportuno, senza bloccare P1. Multiplayer, servizi esterni e costi restano esclusi.
+
+### 1.2.5 · P1 · DT-065/055/041/053 · 29/12/2026
+🧪 Candidata: comandi acquatici Nuota/Schizza e Cavalca su tavola, Salta a terra, gioco a palla con amici presenti, castello di sabbia progressivo (tre fasi, da soli o con amico disponibile), raccolta singola di cocco e conchiglia in spiaggia, rimozione dell'azione raccolta cocco dall'interno della casa sul mare. Dialoghi professionali di Nora/Elio con temi contestuali e scelte rapide, senza promesse di servizi non disponibili. Stato della spiaggia valido nella sessione, persistenza P2. Restano le estensioni P8/P9 e le altre attività P1; in attesa di collaudo e pubblicazione. Base di ripristino 3334fb40594a5672c23c7e863f824b76746d4d47.

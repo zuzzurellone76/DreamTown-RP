@@ -159,3 +159,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 
 ### 29/12/2026 · 1.2.4 · riscontro utente
 🟢 PASS generale utente («In generale va bene»); screenshot iPhone Baia delle stelle B5, avatar in acqua e pulsante Salta ancora presente. Richiesta modifica contestuale Nuota/Schizza (DT-065), ampliamento dialoghi dei lavoratori e giochi condivisi sulla spiaggia. Nessuna attestazione di singoli test ulteriori o verifica specifica della distanza vocale; nuova implementazione non avviata.
+
+### 1.2.5 · Candidata P1 · 29/12/2026
+- 🟢 PASS locale Node: geometria stradale e raccordi (15.746 campioni, 592 alberi), dialoghi minori e professionali ampliati.
+- ⚪ NON ESEGUITO locale Chromium: il binario del browser non è installato nella directory attesa. Usare il workflow GitHub Actions sul branch di sviluppo per collaudo touch, spiaggia, regressione generale; in attesa di esito.
+- ⚪ NON ESEGUITO collaudo iPhone reale, ascolto effetti e controllo visivo della nuova versione.
