@@ -201,3 +201,6 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🔴 Prima candidata: [CI 52504146970](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504146970) FAIL in regressione routine lavoratori, perché il campo room dei lavoratori indicava la sede e non la posizione attuale. Distinto il caso e aggiunta prova specifica.
 - 🟢 PASS – [CI definitiva 52504322944](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504322944), tutte le 18 fasi del job riuscite, regressione generale completa e nessun errore JS rilevato dai test. Code commit 7f589da1c0e7852e89f8e604c614f8aaf6ea414f.
 - ⚪ NON ESEGUITO – prova fisica iPhone; da verificare visivamente il nuovo surf e le sovrapposizioni e provare un ingresso/uscita con amico.
+
+### 1.2.7 · Verifica online 29/12/2026
+🟢 PASS – [GitHub Pages](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504712749), versione 1.2.7 e avvio in Chrome, chat «Seguimi» con Sofia, conferma «Ti seguo, anche negli edifici!», ingresso nella villa e chat Sofia con «Aspetta qui» in interno. ⚪ NON ESEGUITO online separatamente: verifica visiva surf/prospettiva e uscita (verificate nella CI); collaudo fisico iPhone in attesa.
