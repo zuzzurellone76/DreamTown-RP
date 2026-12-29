@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.3.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.3.2</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -12,8 +12,8 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}#clock{position:fixed;left:12px;top:56px;background:#193151ed;color:#fff;padding:6px 11px;font-size:12px;border-radius:20px;font-variant-numeric:tabular-nums;pointer-events:none}
 @media(max-height:520px){#clock{top:54px;left:12px}} </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.3.1</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.3.1"></script><script src="graphics.js?v=1.3.1"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.3.2</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.3.2"></script><script src="graphics.js?v=1.3.2"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -24,7 +24,7 @@ let chatActive=null,childClock=0;
 const VOICE_RANGE=150;
 function btn(parent,label,fn){let b=document.createElement('button');b.innerText=label;b.onclick=fn;parent.append(b);return b}
 let pedal=null
-function stop(){pedal=null;v=w=0;keys={};$('#dot').style.transform='none'}
+function stop(){trip=null;pedal=null;v=w=0;keys={};$('#dot').style.transform='none'}
 function menu(title,html=''){chatActive=null;finishLesson();stop();$('h2').textContent=title;main.innerHTML=html;if(!box.open)box.showModal();box.scrollTop=0}
 function closeBox(){chatActive=null;box.close()}$('#back').onclick=closeBox;box.addEventListener('close',()=>{if(!box.open)chatActive=null});
 function grid(list,fn){let s=document.createElement('section');main.append(s);list.forEach((a,i)=>btn(s,a,()=>fn(i,a)));return s}
@@ -716,6 +716,11 @@ function atlas(){
  const el=document.createElement('canvas')
  el.width=el.height=720;el.style='width:min(100%,46dvh);height:auto;margin:auto;border-radius:16px'
  main.append(el)
+ el.style.cursor='pointer'
+ el.onclick=e=>{
+  const q=el.getBoundingClientRect()
+  navigateTo((e.clientX-q.left)*WIDTH/q.width-55,(e.clientY-q.top)*HEIGHT/q.height-55)
+ }
  const g=el.getContext('2d')
  g.scale(720/WIDTH,720/HEIGHT);g.translate(55,55)
  g.fillStyle='#459065';g.fillRect(-55,-55,WIDTH,HEIGHT)
@@ -734,7 +739,7 @@ function atlas(){
  // I raccordi sono descritti nella legenda sotto l’atlante: niente scritte sovrapposte ai lotti.
  const [a,b]=r<0?[x,y]:pos(r)
  g.fillStyle='#f23b68';g.strokeStyle='white';g.lineWidth=16;g.beginPath();g.arc(wrap(a+55,WIDTH)-55,wrap(b+55,HEIGHT)-55,56,0,Math.PI*2);g.fill();g.stroke()
- const note=document.createElement('small');note.textContent='10 × 10 · 100 lotti · J2 ↔ A2 · C10 ↔ C1 · J10 ↔ A1';main.append(note)
+ const note=document.createElement('small');note.textContent='Tocca la mappa per partire · 10 × 10 · 100 lotti · J2 ↔ A2 · C10 ↔ C1 · J10 ↔ A1';main.append(note)
  grid(['🌲 Bosco · F2','🌲 Bosco · C6','🌲 Bosco · F6','🌲 Bosco · I9','🌲 Bosco · J2','🌲 Bosco · C10','🌲 Bosco · J10'],i=>{leaveCar();r=-1;[x,y]=[[2530,885],[1355,2575],corner,[3705,3705],[WIDTH-180,885],[1355,HEIGHT-180],[WIDTH-180,HEIGHT-180]][i];say('A piedi nel bosco o in auto su strada')})
 }
 
@@ -1752,11 +1757,111 @@ function drawFriendActor(p,col,n,px,py,t){
   }
   round(-31,-106,62,21,'#23384edc',10);text(n,0,-96,12);ctx.restore();
 }
+// DT-068. Coordinate mondo periodiche, movimento affidato al normale frame.
+let trip=null
+const roadMask=new Map()
+function routeTo(a,b){
+ const step=20,N=WIDTH/step
+ const distance=(u,z)=>Math.hypot(offset(a,u,WIDTH),offset(b,z,HEIGHT))
+ const free=(u,z)=>{
+  if(car)return closestRoad(u,z).distance<=27.99
+  return !outdoorBlock(u,z)&&!inBay(wrap(u,WIDTH),wrap(z,HEIGHT))
+ }
+ function visible(u,z,h,k){
+  let dx=offset(h,u,WIDTH),dy=offset(k,z,HEIGHT)
+  const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/4))
+  for(let i=1;i<=n;i++)if(!free(u+dx*i/n,z+dy*i/n))return false
+  return true
+ }
+ if(visible(x,y,a,b))return [[a,b]]
+ const queue=[],best=new Map()
+ function add(i,j,prev){
+  i=wrap(i,N);j=wrap(j,N)
+  const u=i*step,z=j*step,id=i+j*N
+  const cost=prev.cost+Math.hypot(offset(u,prev.u,WIDTH),offset(z,prev.z,HEIGHT))
+  if(cost>=(best.get(id)??Infinity))return
+  if(car){
+   if(!roadMask.has(id))roadMask.set(id,closestRoad(u,z).distance<=24)
+   if(!roadMask.get(id))return
+  }else if(!free(u,z))return
+  if(!prev.prev&&!visible(prev.u,prev.z,u,z))return
+  if(prev.prev&&!car&&!visible(prev.u,prev.z,u,z))return
+  best.set(id,cost)
+  const node={id,u,z,cost,prev,f:cost+distance(u,z)}
+  let lo=0,hi=queue.length
+  while(lo<hi){const m=(lo+hi)>>1;if(queue[m].f>node.f)lo=m+1;else hi=m}
+  queue.splice(lo,0,node)
+ }
+ const start={u:x,z:y,cost:0}
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)add(Math.round(x/step)+i,Math.round(y/step)+j,start)
+ while(queue.length){
+  let p=queue.pop()
+  if(p.cost>best.get(p.id))continue
+  if(distance(p.u,p.z)<34&&visible(p.u,p.z,a,b)){
+   const path=[[a,b]]
+   while(p.prev){path.push([p.u,p.z]);p=p.prev}
+   const result=[]
+   let u=x,z=y
+   while(path.length){
+    let i=path.length-1
+    while(i>0&&visible(u,z,...path[i-1]))i--
+    if(!visible(u,z,...path[i]))return null
+    ;[u,z]=path[i];result.push(path[i]);path.length=i
+   }
+   return result
+  }
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(i||j)add(p.u/step+i,p.z/step+j,p)
+ }
+ return null
+}
+function navigateTo(a,b){
+ trip=null
+ if(r>=0)return say('Esci prima dall’edificio')
+ if(afloat())return say('Torna a riva prima di partire')
+ a=wrap(a,WIDTH);b=wrap(b,HEIGHT)
+ if(outdoorBlock(a,b))[a,b]=pos(tile(Math.floor(a/CELL),Math.floor(b/CELL)))
+ if(car){const q=closestRoad(a,b);a=wrap(q.px,WIDTH);b=wrap(q.py,HEIGHT)}
+ else if(inBay(a,b))return say('Qui c’è acqua. Tocca la riva!')
+ const path=routeTo(a,b)
+ if(!path)return say('Percorso non disponibile')
+ trip={path,car,wait:0}
+ say(car?'🚗 Verso la strada più vicina alla meta':'👣 Muovi il joystick per fermarti')
+}
+function autoStep(speed,dt){
+ if(!trip||box.open)return
+ if(r>=0||trip.car!==car||v||w||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight){trip=null;return}
+ const [u,z]=trip.path[0],dx=offset(u,x,WIDTH),dy=offset(z,y,HEIGHT),len=Math.hypot(dx,dy)
+ if(len<.1){trip.path.shift();if(!trip.path.length){trip=null;say('📍 Arrivo!')}return}
+ const k=Math.min(1,speed/len),a=x+dx*k,b=y+dy*k
+ if(car?clearDrive(a,b)&&closestRoad(a,b).distance<=28:!outdoorBlock(a,b)&&!inBay(wrap(a,WIDTH),wrap(b,HEIGHT))&&laneFree(a,b,null,41)){
+  trip.wait=0;return [a,b]
+ }
+ trip.wait+=dt
+ if(trip.wait>12){trip=null;say('Passaggio occupato. Scegli un’altra meta.')}
+}
+function drawTrip(){
+ if(!trip||r>=0)return
+ ctx.save();ctx.beginPath();ctx.moveTo(x,y)
+ let u=x,z=y
+ for(const [a,b] of trip.path){u+=offset(a,u,WIDTH);z+=offset(b,z,HEIGHT);ctx.lineTo(u,z)}
+ ctx.setLineDash([6,10]);ctx.lineCap='round';ctx.lineWidth=7;ctx.strokeStyle='#14355e';ctx.stroke()
+ ctx.lineWidth=4;ctx.strokeStyle='#7ffff0';ctx.stroke()
+ ctx.setLineDash([]);ctx.beginPath();ctx.arc(u,z,12,0,Math.PI*2);ctx.fillStyle='#ed3463';ctx.fill();ctx.strokeStyle='white';ctx.stroke();ctx.restore()
+}
+c.onclick=e=>{
+ if(box.open||r>=0||v||w)return
+ const q=c.getBoundingClientRect(),s=Math.min(1.2,innerWidth/460)
+ navigateTo(x+(e.clientX-q.left-q.width*.46)/s,y+(e.clientY-q.top-q.height*.46)/s)
+}
+
 function frame(t){
  if(t-lastClock>=1000){lastClock=t;syncClock()}
 let dt=Math.min(.04,(t-last)/1000);last=t;let W=innerWidth,H=$('canvas').clientHeight,d=Math.min(devicePixelRatio,2);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
 const wet=afloat();if(!wet)surf=false;
 let speed=dt*(car?drivingSpeed():wet&&t<strokeUntil?195:145),a=x+speed*(v+(keys.ArrowRight||0)-(keys.ArrowLeft||0)),b=y+speed*(w+(keys.ArrowDown||0)-(keys.ArrowUp||0));let ox=x,oy=y;
+const next=autoStep(speed,dt)
+if(next){[a,b]=next}
+if(next&&!car){x=a;y=b}else
 if(car)drive(a,b);else{if(!block(a,y)&&(r>=0||laneFree(a,y,null,41)))x=a;if(!block(x,b)&&(r>=0||laneFree(x,b,null,41)))y=b}
 const nowWet=afloat();if(!nowWet)surf=false;const label=car?'⚡ Accelera':nowWet?(surf?'🏄 Cavalca':'🏊 Nuota'):'⬆️ Salta'
 $('#splash').hidden=!nowWet||surf
@@ -1843,10 +1948,11 @@ if(r<0)for(const [a,b,s] of crowns){
  tree(0,0,t,2);ctx.restore()
 } 
 if(shade)shade()
+drawTrip()
 if(r>=0&&dimRooms.has(r))rect(0,0,540,545,"#09194155")
 $('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=r<0?district():places[r];requestAnimationFrame(frame)}
-function move(e){let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
-stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;const pedalButton=$('#jump')
+function move(e){trip=null;let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
+stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(e.key.startsWith("Arrow"))trip=null;if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;const pedalButton=$('#jump')
 pedalButton.onpointerdown=e=>{
  if(!car||box.open)return
  e.preventDefault();pedalButton.setPointerCapture(e.pointerId);pedal=e.pointerId

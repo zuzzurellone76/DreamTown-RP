@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.3.1' in p.title();assert not errors,errors
+ assert '1.3.2' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -677,3 +677,4 @@ with sync_playwright() as pw:
  ask('Dove sei?', 'in auto')
  assert not errors,errors
  print('PASS DT-049/050/053 chat, personaggi, protezione minori e lavoro',flush=True)
+
