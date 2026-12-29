@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.3.3</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.3.4</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -12,8 +12,8 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}#clock{position:fixed;left:12px;top:56px;background:#193151ed;color:#fff;padding:6px 11px;font-size:12px;border-radius:20px;font-variant-numeric:tabular-nums;pointer-events:none}
 @media(max-height:520px){#clock{top:54px;left:12px}} </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.3.3</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.3.3"></script><script src="graphics.js?v=1.3.3"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.3.4</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.3.4"></script><script src="graphics.js?v=1.3.4"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -1240,6 +1240,7 @@ function followStep(dt){
  if(p.room!==r){following=-1;resetCompanion();return}
  if(r>=0){roomFollow(p,dt);return}
  const d=distanceTo(p),c=companionFor(following)
+ if(trip?.friend?.p===p){escortWalk(p,dt);return}
  if(d>180){following=-1;resetCompanion();say('Ti aspetto qui!');return}
  if(c?.curb){
   const target=c.curbVia||c.curb,moved=companionMove(p,...target,dt)
@@ -1576,7 +1577,7 @@ function walkingClear(p,a,b,anticipate){
  return gap(a,b,{x:p.x+dx*f,y:p.y+dy*f})>=41
 }
 function clearDrive(a,b,except=null,passenger=rider){
- if(!laneFree(a,b,except,52))return false
+ if((except&&yieldToWalkers(a,b))||!laneFree(a,b,except,52))return false
  if(except&&r<0&&Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<(car?52:41))return false
  return people.every((p,i)=>i===passenger||p.room>=0||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo?except:null))&&staff.every(p=>!p.away||walkingClear(p,a,b,except&&!except.reverse&&!except.manoeuvre?.undo?except:null))
 }
@@ -1762,65 +1763,318 @@ function drawFriendActor(p,col,n,px,py,t){
 }
 // DT-068. Coordinate mondo periodiche, movimento affidato al normale frame.
 let trip=null
-const roadMask=new Map()
-function routeTo(a,b){
- const step=20,N=WIDTH/step
- const distance=(u,z)=>Math.hypot(offset(a,u,WIDTH),offset(b,z,HEIGHT))
- const free=(u,z)=>{
-  if(car)return closestRoad(u,z).distance<=27.99
-  return !outdoorBlock(u,z)&&!inBay(wrap(u,WIDTH),wrap(z,HEIGHT))
+// DT-068 · Un solo tracciato per corsie, banchine e attraversamenti.
+const cityLines=segments.slice(0,11)
+const normPoint=(a,b)=>[wrap(a,WIDTH),wrap(b,HEIGHT)]
+const diff=(a,b)=>[offset(b[0],a[0],WIDTH),offset(b[1],a[1],HEIGHT)]
+const span=(a,b)=>Math.hypot(...diff(a,b))
+const stepAt=(p,d,t,side=0)=>normPoint(p[0]+t*d[0]-side*d[1],p[1]+t*d[1]+side*d[0])
+const direction=(a,b)=>diff(a,b).map(n=>n/(span(a,b)||1))
+const links=[],crossings=[]
+function splitStreets(){
+ const points=new Map()
+ function joint(x,y){
+  const p=normPoint(x,y),key=p.map(v=>Math.round(v*1000)).join()
+  if(!points.has(key))points.set(key,p)
+  return points.get(key)
  }
- function visible(u,z,h,k){
-  let dx=offset(h,u,WIDTH),dy=offset(k,z,HEIGHT)
-  const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/4))
-  for(let i=1;i<=n;i++)if(!free(u+dx*i/n,z+dy*i/n))return false
-  return true
- }
- if(visible(x,y,a,b))return [[a,b]]
- const queue=[],best=new Map()
- function add(i,j,prev){
-  i=wrap(i,N);j=wrap(j,N)
-  const u=i*step,z=j*step,id=i+j*N
-  const cost=prev.cost+Math.hypot(offset(u,prev.u,WIDTH),offset(z,prev.z,HEIGHT))
-  if(cost>=(best.get(id)??Infinity))return
-  if(car){
-   if(!roadMask.has(id))roadMask.set(id,closestRoad(u,z).distance<=24)
-   if(!roadMask.get(id))return
-  }else if(!free(u,z))return
-  if(!prev.prev&&!visible(prev.u,prev.z,u,z))return
-  if(prev.prev&&!car&&!visible(prev.u,prev.z,u,z))return
-  best.set(id,cost)
-  const node={id,u,z,cost,prev,f:cost+distance(u,z)}
-  let lo=0,hi=queue.length
-  while(lo<hi){const m=(lo+hi)>>1;if(queue[m].f>node.f)lo=m+1;else hi=m}
-  queue.splice(lo,0,node)
- }
- const start={u:x,z:y,cost:0}
- for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)add(Math.round(x/step)+i,Math.round(y/step)+j,start)
- while(queue.length){
-  let p=queue.pop()
-  if(p.cost>best.get(p.id))continue
-  if(distance(p.u,p.z)<34&&visible(p.u,p.z,a,b)){
-   const path=[[a,b]]
-   while(p.prev){path.push([p.u,p.z]);p=p.prev}
-   const result=[]
-   let u=x,z=y
-   while(path.length){
-    let i=path.length-1
-    for(let jump=1;i>0;jump*=2){
-     const j=Math.max(0,i-jump)
-     if(!visible(u,z,...path[j]))break
-     i=j
-    }
-    while(i>0&&visible(u,z,...path[i-1]))i--
-    if(!visible(u,z,...path[i]))return null
-    ;[u,z]=path[i];result.push(path[i]);path.length=i
-   }
-   return result
+ for(const s of segments){
+  const {u,z,dx,dy}=s, cuts=[0,1]
+  if(u+dx===WIDTH)cuts.push((WIDTH-55-u)/dx)
+  if(z+dy===HEIGHT)cuts.push((HEIGHT-55-z)/dy)
+  if(Math.sqrt(s.len)>2200&&!cityLines.includes(s))cuts.push(.5)
+  for(const t of segments){
+   const det=dx*t.dy-dy*t.dx
+   if(Math.abs(det)<1e-8)continue
+   const a=t.u-u,b=t.z-z
+   const f=(a*t.dy-b*t.dx)/det,g=(a*dy-b*dx)/det
+   if(f>0&&f<1&&g>=-1e-7&&g<=1.0000001)cuts.push(f)
   }
-  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(i||j)add(p.u/step+i,p.z/step+j,p)
+  cuts.sort((a,b)=>a-b)
+  for(let i=1;i<cuts.length;i++){
+   const [a,b]=cuts.slice(i-1,i+1).map(f=>joint(u+dx*f,z+dy*f))
+   if(span(a,b)<.01)continue
+   links.push({a,b,d:direction(a,b),len:span(a,b),urban:cityLines.includes(s)})
+  }
+ }
+}
+splitStreets()
+function shortest(start,end,neighbors){
+ const queue=[[0,start]],prev=new Map(),best=new Map([[start,0]])
+ while(queue.length){
+  const [cost,p]=queue.pop()
+  if(cost!==best.get(p))continue
+  if(p===end){
+   const result=[]
+   for(let q=p;q!==start;q=prev.get(q))result.push(q)
+   return result.reverse()
+  }
+  for(const [q,n] of neighbors(p)){
+   const sum=cost+n
+   if(sum>=(best.get(q)??Infinity))continue
+   prev.set(q,p);best.set(q,sum)
+   let i=0,j=queue.length
+   while(i<j){const m=(i+j)>>1;if(queue[m][0]>sum)i=m+1;else j=m}
+   queue.splice(i,0,[sum,q])
+  }
  }
  return null
+}
+function nearestLink(p){
+ let choice,dist=Infinity
+ for(const l of links){
+  const [u,v]=diff(l.a,p),t=Math.max(0,Math.min(l.len,u*l.d[0]+v*l.d[1]))
+  const q=stepAt(l.a,l.d,t),n=span(q,p)
+  if(n<dist){dist=n;choice={l,q,t}}
+ }
+ return choice
+}
+// Instradamento per archi orientati. Si parte nella direzione della corsia occupata.
+function laneRoute(target){
+ const origin=[x,y],start=nearestLink(origin),end=nearestLink(target)
+ const edges=new Map(),source={},sink={}
+ const lane=26
+ function edge(a,b){
+  if(span(a,b)<.01)return
+  if(!edges.has(a))edges.set(a,[])
+  edges.get(a).push({a,b,d:direction(a,b),len:span(a,b)})
+ }
+ for(const l of links){
+  const cuts=[{q:l.a,t:0},{q:l.b,t:l.len}]
+  for(const c of [start,end])if(c.l===l){
+   const old=cuts.find(k=>Math.abs(k.t-c.t)<.01)
+   if(old)c.q=old.q
+   else cuts.push(c)
+  }
+  cuts.sort((a,b)=>a.t-b.t)
+  for(let i=1;i<cuts.length;i++){edge(cuts[i-1].q,cuts[i].q);edge(cuts[i].q,cuts[i-1].q)}
+ }
+ if(start.q===end.q)return [origin]
+ const path=shortest(source,sink,p=>{
+  if(p.b===end.q)return [[sink,0]]
+  const out=[]
+  for(const e of edges.get(p.b||start.q)||[]){
+   if(e.b===p.a)continue
+   if(p===source){
+    const [dx,dy]=diff(e.a,origin),side=dy*e.d[0]-dx*e.d[1]
+    if(side< -4&&edges.get(start.q).length===2)continue
+   }
+   out.push([e,e.len])
+  }
+  return out
+ })
+ if(!path)return null
+ path.pop()
+ const pts=[origin]
+ // Immissione progressiva quando il giocatore ha lasciato l’auto sulla mezzeria.
+ const first=path[0]
+ if(first.len>105&&span(origin,stepAt(first.a,first.d,0,lane))>1)
+  pts.push(stepAt(first.a,first.d,62,lane))
+ for(let i=1;i<path.length;i++){
+  const p=path[i-1],q=path[i],a=p.d,b=q.d
+  const dot=a[0]*b[0]+a[1]*b[1]
+  if(dot>.999999){pts.push(stepAt(q.a,b,0,lane));continue}
+  const shift=lane/Math.max(.5,1+dot)
+  const corner=stepAt(q.a,[a[0]+b[0],a[1]+b[1]],0,shift)
+  pts.push(corner)
+ }
+ const last=path.at(-1)
+ pts.push(stepAt(end.q,last.d,0,lane))
+ const result=[]
+ for(let i=1;i<pts.length-1;i++){
+  const c=pts[i],u=direction(c,pts[i-1]),v=direction(c,pts[i+1])
+  const right=u[0]*v[1]-u[1]*v[0]<0
+  const size=Math.min(right?7:60,.46*span(c,pts[i-1]),.46*span(c,pts[i+1]))
+  if(size<.01)continue
+  const count=Math.max(3,Math.ceil(size/4))
+  for(let j=0;j<=count;j++){
+   const t=j/count,h=1-t
+   const q=stepAt(c,[h*h*u[0]+t*t*v[0],h*h*u[1]+t*t*v[1]],size)
+   result.push(q)
+  }
+ }
+ result.push(pts.at(-1))
+ return result
+}
+// Indice spaziale: prove di visibilità locali anche nel bosco.
+const bins=new Map(),walkNodes=[],walkEdges=new Map()
+const cellKey=(a,b)=>wrap(a,47)+47*wrap(b,47)
+for(const l of links){
+ for(let k=0;k<=Math.ceil(l.len/35);k++){
+  const [a,b]=stepAt(l.a,l.d,Math.min(l.len,k*35))
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+   const key=cellKey(Math.floor(a/100)+i,Math.floor(b/100)+j)
+   if(!bins.has(key))bins.set(key,new Set())
+   bins.get(key).add(l)
+  }
+ }
+}
+function pavement(p){
+ if(outdoorBlock(...p)||inBay(...p))return false
+ for(const l of bins.get(cellKey(Math.floor(p[0]/100),Math.floor(p[1]/100)))||[]){
+  const [a,b]=diff(l.a,p),t=Math.max(0,Math.min(l.len,a*l.d[0]+b*l.d[1]))
+  if((a-t*l.d[0])**2+(b-t*l.d[1])**2<55*55)return false
+ }
+ return true
+}
+function walkLine(a,b){
+ const d=direction(a,b),len=span(a,b)
+ for(let i=0;i<len;i+=9)if(!pavement(stepAt(a,d,i)))return false
+ return pavement(b)
+}
+function addWalk(p){
+ if(!pavement(p))return null
+ walkNodes.push(p);walkEdges.set(p,[]);return p
+}
+function walkLink(a,b,weight=1){
+ const n=span(a,b)*weight
+ walkEdges.get(a).push([b,n]);walkEdges.get(b).push([a,n])
+}
+function stripe(center,d){
+ const a=stepAt(center,d,0,-69),b=stepAt(center,d,0,69)
+ if(!pavement(a)||!pavement(b))return
+ addWalk(a);addWalk(b);walkLink(a,b)
+ crossings.push({center,d,a,b})
+}
+for(const l of links){
+ if(l.urban){
+  for(const t of [69,l.len-69])stripe(stepAt(l.a,l.d,t),l.d)
+ }else if(l.len>230){
+  const n=Math.ceil(l.len/410)
+  for(let i=0;i<n;i++)stripe(stepAt(l.a,l.d,l.len*(i+.5)/n),l.d)
+ }
+}
+for(let i=12;i<trail.length-8;i+=18)stripe(trail[i],direction(trail[i-1],trail[i+1]))
+function drawStripes(L,T,R,B){
+ ctx.save();ctx.fillStyle='white'
+ for(const {center,d} of crossings){
+  const a=x+offset(center[0],x,WIDTH),b=y+offset(center[1],y,HEIGHT)
+  if(a<L||a>R||b<T||b>B)continue
+  ctx.save();ctx.translate(a,b);ctx.rotate(Math.atan2(d[1],d[0]))
+  for(let k=-45;k<50;k+=17)ctx.fillRect(-9,k,18,9)
+  ctx.restore()
+ }
+ ctx.restore()
+}
+function buildWalk(){
+ const buckets=new Map()
+ for(const l of links){
+  const n=Math.ceil(l.len/80)
+  for(let i=0;i<n;i++)for(const side of [-69,69])
+   addWalk(stepAt(l.a,l.d,l.len*(i+.5)/n,side))
+ }
+ for(let a=50;a<WIDTH;a+=100)for(let b=50;b<HEIGHT;b+=100)
+  if(a>1900||b>2370)addWalk([a,b])
+ for(const p of walkNodes){
+  const a=Math.floor(p[0]/100),b=Math.floor(p[1]/100)
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+   for(const q of buckets.get(cellKey(a+i,b+j))||[]){
+    const len=span(p,q)
+    if(len>150)continue
+    if(len<.1||walkLine(p,q))walkLink(p,q)
+   }
+  }
+  const key=cellKey(a,b)
+  if(!buckets.has(key))buckets.set(key,[])
+  buckets.get(key).push(p)
+ }
+}
+let walkReady=false
+function footRoute(from,goal){
+ if(!walkReady){buildWalk();walkReady=true}
+ function snap(p){
+  if(pavement(p))return p
+  let best=null,dist=Infinity
+  for(const q of walkNodes)if(span(p,q)<dist){dist=span(p,q);best=q}
+  return best
+ }
+ const a=snap(from),b=snap(goal)
+ const prefix=a===from?[]:[a]
+ if(walkLine(a,b))return prefix.concat([b])
+ function anchors(p){
+  const near=walkNodes.filter(q=>span(p,q)<380&&walkLine(p,q))
+  return near.map(q=>[q,span(p,q)]).sort((a,b)=>a[1]-b[1]).slice(0,12)
+ }
+ const starts=anchors(a),ends=new Map(anchors(b))
+ const path=shortest(a,b,p=>{
+  if(p===a)return starts
+  const list=walkEdges.get(p)
+  return ends.has(p)?[...list,[b,ends.get(p)]]:list
+ })
+ if(!path)return null
+ // Raccordo breve fra porta e marciapiede, senza tagliare il lotto.
+ function access(p,q){
+  if(!q||span(p,q)<75)return []
+  const [dx,dy]=diff(p,q)
+  const elbow=normPoint(p[0]+(Math.abs(dx)<Math.abs(dy)?dx:0),p[1]+(Math.abs(dx)<Math.abs(dy)?0:dy))
+  return span(p,elbow)>1&&walkLine(p,elbow)&&walkLine(elbow,q)?[elbow]:[]
+ }
+ if(path.length>1)path.splice(-1,0,...access(b,path.at(-2)))
+ return prefix.concat(access(a,path[0]),path)
+}
+function crossingAt(a,b){
+ return crossings.find(c=>c.a===a&&c.b===b||c.b===a&&c.a===b)
+}
+function occupiedCrossing(c){
+ return traffic.some(v=>{
+  const [a,b]=diff(c.center,[v.x,v.y]),[u,z]=c.d
+  const along=a*u+b*z,side=b*u-a*z
+  return Math.abs(side)<72&&(Math.abs(along)<48||Math.abs(along)<145&&along*side<0&&v.speed>0)
+ })
+}
+function waitAtStripe(state,dt){
+ const cross=crossingAt(state.path[0],state.path[1])
+ if(!cross)return false
+ state.pause=(state.pause||0)+dt
+ if(state.pause<.45||occupiedCrossing(cross))return true
+ state.pause=0
+ return false
+}
+function yieldToWalkers(a,b){
+ if(!trip||car||r>=0)return false
+ for(const state of [trip,trip.friend]){
+  const c=state?.cross
+  if(!c)continue
+  const [u,v]=diff(c.center,[a,b])
+  if(Math.abs(u*c.d[0]+v*c.d[1])<46&&Math.abs(v*c.d[0]-u*c.d[1])<70)return true
+ }
+ return false
+}
+function escortWalk(p,dt){
+ const f=trip.friend
+ if(!f||f.p!==p)return
+ const target=f.path[0]
+ if(!target)return
+ const d=gap(...target,p)
+ if(d<.1){
+  if(waitAtStripe(f,dt))return
+  f.cross=crossingAt(target,f.path[1])
+  f.path.shift();return
+ }
+ if(f.path.length>trip.path.length||f.cross||distanceTo(p)>42)
+  companionMove(p,...target,dt,0,false)
+}
+function steerRoute(speed,dt){
+ let path=trip.path
+ const turn=path.length>1&&span([x,y],path[0])<78
+ const limit=turn?86:Math.min(260,speed/Math.max(.0001,dt))
+ trip.velocity=Math.max(0,Math.min(trip.velocity+240*dt,Math.max(limit,trip.velocity-400*dt)))
+ let left=Math.min(speed,trip.velocity*dt),a=x,b=y,skip=0
+ while(left>0&&skip<path.length){
+  const [u,z]=diff([a,b],path[skip]),d=Math.hypot(u,z)
+  const k=d?Math.min(1,left/d):1
+  a+=u*k;b+=z*k;left-=d*k
+  if(k<1)break
+  skip++
+ }
+ if(!clearDrive(a,b)||closestRoad(a,b).distance>28.001){
+  trip.velocity=0
+  if((trip.wait+=dt)>12){trip=null;say('Passaggio occupato. Scegli un’altra meta.')}
+  return
+ }
+ trip.wait=0
+ path.splice(0,Math.min(skip,path.length-1))
+ return [a,b]
 }
 function navigateTo(a,b){
  trip=null
@@ -1835,9 +2089,14 @@ function navigateTo(a,b){
  if(outdoorBlock(a,b))[a,b]=pos(tile(Math.floor(a/CELL),Math.floor(b/CELL)))
  if(car){const q=closestRoad(a,b);a=wrap(q.px,WIDTH);b=wrap(q.py,HEIGHT)}
  else if(inBay(a,b))return say('Qui c’è acqua. Tocca la riva!')
- const path=routeTo(a,b)
+ const path=car?laneRoute([a,b]):footRoute([x,y],[a,b])
  if(!path)return say('Percorso non disponibile')
- trip={path,car,wait:0}
+ trip={path,car,wait:0,velocity:0}
+ if(!car&&following>=0){
+  const p=people[following]
+  const lead=footRoute([p.x,p.y],[x,y])
+  if(lead)trip.friend={p,path:lead.concat(path)}
+ }
  say(car?'🚗 Verso la strada più vicina alla meta':'👣 Muovi il joystick per fermarti')
 }
 function autoStep(speed,dt){
@@ -1845,6 +2104,12 @@ function autoStep(speed,dt){
  if(r!==(trip.room??-1)||trip.car!==car||v||w||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight){trip=null;return}
  const [u,z]=trip.path[0],dx=offset(u,x,WIDTH),dy=offset(z,y,HEIGHT),len=Math.hypot(dx,dy)
  if(len<.1){
+  if(waitAtStripe(trip,dt)){
+   if(trip.pause===dt&&typeof document!=='undefined'){$('#tip').textContent='🚶 Fermati e guarda da entrambi i lati';till=performance.now()+1500}
+   return
+  }
+  trip.cross=crossingAt(trip.path[0],trip.path[1])
+  if(trip.path.length===1&&trip.friend&&(trip.friend.path.length>1||trip.friend.cross))return
   trip.path.shift()
   if(!trip.path.length){
    const goal=trip.destination
@@ -1854,12 +2119,17 @@ function autoStep(speed,dt){
   }
   return
  }
+ if(car)return steerRoute(speed,dt)
+ if(trip.friend&&distanceTo(trip.friend.p)>115&&!trip.cross){
+  if((trip.wait+=dt)>15){trip=null;say('Aspetta il tuo amico e riprova')}
+  return
+ }
  const k=Math.min(1,speed/len),a=x+dx*k,b=y+dy*k
  if(r>=0){
   if(roomSegment(r,x,y,a,b))return [a,b]
   trip=null;say('Passaggio occupato');return
  }
- if(car?clearDrive(a,b)&&closestRoad(a,b).distance<=28:!outdoorBlock(a,b)&&!inBay(wrap(a,WIDTH),wrap(b,HEIGHT))&&laneFree(a,b,null,41)){
+ if(!outdoorBlock(a,b)&&!inBay(wrap(a,WIDTH),wrap(b,HEIGHT))&&laneFree(a,b,null,41)){
   trip.wait=0;return [a,b]
  }
  trip.wait+=dt
@@ -1898,7 +2168,7 @@ if(!box.open){if(lesson?.partner!==4)childClock+=dt*1000;routines(dt);returnStep
 if(box.open&&chatActive!==null&&!canTalk(chatActive))say('Non è più a portata di voce.')
 moving=x!==ox||y!==oy;const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
 if(!box.open){companionTick(dt,activeMove);followStep(dt)}
-steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;heading=Math.atan2(y-oy,x-ox)+Math.PI/2;stride+=dt*13}
+steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;const goalAngle=Math.atan2(y-oy,x-ox)+Math.PI/2;heading=trip&&car?heading+Math.atan2(Math.sin(goalAngle-heading),Math.cos(goalAngle-heading))*Math.min(1,dt*17):goalAngle;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-W/scale,y-H/scale,2*W/scale,2*H/scale,r<0?'#99d6a0':'#253952');near=null;let min=85;
 function test(u,z,label,f){let dist=Math.hypot(u-x,z-y);if(dist<min){near=[label,f];min=dist}}
@@ -1912,15 +2182,10 @@ const cols=[],rows=[];
 for(let i=Math.floor(L/CELL);i<=Math.floor(R/CELL);i++)cols.push(i);
 for(let j=Math.floor(T/CELL);j<=Math.floor(B/CELL);j++)rows.push(j);
 crowns.length=0;landscape(L,T,R,B,t)
+drawStripes(L,T,R,B)
 const lights=[];
 for(let j of rows)for(let i of cols){
  if(isWood(i,j))continue
- const a=i*CELL+415,b=j*CELL+415
- for(let k=-45;k<50;k+=17){
-  rect(a+k,b-73,9,18,'white');rect(a-73,b+k,18,9,'white')
-  if(wrap(i,COLS)<3)rect(a+55,b+k,18,9,'white')
-  if(wrap(j,ROWS)<4)rect(a+k,b+55,9,18,'white')
- }
  const id=tile(i,j),col=id;
  const u=i*CELL+CENTER,z=j*CELL+310;
  if(id==null){if(wrap(j,ROWS)===4&&wrap(i,COLS)===0)garden(u,z,t,test,queue);else if(wrap(j,ROWS)===4&&wrap(i,COLS)===1)beach(u,z,t,test);else park(u,z,t);continue}

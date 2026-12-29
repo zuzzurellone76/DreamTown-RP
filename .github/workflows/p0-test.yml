@@ -2,7 +2,7 @@ name: DreamTown P1 - collaudo
 on:
   push:
     branches:
-      - develop/dt068-133
+      - develop/dt068-134
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,7 @@ jobs:
       - run: node tests/p1-companion.cjs
       - run: node tests/p1-interiors.cjs
       - run: node tests/dt068.cjs
+      - run: node tests/streets.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
