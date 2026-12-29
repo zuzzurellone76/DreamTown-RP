@@ -13,3 +13,5 @@ Per la 1.2.4: `node tests/p1-dialogue.cjs` controlla risposte contestuali, prote
 Per la 1.2.5: `python tests/p1_beach.py` verifica comandi touch contestuali, surf, schizzi, castello progressivo, interruzione, gioco con un amico, raccolta unica, inventario e dialoghi. Il workflow esegue entrambe le suite Chromium e le prove Node sul branch develop/p1-125.
 
 1.2.6: `node tests/p1-companion.cjs` modello JS del codice reale per reazioni e seguito dei quattro amici; `python tests/p1_companion.py` prova Chromium touch, surf, spruzzi, riva, gesti, marciapiede, interruzione, passeggero. Workflow develop/p1-126 include anche tutte le prove precedenti.
+
+1.2.7: `node tests/p1-interiors.cjs` prova i 16 interni (percorsi e collisioni, uscita e rientro autonomo). `python tests/p1_interiors.py` verifica comandi touch/porte, chat, rendering con due braccia e ordinamento dei piedi in entrambi i sensi. Workflow develop/p1-127.
