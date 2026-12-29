@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.3.1' in p.title();assert not errors,errors
+ assert '1.4.0' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -149,13 +149,35 @@ with sync_playwright() as pw:
   }
   return true;
  }""")
- ev('map()')
+ ev("r=-1;x=180;y=310;map()")
  assert '100 lotti' in p.locator('dialog').inner_text()
  for dest in ['I9','J2','C10','J10']:
   p.get_by_text('Bosco · '+dest,exact=False).tap()
-  assert ev('!car&&r===-1&&closestRoad(x,y).distance<30')
+  assert ev('!car&&r===-1&&journey&&closestRoad(...journey.end).distance<30')
+  assert ev('()=>{for(let i=0;i<2000&&journey;i++)tripStep(5,.03);return !journey&&closestRoad(x,y).distance<30}')
   ev('map()')
  ev('closeBox()')
+ ev("travel(0);map()")
+ bb=p.locator('main canvas').bounding_box()
+ p.touchscreen.tap(bb['x']+bb['width']*.15,bb['y']+bb['height']*.05)
+ assert ev("!box.open&&journey&&journey.end.join()===pos(1).join()&&x<350")
+ p.wait_for_function("x>190")
+ p.keyboard.press('ArrowDown',delay=120)
+ assert ev("!journey")
+ ev("travel(0)")
+ p.mouse.click(245,410)
+ p.wait_for_function("x>200")
+ p.wait_for_function("!journey")
+ assert ev("x>240&&y>310")
+ assert ev("""()=>{
+  const path=planTrip([180,310],[180,20],false)
+  if(!path||path.length<2)return false
+  const road=planTrip([415,415],[1355,1355],true)
+  if(!road||road.length<2)return false
+  navigateTo(650,2000)
+  return !journey&&planTrip([4690,885],[10,885],false).length===1
+ }""")
+ print('PASS DT-068 touch, mouse, annullamento, ostacoli, strada e bordi')
  print('PASS 100 lotti, 16 posizioni, atlante e accessi nuovi')
  # Verifica dei tre raccordi con input tastiera reale, e discesa.
  for a,b,key,expect in [(4680,885,'Right','x<120'),(20,885,'Left','x>4580'),(1355,4680,'Down','y<120'),(1355,20,'Up','y>4580')]:
@@ -231,10 +253,11 @@ with sync_playwright() as pw:
  assert ev("activities[0][0][1]==='piano'")
  for wh in [(320,568),(844,390),(1280,720)]:
   p.set_viewport_size(dict(zip(['width','height'],wh)))
-  ev('map()')
+  ev('travel(0);map()')
   p.get_by_text('🌳 Parco').tap()
   p.wait_for_timeout(140)
-  assert ev('r===-1&&y>4*CELL')
+  assert ev('r===-1&&journey&&journey.end[1]>4*CELL')
+  assert ev('()=>{for(let i=0;i<1500&&journey;i++)tripStep(5,.03);return y>4*CELL&&!journey}')
   assert ev('!box.open')
  assert not errors,errors
  print('PASS regressione')
