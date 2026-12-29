@@ -107,3 +107,7 @@ Timeout del gesto sulla sabbia e due FAIL della prova temporizzata di discesa in
 
 ### 29/12/2026 · DT-068 · 1.3.3 · BUG-016
 🟢 PASS generale utente su iPhone («Tutto pass»). BUG-016 chiuso. Le due schermate mostrano una nuova esigenza di educazione stradale nella navigazione automatica. Il PASS riguarda la versione attuale e non certifica le nuove regole di percorso.
+
+
+### 29/12/2026 · DT-068 · candidata 1.3.4
+Durante lo sviluppo, tratti lunghi interpretati dal lato opposto della mappa e interferenza tra pedone sul marciapiede e corsia a B3. Corretti i raccordi e portato il percorso pedonale da 64 a 69 unità dall’asse, mantenendo le distanze di collisione. Ripetizione positiva su percorso B3 e combinazioni tra le 25 mete.
