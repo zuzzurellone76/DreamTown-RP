@@ -573,3 +573,5 @@ Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella s
 ### 29/12/2026 · PET · 1.5.0
 
 🟢 PASS utente 1.4.0. Anticipati su richiesta elementi PET 3–4. DT-020/036 · Tre varianti grafiche per specie (18 esemplari), adozioni distinte, tre posti e un compagno attivo. Disegni Canvas, guinzaglio, esplorazione libera vicino al giocatore, richiamo, braccio, pappagallo sulla spalla con giro spontaneo o a comando. Gioca e tocca un punto libero vicino per il riporto. Rientro alla Villa moderna con tragitto pedonale e andature diverse oppure volo diretto. Salvataggi v1 letti come variante iniziale, v2 alla modifica. Movimento e rientro simulati in sessione, al riavvio gli animali congedati sono a casa. 👤 Collaudo iPhone aperto. Segue PET 2, bisogni e cure reversibili. Ripristino del codice da 6c49d157af816c25ebd2c548c681fbf6960f19f7 conservando i dati v2 (1.4.0 non li legge).
+
+🚀 29/12/2026 · 1.5.0 su main b309cb1. 🟢 PASS Chrome su GitHub Pages, avvio e menu Animali. 👤 Conferma iPhone aperta.

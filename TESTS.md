@@ -279,3 +279,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 29/12/2026 · PET · 1.5.0
 
 🟢 PASS utente 1.4.0. 1.5.0 🟢 PASS 9 suite Node e 8 Playwright Chromium 131 incluse regressione P0, DT-068, boarding, P1 spiaggia/accompagnatori/interni, PET adozioni e petplay.py a 390×844 touch. Verificati migrazione v1, due cani distinti, riapertura, comandi libertà/richiamo/braccio, riporto touch, pappagallo su richiesta e autonomo, ritorno. Simulazioni Node senza traffico per le sei specie da Cuccioli al posto in villa e per tartaruga da 25 punti. Prova fisica iPhone aperta.
+
+🚀 29/12/2026 · 1.5.0 su main b309cb1. 🟢 PASS Chrome su GitHub Pages, avvio e menu Animali. 👤 Conferma iPhone aperta.
