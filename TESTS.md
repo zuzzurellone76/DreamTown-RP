@@ -231,3 +231,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 - 🔴 Due FAIL della prova di discesa temporizzata con traffico casuale. PASS alla ripetizione del blocco a strada libera con successivo ripristino del traffico, comprese le prove specifiche di traffico. Vedi BUGS.md.
 - ⚪ Safari su iPhone fisico, ascolto ed esito utente non verificati. Nessun esito GitHub Actions attribuito ai test locali.
 - 🟢 PASS finale integrale tests/p0_browser.py su Chromium locale dopo separazione delle prove. Raster, raccordi, scuola, 16 edifici, comandi, inventario, traffico, dialoghi, sicurezza minori e lavoro.
+
+🚀 29/12/2026 · DT-068 P1 · 1.3.2 pubblicata su main e58bb9f. Chrome online PASS avvio, versione e apertura atlante 10×10 con invito al tocco. Percorsi testati localmente. Collaudo iPhone e utente aperto. Priorità successiva PET.
