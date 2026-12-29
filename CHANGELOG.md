@@ -183,3 +183,9 @@ Griglia 10×10 (100 lotti, 64 aggiunti senza edifici), coordinate dei 36 lotti e
 
 ### 29/12/2026 · DT-014 · pubblicazione definitiva 1.3.1
 🚀 Pubblicata su main, merge `9c74186a3cf671d0e8f38d890af574df85b2c3e3`, [deploy GitHub Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52517258767). Verifica Chrome desktop online: titolo e avvio 1.3.1, apertura menu Mappa, 100 lotti, 16 pulsanti edificio, nuovi accessi e legenda J2↔A2, C10↔C1, J10↔A1; controllo visivo della correzione delle sovrapposizioni delle etichette superato. [Gioco](https://zuzzurellone76.github.io/DreamTown-RP/?v=1.3.1). 👤 Collaudo utente mirato ancora aperto: guida sui tre raccordi nei due sensi, esplorazione nuovo bosco, fluidità su iPhone reale (FPS non misurati), attività e accompagnatori. Prossimo sviluppo DT-068 secondo roadmap P1. Nessuna spesa, multiplayer invariato.
+
+### 29/12/2026 · DT-014 PASS utente e ampliamenti DT-068/069/040/033
+
+🟢 PASS utente DT-014 riferito alla 1.3.1, screenshot del 29/12/2026 con atlante 10×10 e 100 lotti visibili in ambiente iPhone. Collaudo generale accettato; singole manovre e FPS non misurati.
+
+Aggiornata pianificazione: DT-068 click/tap atlante nella prossima release; curve extraurbane DT-014/015; DT-069 fattorie; DT-040 residenze; DT-033 lotti acquistabili/costruzione/trasloco. Solo documentazione, gioco invariato 1.3.1.
