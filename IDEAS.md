@@ -597,3 +597,11 @@ Auto → scelta del veicolo e del passeggero. Cammino visibile fino al bordo str
 ### 29/12/2026 · PET 1 · 1.4.0
 
 DT-020/024/036 · Tre animali nella casa iniziale e uno in passeggiata, scelta utente. Adozione e cambio solo da Cuccioli. Sei esemplari già presenti, uno per specie con ID stabile, nome di fantasia e coccola interrompibile. Menu Animali con elenco, stato, lascia a casa e percorso verso Cuccioli. Salvataggio locale v1 limitato agli animali in questo browser. Nessun prezzo introdotto. Restano da definire eventuali ampliamenti o più individui della stessa specie.
+
+### 29/12/2026 · PET · 1.5.0
+
+DT-020/036 · Tre varianti grafiche per specie (18 esemplari), adozioni distinte, tre posti e un compagno attivo. Disegni Canvas, guinzaglio, esplorazione libera vicino al giocatore, richiamo, braccio, pappagallo sulla spalla con giro spontaneo o a comando. Gioca e tocca un punto libero vicino per il riporto. Rientro alla Villa moderna con tragitto pedonale e andature diverse oppure volo diretto. Salvataggi v1 letti come variante iniziale, v2 alla modifica. Movimento e rientro simulati in sessione, al riavvio gli animali congedati sono a casa.
+
+💡 DT-070 · Il sentiero delle impronte. Al parco si nasconde un oggetto e si collabora con il cucciolo per trovarlo. Il cane annusa, il pappagallo segnala dall’alto, la tartaruga segue tracce di foglie senza limite di tempo. Solo obiettivi raggiungibili e sicuri, attività interrompibile, nessuna penalità. Priorità proposta 🟡 normale. Fattibilità media, dipende da DT-036, navigazione e parco. Nessun costo esterno previsto.
+
+💡 Estensione DT-060 e DT-036 · Album delle prime volte con figurine per il primo riporto, il primo volo e la prima passeggiata. Solo ricordi di gioco locali. Priorità proposta 🟡 normale. Fattibilità alta per figurine, dipendenza dal salvataggio per animale, nessun costo esterno previsto. Entrambe le proposte attendono approvazione.
