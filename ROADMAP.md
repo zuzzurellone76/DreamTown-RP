@@ -447,3 +447,7 @@ I cicli P0–P9 sono già autorizzati nel perimetro approvato, con collaudi inte
 
 ### 29/12/2026 · PASS utente 1.2.5 e integrazione DT-049/042/047
 🟢 PASS generale utente 1.2.5. Richiesta accompagnatori dinamici durante il seguito, con reazioni agli spruzzi (schizzi di risposta o lieve allontanamento), surf in compagnia, gesti spontanei in attesa sulla strada e azioni coerenti con il lotto. Proposta priorità alta P1, da anticipare al prossimo blocco rispetto alla scuola per completare la tranche B5: motore di reazioni contestuali e variazioni, attrezzatura virtuale indipendente, interruzione sicura, ritorno alla routine. P2 inventari individuali persistenti, P8/P9 ulteriori attività sociali. Integra DT-049/042/047/065/055/050 senza duplicati. Dettagli IDEAS.md; nuove estensioni da approvare. Nessuna modifica al gioco.
+
+
+### DT-049/042/047 · Approvazione 29/12/2026
+🔵 L'utente approva l'intera estensione reattiva e autorizza lo sviluppo secondo roadmap. Prossimo blocco P1 alta: acqua, terra, spiaggia, parco e aree verdi, reazioni autonome e interruzioni; rispettare limiti degli ambienti e del seguito attuali. P2/P8/P9 come pianificato. A seguire scuola DT-051/052 e revisione ambienti. Nessun multiplayer o costo autorizzato.

@@ -145,3 +145,7 @@ DT-065/055/041/053: spiaggia interattiva e comandi acquatici; castello progressi
 
 ### 29/12/2026 · 1.2.5 · PASS utente e integrazione accompagnatori
 🟢 PASS utente registrato. Estensione DT-049/042/047 proposta per reazioni contestuali durante seguito e sosta. Solo aggiornamento documentale, nessuna modifica al gioco.
+
+
+### 29/12/2026 · DT-049/042/047 approvata
+Approvata e prioritaria l'estensione delle reazioni contestuali e del seguito attivo. Solo documentazione, nessuna modifica al gioco.

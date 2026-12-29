@@ -216,3 +216,6 @@ DT-067 approvata. Estensioni proposte: strada (attraversamenti e precedenze), sp
 
 ### Accompagnatori · DT-049/042/047 · proposta 29/12/2026
 Baia delle stelle: amico al seguito nuota, reagisce a Schizza giocando oppure prendendo distanza, surfa sulla propria tavola e torna a riva. Strada: brevi gesti di attesa (saluto, guardarsi intorno, fischietto discreto) e attesa prolungata al marciapiede; parco/aree verdi/spiaggia: attività e reazioni pertinenti, senza copia meccanica, interazioni con consenso e ripresa del seguito al movimento. Da estendere agli ambienti futuri nei cicli P8/P9. Test mobile e regressione, proposta da approvare.
+
+
+🔵 29/12/2026: approvazione DT-049/042/047 e sviluppo secondo P1/P2/P8/P9; collaudo da eseguire.
