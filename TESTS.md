@@ -233,3 +233,10 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 - 🟢 PASS finale integrale tests/p0_browser.py su Chromium locale dopo separazione delle prove. Raster, raccordi, scuola, 16 edifici, comandi, inventario, traffico, dialoghi, sicurezza minori e lavoro.
 
 🚀 29/12/2026 · DT-068 P1 · 1.3.2 pubblicata su main e58bb9f. Chrome online PASS avvio, versione e apertura atlante 10×10 con invito al tocco. Percorsi testati localmente. Collaudo iPhone e utente aperto. Priorità successiva PET.
+
+
+### 29/12/2026 · DT-068 · BUG-016 · 1.3.3 · 79dcb66
+1.3.2 riscontro utente positivo sulla navigazione, FAIL pulsanti con screenshot iPhone.
+🟢 PASS Node locale DT-068, geometria, dialoghi, accompagnatori e interni. PASS regressione completa p0_browser.py Chromium 131, inclusi raccordi, tastiera, 16 edifici, attività, traffico e chat. Le prove del bosco e del parco verificano ora la destinazione impostata.
+🟢 PASS blocco pulsanti di tests/dt068.py isolato, Playwright Chromium touch 390×844, traffico rimosso per la prova. Tutti i 25 comandi attivati via DOM senza cambio immediato di coordinate. Tocco su Scuola e arrivo, partenza dall’interno verso Spiaggia con uscita e annullamento, Bosco J2 in auto con passeggero fino a destinazione.
+🟡 PARZIALE esecuzione combinata di tests/dt068.py (timeout, blocco pulsanti verificato separatamente). Safari iPhone e conferma utente della patch da eseguire.

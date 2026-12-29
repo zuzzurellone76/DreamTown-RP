@@ -99,3 +99,7 @@ Il controllo della distanza già percorsa impediva una seconda retromarcia e man
 
 ### DT-068 · 1.3.2 · 29/12/2026 · Variabilità dei test
 Timeout del gesto sulla sabbia e due FAIL della prova temporizzata di discesa in presenza di traffico casuale. Il comando sulla spiaggia ora termina alla coordinata di arrivo. Verifica dei tempi del marciapiede a strada libera separata da una prova Node con ostacolo fermo, attesa e ripresa dopo rimozione. Il modello non esclude altri blocchi con traffico casuale. Da controllare manualmente agli incroci.
+
+
+### BUG-016 · DT-068 · 29/12/2026
+🔴 FAIL utente 1.3.2. I pulsanti sotto l’atlante richiamavano ancora le funzioni di posizionamento istantaneo, anche con uscita forzata dal veicolo. Nella 1.3.3 le destinazioni usano navigateTo con uscita dalla stanza tramite porta. Le vecchie funzioni travel e outing restano per preparare le prove automatiche e sono scollegate dai comandi. Da confermare su iPhone.

@@ -198,3 +198,7 @@ In esterno, tocca lo scenario o un punto dell’atlante per partire. La linea tr
 Ricerca A* su griglia periodica a 8 direzioni con semplificazione dei segmenti. La lunghezza è approssimata. Restano le collisioni del gioco, gli alberi scenici, il seguito esistente e i pulsanti di viaggio rapido precedenti. Per partire occorre essere fuori e sulla terraferma. Transizioni interne, conversione delle scorciatoie, gestione completa dei mezzi e dei compagni nelle fasi successive. Prossimo intervento cartografico previsto sulle curve extraurbane e sul popolamento esterno. Ripristino della 1.3.1 da ff1c624c067f3dca1e1e167940ecba00a3dfcc2f.
 
 🚀 29/12/2026 · DT-068 P1 · 1.3.2 pubblicata su main e58bb9f. Chrome online PASS avvio, versione e apertura atlante 10×10 con invito al tocco. Percorsi testati localmente. Collaudo iPhone e utente aperto. Priorità successiva PET.
+
+
+### 29/12/2026 · DT-068 · BUG-016 · 1.3.3
+Riscontro utente 1.3.2 su iPhone positivo sulla navigazione, FAIL sui pulsanti delle destinazioni. I 16 edifici, le 7 mete del bosco, Parco e Spiaggia ora avviano un percorso come il tocco sull’atlante. Stessa gestione per libro, chiave e tavola nello zaino e per «Vai in spiaggia» nella Casa sul mare. Da un interno si raggiunge la porta prima di uscire e proseguire. In auto restano veicolo e passeggero, con arrivo sulla strada. La discesa e l’ingresso restano manuali. Dall’acqua tornare prima a riva. Restano i limiti del traffico e del seguito della 1.3.2. Ripristino dal commit 73ff0bd. Priorità successiva PET.
