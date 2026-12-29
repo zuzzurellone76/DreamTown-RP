@@ -230,3 +230,7 @@ Richiesta utente: mantenere il seguito al passaggio delle porte, nelle 16 stanze
 
 ### 1.2.7 · Collaudi P1
 🟢 B5: surf con un'unica coppia di braccia, tavole e altre attività preservate. Tutti gli ambienti: profondità dei personaggi secondo piedi e separazione a distanza ravvicinata. Tutte le 16 stanze esistenti: amico segue all'ingresso/uscita, si muove fra gli arredi, chat e attesa funzionanti, rientra autonomamente. [CI PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504322944); prova iPhone aperta. Nessuna nuova stanza o attività aggiunta.
+
+
+### DT-068 · Approvazione 29/12/2026
+🔵 Utente approva sviluppo e pianificazione della navigazione intelligente. Priorità alta. P1 tocco/click su mondo libero, percorso praticabile più breve, ostacoli e annullamento immediato tramite joystick; P2 transizioni reali tra ambienti e porte; P3 itinerari con mezzi disponibili, salita/discesa, parcheggi, corsie e precedenze; P8 integrazione completa accompagnatori consenzienti e routine PNG. I collegamenti e le destinazioni auto devono produrre tragitti reali, non salti istantanei. P9 teletrasporto sbloccabile con animazioni originali, distinto dalla navigazione ordinaria, dettagli e accessi da definire. Confermati criteri di test e dipendenze in IDEAS.md; costi esterni stimati zero, nessuna spesa autorizzata. Sviluppo autorizzato, non ancora implementato né collaudato.
