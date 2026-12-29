@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.2.7</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.3.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -12,8 +12,8 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 @media(max-height:520px){nav{top:7px;max-width:52vw;right:4px}nav button{font-size:10px;padding:4px}nav i{font-size:18px}}
 #jump{touch-action:none;user-select:none;-webkit-touch-callout:none}#jump.fast{background:#ffcf59;color:#182d46}#clock{position:fixed;left:12px;top:56px;background:#193151ed;color:#fff;padding:6px 11px;font-size:12px;border-radius:20px;font-variant-numeric:tabular-nums;pointer-events:none}
 @media(max-height:520px){#clock{top:54px;left:12px}} </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.2.7</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.2.7"></script><script src="graphics.js?v=1.2.7"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.3.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.3.0"></script><script src="graphics.js?v=1.3.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -573,8 +573,9 @@ const city=[
  ['Nord',   0, 1, 2, 3],
  ['Centro', 4, 5, 6, 7],
  ['Parco',  8, 9,10,11],
- ['Sud',   12,13,14,15],['Riviera',null,null,null,null],['Bosco',null,null,null,null,null,null]
-];
+ ['Sud',   12,13,14,15],['Riviera',null,null,null,null],['Bosco',null,null,null,null,null,null],
+ ...Array.from({length:4},()=>['Bosco'])
+].map(row=>[...row,...Array(11-row.length).fill(null)]);
 // Asfalto e marciapiedi lasciano libero il tratto 17–343 di ogni isolato.
 const CENTER=180,CELL=470,ROWS=city.length,COLS=Math.max(...city.map(row=>row.length-1));
 const WIDTH=CELL*COLS,HEIGHT=CELL*ROWS;
@@ -614,9 +615,11 @@ bend(570,2575,415,2490,415,2295)
 road(trail,true)
 // Il vertice sud-est coincide con l’incrocio nord-ovest della Villa.
 const corner=trail[97]
-road([corner,[WIDTH-55,HEIGHT-55]],true)
+road([corner,[2765,2765],[WIDTH-55,HEIGHT-55]],true)
 road([[2530,885],[WIDTH,885]],true)
 road([[1355,2575],[1355,HEIGHT]],true)
+// Anello boschivo orientale: connette i tre raccordi senza urbanizzare i nuovi lotti.
+road([[3705,885],[3705,3705],[1355,3705]],true)
 function closestRoad(a,b){
  let best=Infinity,px,py,angle
  for(const {u,z,dx,dy,len} of segments){
@@ -654,14 +657,20 @@ function drive(a,b){
  if(Math.hypot(u-x,z-y)>.0001){x=u;y=z}
 }
 function isWood(i,j){return wrap(i,COLS)>=4||wrap(j,ROWS)>=5}
+const woodByTile=new Map()
 let seed=1406
 function randomTree(){seed=seed*16807%2147483647;return seed/2147483647}
-for(let j=0;j<6;j++)for(let i=0;i<6;i++)if(isWood(i,j)){
+function plantWood(i,j){
+ if(!isWood(i,j))return;
+ const trees=[];woodByTile.set(j*COLS+i,trees);
  for(let n=0;n<100;n++){
   const a=i*CELL+16+n%10*46+randomTree()*19,b=j*CELL+22+Math.floor(n/10)*46+randomTree()*19
-  if(closestRoad(a,b-30).distance>125)wood.push([a,b,.77+randomTree()*.38])
+  if(closestRoad(a,b-30).distance>125){const q=[a,b,.77+randomTree()*.38];wood.push(q);trees.push(q)}
  }
 }
+// Prima il bosco storico, poi i lotti nuovi.
+for(let j=0;j<6;j++)for(let i=0;i<6;i++)plantWood(i,j)
+for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++)if(i>=6||j>=6)plantWood(i,j)
 wood.sort((a,b)=>a[1]-b[1])
 // DT-015: comporre ogni strato su tutte le copie visibili del mondo.
 // Una copia adiacente non deve mai ridisegnare un bordo sopra l'asfalto.
@@ -691,11 +700,13 @@ function landscape(L,T,R,B,t){
  paintRoads(ctx,copies)
  for(const [ox,oy] of copies){
   ctx.save();ctx.translate(ox,oy)
-  for(const [a,b,s] of wood){
-   if(ox+a<L||ox+a>R||oy+b<T||oy+b>B)continue
-   planted(a,b,t,s,ox,oy)
-  }
-  for(const [a,b,label] of [[2490,2700,'A1 ↘'],[70,-55,'↖ F6'],[2660,785,'A2 →'],[115,885,'← F2'],[1460,2670,'C1 ↓'],[1355,98,'↑ C6']]){
+  const nearbyTrees=[]
+  for(let j=Math.max(0,Math.floor((T-oy)/CELL));j<=Math.min(ROWS-1,Math.floor((B-oy)/CELL));j++)
+   for(let i=Math.max(0,Math.floor((L-ox)/CELL));i<=Math.min(COLS-1,Math.floor((R-ox)/CELL));i++)
+    for(const q of woodByTile.get(j*COLS+i)||[])if(ox+q[0]>=L&&ox+q[0]<=R&&oy+q[1]>=T&&oy+q[1]<=B)nearbyTrees.push(q)
+  nearbyTrees.sort((a,b)=>a[1]-b[1]);
+  for(const [a,b,s] of nearbyTrees)planted(a,b,t,s,ox,oy)
+  for(const [a,b,label] of [[2490,2700,'J10 ↘'],[70,-100,'↖ J10'],[2660,785,'J2 →'],[115,785,'← J2'],[1460,2670,'C10 ↓'],[1455,98,'↑ C10'],[4530,785,'A2 →'],[1460,4530,'C1 ↓'],[4500,4580,'A1 ↘']]){
    round(a-43,b-16,86,32,'#185c50',8);text(label,a,b,17)
   }
   ctx.restore()
@@ -703,25 +714,29 @@ function landscape(L,T,R,B,t){
 }
 function atlas(){
  const el=document.createElement('canvas')
- el.width=el.height=720;el.style='width:min(100%,36dvh);height:auto;margin:auto;border-radius:16px'
+ el.width=el.height=720;el.style='width:min(100%,46dvh);height:auto;margin:auto;border-radius:16px'
  main.append(el)
  const g=el.getContext('2d')
- g.scale(720/2820,720/2820);g.translate(55,55)
- g.fillStyle='#459065';g.fillRect(-55,-55,2820,2820)
+ g.scale(720/WIDTH,720/HEIGHT);g.translate(55,55)
+ g.fillStyle='#459065';g.fillRect(-55,-55,WIDTH,HEIGHT)
  g.fillStyle='#f9ebc8';g.fillRect(-55,-55,1880,2350)
  g.fillStyle='#95ce96';g.fillRect(-55,1825,1880,470)
  paintRoads(g,visibleRoadCopies(-55,-55,WIDTH-55,HEIGHT-55))
- g.font='bold 124px system-ui';g.textAlign='center';g.textBaseline='middle'
- for(let j=0;j<6;j++)for(let i=0;i<6;i++){
+ g.font='bold 205px system-ui';g.textAlign='center';g.textBaseline='middle'
+ for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){
   const id=tile(i,j)
   if(!isWood(i,j))g.fillText(id!=null?places[id].split(' ')[0]:['🌳','🏖️','⛲','⛲'][i],180+i*470,180+j*470)
  }
- g.fillStyle='#fff';g.font='bold 92px system-ui'
- for(const [a,b,s] of [[2240,870,'A2 →'],[1150,2400,'C1 ↓'],[2330,2190,'A1 ↘'],[2210,120,'Bosco']])g.fillText(s,a,b)
+ g.strokeStyle='#ffffff38';g.lineWidth=7;
+ for(let k=1;k<10;k++){g.beginPath();g.moveTo(k*CELL-55,-55);g.lineTo(k*CELL-55,HEIGHT-55);g.moveTo(-55,k*CELL-55);g.lineTo(WIDTH-55,k*CELL-55);g.stroke()}
+ g.fillStyle='#fff';g.font='bold 112px system-ui'
+ for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++)if(isWood(i,j))g.fillText(String.fromCharCode(65+i)+(j+1),i*CELL+180,j*CELL+180)
+ g.font='bold 132px system-ui'
+ for(const [a,b,s] of [[4490,730,'A2 →'],[1120,4510,'C1 ↓'],[4350,4540,'A1 ↘'],[3300,120,'Bosco']])g.fillText(s,a,b)
  const [a,b]=r<0?[x,y]:pos(r)
  g.fillStyle='#f23b68';g.strokeStyle='white';g.lineWidth=16;g.beginPath();g.arc(wrap(a+55,WIDTH)-55,wrap(b+55,HEIGHT)-55,56,0,Math.PI*2);g.fill();g.stroke()
- const note=document.createElement('small');note.textContent='F2 ↔ A2  ·  C6 ↔ C1  ·  F6 ↔ A1';main.append(note)
- grid(['🌲 Bosco · F2','🌲 Bosco · C6','🌲 Bosco · F6'],i=>{leaveCar();r=-1;[x,y]=[[2530,885],[1355,2575],corner][i];say('A piedi nel bosco o in auto su strada')})
+ const note=document.createElement('small');note.textContent='10 × 10 · 100 lotti · J2 ↔ A2 · C10 ↔ C1 · J10 ↔ A1';main.append(note)
+ grid(['🌲 Bosco · F2','🌲 Bosco · C6','🌲 Bosco · F6','🌲 Bosco · I9','🌲 Bosco · J2','🌲 Bosco · C10','🌲 Bosco · J10'],i=>{leaveCar();r=-1;[x,y]=[[2530,885],[1355,2575],corner,[3705,3705],[WIDTH-180,885],[1355,HEIGHT-180],[WIDTH-180,HEIGHT-180]][i];say('A piedi nel bosco o in auto su strada')})
 }
 
 const doors=new Map();

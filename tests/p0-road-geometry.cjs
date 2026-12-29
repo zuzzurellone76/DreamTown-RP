@@ -9,8 +9,8 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const html=fs.readFileSync(process.argv[2]||path.join(__dirname,'..','index.html'),'utf8');
-const body=html.slice(html.indexOf('const CENTER='),html.indexOf('function atlas()'));
-assert(body.startsWith('const CENTER='),'Road definitions not found');
+const body=html.slice(html.indexOf('const city='),html.indexOf('function atlas()'));
+assert(body.startsWith('const city='),'Road definitions not found');
 
 class Path {
   constructor(){this.points=[]}
@@ -41,24 +41,26 @@ class CanvasModel {
 }
 const ctx=new CanvasModel();
 const scope=vm.createContext({
-  Path2D:Path,ctx,city:[[],[],[],[],[],Array(7)],
+  Path2D:Path,ctx,
   wrap:(n,p)=>n-Math.floor(n/p)*p,tree(){},round(){},text(){},
   x:0,y:0,car:'',rider:-1,surf:false,heading:0, friends:['Sofia','Leo','Mia','Emma'],say(){},
 });
 vm.runInContext(body,scope);
 const ev=s=>vm.runInContext(s,scope);
-assert.equal(ev('WIDTH'),2820);
-assert.equal(ev('HEIGHT'),2820);
+assert.equal(ev('WIDTH'),4700);
+assert.equal(ev('HEIGHT'),4700);
 let checked=0,errors=[];
 const corners=[
-  ['F2–A2',2765,885,2820,0],
-  ['C6–C1',1355,2765,0,2820],
-  ['F6–A1',2765,2765,2820,2820],
+  ['J2–A2',4645,885,4700,0],
+  ['C10–C1',1355,4645,0,4700],
+  ['J10–A1',4645,4645,4700,4700],
   ['Ingresso bosco',1825,415,0,0],
   ['Incrocio urbano',415,415,0,0],
   ['Bivio F2',2530,885,0,0],
   ['Bivio C6',1355,2575,0,0],
   ['Bivio F6',...ev('corner'),0,0],
+  ['Vecchio limite F2',2765,885,0,0],['Vecchio limite C6',1355,2765,0,0],['Vecchio limite F6',2765,2765,0,0],
+  ['Anello est',3705,885,0,0],['Anello sud',1355,3705,0,0],['Anello diagonale',3705,3705,0,0],
 ];
 for(const [name,cx,cy,dx,dy] of corners){
   for(const [a,b] of [[cx,cy],[cx-dx,cy-dy]]){
@@ -77,9 +79,11 @@ for(const [name,cx,cy,dx,dy] of corners){
 assert(!errors.length,errors.join('\n'));
 console.log('PASS: '+checked+' interior road samples, all 3 crossings and additional junctions (modelled strokes).');
 assert(ev('wood.every(([a,b])=>isWood(Math.floor(a/CELL),Math.floor(b/CELL))&&closestRoad(a,b-30).distance>125)'));
-assert.equal(ev('wood.length'),592);
+assert(ev('city.length===10&&city.every(row=>row.length===11)&&city.flatMap(row=>row.slice(1)).filter(v=>v!==null).join()===Array.from({length:16},(_,i)=>i).join()'));
+assert.equal(ev('woodByTile.size'),80);
+assert(ev('wood.length>592&&woodByTile.size===80&&Array.from(woodByTile.values()).flat().length===wood.length'));
 assert(ev(`(()=>{
-  for(const [a,b,dx,dy] of [[2800,885,1,0],[20,885,-1,0],[1355,2800,0,1],[1355,20,0,-1]]){
+  for(const [a,b,dx,dy] of [[4680,885,1,0],[20,885,-1,0],[1355,4680,0,1],[1355,20,0,-1]]){
     x=a;y=b;boardCar('🚗',2);
     for(let i=0;i<30;i++)drive(x+dx*4,y+dy*4)
     if(closestRoad(x,y).distance>28.001||rider!==1)return false;
@@ -88,21 +92,21 @@ assert(ev(`(()=>{
   return true;
 })()`),'F2/C6 crossing movement failed');
 assert(ev(`(()=>{
-  for(const route of [[corner,[2765,2765],[2880,2765]],[[2880,2765],[2765,2765],corner],trail,[...trail].reverse()]){
+  for(const route of [[corner,[2765,2765],[4645,4645],[4760,4645]],[[4760,4645],[4645,4645],[2765,2765],corner],[[2530,885],[3705,885],[3705,3705],[1355,3705],[1355,2575]],trail,[...trail].reverse()]){
     [x,y]=route[0];boardCar('🚗',2);[x,y]=route[0];
     for(const [a,b] of route.slice(1)){
       let count=0;
       while(Math.hypot(a-x,b-y)>.01){
         const f=Math.min(1,6/Math.hypot(a-x,b-y));
         drive(x+(a-x)*f,y+(b-y)*f);
-        if(++count>250||closestRoad(x,y).distance>.01)return false;
+        if(++count>1000||closestRoad(x,y).distance>.01)return false;
       }
     }
     if(rider!==1)return false;
   }
   return true;
 })()`),'F6 or main trail failed');
-console.log('PASS: drive() on 3 crossings and main trail in both directions, passenger maintained; 592 forest trees checked.');
+console.log('PASS: drive() on 3 crossings and main trail in both directions, passenger maintained; all forest trees checked.');
 
 assert(ev(`(()=>{
  for(const {u,z,dx,dy,len} of segments){
