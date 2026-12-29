@@ -273,3 +273,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 29/12/2026 · PET 1 · 1.4.0
 
 🟢 PASS utente 1.3.6 salita in auto. 1.4.0 🟢 PASS 8 suite Node e 7 Playwright Chromium 131 incluse regressione P0, DT-068, boarding, P1 spiaggia/accompagnatori/interni e tests/pets.py a 390×844 touch. Verificati percorso avviato, nome non valido, interruzione, tre adozioni, quarta bloccata, cambio, saldo e zaino invariati, riapertura, congedo e dati corrotti preservati. La 1.3.6 non aveva dati pet persistenti da migrare. Prova fisica iPhone aperta.
+
+🚀 29/12/2026 · 1.4.0 su main 6a38789. 🟢 PASS Chrome su GitHub Pages, avvio e menu Animali 0/3 con Vai a Cuccioli. 👤 Conferma iPhone aperta.

@@ -567,3 +567,5 @@ Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella s
 ### 29/12/2026 · PET 1 · 1.4.0
 
 🟢 PASS utente 1.3.6 salita in auto. DT-020/024/036 · Tre animali nella casa iniziale e uno in passeggiata, scelta utente. Adozione e cambio solo da Cuccioli. Sei esemplari già presenti, uno per specie con ID stabile, nome di fantasia e coccola interrompibile. Menu Animali con elenco, stato, lascia a casa e percorso verso Cuccioli. Salvataggio locale v1 limitato agli animali in questo browser. Nessun prezzo introdotto. 👤 Collaudo PET 1 su iPhone aperto. Segue PET 2, bisogni e cure reversibili. Ripristino 1.3.6 da 7c537dfa6631632034ef00ca610edfe8a2bf2138 senza cancellare i dati locali.
+
+🚀 29/12/2026 · 1.4.0 su main 6a38789. 🟢 PASS Chrome su GitHub Pages, avvio e menu Animali 0/3 con Vai a Cuccioli. 👤 Conferma iPhone aperta.
