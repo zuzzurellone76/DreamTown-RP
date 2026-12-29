@@ -191,3 +191,6 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🟢 PASS – [GitHub Pages](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494755040), deploy completato.
 - 🟢 PASS – gioco online in Chrome: avvio, versione 1.2.6, apertura chat con Sofia, comando Seguimi e conferma.
 - ⚪ NON ESEGUITO – prova fisica iPhone e ascolto del fischiettio; in attesa di collaudo utente. Gli effetti contestuali sono verificati nei test automatici, non singolarmente nella prova online.
+
+### 1.2.6 · Collaudo utente iPhone 29/12/2026
+🟢 PASS utente per tutte le altre attività e reazioni contestuali. 🔴 FAIL grafica surf (quattro braccia), occlusione/prospettiva tra avatar e altri PNG; richiesta di seguito anche in interno. Screenshot forniti: avatar e Leo a B5 e sovrapposizione a F5. BUG-014/015 e DT-042/049 aperti per la patch 1.2.7; non dichiarato PASS totale né ascolto verificato separatamente.

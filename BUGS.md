@@ -86,3 +86,9 @@ Il controllo della distanza già percorsa impediva una seconda retromarcia e man
 🟠 Durante la regressione CI il lavoratore Elio è rimasto fermo sul percorso verso il parco, a fronte di un attraversamento occupato. Runner 52439694480. Aggiunta ricerca di una breve deviazione dopo 2 s di blocco, con campioni di collisione e controllo distanza dai veicoli, senza teletrasporti; il waypoint originale resta in coda. Aggiunto test deterministico su veicolo fermo e ripetizione regressione. Da verificare.
 
 🟢 BUG-013: correzione superata in [CI 52440119363](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440119363), prova mirata e regressione completa. Dieci simulazioni JS di itinerari superate. Collaudo utente ancora aperto.
+
+### BUG-014 · Braccia doppie durante il surf · 1.2.6 · 29/12/2026
+🔴 Segnalazione iPhone: avatar e Leo mostrano quattro braccia (due braccia normali più un secondo disegno aggiunto dal render surf). Correggere il disegno su una sola coppia di braccia in posa bilanciata; verificare giocatore e tutti i compagni, senza alterare nuoto e tavole.
+
+### BUG-015 · Occlusione e ordine prospettico dei personaggi · 1.2.6 · 29/12/2026
+🔴 Segnalazione iPhone: quando il giocatore si trova dietro Leo, appare sopra il suo volto. Rendering in ordine fisso anziché per profondità dei piedi. Ordinare i personaggi per coordinate di appoggio nel piano (anche negli interni), garantire spazio a distanza ravvicinata e preservare collisioni, etichette e chiome.

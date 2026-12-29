@@ -460,3 +460,6 @@ I cicli P0–P9 sono già autorizzati nel perimetro approvato, con collaudi inte
 
 ### Pubblicazione 1.2.6 – 29/12/2026
 🚀 DT-049/042/047 (accompagnatori contestuali) pubblicata: [GitHub Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494755040). Verifica online Chrome: avvio, versione 1.2.6, chat Sofia, comando Seguimi e conferma. 👤 Collaudo utente iPhone da eseguire. Prossimo blocco P1: scuola DT-051/052 secondo roadmap.
+
+### 29/12/2026 · Collaudo utente 1.2.6 e patch prioritaria P1
+🟡 PASS utente per tutte le altre funzionalità degli accompagnatori; segnalate doppie braccia durante surf (BUG-014), prospettiva/occlusione avatar-PNG (BUG-015), richiesta esplicita di seguito anche dentro gli edifici (DT-042/049, anticipata alla patch P1 limitatamente alle stanze esistenti). Approvata la correzione nell'ambito del riscontro. Interni futuri, sottostanze e inventari persistenti restano P2/P8/P9. Prima della scuola DT-051/052: patch 1.2.7 e collaudo.

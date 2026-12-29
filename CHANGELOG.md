@@ -156,3 +156,6 @@ DT-049/042/047: accompagnatori reattivi durante seguito e sosta, surf con tavola
 🟢 1.2.6: [collaudo automatico PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494443672), pronta alla pubblicazione. Ripristino fc6d2be5cae7c57664aca0a6889f792a2ed336be. Collaudo utente ancora aperto.
 
 **Pubblicazione 1.2.6 (29/12/2026):** deploy GitHub Pages completato e versione online verificata (avvio e comando Seguimi con Sofia). In attesa del collaudo utente su iPhone.
+
+### 29/12/2026 · 1.2.6 · Collaudo utente
+🟡 PASS per tutte le altre funzionalità; registrati BUG-014 (doppie braccia nel surf), BUG-015 (profondità dei personaggi) e integrazione DT-042/049 (seguito negli interni esistenti). Correzione prioritaria 1.2.7; solo documentazione in questo commit.
