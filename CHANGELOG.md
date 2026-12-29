@@ -220,3 +220,5 @@ PASS locale automatico su f50c428. Da verificare fluidità, code e resa delle sv
 ### 29/12/2026 · DT-068 · 1.3.5
 
 Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella stessa corsia e adegua la velocità al distacco, anche in arresto e ripartenza. Scelta la variante di accodamento senza sorpasso automatico del giocatore.
+
+🚀 29/12/2026 · 1.3.5 su main 7d8e003. 🟢 PASS avvio Chrome su GitHub Pages, versione confermata nel titolo e nel gioco. 👤 Conferma iPhone aperta.
