@@ -1804,6 +1804,11 @@ function routeTo(a,b){
    let u=x,z=y
    while(path.length){
     let i=path.length-1
+    for(let jump=1;i>0;jump*=2){
+     const j=Math.max(0,i-jump)
+     if(!visible(u,z,...path[j]))break
+     i=j
+    }
     while(i>0&&visible(u,z,...path[i-1]))i--
     if(!visible(u,z,...path[i]))return null
     ;[u,z]=path[i];result.push(path[i]);path.length=i
