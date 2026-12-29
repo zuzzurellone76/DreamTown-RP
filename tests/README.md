@@ -15,3 +15,5 @@ Per la 1.2.5: `python tests/p1_beach.py` verifica comandi touch contestuali, sur
 1.2.6: `node tests/p1-companion.cjs` modello JS del codice reale per reazioni e seguito dei quattro amici; `python tests/p1_companion.py` prova Chromium touch, surf, spruzzi, riva, gesti, marciapiede, interruzione, passeggero. Workflow develop/p1-126 include anche tutte le prove precedenti.
 
 1.2.7: `node tests/p1-interiors.cjs` prova i 16 interni (percorsi e collisioni, uscita e rientro autonomo). `python tests/p1_interiors.py` verifica comandi touch/porte, chat, rendering con due braccia e ordinamento dei piedi in entrambi i sensi. Workflow develop/p1-127.
+
+1.3.0 DT-014: griglia 10×10, posizione invariata dei 16 edifici, raccordi prolungati e anello boschivo. Il workflow develop/dt-014-130 include i test geometrici, raster, tastiera, atlante e le regressioni precedenti.

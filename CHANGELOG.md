@@ -170,3 +170,6 @@ Registrata la richiesta e la pianificazione proposta di ruoli/animazioni variabi
 
 ### 29/12/2026 · Priorità DT-014 e approvazione DT-049/042/047
 Registrata l'approvazione delle attività contestuali degli accompagnatori negli interni. L'utente anticipa l'espansione 10×10 della mappa da P3 al prossimo intervento P1, priorità primaria; le attività già approvate sono conservate. Solo documentazione, nessuna modifica al gioco.
+
+### 29/12/2026 · DT-014 · 1.3.0 candidata
+Griglia 10×10 (100 lotti, 64 aggiunti senza edifici), coordinate dei 36 lotti e dei 16 edifici mantenute. Raccordi F2–A2, C6–C1 e F6–A1 conservati e prolungati fino a J2, C10 e J10; nuovo anello boschivo tra il raccordo est, il diagonale e quello sud. Atlante ridimensionato e coordinate dei lotti visibili; rendering degli alberi indicizzato per lotto. Modalità singola, scorciatoie della mappa esistenti, traffico urbano e interazioni mantenuti. DT-068 (navigazione fisica automatica) separata. Nessun servizio o costo esterno. Il nuovo tracciato è una scelta tecnica reversibile. PASS Node; in attesa di Chromium e deploy. Ripristino da 822a4ad.

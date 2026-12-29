@@ -204,3 +204,6 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 
 ### 1.2.7 · Verifica online 29/12/2026
 🟢 PASS – [GitHub Pages](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504712749), versione 1.2.7 e avvio in Chrome, chat «Seguimi» con Sofia, conferma «Ti seguo, anche negli edifici!», ingresso nella villa e chat Sofia con «Aspetta qui» in interno. ⚪ NON ESEGUITO online separatamente: verifica visiva surf/prospettiva e uscita (verificate nella CI); collaudo fisico iPhone in attesa.
+
+### 29/12/2026 · DT-014 · 1.3.0 candidata
+🟢 PASS locale Node: 25.904 campioni geometrici dell'asfalto, 3 raccordi nuovi, vecchi confini e nuovi incroci; guida bidirezionale, passeggero, tutti gli alberi fuori dalla carreggiata, 100 lotti e 80 lotti boschivi; suite dialoghi, accompagnatori e 16 interni superate. ⚪ Chromium locale non eseguito: eseguibile mancante nell'ambiente. Suite Chromium completa e regressione previste su GitHub Actions del branch develop/dt-014-130. Safari/iPhone reale, ascolto e verifica utente non eseguiti.

@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.2.7' in p.title();assert not errors,errors
+ assert '1.3.0' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -88,7 +88,7 @@ with sync_playwright() as pw:
  frame(performance.now())
  if(!crowns.some(([a,b])=>a===312&&b===323))return false
  order.length=0
- x=2819;y=2819
+ x=4699;y=4699
  frame(performance.now())
  if(!crowns.length||crowns.some(([a,b])=>Math.abs(a-x)>600||Math.abs(b-y)>900))return false
  order.length=0
@@ -119,7 +119,7 @@ with sync_playwright() as pw:
  assert ev("""()=>{
    const cvs=document.createElement('canvas'),g=cvs.getContext('2d',{willReadFrequently:true})
    cvs.width=cvs.height=240
-   const junctionTests=[[2765,885],[-55,885],[1355,2765],[1355,-55],[2765,2765],[-55,-55],corner,[1825,415]]
+   const junctionTests=[[2765,885],[4645,885],[-55,885],[1355,2765],[1355,4645],[1355,-55],[2765,2765],[4645,4645],[-55,-55],corner,[1825,415],[3705,885],[3705,3705],[1355,3705]]
    let tested=0
    for(const [a,b] of junctionTests){
      g.setTransform(1,0,0,1,0,0);g.fillStyle='#99d6a0';g.fillRect(0,0,240,240)
@@ -139,13 +139,31 @@ with sync_playwright() as pw:
    return tested>3000
  }""")
  print('PASS raster canvas raccordi')
+ assert ev("""()=>{
+  if(ROWS!==10||COLS!==10||WIDTH!==4700||HEIGHT!==4700||doors.size!==16)return false;
+  for(let j=0;j<10;j++)for(let i=0;i<10;i++){
+   const id=tile(i,j),a=i*CELL+180,b=j*CELL+310;
+   if(j<4&&i<4){if(id!==j*4+i||pos(id).join()!==[a,b].join())return false}
+   else if(id!==null||outdoorBlock(a,b))return false;
+   if((i>=6||j>=6)&&!isWood(i,j))return false;
+  }
+  return true;
+ }""")
+ ev('map()')
+ assert '100 lotti' in p.locator('dialog').inner_text()
+ for dest in ['I9','J2','C10','J10']:
+  p.get_by_text('Bosco · '+dest,exact=False).tap()
+  assert ev('!car&&r===-1&&closestRoad(x,y).distance<30')
+  ev('map()')
+ ev('closeBox()')
+ print('PASS 100 lotti, 16 posizioni, atlante e accessi nuovi')
  # Verifica dei tre raccordi con input tastiera reale, e discesa.
- for a,b,key,expect in [(2800,885,'Right','x<120'),(20,885,'Left','x>2700'),(1355,2800,'Down','y<120'),(1355,20,'Up','y>2700')]:
+ for a,b,key,expect in [(4680,885,'Right','x<120'),(20,885,'Left','x>4580'),(1355,4680,'Down','y<120'),(1355,20,'Up','y>4580')]:
   ev(f"r=-1;x={a};y={b};boardCar('🚗',2)")
   p.keyboard.press('Arrow'+key,delay=300)
   assert ev(expect+'&&rider===1&&closestRoad(x,y).distance<=28.001'),[key,ev('[x,y]')]
- ev('[x,y]=corner;boardCar("🚙",3);[x,y]=corner')
- for a,b,end in [('Right','Down',"district().includes('A1')"),('Left','Up',"district().includes('F6')&&x<2550")]:
+ ev('x=4480;y=4480;boardCar("🚙",3);x=4480;y=4480')
+ for a,b,end in [('Right','Down',"district().includes('A1')"),('Left','Up',"district().includes('J10')&&x<4590")]:
   p.keyboard.down('Arrow'+a);p.keyboard.down('Arrow'+b)
   p.wait_for_function(end,timeout=5000)
   p.keyboard.up('Arrow'+b);p.keyboard.up('Arrow'+a)
