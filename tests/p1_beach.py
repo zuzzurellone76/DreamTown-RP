@@ -10,6 +10,18 @@ with sync_playwright() as pw:
     p.goto((Path(__file__).resolve().parents[1]/'index.html').as_uri())
     ev=p.evaluate
     p.wait_for_function("typeof beachDry==='function'")
+    # Crossing recovery: stationary simulated vehicle, no teleport or collision.
+    assert ev('''()=>{const q=people[0],old={...q},full=traffic.splice(0),tick=trafficTick
+      try{
+        trafficTick=()=>{};traffic.push({x:1285,y:1330})
+        Object.assign(q,{x:1285,y:1288,home:1285,homeY:1440,wait:0,path:[[1285,1440]],curb:null,blockedWalk:0})
+        for(let j=0;j<800&&!atStop(q);j++){
+          const a=q.x,b=q.y;returnStep(.04)
+          if(gap(q.x,q.y,traffic[0])<41||outdoorBlock(q.x,q.y)||Math.hypot(offset(q.x,a,WIDTH),offset(q.y,b,HEIGHT))>3.841)return false
+        }
+        return atStop(q)
+      }finally{trafficTick=tick;traffic.splice(0,traffic.length,...full);Object.assign(q,old)}
+    }''')
     p.locator('#jump').wait_for()
     assert p.locator('#jump').inner_text()=='⬆️ Salta'
     assert p.locator('#splash').is_hidden()

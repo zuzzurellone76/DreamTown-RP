@@ -864,6 +864,28 @@ function animateFriend(n,kind,time){
  doll(ctx,n,step,{lift,look})
  ctx.restore()
 }
+// Se un attraversamento resta occupato, cerca una deviazione pedonale corta
+// e libera. Nessun teletrasporto e nessun passaggio attraverso i veicoli.
+function pedestrianDetour(p,a,b){
+ const dx=offset(a,p.x,WIDTH),dy=offset(b,p.y,HEIGHT),angle=Math.atan2(dy,dx)
+ const safe=(u,z,tx,ty)=>{
+  const dx=offset(tx,u,WIDTH),dy=offset(ty,z,HEIGHT),d=Math.hypot(dx,dy),n=Math.max(1,Math.ceil(d/4))
+  for(let k=1;k<=n;k++){const x=wrap(u+dx*k/n,WIDTH),y=wrap(z+dy*k/n,HEIGHT);if(outdoorBlock(x,y)||!pedestrianFree(x,y))return false}
+  return true
+ }
+ let best=null,score=-Infinity
+ for(const turn of [-Math.PI/2,Math.PI/2,-Math.PI/4,Math.PI/4,-3*Math.PI/4,3*Math.PI/4]){
+  for(const length of [54,84,108]){
+   const u=wrap(p.x+length*Math.cos(angle+turn),WIDTH),z=wrap(p.y+length*Math.sin(angle+turn),HEIGHT)
+   if(!safe(p.x,p.y,u,z))continue
+   const ax=offset(a,u,WIDTH),ay=offset(b,z,HEIGHT),d=Math.hypot(ax,ay),f=Math.min(1,48/Math.max(1,d))
+   if(!safe(u,z,wrap(u+ax*f,WIDTH),wrap(z+ay*f,HEIGHT)))continue
+   const value=Math.hypot(dx,dy)-d-length*.1
+   if(value>score){best=[u,z];score=value}
+  }
+ }
+ return best
+}
 function returnStep(dt){
  trafficTick(dt)
  for(const [i,p] of people.concat(staff.filter(q=>q.away)).entries()){
@@ -894,9 +916,13 @@ function returnStep(dt){
   const [a,b]=p.path[0],dx=offset(a,p.x,WIDTH),dy=offset(b,p.y,HEIGHT)
   const d=Math.hypot(dx,dy),step=96*dt
   const u=d<=step?a:wrap(p.x+dx*step/d,WIDTH),z=d<=step?b:wrap(p.y+dy*step/d,HEIGHT)
-  if(outdoorBlock(u,z)){p.path=null;continue}
-  if(!pedestrianFree(u,z))continue
-  p.x=u;p.y=z;p.walking=d>0
+  if(outdoorBlock(u,z)){p.path=null;p.blockedWalk=0;continue}
+  if(!pedestrianFree(u,z)){
+   p.blockedWalk=(p.blockedWalk||0)+dt
+   if(p.blockedWalk>=2){const detour=pedestrianDetour(p,a,b);p.blockedWalk=0;if(detour&&p.path.length<10)p.path.unshift(detour)}
+   continue
+  }
+  p.blockedWalk=0;p.x=u;p.y=z;p.walking=d>0
   if(d<=step)p.path.shift()
   if(!p.path.length)p.path=null
  }

@@ -81,3 +81,6 @@ Il blocco della retromarcia in coda impediva alla seconda auto di lasciare spazi
 ### 1.2.3 · P1 · 28/12/2026 · DT-045 · BUG-012
 
 Il controllo della distanza già percorsa impediva una seconda retromarcia e mancava il recupero a metà manovra. Ogni veicolo automatico rivaluta il blocco ogni 10 secondi di immobilità nel gioco attivo. Può ripetere la retromarcia, liberare la precedenza o ripercorrere gradualmente una manovra interrotta. Se non c’è spazio attende. Il traffico anticipa il passo dei pedoni consentendo ai mezzi di allontanarsi. 👤 Collaudo utente.
+
+### BUG-013 · P1 · Incrocio pedonale occupato (1.2.5 candidata)
+🟠 Durante la regressione CI il lavoratore Elio è rimasto fermo sul percorso verso il parco, a fronte di un attraversamento occupato. Runner 52439694480. Aggiunta ricerca di una breve deviazione dopo 2 s di blocco, con campioni di collisione e controllo distanza dai veicoli, senza teletrasporti; il waypoint originale resta in coda. Aggiunto test deterministico su veicolo fermo e ripetizione regressione. Da verificare.

@@ -164,3 +164,6 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🟢 PASS locale Node: geometria stradale e raccordi (15.746 campioni, 592 alberi), dialoghi minori e professionali ampliati.
 - ⚪ NON ESEGUITO locale Chromium: il binario del browser non è installato nella directory attesa. Usare il workflow GitHub Actions sul branch di sviluppo per collaudo touch, spiaggia, regressione generale; in attesa di esito.
 - ⚪ NON ESEGUITO collaudo iPhone reale, ascolto effetti e controllo visivo della nuova versione.
+
+- 🟢 PASS CI [52439694480](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52439694480): Node e suite mirata DT-065/055/053.
+- 🔴 FAIL CI stessa esecuzione: regressione generale, percorso del lavoratore Elio verso il parco bloccato; gli ambienti, scuola, raccordi e le prime prove precedenti risultano passati. BUG-013, deploy sospeso; correzione in verifica.
