@@ -506,3 +506,6 @@ Richiesta utente: estendere il modello educativo DT-067 alle altre azioni. Integ
 
 ### DT-042/049 · Seguito negli edifici · 29/12/2026
 🔵 Richiesta esplicita nel collaudo 1.2.6: l'amico che segue deve accompagnare il giocatore anche attraverso le porte, negli interni delle 16 location già presenti e all'uscita. Integra DT-042/049 senza duplicare ID; patch P1, priorità alta, prima di scuola. Camminata con ostacoli e distanza, unico PNG e chat nello stesso locale, «Aspetta qui» e rientro autonomo in sicurezza. Viaggio rapido separato dalle porte reali; sottostanze, inventari individuali persistenti e nuove attività interne restano P2/P8/P9. Complessità media, nessun servizio o costo esterno. Collaudi porte, movimento, collisioni, chat, rientro e regressione.
+
+### DT-042/049 · 1.2.7 · Seguito negli interni
+🟢 Prima implementazione su tutte le 16 stanze esistenti, [test automatici PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504322944). Un solo amico, stesso stato tra porta/interior/uscita, camminata con ostacoli per corsie, «Aspetta qui» e rientro, chat per luogo. Viaggio rapido mantiene interruzione, sottostanze e ampliamenti futuri restano P2/P8/P9. Collaudo utente da eseguire.

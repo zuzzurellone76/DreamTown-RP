@@ -92,3 +92,6 @@ Il controllo della distanza già percorsa impediva una seconda retromarcia e man
 
 ### BUG-015 · Occlusione e ordine prospettico dei personaggi · 1.2.6 · 29/12/2026
 🔴 Segnalazione iPhone: quando il giocatore si trova dietro Leo, appare sopra il suo volto. Rendering in ordine fisso anziché per profondità dei piedi. Ordinare i personaggi per coordinate di appoggio nel piano (anche negli interni), garantire spazio a distanza ravvicinata e preservare collisioni, etichette e chiome.
+
+### 1.2.7 · Correzioni BUG-014 e BUG-015
+🟢 Collaudo automatico [PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504322944): nel surf un solo modello dell'avatar con due braccia in posa bilanciata; disegno dei personaggi in ordine crescente della profondità dei piedi, allontanamento a distanza ravvicinata e chiome preservate. Durante la prima regressione rilevata interferenza con routine dei lavoratori, rimossa distinguendo sede lavorativa da spazio dei quattro amici; prova aggiunta e regressione completa ripetuta. 👤 Collaudo iPhone aperto.

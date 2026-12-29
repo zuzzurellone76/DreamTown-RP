@@ -159,3 +159,6 @@ DT-049/042/047: accompagnatori reattivi durante seguito e sosta, surf con tavola
 
 ### 29/12/2026 · 1.2.6 · Collaudo utente
 🟡 PASS per tutte le altre funzionalità; registrati BUG-014 (doppie braccia nel surf), BUG-015 (profondità dei personaggi) e integrazione DT-042/049 (seguito negli interni esistenti). Correzione prioritaria 1.2.7; solo documentazione in questo commit.
+
+### 1.2.7 · P1 · 29/12/2026
+BUG-014: rimosso doppio disegno delle braccia nel surf. BUG-015: ordinamento dei personaggi in profondità per coordinate dei piedi e scostamento a terra se troppo ravvicinati. DT-042/049: un accompagnatore segue anche attraverso porte e interni delle 16 location presenti, segue un percorso libero dagli ostacoli, mantiene chat e attesa e può tornare da solo fuori. Nessun cambiamento a viaggio rapido, inventario/monete e multiplayer. [Collaudo automatico e regressione PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504322944); ripristino 766239ad5ef27805e076ca99a3aabb19a8a0f3c0. Pronta al deploy, collaudo utente aperto.

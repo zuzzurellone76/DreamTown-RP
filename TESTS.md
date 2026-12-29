@@ -194,3 +194,10 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 
 ### 1.2.6 · Collaudo utente iPhone 29/12/2026
 🟢 PASS utente per tutte le altre attività e reazioni contestuali. 🔴 FAIL grafica surf (quattro braccia), occlusione/prospettiva tra avatar e altri PNG; richiesta di seguito anche in interno. Screenshot forniti: avatar e Leo a B5 e sovrapposizione a F5. BUG-014/015 e DT-042/049 aperti per la patch 1.2.7; non dichiarato PASS totale né ascolto verificato separatamente.
+
+### 1.2.7 · 29/12/2026 · Collaudo automatico
+- 🟢 PASS – Node: geometria strade, dialoghi, accompagnatori e percorsi in tutti i 16 interni, collisioni, chat, rientro e separazione.
+- 🟢 PASS – Chromium touch: spiaggia, reazioni accompagnatori, nuove verifiche BUG-014 (due braccia in pose diverse, giocatore e amico), BUG-015 (ordine effettivo di disegno nelle due direzioni in interno ed esterno), DT-042/049 (porta, movimento, chat, attesa, seconda entrata, uscita e rientro autonomo).
+- 🔴 Prima candidata: [CI 52504146970](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504146970) FAIL in regressione routine lavoratori, perché il campo room dei lavoratori indicava la sede e non la posizione attuale. Distinto il caso e aggiunta prova specifica.
+- 🟢 PASS – [CI definitiva 52504322944](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504322944), tutte le 18 fasi del job riuscite, regressione generale completa e nessun errore JS rilevato dai test. Code commit 7f589da1c0e7852e89f8e604c614f8aaf6ea414f.
+- ⚪ NON ESEGUITO – prova fisica iPhone; da verificare visivamente il nuovo surf e le sovrapposizioni e provare un ingresso/uscita con amico.

@@ -227,3 +227,6 @@ Baia delle stelle: amico al seguito nuota, reagisce a Schizza giocando oppure pr
 
 ### 29/12/2026 · DT-042/049 · Accompagnatori negli interni esistenti
 Richiesta utente: mantenere il seguito al passaggio delle porte, nelle 16 stanze esistenti e all'uscita, con gestione chat e attesa individuale. Priorità alta P1; gli ampliamenti strutturali interni restano P2. A B5 correggere il doppio disegno delle braccia durante surf (BUG-014); su tutta la mappa correggere la profondità dei personaggi (BUG-015). Collaudo da effettuare.
+
+### 1.2.7 · Collaudi P1
+🟢 B5: surf con un'unica coppia di braccia, tavole e altre attività preservate. Tutti gli ambienti: profondità dei personaggi secondo piedi e separazione a distanza ravvicinata. Tutte le 16 stanze esistenti: amico segue all'ingresso/uscita, si muove fra gli arredi, chat e attesa funzionanti, rientra autonomamente. [CI PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52504322944); prova iPhone aperta. Nessuna nuova stanza o attività aggiunta.
