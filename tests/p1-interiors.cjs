@@ -37,4 +37,8 @@ assert(ev('people[0].room===-1&&!outdoorBlock(people[0].x,people[0].y)'))
 ev('r=-1;following=0;[x,y]=[2100,2460];people[0].x=x;people[0].y=y;resetCompanion()')
 for(let j=0;j<9;j++)ev('followStep(.04)')
 assert(ev('distanceTo(people[0])>=34&&!outdoorBlock(people[0].x,people[0].y)'))
+// Il room dei lavoratori identifica il posto di lavoro, non la stanza
+// attuale: durante le uscite devono usare il percorso esterno ordinario.
+ev('following=-1;staff[0].away=true;Object.assign(staff[0],{x:180,y:332,home:300,homeY:332,wait:0,path:[[300,332]]});returnStep(.04)')
+assert(ev('staff[0].x>180&&staff[0].away'))
 console.log('PASS 16 interni, porte, collisioni, chat, rientro autonomo e separazione a terra')

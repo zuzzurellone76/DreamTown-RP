@@ -999,7 +999,7 @@ function returnStep(dt){
   p.resting=false
   if(beachBusy(i))continue
   if(i===following||i===rider){p.curb=null;p.wait=null;p.path=null;continue}
-  if(p.room>=0){returnFromRoom(p,dt);continue}
+  if(i<friends.length&&p.room>=0){returnFromRoom(p,dt);continue}
   if(p.curb){
    const [a,b]=p.curb,dx=offset(a,p.x,WIDTH),dy=offset(b,p.y,HEIGHT)
    const d=Math.hypot(dx,dy),step=155*dt
