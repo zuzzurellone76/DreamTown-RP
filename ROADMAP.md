@@ -457,3 +457,6 @@ I cicli P0–P9 sono già autorizzati nel perimetro approvato, con collaudi inte
 
 ### 1.2.6 · Esito automatico · 29/12/2026
 🟢 PASS [CI 52494443672](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494443672). Prima tranche P1 DT-049/042/047 pronta al deploy autorizzato; collaudo utente da effettuare. Restano DT-051/052 scuola variabile e revisione ambienti DT-055, interazioni universali, audio, avatar, salvataggio base. Interni e inventari individuali persistenti P2 e ulteriori attività sociali P8/P9. Ripristino: fc6d2be5cae7c57664aca0a6889f792a2ed336be (codice 1.2.5).
+
+### Pubblicazione 1.2.6 – 29/12/2026
+🚀 DT-049/042/047 (accompagnatori contestuali) pubblicata: [GitHub Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494755040). Verifica online Chrome: avvio, versione 1.2.6, chat Sofia, comando Seguimi e conferma. 👤 Collaudo utente iPhone da eseguire. Prossimo blocco P1: scuola DT-051/052 secondo roadmap.

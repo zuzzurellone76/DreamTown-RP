@@ -186,3 +186,8 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 
 ### 1.2.6 · Collaudo automatico conclusivo · 29/12/2026
 🟢 PASS [GitHub Actions 52494443672](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494443672), codice 4f5dbc932835bd5d580a3d4a9d18cb0daa9185dd: Node geometria, dialoghi, modello accompagnatori; Chromium touch 390×844, spiaggia, reazioni reali ai comandi, due tavole distinte, rientro, attività contestuali e marciapiede, interruzione e auto; intera regressione p0_browser.py PASS. Prova locale aggiuntiva JS: ingresso/uscita della baia sui quattro lati, surf e distanza. iPhone reale e ascolto del fischio non verificati.
+
+### Verifica pubblicazione 1.2.6 – 29/12/2026
+- 🟢 PASS – [GitHub Pages](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52494755040), deploy completato.
+- 🟢 PASS – gioco online in Chrome: avvio, versione 1.2.6, apertura chat con Sofia, comando Seguimi e conferma.
+- ⚪ NON ESEGUITO – prova fisica iPhone e ascolto del fischiettio; in attesa di collaudo utente. Gli effetti contestuali sono verificati nei test automatici, non singolarmente nella prova online.
