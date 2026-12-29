@@ -302,6 +302,8 @@ with sync_playwright() as pw:
  assert ev("drivingSpeed()===428")
  p.keyboard.up('Shift')
  assert ev("""()=>{
+ // Isolate curb timing from random traffic. Traffic interaction is tested separately below.
+ const savedCars=traffic.splice(0);try{
  for(const [a,b] of [[885,415],[885,388],[912,250],[250,415],[2819,885],[1355,2819],corner]){
   x=a;y=b;car='🚗';rider=1;leaveCar()
   const p=people[1]
@@ -321,6 +323,7 @@ with sync_playwright() as pw:
   for(let i=0;i<10;i++)returnStep(.04)
   if(p.x===u&&p.y===z)return false
  }
+ }finally{traffic.push(...savedCars)}
  return true
  }""")
  p.get_by_text('⬆️ Salta',exact=True).tap()

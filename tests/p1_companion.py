@@ -39,7 +39,9 @@ with sync_playwright() as pw:
     p.get_by_role('button',name='Nuota',exact=True).tap()
     p.wait_for_function('!surf&&!companionSurf(0)')
     # Walk out rather than teleport. Companion follows all the way onto sand.
-    p.keyboard.press('ArrowDown',delay=1050)
+    p.keyboard.down('ArrowDown')
+    p.wait_for_function('y>=2155')
+    p.keyboard.up('ArrowDown')
     p.wait_for_function('!afloat()&&!inBay(people[0].x,people[0].y)&&following===0')
     p.wait_for_function("companion?.zone==='beach'&&!!companion.gesture")
     assert ev("['shell','look','read','wave'].includes(companion.gesture.kind)")
@@ -72,3 +74,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     print('PASS DT-049/042/047: touch, reazioni, surf, riva, attività contestuali, marciapiede, interruzione e auto',flush=True)
     b.close()
+
