@@ -172,3 +172,5 @@ Playwright e Chromium locale, viewport touch 390 × 844. Posizioni simulate e te
 - 🟢 PASS [GitHub Actions 52440119363](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440119363), codice collaudato ec9375388f5d482fa75505ad7f988b87aaf7f526: Node geometria e dialoghi; Playwright Chromium touch 390×844, nuove attività e comandi contestuali; test del pedone con veicolo fermo e intera regressione p0_browser.py (ambienti, scuola, traffico, avatar, chat, routine, inventario, movimento). Esito complessivo success. Correzione BUG-013 verificata.
 - 🟢 PASS aggiuntivo locale: modello JS completo, 10 semi deterministici, tutti e sei i personaggi svolgono e completano tre itinerari di andata/ritorno senza collisione edificio. Non sostituisce Chromium.
 - 👤 Collaudo utente iPhone reale e ascolto effetti ancora da eseguire.
+
+- 🟢 PASS deploy [GitHub Pages 52440421510](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440421510) build, deploy e report; Chrome online: titolo/versione 1.2.5, navigazione Mappa → Spiaggia B5, Salta sulla sabbia, Nuota e Schizza in acqua, feedback al tap Schizza verificati. Non è un collaudo completo su dispositivo iPhone.

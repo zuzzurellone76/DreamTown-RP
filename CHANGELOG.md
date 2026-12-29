@@ -139,3 +139,5 @@ Approvazione registrata. Ricettario, ingredienti, preparazione dei pasti e comme
 DT-065/055/041/053: spiaggia interattiva e comandi acquatici; castello progressivo, palla sociale e raccolta, dialoghi professionali più ampi. Nessun servizio esterno. Collaudo e pubblicazione da verificare. Ripristino 3334fb4.
 
 🟢 1.2.5: [collaudo automatico riuscito](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440119363); BUG-013 corretto, pedoni aggirano un attraversamento occupato con deviazione graduale e controlli di collisione. Pronta alla pubblicazione, collaudo utente da effettuare. Ripristino 3334fb40594a5672c23c7e863f824b76746d4d47.
+
+🚀 Pubblicata e verificata online 1.2.5 · commit 47880476 · [deploy PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440421510). Chrome: avvio, mappa, B5, passaggio da Salta a Nuota/Schizza e feedback verificati. Collaudo utente ancora aperto.

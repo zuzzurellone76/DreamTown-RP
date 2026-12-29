@@ -441,3 +441,5 @@ I cicli P0–P9 sono già autorizzati nel perimetro approvato, con collaudi inte
 
 ### 1.2.5 · P1 · Esito automatico 29/12/2026
 🟢 PASS [CI 52440119363](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440119363) dopo correzione BUG-013 (deviazione pedonale anti-blocco). Code commit ec9375388f5d482fa75505ad7f988b87aaf7f526. DT-065/055/041/053 prima tranche spiaggia e dialoghi pronta al deploy autorizzato; collaudo utente da effettuare. P1 rimane aperto: scuola variabile DT-051/052, revisione ambienti DT-055, interazioni universali, audio, grafica avatar, salvataggio base. Le estensioni della spiaggia, bosco, cucina e sicurezza alimentare restano pianificate nei cicli approvati P2/P4/P5/P8/P9.
+
+🚀 1.2.5 pubblicata (29/12/2026): commit 47880476e9e4ad8fdb48f7e13c5c1774f84eac0b, [GitHub Pages PASS](https://github.com/zuzzurellone76/DreamTown-RP/actions/runs/52440421510). Verifica Chrome online: versione 1.2.5, avvio, mappa, ingresso B5, Salta a riva e Nuota/Schizza in acqua, feedback Schizzi d'acqua. 👤 Collaudo utente iPhone reale in attesa. Prossimo P1: scuola DT-051/052 e revisione ambienti secondo roadmap.
