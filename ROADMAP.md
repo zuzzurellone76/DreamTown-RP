@@ -563,3 +563,7 @@ Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella s
 🟢 PASS utente 1.3.5 in coda. Auto → scelta del veicolo e del passeggero. Cammino visibile fino al bordo strada, portiera animata, salita solo all’arrivo di entrambi. Joystick per interrompere. Veicolo temporaneo, senza modifiche alla proprietà. 👤 Da confermare su iPhone. Segue PET. Ripristino da 1ad45af282bf50c52024a236b7ac3672f984a19c
 
 🚀 29/12/2026 · 1.3.6 su main 3a50958. 🟢 PASS avvio Chrome su GitHub Pages, versione confermata nel titolo e nel gioco. 👤 Conferma iPhone aperta.
+
+### 29/12/2026 · PET 1 · 1.4.0
+
+🟢 PASS utente 1.3.6 salita in auto. DT-020/024/036 · Tre animali nella casa iniziale e uno in passeggiata, scelta utente. Adozione e cambio solo da Cuccioli. Sei esemplari già presenti, uno per specie con ID stabile, nome di fantasia e coccola interrompibile. Menu Animali con elenco, stato, lascia a casa e percorso verso Cuccioli. Salvataggio locale v1 limitato agli animali in questo browser. Nessun prezzo introdotto. 👤 Collaudo PET 1 su iPhone aperto. Segue PET 2, bisogni e cure reversibili. Ripristino 1.3.6 da 7c537dfa6631632034ef00ca610edfe8a2bf2138 senza cancellare i dati locali.

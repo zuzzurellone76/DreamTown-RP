@@ -269,3 +269,7 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🟢 PASS utente 1.3.5 per accodamento. 1.3.6 🟢 PASS 8 suite Node incluse 22 partenze, continuità, interruzione e prenotazione. Chromium 131 Playwright, touch 390×844 da entrambi i lati, salita con Leo e discesa, P0, DT-068 e P1 spiaggia, accompagnatori e interni. Prova fisica iPhone aperta.
 
 🚀 29/12/2026 · 1.3.6 su main 3a50958. 🟢 PASS avvio Chrome su GitHub Pages, versione confermata nel titolo e nel gioco. 👤 Conferma iPhone aperta.
+
+### 29/12/2026 · PET 1 · 1.4.0
+
+🟢 PASS utente 1.3.6 salita in auto. 1.4.0 🟢 PASS 8 suite Node e 7 Playwright Chromium 131 incluse regressione P0, DT-068, boarding, P1 spiaggia/accompagnatori/interni e tests/pets.py a 390×844 touch. Verificati percorso avviato, nome non valido, interruzione, tre adozioni, quarta bloccata, cambio, saldo e zaino invariati, riapertura, congedo e dati corrotti preservati. La 1.3.6 non aveva dati pet persistenti da migrare. Prova fisica iPhone aperta.

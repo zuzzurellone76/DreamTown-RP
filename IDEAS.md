@@ -593,3 +593,7 @@ Estensione di DT-068. Guida automatica in coda. Il giocatore identifica il veico
 ### 29/12/2026 · DT-068 · 1.3.6
 
 Auto → scelta del veicolo e del passeggero. Cammino visibile fino al bordo strada, portiera animata, salita solo all’arrivo di entrambi. Joystick per interrompere. Veicolo temporaneo, senza modifiche alla proprietà.
+
+### 29/12/2026 · PET 1 · 1.4.0
+
+DT-020/024/036 · Tre animali nella casa iniziale e uno in passeggiata, scelta utente. Adozione e cambio solo da Cuccioli. Sei esemplari già presenti, uno per specie con ID stabile, nome di fantasia e coccola interrompibile. Menu Animali con elenco, stato, lascia a casa e percorso verso Cuccioli. Salvataggio locale v1 limitato agli animali in questo browser. Nessun prezzo introdotto. Restano da definire eventuali ampliamenti o più individui della stessa specie.

@@ -316,3 +316,7 @@ Riscontro utente 1.3.2 su iPhone positivo sulla navigazione, FAIL sui pulsanti d
 ### 29/12/2026 · DT-068 / DT-045 / DT-050 · 1.3.4
 Estensione approvata dall’utente e implementata nel navigatore automatico del giocatore. In auto il percorso usa corsie direzionate a destra, svolte raccordate, rallentamento e ripresa progressiva. A piedi, avatar e accompagnatore usano marciapiedi, banchine e attraversamenti disegnati sulla stessa rete di percorsi. Sosta al bordo, controllo del traffico, messaggio educativo e precedenza durante il passaggio. Una meta pedonale sull’asfalto viene adattata a un punto vicino fuori dalla carreggiata. Nei prati e nel bosco restano possibili tratti liberi. Guida manuale e routine autonome degli altri personaggi invariate.
 PASS locale automatico su f50c428. Da verificare fluidità, code e resa delle svolte su iPhone. Ripristino 1.3.3 da d85365bfd090b3013a86d7b8f285bf67e7619113. Prossimo ciclo prioritario PET.
+
+### 29/12/2026 · PET 1 · 1.4.0
+
+DT-020/024/036 · Tre animali nella casa iniziale e uno in passeggiata, scelta utente. Adozione e cambio solo da Cuccioli. Sei esemplari già presenti, uno per specie con ID stabile, nome di fantasia e coccola interrompibile. Menu Animali con elenco, stato, lascia a casa e percorso verso Cuccioli. Salvataggio locale v1 limitato agli animali in questo browser. Nessun prezzo introdotto.
