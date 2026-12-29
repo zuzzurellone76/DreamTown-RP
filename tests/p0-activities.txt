@@ -27,7 +27,7 @@ run(14,0,'Spunta');run(14,-1,'Codini');run(14,-1,'Conferma');return cut===2
 # Ospedale
 run(2,1,'peluche');run(2,3,'⭐');if(chart!=='🧸 ⭐')return false;run(2,1,'Chiedi');run(2,-1,'Visita');return patient==='Sofia'
 # Cuccioli
-run(9,1,'mangiare');run(9,1,'Porta');run(9,3,'Porta');return fed==='🐱'&&pet==='🐹'
+run(9,1,'mangiare');run(9,1,'Adotta');run(9,-1,'Conferma adozione');run(9,3,'Adotta');run(9,-1,'Conferma adozione');return fed==='🐱'&&pet==='🐹'
 # Banca
 let old=coins;useBank: {travel(4);r=4;use(2);let el=main.querySelector('button');el.click();el.click();lessonTick(lesson.start+5000,false)}return deposit===10&&coins===old-10
 run(4,0,'Preleva');return !deposit&&coins===245
