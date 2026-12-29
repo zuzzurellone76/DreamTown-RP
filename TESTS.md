@@ -267,3 +267,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 29/12/2026 · DT-068 · 1.3.6
 
 🟢 PASS utente 1.3.5 per accodamento. 1.3.6 🟢 PASS 8 suite Node incluse 22 partenze, continuità, interruzione e prenotazione. Chromium 131 Playwright, touch 390×844 da entrambi i lati, salita con Leo e discesa, P0, DT-068 e P1 spiaggia, accompagnatori e interni. Prova fisica iPhone aperta.
+
+🚀 29/12/2026 · 1.3.6 su main 3a50958. 🟢 PASS avvio Chrome su GitHub Pages, versione confermata nel titolo e nel gioco. 👤 Conferma iPhone aperta.

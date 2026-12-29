@@ -561,3 +561,5 @@ Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella s
 ### 29/12/2026 · DT-068 · 1.3.6
 
 🟢 PASS utente 1.3.5 in coda. Auto → scelta del veicolo e del passeggero. Cammino visibile fino al bordo strada, portiera animata, salita solo all’arrivo di entrambi. Joystick per interrompere. Veicolo temporaneo, senza modifiche alla proprietà. 👤 Da confermare su iPhone. Segue PET. Ripristino da 1ad45af282bf50c52024a236b7ac3672f984a19c
+
+🚀 29/12/2026 · 1.3.6 su main 3a50958. 🟢 PASS avvio Chrome su GitHub Pages, versione confermata nel titolo e nel gioco. 👤 Conferma iPhone aperta.
