@@ -329,3 +329,7 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🚀 1.10.1 · 67e1c2d · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
 
 🟢 PASS utente 1.10.1 · Comandi imparati e rotazione sul posto. 30/12/2026.
+
+### 30/12/2026 · 1.11.0
+
+🟢 PASS 10 suite Node e 16 Playwright Chromium incluse regressione generale, academy.py, learned.py e nursery.py. Verificate sei specie, nomi, capienza, adulti, specie diverse, bisogni, annullamento, conflitto tra schede, riapertura con genitori, giocattoli e compagno. ⚪ Non eseguito su iPhone fisico.
