@@ -554,7 +554,7 @@ PASS locale automatico su f50c428. Da verificare fluidità, code e resa delle sv
 
 ### 29/12/2026 · DT-068 · 1.3.5
 
-Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella stessa corsia e adegua la velocità al distacco, anche in arresto e ripartenza. Scelta la variante di accodamento senza sorpasso automatico del giocatore. 👤 Collaudo iPhone aperto. Ripristino 1.3.4 da 7d6394b70935e0c76884db2f132d0f25e32e85ba. Segue PET.
+Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella stessa corsia e adegua la velocità al distacco, anche in arresto e ripartenza. Scelta la variante di accodamento senza sorpasso automatico del giocatore. 🟢 PASS utente del 30/12/2026 · PET 5 completato (Cuccioli B3, Veterinario E1 e Pensione animali E2). Dispositivo non specificato nella conferma. Ripristino 1.3.4 da 7d6394b70935e0c76884db2f132d0f25e32e85ba. Segue PET.
 
 🚀 29/12/2026 · 1.3.5 su main 7d8e003. 🟢 PASS avvio Chrome su GitHub Pages, versione confermata nel titolo e nel gioco. 👤 Conferma iPhone aperta.
 
