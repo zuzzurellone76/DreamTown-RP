@@ -1,0 +1,52 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox'])
+    p=b.new_page(viewport={'width':390,'height':844},has_touch=True)
+    errors=[]
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.goto((Path(__file__).resolve().parents[1]/'index.html').as_uri())
+    ev=p.evaluate
+    def tap(name):
+        p.get_by_role('button',name=name,exact=True).tap(timeout=10000)
+    ev("enterBuilding(10);coins=5;x=90;y=186;use(0)")
+    tap("Metti nel carrello · 5 💵")
+    p.wait_for_function("cart.length===1")
+    ev("toyShop()")
+    tap('🎾 Pallina · 5 💵')
+    p.wait_for_function("cart.length===2")
+    ev("exitBuilding()")
+    assert ev("r===10&&main.innerText.includes('commesso')&&coins===5")
+    tap('Continua la spesa')
+    ev("navigateTo(400,400)")
+    assert ev("r===10&&!trip&&cart.length===2&&!ownedToys.length")
+    tap('Alla cassa')
+    assert ev("!!trip")
+    p.wait_for_function("box.open&&nearCounter()")
+    assert ev("main.innerText.includes('Mancano 5')&&box.scrollWidth<=box.clientWidth")
+    assert p.get_by_role('button',name='Paga 10 💵').is_disabled()
+    rows=p.locator('.items button')
+    rows.first.tap()
+    rows.last.tap()
+    assert p.get_by_role('button',name='Paga 0 💵').is_disabled()
+    rows.last.tap()
+    tap('Paga 5 💵')
+    p.wait_for_function('coins===0')
+    assert ev("!cart.length&&!bagItems.includes('🍎')&&ownedToys.length===1")
+    ev("exitBuilding()")
+    ev("enterBuilding(6);use(3)")
+    assert ev("!main.innerText.includes('Metti nel carrello')")
+    ev("closeBox();exitBuilding()")
+    for shop in [6,11]:
+        ev(f"enterBuilding({shop});use(0)")
+        tap("Metti nel carrello · 5 💵")
+        p.wait_for_function("cart.length===1")
+        ev("exitBuilding()" if shop==6 else "navigateTo(400,400)")
+        tap("Lascia tutto ed esci")
+        p.wait_for_function("r===-1")
+        assert ev("!cart.length&&coins===0&&!bagItems.length")
+        ev("trip=null")
+    assert not errors,errors
+    print('PASS carrello misto, uscita, mappa, scelta, saldo e resi')
+    b.close()

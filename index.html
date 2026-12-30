@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.6.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.7.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -22,9 +22,17 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 .petChoices button[aria-pressed=true]{border-color:#168580;background:#cdf8e8;color:#18453a}
 .petChoices button:disabled{opacity:.55}.petChoices .petPic{width:min(17vw,72px);height:auto;margin-bottom:6px}
 .petCard button{font-size:13px;margin-left:auto;padding:10px;flex-shrink:0}.petCard>div{min-width:0}
+#basket{position:fixed;left:12px;top:95px;background:#ffe69d;color:#293752;padding:9px 13px}
+.items{display:grid;gap:7px;margin:14px 0}
+.items button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#e0e5ed;color:#525c70}
+.items button[aria-pressed=true]{background:white;color:#203856}
+.items button span{font-size:12px;white-space:nowrap;margin-left:4px}
+.items button[aria-pressed=true] span{color:#106e56}
+main .pay{background:#166a58;color:white}
+@media(max-height:500px){#basket{top:84px;font-size:12px}}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.6.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.6.0"></script><script src="graphics.js?v=1.6.0"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.7.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.7.0"></script><script src="graphics.js?v=1.7.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -115,30 +123,132 @@ const toyList=[
 ]
 let ownedToys=[]
 const isToyShop=()=>r===9||r===10
+// Un solo carrello per la visita corrente. Le scelte restano modificabili fino al pagamento.
+const shopRooms=[6,9,10,11],counter=[90,450],unitPrice=5
+const productNames={
+ '🍎':'Mela','🥐':'Cornetto','🍉':'Anguria','🥛':'Latte','🍓':'Fragole',
+ '🍕':'Pizza','🥤':'Bibita','🍽️':'Piatto','🍅':'Pomodoro',
+ '🍦':'Gelato','🍧':'Granita','🍨':'Coppa','🍪':'Biscotto','🧁':'Dolcetto'
+}
+const toyFor=icon=>toyList.find(t=>t.icon===icon)
+const productLabel=icon=>icon+' '+(toyFor(icon)?.name||productNames[icon]||'Articolo')
+const nearCounter=()=>shopRooms.includes(r)&&Math.hypot(x-counter[0],y-counter[1])<85
+const cartButton=$('#basket')
+function updateCart(){
+ cartButton.hidden=!cart.length||!shopRooms.includes(r)
+ cartButton.textContent='🛒 '+cart.length+' · '+cart.length*unitPrice+' 💵'
+}
+function shelf(icon){
+ if(!shopRooms.includes(r)||lesson)return
+ const remove=cart.includes(icon),toy=toyFor(icon)
+ if(toy&&ownedToys.includes(toy.id))return
+ beginActivity(icon,remove?'Riponi':'Metti nel carrello','sort','🛒',()=>{
+  if(remove)cart.splice(cart.indexOf(icon),1)
+  else if(!cart.includes(icon))cart.push(icon)
+  updateCart()
+  say(remove?'Rimesso a posto!':icon+' nel carrello · Tocca 🛒 per andare alla cassa')
+ })
+ lesson.duration=650
+}
+function goToCounter(){
+ if(!shopRooms.includes(r)||!cart.length)return say('Il carrello è vuoto')
+ if(nearCounter())return checkout()
+ const path=roomRoute(r,x,y,145,450)
+ if(!path)return say('Fai un passo e riprova')
+ stop();trip={path,room:r,car,cashier:true,wait:0}
+ say('🛒 Andiamo alla cassa')
+}
+function cartMenu(){
+ if(!cart.length)return say('Il carrello è vuoto')
+ menu('🛒 Il mio carrello')
+ for(const icon of cart)btn(main,'Togli '+productLabel(icon),()=>shelf(icon))
+ tray('Saldo '+coins+' 💵','Totale '+cart.length*unitPrice+' 💵')
+ btn(main,'Alla cassa',goToCounter).className='pay'
+ btn(main,'Continua la spesa',closeBox)
+}
+function checkout(){
+ if(!nearCounter()||!cart.length)return
+ menu('🧾 Alla cassa','<small>Scegli cosa comprare. Lascerai qui gli altri articoli.</small>')
+ const chosen=new Set(cart),rows=document.createElement('div')
+ rows.className='items';main.append(rows)
+ const summary=document.createElement('p');summary.setAttribute('role','status')
+ main.append(summary)
+ const pay=btn(main,'Paga',()=>{
+  const list=cart.filter(icon=>chosen.has(icon)),cost=list.length*unitPrice
+  if(!nearCounter()||!cost||coins<cost||lesson)return
+  beginActivity('🛒','Pago alla cassa','sort','💵',()=>{
+   if(!nearCounter()||coins<cost||!list.every(icon=>cart.includes(icon)))return
+   const toys=list.map(toyFor).filter(Boolean).map(t=>t.id)
+   if(toys.some(id=>ownedToys.includes(id)))return say('Hai già questo gioco. Ricontrolla il carrello.')
+   if(toys.length&&!keepPets(family,walkingId,ownedToys.concat(toys)))return
+   coins-=cost
+   bagItems.push(...list.filter(icon=>!toyFor(icon)))
+   cart.length=0;updateCart()
+   say('Grazie! Spesa nello zaino · Restano '+coins+' 💵')
+  })
+  lesson.duration=1050
+ })
+ pay.className='pay'
+ function refresh(){
+  const cost=chosen.size*unitPrice
+  summary.textContent='Saldo '+coins+' 💵 · Totale '+cost+' 💵'+(cost>coins?' · Mancano '+(cost-coins)+' monete. Scegli cosa lasciare.':' · Restano '+(coins-cost)+' 💵')
+  pay.disabled=!cost||cost>coins
+  pay.textContent='Paga '+cost+' 💵'
+ }
+ for(const icon of cart){
+  const row=btn(rows,'',()=>{
+   if(chosen.has(icon))chosen.delete(icon);else chosen.add(icon)
+   render();refresh()
+  })
+  function render(){
+   const yes=chosen.has(icon)
+   row.setAttribute('aria-pressed',String(yes))
+   row.textContent=productLabel(icon)+' · '+unitPrice+' 💵'
+   const mark=document.createElement('span')
+   mark.textContent=yes?'✓ Compro':'Lascio'
+   row.append(mark)
+  }
+  render()
+ }
+ refresh()
+ btn(main,'Posa tutto',()=>{cart.length=0;updateCart();say('Tutto a posto, grazie!')})
+ btn(main,'Continua la spesa',closeBox)
+}
+function remindShopper(goal){
+ menu('👋 Un attimo, per favore!','<p>Il commesso ti ricorda che prima di uscire si paga alla cassa. Se hai cambiato idea, puoi lasciare qui la spesa.</p>')
+ tray('Nel carrello · '+cart.length*unitPrice+' 💵',cart.join(' '))
+ btn(main,'Alla cassa',goToCounter).className='pay'
+ btn(main,'Lascia tutto ed esci',()=>{
+  cart.length=0;updateCart();closeBox()
+  if(goal)navigateTo(...goal)
+  else{exitBuilding();say('Grazie per aver rimesso a posto! A presto 👋')}
+ })
+ btn(main,'Continua la spesa',closeBox)
+}
+function drawCheckout(t,queue,test){
+ if(!shopRooms.includes(r))return
+ const [u,z]=counter
+ queue(u,z,()=>{
+  ctx.save();ctx.translate(u,z)
+  doll(ctx,5,0,{lift:.45+.18*Math.sin(t/440)})
+  round(-44,-19,88,36,'#176c68',8)
+  round(-47,-21,94,6,'#efbb7f',3)
+  text('CASSA',0,1,13)
+  round(15,-40,26,20,'#203753',4);round(18,-37,20,11,'#95edcb',2)
+  ctx.restore()
+ })
+ if(cart.length)test(u,z,'🧾 Cassa',checkout)
+}
 function toyShop(){
  if(!isToyShop())return
  menu('🐾 Giochi per animali','<small>5 monete per gioco · Una sola volta per tutti i tuoi cuccioli</small>')
  tray('Saldo disponibile',coins+' 💵')
  for(const toy of toyList){
   const owned=ownedToys.includes(toy.id)
-  const button=btn(main,toy.icon+' '+toy.name+(owned?' · Nello zaino':' · 5 💵'),()=>{
-   if(!isToyShop()||ownedToys.includes(toy.id))return
-   if(coins<5)return say('Ti servono 5 monete')
-   menu(toy.icon+' '+toy.name,'<p>Vuoi spendere 5 monete? Il gioco resterà nello zaino.</p>')
-   btn(main,'Acquista · 5 💵',()=>{
-    if(!isToyShop()||lesson)return
-    beginActivity(toy.icon,'Acquisto','sort','🛍️',()=>{
-     if(!isToyShop()||ownedToys.includes(toy.id)||coins<5)return
-     if(!keepPets(family,walkingId,[...ownedToys,toy.id]))return
-     coins-=5;say(toy.icon+' '+toy.name+' nello zaino!')
-    })
-    lesson.duration=950
-   })
-   btn(main,'Annulla',toyShop)
-  })
-  button.disabled=owned
+  const label=productLabel(toy.icon)+(owned?' · Nello zaino':cart.includes(toy.icon)?' · Togli dal carrello':' · 5 💵')
+  btn(main,label,()=>shelf(toy.icon)).disabled=owned
  }
- if(coins<5)main.append('Servono 5 monete per un nuovo gioco.')
+ if(cart.length)btn(main,'Alla cassa',goToCounter)
 }
 function chooseToy(){
  menu('🎒 Giochi per animali','<small>Scegli cosa lanciare al tuo compagno.</small>')
@@ -687,8 +797,12 @@ function use(i){
  const add=(name,fn)=>btn(main,name,fn);
  const act=(label,m=mode,s=icon,done)=>add(label,()=>beginActivity(o,label,m,s,done));
  if(isToyShop())add('🛍️ Giochi per animali',toyShop)
+ if([6,10,11].includes(r)&&productNames[o]){
+  add(cart.includes(o)?'Rimetti sullo scaffale':'Metti nel carrello · 5 💵',()=>shelf(o))
+ }
+ if(cart.length&&shopRooms.includes(r))add('Alla cassa',goToCounter)
  if(special(i,o,mode,icon,title))return;
- const paid=[6,10,11].includes(r)&&o!=='🛒', job=[2,8].includes(r)&&mode!=='sleep';
+ const job=[2,8].includes(r)&&mode!=='sleep';
  const reward=job?' · +10 💵':'';
  act(title+reward,mode,icon,()=>{
   if(job)coins+=10;
@@ -697,10 +811,6 @@ function use(i){
   if(icon==='👗')shirt='#b482ea';
   if(mode==='style'&&i!==3)cut=(cut+1)%3;
   say(mode==='sleep'?(dimRooms.has(r)?'Buonanotte 🌙':'Buongiorno ☀️'):r===4&&i===0?'Saldo · '+coins+' 💵':icon+' Fatto!'+reward)
- });
- if(paid)add('Acquista '+o+' · 5 💵',()=>{
-  if(coins<5)return say('Servono 5 monete');
-  beginActivity(o,'Acquista','sort',o,()=>{coins-=5;bagItems.push(o);say('Acquisto fatto! '+o)})
  });
  if(r===9){
   for(const animal of family.filter(a=>a.kind===i)){
@@ -790,21 +900,12 @@ function special(i,o,m,s,title){
   }
  }
  if(r===10){
-  tray('Carrello · '+cart.length*5+' 💵',cart.join(' ')||'🛒')
-  if(i!==3){
-   if(cart.includes(o)){action('Rimetti sullo scaffale','sort',o,()=>cart.splice(cart.indexOf(o),1),'🛒');return true}
-   action('Metti nel carrello','sort',o,()=>cart.push(o),'🛒')
-  }else{
-   for(const a of cart)action('Togli '+a,'sort',a,()=>cart.splice(cart.indexOf(a),1),'🛒')
-   if(cart.length)btn(main,'Alla cassa',()=>{
-    const cost=cart.length*5
-    menu('Confermi la spesa?');tray(cost+' 💵',cart.join(' '))
-    if(coins>=cost)action('Paga '+cost,'sort','🛍️',()=>{coins-=cost;bagItems.push(...cart.splice(0));say('Spesa nello zaino!')},'🛒')
-    else main.append('Monete insufficienti')
-    btn(main,'Annulla',closeBox)
-   })
-   if(cart.length)return true
+  tray('Carrello · '+cart.length*unitPrice+' 💵',cart.join(' ')||'🛒')
+  if(i===3&&cart.length){
+   for(const a of cart)btn(main,'Togli '+a,()=>shelf(a))
+   return true
   }
+  if(cart.includes(o))return true
  }
  if(r===6){
   const stages=['Stendi la pasta','Aggiungi il pomodoro','Inforna','Servi una fetta']
@@ -1347,6 +1448,7 @@ function outdoorDoorPoint(id){
  return [[a-60,b+22],[a+60,b+22],[a,b+62],[a-65,b+8],[a+65,b+8]].find(q=>!outdoorBlock(...q)&&pedestrianFree(...q))||[a-60,b+22]
 }
 function exitBuilding(){
+ if(cart.length&&shopRooms.includes(r))return remindShopper()
  const id=r,p=people[following]
  finishLesson();stop();r=-1;[x,y]=pos(id)
  if(p&&p.room===id)moveFriendThroughDoor(p,-1,...outdoorDoorPoint(id))
@@ -2607,6 +2709,7 @@ function steerRoute(speed,dt){
  return [a,b]
 }
 function navigateTo(a,b){
+ if(cart.length&&shopRooms.includes(r))return remindShopper([a,b])
  trip=null
  if(r>=0){
   const path=roomRoute(r,x,y,270,514)
@@ -2660,8 +2763,9 @@ function autoStep(speed,dt){
   if(!trip.pickup&&trip.path.length===1&&trip.friend&&(trip.friend.path.length>1||trip.friend.cross))return
   trip.path.shift()
   if(!trip.path.length){
-   const goal=trip.destination
+   const goal=trip.destination,cashier=trip.cashier
    trip=null
+   if(cashier)return checkout()
    if(goal){exitBuilding();navigateTo(...goal)}
    else say('📍 Arrivo!')
   }
@@ -2782,6 +2886,7 @@ if(r>=0){
 }
  // Con un amico vicino a una porta l'azione di ingresso/uscita resta
  // disponibile; il dialogo è sempre accessibile dal pulsante Chat.
+ drawCheckout(t,queue,test)
  if(!car&&!lesson&&near?.[0]?.startsWith('💬')){
   if(r>=0&&Math.hypot(x-270,y-520)<85)near=['🚪 Esci',exitBuilding]
   else if(r<0)for(const [id,[a,b]] of doors)if(Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<55){near=['🚪 Entra',()=>enterBuilding(id)];break}

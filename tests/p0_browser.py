@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.6.0' in p.title();assert not errors,errors
+ assert '1.7.0' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -224,7 +224,12 @@ with sync_playwright() as pw:
   p.get_by_text('8',exact=True).tap()
  assert ev('coins===350')
  ev("r=6;coins=0;use(0)")
- p.get_by_text('Acquista',exact=False).first.tap()
+ p.get_by_text('Metti nel carrello',exact=False).first.tap()
+ p.wait_for_function('cart.length===1')
+ ev('x=145;y=450;goToCounter()')
+ assert p.get_by_role('button',name='Paga 5 💵').is_disabled()
+ p.get_by_text('Posa tutto').tap()
+ assert ev('!cart.length')
  assert ev('!lesson&&coins===0')
  ev('r=0;use(0)')
  p.get_by_text('Arreda la villa').tap()
