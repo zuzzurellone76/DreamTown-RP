@@ -50,6 +50,7 @@ with sync_playwright() as pw:
     assert ev("buddy.game.aim")
     p.touchscreen.tap(244,388)
     p.wait_for_function('buddy.heart>0')
+    assert ev('activePet().care[4]>85')
     visit(4)
     tap('💕 Adotta')
     tap('Cielo')

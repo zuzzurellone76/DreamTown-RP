@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.7.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.8.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -30,9 +30,16 @@ nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 .items button[aria-pressed=true] span{color:#106e56}
 main .pay{background:#166a58;color:white}
 @media(max-height:500px){#basket{top:84px;font-size:12px}}
+.careBars{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:15px 0;font-size:14px}
+.careBars progress,.careScene+progress{display:block;width:100%;height:13px;accent-color:#278566}
+.careBars progress[value]{min-width:0}
+.careBars>div{min-width:0}
+.careNote{background:#ffefd6;color:#60412b;border-radius:16px;padding:12px}
+.careScene{display:block;width:100%;height:auto;position:static;background:#fff2df;border-radius:20px;margin-bottom:12px}
+.petCard .well{display:block;margin:6px 0 0;background:#d3f5ea;color:#175345;padding:7px 10px}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.7.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.7.0"></script><script src="graphics.js?v=1.7.0"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.8.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.8.0"></script><script src="graphics.js?v=1.8.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -263,6 +270,105 @@ function chooseToy(){
  if(isToyShop())btn(main,'🛍️ Giochi per animali',toyShop)
  else if(ownedToys.length<toyList.length)for(const id of [9,10])btn(main,places[id],()=>navigateTo(...pos(id)))
 }
+// PET 2. Valori positivi, indipendenti per animale. Nessun orario nel salvataggio.
+const meals=['🥣 Crocchette per cani','🐟 Bocconcini per gatti','🌾 Fieno','🌻 Mix per criceti','🦜 Mix per pappagalli','🥬 Verdure per tartarughe']
+const needs=['Sazietà','Idratazione','Igiene','Energia','Felicità','Salute']
+const hints=['Ho fame','Ho sete','Mi aiuti a pulirmi?','Ho sonno','Facciamo le coccole?','Mi sento un po’ giù']
+const levels=a=>a.care??=[85,90,90,90,85,100]
+function priority(a){
+ const m=levels(a)
+ return m[5]<75?5:m.indexOf(Math.min(...m,35))
+}
+let careTime=0
+function careTick(dt){
+ if(document.hidden||box.open||!family.length)return
+ careTime+=dt
+ if(careTime<30)return
+ careTime-=30
+ for(const a of family){
+  const m=levels(a),before=priority(a)
+  const rates=[2,3,1,2,1]
+  rates.forEach((v,i)=>m[i]=Math.max(10,m[i]-(a.id===walkingId?v:1)))
+  const low=Math.min(...m.slice(0,5))
+  m[5]=Math.max(55,Math.min(100,m[5]+(low<=20?-4:low>35?3:0)))
+  if(before!==priority(a)&&priority(a)>=0&&a.id===walkingId&&!lesson&&!trip){
+   $('#tip').textContent='🐾 '+a.name+' · '+hints[priority(a)]+' · Apri Animali'
+   till=performance.now()+4000
+  }
+ }
+ if(!petWarning&&localStorageMatches())keepPets(family,walkingId)
+}
+function localStorageMatches(){
+ try{return localStorage.getItem(petKey)===petSnapshot}catch{return false}
+}
+function canCare(a){
+ return !car&&!afloat()&&(a.id===walkingId||r===0&&atVilla(a))
+}
+function carePage(a,message=''){
+ menu('🐾 '+a.name)
+ const m=levels(a),i=priority(a)
+ const note=document.createElement('p')
+ note.className='careNote'
+ note.textContent=message||(i<0?'Sto bene!':hints[i])
+ main.append(note)
+ const bars=document.createElement('div')
+ bars.className='careBars'
+ for(const [j,label] of needs.entries()){
+  const line=document.createElement('div')
+  line.innerHTML=label+' · '+m[j]+'%<progress max="100" value="'+m[j]+'" aria-label="'+label+'"></progress>'
+  bars.append(line)
+ }
+ main.append(bars)
+ if(canCare(a)){
+  const kit=document.createElement('small')
+  kit.textContent=(r===0?'Kit di casa':'Kit da viaggio')+' · sempre disponibile'
+  main.append(kit)
+  const actions=document.createElement('section')
+  main.append(actions)
+  const labels=[meals[a.kind], '💧 Dai acqua', '🧽 Pulisci', '🛏️ Riposino', '💕 Coccole', '🩹 Prenditi cura']
+  labels.forEach((label,j)=>btn(actions,label,()=>careAction(a,j,label)).disabled=j===5&&m[5]===100)
+ }else main.append(returning.has(a.id)?'Sta tornando a casa. Aspetta che arrivi.':a.id!==walkingId?'Vai alla Villa moderna per accudirlo.':'Fermati a piedi sulla terraferma per accudirlo.')
+ btn(main,'🐾 Tutti gli animali',pets)
+}
+function careAction(a,j,label){
+ if(!canCare(a))return
+ menu(label)
+ const scene=document.createElement('canvas'),g=scene.getContext('2d')
+ scene.width=560;scene.height=260;scene.className='careScene'
+ main.append(scene)
+ const bar=document.createElement('progress')
+ bar.max=1;bar.value=0;bar.setAttribute('aria-label',label)
+ main.append(bar)
+ btn(main,'Interrompi',()=>carePage(a))
+ let elapsed=0,last=performance.now()
+ function animate(t){
+  if(!box.open||!scene.isConnected||!canCare(a))return
+  if(!document.hidden)elapsed+=Math.min(80,Math.max(0,t-last))
+  last=t
+  const p=bar.value=Math.min(1,elapsed/(j===3?3200:1900))
+  const wave=Math.sin(p*Math.PI),bob=Math.sin(p*Math.PI*8)
+  g.clearRect(0,0,560,260)
+  g.fillStyle='#edc597';g.beginPath();g.ellipse(280,209,180,27,0,0,Math.PI*2);g.fill()
+  g.font='64px sans-serif';g.textAlign='center'
+  if(j===3)g.fillText('🛏️',320,222)
+  petArt(g,a,240+wave*38,202+(j===3?16:6*bob)*wave,3.8,t,p<.2)
+  if(j<2){
+   g.fillText('🥣',369,218)
+   g.font='36px sans-serif';g.fillText(j?'💧':label.split(' ')[0],369-62*wave,175-45*wave)
+  }else if(j===3){
+   g.fillStyle='#506b98';g.fillText('z Z',360,112-p*54)
+  }else g.fillText(label.split(' ')[0],390-wave*90,115+bob*23)
+  if(p<1)return requestAnimationFrame(animate)
+  const m=levels(a),old=m.slice()
+  m[j]=100
+  m[4]=Math.min(100,m[4]+4)
+  if(!keepPets(family,walkingId)){a.care=old;return}
+  const next=priority(a)
+  carePage(a,['Che buono!','Che freschezza!','Tutto pulito!','Che bella dormita!','Ti voglio bene!','Mi sento meglio!'][j]+(next>=0?' '+hints[next]:' 💕'))
+ }
+ requestAnimationFrame(animate)
+}
+
 function loadPets(){
  try{
   petSnapshot=localStorage.getItem(petKey)
@@ -274,6 +380,8 @@ function loadPets(){
    if(data.version===1)a.variant=0
    if(!Number.isInteger(a.variant)||a.variant<0||a.variant>2||!Number.isInteger(a.kind)||!objects[9][a.kind]||a.id!==petId(a.kind,a.variant)||
       ids.has(a.id)||!validPetName(a.name))throw Error()
+   if(a.care!==undefined&&(!Array.isArray(a.care)||a.care.length!==6||a.care.some(v=>!Number.isInteger(v)||v<0||v>100)))throw Error()
+   levels(a)
    ids.add(a.id)
   }
   if(data.active!==null&&!ids.has(data.active))throw Error()
@@ -345,6 +453,7 @@ function takeFromVilla(a){
 function visitResident(a){
  menu('🐾 '+a.name)
  main.append(portrait(a))
+ btn(main,'💚 Bisogni e cure',()=>carePage(a))
  btn(main,'🐾 Porta con te',()=>takeFromVilla(a))
 }
 function pets(){
@@ -361,6 +470,10 @@ function pets(){
   card.querySelector('strong').textContent=a.name
   card.querySelector('small').textContent=coats[a.kind][a.variant][0]+' · '+(a.id===walkingId?'Con te':returning.has(a.id)?'Verso casa':'A casa')
   if(r===0&&atVilla(a))btn(card,'Porta con te',()=>takeFromVilla(a)).setAttribute('aria-label','Porta con te '+a.name)
+  const n=priority(a)
+  const care=btn(card.querySelector('div'),n<0?'💚 Bisogni e cure':'💛 '+hints[n],()=>carePage(a))
+  care.className='well'
+  care.setAttribute('aria-label','Bisogni e cure di '+a.name)
   panel.append(card)
  }
  const a=activePet()
@@ -526,7 +639,7 @@ function petTick(dt){
   game.time+=dt
   if(game.time>game.toy.flight&&petMove(b,game.back?here:game.target,petPace[a.kind]*dt*1.35,!bird)){
    if(!game.back)game.back=true
-   else{b.game=null;b.heart=1.6;say('💕 Bravissimo, '+a.name+'!')}
+   else{b.game=null;b.heart=1.6;levels(a)[4]=Math.min(100,levels(a)[4]+15);keepPets(family,walkingId);say('💕 Bravissimo, '+a.name+'!')}
   }
   return
  }
@@ -2827,7 +2940,7 @@ pedalButton.classList.toggle('fast',!!car&&drivingSpeed()>285)
 if(!box.open){if(lesson?.partner!==4)childClock+=dt*1000;routines(dt);returnStep(dt)}
 if(box.open&&chatActive!==null&&!canTalk(chatActive))say('Non è più a portata di voce.')
 moving=x!==ox||y!==oy;const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
-if(!box.open){companionTick(dt,activeMove);followStep(dt);petTick(dt)}
+if(!box.open){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt)}
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;const goalAngle=Math.atan2(y-oy,x-ox)+Math.PI/2;heading=trip&&car?heading+Math.atan2(Math.sin(goalAngle-heading),Math.cos(goalAngle-heading))*Math.min(1,dt*17):goalAngle;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-W/scale,y-H/scale,2*W/scale,2*H/scale,r<0?'#99d6a0':'#253952');near=null;let min=85;
