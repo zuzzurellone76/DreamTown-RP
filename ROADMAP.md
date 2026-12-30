@@ -673,3 +673,5 @@ DT-020/024/036 · PET 5. Da Animali presso Cuccioli, visita animata del compagno
 ### 30/12/2026 · 1.14.0
 
 PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×10 e le 16 sedi esistenti. Veterinario E1, banco 🩺 per le visite. Pensione animali E2, campanello 🛎️ per affido e ritiro. Entrambi disponibili sulla mappa, nella chat e dal menu Animali nella sede pertinente. Cuccioli B3 conserva adozioni, alimentazione e acquisti. Pet sitter in villa e custodie v3 invariati. 👤 Collaudo aperto. Segue creazione personaggio e salvataggio locale. Ripristino da 082654744a4c37c54ec8a1e796f061ef0d4ffa96.
+
+🚀 1.14.0 · 3772e3a · 🟢 PASS avvio online su Chrome e mappa con le due nuove destinazioni. 👤 Collaudo iPhone aperto.

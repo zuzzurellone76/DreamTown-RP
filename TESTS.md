@@ -367,3 +367,5 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 ### 30/12/2026 · 1.14.0
 
 🟢 PASS finale 11 suite Node e 19 Playwright Chromium. Aggiornate prove per versione, 18 sedi, 78 lotti boschivi, 27 destinazioni e dipendenza tile del modello stradale. Test B3 taxi inizialmente FAIL poi PASS senza modifiche. Verificati 729 percorsi a piedi e 729 in auto, interni, ingresso/uscita, chat, menu Cuccioli, visita, pensione, ritiro dopo riapertura, pet sitter. Esaminate schermate 390×844. ⚪ Non eseguito su iPhone fisico.
+
+🚀 1.14.0 · 3772e3a · 🟢 PASS avvio online su Chrome e mappa con le due nuove destinazioni. 👤 Collaudo iPhone aperto.
