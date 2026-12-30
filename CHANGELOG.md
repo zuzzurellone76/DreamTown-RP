@@ -298,3 +298,5 @@ DT-072 · In chat locale scrivi «Vuoi adottare Luna?» oppure rispondi all’in
 ### 30/12/2026 · 1.12.1
 
 DT-072 · Otto visitatori esterni simultanei anziché quattro, otto punti di partenza. Invariati residenti, nomi, ricambio e adozioni. 
+
+🚀 1.12.1 · 4ef0575 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.

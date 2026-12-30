@@ -347,3 +347,5 @@ DT-072 · Iniziale FAIL del disegno in p1_interiors.py e della chat dopo adozion
 ### 30/12/2026 · 1.12.1
 
 DT-072 · Otto visitatori esterni simultanei anziché quattro, otto punti di partenza. Invariati residenti, nomi, ricambio e adozioni. 🟢 PASS 11 suite Node e 18 Chromium, inclusi 56 itinerari a strade libere. Durata simulata per visita 38–115 s, media 72 s senza interazioni.
+
+🚀 1.12.1 · 4ef0575 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
