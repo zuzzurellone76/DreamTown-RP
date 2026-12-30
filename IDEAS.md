@@ -664,3 +664,5 @@ DT-072 · In chat locale scrivi «Vuoi adottare Luna?» oppure rispondi all’in
 DT-072 · Otto visitatori esterni simultanei anziché quattro, otto punti di partenza. Invariati residenti, nomi, ricambio e adozioni. 
 
 DT-072 · 30/12/2026 · Patch approvata pronta sul ramo dt-072-nomi-visitatori, commit 72521160d16d4ed55f13ff590d1fcf927844d921. Integrare nel prossimo sviluppo prima della regressione e del deploy. 57 nuovi nomi singoli, da 136 a 193. Restano 8 visitatori originali senza identità, sembianze o comportamenti associati. Emma già residente, Lara e Mina già presenti. Nessuna pubblicazione della patch ora.
+
+DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitatori fino al commit 90cdfae4adacc6d067c60f9d8880a6307e3984e3 incluso alla prossima versione. Dieci nomi aggiuntivi da Mako Mermaids, totale 203. Rita ed Erik già presenti. 🟢 PASS locale visitors.cjs, guestcheck.py, exchange.py.
