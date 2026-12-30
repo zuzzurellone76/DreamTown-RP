@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.9.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.10.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -39,8 +39,8 @@ main .pay{background:#166a58;color:white}
 .petCard .well{display:block;margin:6px 0 0;background:#d3f5ea;color:#175345;padding:7px 10px}
 #endFetch{position:fixed;left:12px;top:143px;z-index:5;background:#9e364a;color:white;padding:11px 15px;border-radius:20px}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.9.1</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.9.1"></script><script src="graphics.js?v=1.9.1"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.10.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.10.0"></script><script src="graphics.js?v=1.10.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -68,7 +68,8 @@ const coats=[
  [['Smeraldo','#58c986','#127c81'],['Ara','#fa605b','#3767c7'],['Cielo','#52bce3','#435db6']],
  [['Oliva','#a4d76d','#327857'],['Lago','#5ed2b6','#226881'],['Sabbia','#f3c472','#967046']]
 ]
-function petArt(g,a,u,z,size,t,walk=false,fly=false){
+function petArt(g,a,u,z,size,t,walk=false,fly=false,skill=0){
+ if(size<=1)size*=1+ageIndex(a)*.075
  const k=a.kind,[,fur,trim]=coats[k][a.variant],ink='#342a41',milk='#fff6df',wave=Math.sin(t/90)
  const dot=(x,y,w,h,c,angle=0)=>{
   g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,angle,0,Math.PI*2);g.fill()
@@ -83,12 +84,12 @@ function petArt(g,a,u,z,size,t,walk=false,fly=false){
   for(const s of [-1,1])for(const j of [0,1])dot(s*14,-4-j*10+(walk?s*wave*2:0),6,4,fur)
   dot(-3,-13,19,14,trim);dot(-4,-15,15,10,fur)
   for(const j of [-1,0,1])dot(-4+9*j,-16+Math.abs(j)*3,4,5,trim)
-  dot(13,-9,10,9,fur);dot(15,-9,2.4,3,ink);dot(16,-10,1,1,'white');dot(18,-5,2,1,'#ff9489')
+  g.save();g.translate(-16*skill,0);g.globalAlpha*=1-skill;dot(13,-9,10,9,fur);dot(15,-9,2.4,3,ink);dot(16,-10,1,1,'white');dot(18,-5,2,1,'#ff9489');g.restore()
  }else{
   if(k<2)dot(15,-14,5,12,trim,.55+wave*.22)
   dot(0,-13,15,13,fur);dot(0,-10,10,9,milk)
   for(const s of [-1,1]){
-   dot(s*8,-3+(walk?s*wave*2:0),6,3,k===4?'#f7ac39':trim)
+   dot(s*8+(k===0&&s===1?10*skill:0),-3+(walk?s*wave*2:0)-(k===0&&s===1?11*skill:0),6,3,k===4?'#f7ac39':trim)
    if(k===0)dot(s*15,-28,8,13,trim,-s*.32)
    if(k===1)tri(s*12,-31,7,14,trim)
    if(k===2){dot(s*8,-40,6,14,fur,s*.19);dot(s*8,-40,3,10,'#f2a6a8',s*.19)}
@@ -362,9 +363,11 @@ function careAction(a,j,label){
   }else g.fillText(label.split(' ')[0],390-wave*90,115+bob*23)
   if(p<1)return requestAnimationFrame(animate)
   const m=levels(a),old=m.slice()
+  const beforeXP=training(a).xp
+  if(m[j]<90)grow(a,1)
   m[j]=100
   m[4]=Math.min(100,m[4]+4)
-  if(!keepPets(family,walkingId)){a.care=old;return}
+  if(!keepPets(family,walkingId)){a.care=old;a.training.xp=beforeXP;return}
   const next=needSignal(a)
   if(a.id===walkingId){
    const b=getBuddy()
@@ -374,6 +377,178 @@ function careAction(a,j,label){
   carePage(a,['Che buono!','Che freschezza!','Tutto pulito!','Che bella dormita!','Ti voglio bene!','Mi sento meglio!'][j]+(next>=0?' '+hints[next]:' 💕 Giochiamo?'))
  }
  requestAnimationFrame(animate)
+}
+
+// PET 4 · I progressi appartengono al singolo animale, senza scadenze.
+const petSkills=['🐾 Dai la zampa','🐈 Fai le fusa','🐇 Saltella','🐹 Corri nella ruota','🪽 Vola in cerchio','🐢 Nasconditi nel guscio']
+const petAge=a=>['Cucciolo','Giovane','Adulto'][ageIndex(a)]
+function ageIndex(a){const xp=a.training?.xp||0;return xp>=24?2:xp>=8?1:0}
+function training(a){
+ return a.training??={xp:0,stars:[0,0,0],best:0,memory:0}
+}
+function validTraining(p){
+ const within=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
+ return p&&within(p.xp,9999)&&within(p.best,5)&&within(p.memory,5)&&Array.isArray(p.stars)&&p.stars.length===3&&p.stars.every(n=>within(n,3))
+}
+function grow(a,points){
+ const p=training(a)
+ p.xp=Math.min(9999,p.xp+points)
+}
+function commands(a){return ['👋 Saluta','🔄 Girati',petSkills[a.kind]]}
+function academy(a,feedback=''){
+ menu('🌟 Allenamento · '+a.name)
+ const p=training(a),age=ageIndex(a)
+ main.append(portrait(a))
+ const info=document.createElement('p');info.className='careNote'
+ info.textContent=petAge(a)+' · '+p.xp+' punti'+(age<2?' · '+([8,24][age]-p.xp)+' alla prossima tappa':' 🌟')
+ main.append(info)
+ const note=document.createElement('small')
+ note.textContent=feedback||'Scegli un comando e fai i complimenti. Tre stelle per impararlo. Anche le cure utili e il riporto aiutano a crescere.'
+ main.append(note)
+ const ready=fn=>()=>{if(canCare(a)&&!offerCare(a))fn()}
+ commands(a).forEach((label,i)=>{
+  const stars=p.stars[i]
+  btn(main,label+' · '+'★'.repeat(stars)+'☆'.repeat(3-stars),ready(()=>practice(a,i)))
+ })
+ btn(main,'🧠 Ricorda la sequenza · '+p.memory+'/5',ready(()=>challenge(a,false)))
+ const cup=btn(main,'🏆 Coppa delle zampe · '+p.best+'/5',ready(()=>challenge(a,true)))
+ cup.disabled=p.stars.some(v=>!v)
+ if(cup.disabled)main.append('Per la coppa guadagna una stella in ogni comando.')
+ else main.append(['Il tuo record ti aspetta!','Primo passo','In progresso','🥉 Bronzo','🥈 Argento','🥇 Oro'][p.best])
+ btn(main,'🐾 Tutti gli animali',pets)
+}
+function arena(){
+ const canvas=document.createElement('canvas')
+ canvas.width=560;canvas.height=264;canvas.className='careScene'
+ main.append(canvas)
+ return canvas
+}
+function trick(canvas,a,i,done){
+ const g=canvas.getContext('2d')
+ let last=performance.now(),elapsed=0
+ function frameTrick(t){
+  if(!box.open||!canvas.isConnected)return
+  if(!document.hidden)elapsed+=Math.max(0,Math.min(70,t-last))
+  last=t
+  const p=Math.min(1,elapsed/1150),turn=p*2*Math.PI,h=Math.sin(p*Math.PI),k=a.kind
+  g.fillStyle='#cef1ff';g.fillRect(0,0,560,264)
+  g.fillStyle='#93d7a4';g.fillRect(0,177,560,90)
+  g.fillStyle='#ffe9b7';g.beginPath();g.ellipse(280,211,176,32,0,0,Math.PI*2);g.fill()
+  g.save();g.translate(280,210)
+  let fly=false,walk=false
+  if(i===0)g.rotate(Math.sin(2*turn)*.21)
+  if(i===1){g.translate(94*Math.sin(turn),-32*(1-Math.cos(turn)));walk=true;g.scale(Math.cos(turn)<0?-1:1,1)}
+  if(i===2){
+   if(k===1)g.rotate(.14*Math.sin(turn*3))
+   if(k===2){g.translate(55*Math.sin(turn),-62*Math.abs(Math.sin(turn)));walk=true}
+   if(k===3){
+    g.save();g.translate(0,-84);g.rotate(turn*2)
+    g.lineWidth=9;g.strokeStyle='#387c89';g.beginPath();g.arc(0,0,101,0,2*Math.PI);g.stroke()
+    for(let n=0;n<12;n++){g.rotate(Math.PI/6);g.fillStyle='#387c89';g.fillRect(-3,-102,6,14)}
+    g.restore();walk=true
+   }
+   if(k===4){g.translate(Math.sin(turn)*138,-75*h);fly=true}
+  }
+  petArt(g,a,0,0,2.7,t,walk,fly,i===2?h:0)
+  g.restore()
+  g.font='32px sans-serif';g.textAlign='center'
+  if(i===0||i===2&&k===1)g.fillText(i===0?'👋':'💕',384,100-35*h)
+  if(p<1)requestAnimationFrame(frameTrick)
+  else done()
+ }
+ requestAnimationFrame(frameTrick)
+}
+function award(a,points,update){
+ const old=JSON.stringify(training(a)),m=levels(a),joy=m[4],age=ageIndex(a)
+ update(training(a));grow(a,points);m[4]=Math.min(100,joy+5)
+ if(!keepPets(family,walkingId)){a.training=JSON.parse(old);m[4]=joy;return false}
+ if(a.id===walkingId)getBuddy().heart=2
+ return ageIndex(a)>age?' 🌱 Nuova tappa · '+petAge(a):''
+}
+function practice(a,i){
+ menu(commands(a)[i])
+ const canvas=arena()
+ const praise=btn(main,'💕 Fai i complimenti',()=>{
+  if(praise.disabled||!praise.isConnected)return
+  praise.disabled=true
+  const mastered=training(a).stars[i]===2
+  const result=award(a,1,p=>p.stars[i]=Math.min(3,p.stars[i]+1))
+  if(result!==false)academy(a,(mastered?'Comando imparato! ':'Ottimo lavoro! ')+'+1 punto'+result)
+ })
+ praise.disabled=true
+ trick(canvas,a,i,()=>{praise.disabled=false})
+ btn(main,'Interrompi',()=>academy(a))
+}
+function challenge(a,race){
+ const labels=commands(a),sequence=Array.from({length:5},()=>Math.floor(Math.random()*3))
+ const rival={kind:(a.kind+1)%6,variant:1}
+ let round=0,score=0,step=0,first=true
+ function board(){
+  menu(race?'🏆 Coppa delle zampe':'🧠 Ricorda la sequenza')
+  const note=document.createElement('p');note.className='careNote';note.setAttribute('role','status');main.append(note)
+  const canvas=arena(),g=canvas.getContext('2d')
+  const controls=document.createElement('div');main.append(controls)
+  const keys=labels.map((label,j)=>btn(controls,label,()=>answer(j)))
+  const lock=on=>keys.forEach(k=>k.disabled=on)
+  const leave=()=>academy(a)
+  const cancel=btn(main,'Interrompi',leave)
+  function track(){
+   g.fillStyle='#c9efd4';g.fillRect(0,0,560,264)
+   g.fillStyle='#fff4cc';g.fillRect(0,122,560,6)
+   g.font='bold 22px system-ui';g.fillStyle='#203856'
+   g.fillText('Tu · '+score,16,30);g.fillText('Pip · '+Math.min(round,3),16,160)
+   g.fillText('🏁',507,63);g.fillText('🏁',507,196)
+   petArt(g,a,44+score*91,109,1.3,800)
+   petArt(g,rival,44+Math.min(round,3)*91,239,1.3,800)
+  }
+  function prompt(){
+   step=0;first=true
+   if(race){
+    track();note.textContent='Prova '+(round+1)+'/5 · '+labels[sequence[round]]+' · Un passo se indovini al primo tentativo. Pip farà 3 passi.'
+    lock(false);return
+   }
+   lock(true)
+   note.textContent='Osserva e ricorda '+(round+1)+' comandi in ordine.'
+   let n=0
+   function show(){
+    if(!canvas.isConnected||!box.open)return
+    if(n>round){note.textContent='Ora ripeti la sequenza · 0/'+(round+1);lock(false);return}
+    const id=sequence[n++]
+    note.textContent='Guarda '+n+'/'+(round+1)+' · '+labels[id]
+    trick(canvas,a,id,show)
+   }
+   show()
+  }
+  function finish(){
+   const key=race?'best':'memory'
+   const result=award(a,score,p=>p[key]=Math.max(p[key],score))
+   if(result===false)return
+   if(race)track()
+   note.textContent=(race?['Riproviamo!','Bravo!','Ci sei quasi!','🥉 Pareggio','🥈 Vittoria','🥇 Perfetto'][score]:'🧠 Sequenze completate')+' · '+score+'/5'+result
+   controls.replaceChildren()
+   cancel.remove()
+   btn(main,'Gioca ancora',()=>challenge(a,race))
+   btn(main,'Torna agli allenamenti',leave)
+  }
+  function answer(j){
+   if(!canvas.isConnected||keys[j].disabled)return
+   if(j!==sequence[race?round:step]){
+    first=false
+    if(race)note.textContent='Proviamo insieme · '+labels[sequence[round]]
+    else{step=0;lock(true);note.textContent='Rivediamo la sequenza';setTimeout(prompt,700)}
+    return
+   }
+   if(!race&&++step<=round){note.textContent='Ottimo! Continua · '+step+'/'+(round+1);return}
+   lock(true)
+   trick(canvas,a,j,()=>{
+    if(!race||first)score++
+    if(++round===5)finish()
+    else prompt()
+   })
+  }
+  prompt()
+ }
+ board()
 }
 
 function loadPets(){
@@ -388,6 +563,7 @@ function loadPets(){
    if(!Number.isInteger(a.variant)||a.variant<0||a.variant>2||!Number.isInteger(a.kind)||!objects[9][a.kind]||a.id!==petId(a.kind,a.variant)||
       ids.has(a.id)||!validPetName(a.name))throw Error()
    if(a.care!==undefined&&(!Array.isArray(a.care)||a.care.length!==6||a.care.some(v=>!Number.isInteger(v)||v<0||v>100)))throw Error()
+   if(a.training!==undefined&&!validTraining(a.training))throw Error()
    levels(a)
    ids.add(a.id)
   }
@@ -461,6 +637,7 @@ function visitResident(a){
  menu('🐾 '+a.name)
  main.append(portrait(a))
  btn(main,'💚 Bisogni e cure',()=>carePage(a))
+ btn(main,'🌟 Allenamento',()=>academy(a))
  btn(main,'🐾 Porta con te',()=>takeFromVilla(a))
 }
 function pets(){
@@ -488,6 +665,7 @@ function pets(){
   const b=getBuddy(),bird=a.kind===4
   const actions=document.createElement('section');main.append(actions)
   const control=(label,fn)=>btn(actions,label,()=>{closeBox();fn()})
+  if(!b.game&&!b.stroke)control('🌟 Allenamento',()=>academy(a))
   control('🎾 Gioca',()=>{if(!offerCare(a))chooseToy()})
   if(playFriend()){
    control('🎾 Gioca con '+friends[following],()=>{if(!offerCare(a))chooseToy(following)})
@@ -764,8 +942,10 @@ function fetchTick(b,here,dt){
   return
  }
  if(!followFetch(b,here,dt,Math.max(petPace[a.kind]*1.35,moving?225:0)))return
- b.heart=1.6;levels(a)[4]=Math.min(100,levels(a)[4]+15)
- keepPets(family,walkingId)
+ b.heart=1.6
+ const xp=training(a).xp,joy=levels(a)[4]
+ levels(a)[4]=Math.min(100,joy+15);grow(a,1)
+ if(!keepPets(family,walkingId)){a.training.xp=xp;levels(a)[4]=joy}
  b.game={aim:true,toy:g.toy,partner:g.partner,friendTurn:!g.friendTurn}
  if(g.end)return endFetch()
  const p=b.game.friendTurn&&playFriend(g.partner)
