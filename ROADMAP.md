@@ -579,3 +579,5 @@ Guida automatica in coda. Il giocatore identifica il veicolo più vicino nella s
 ### 30/12/2026 · PET · 1.6.0
 
 Riscontro utente 1.5.0 positivo sulla grafica e sulle altre funzioni, integrazioni richieste in villa e nei negozi. DT-020/024/036 · In Villa moderna gli animali esplorano la stanza e si fermano evitando i mobili. Tocca il cucciolo o scegli Porta con te sulla sua scheda in Animali. Un solo compagno attivo. Reparto Giochi per animali in Cuccioli e Supermercato, accessibile dal menu Animali o usando gli oggetti dei due negozi. Pallina e frisbee, 5 monete virtuali ciascuno, acquisto unico condiviso tra i cuccioli. Disponibili da Zaino e Animali → Gioca. Salvataggio locale v3 conserva i giochi e legge v1/v2. Saldo e altri oggetti restano di sessione. 👤 Collaudo iPhone aperto. Segue PET 2, bisogni e cure reversibili. Ripristino del codice da 726642713ec025d35b84fdd9f33b987aec224f20 conservando i dati v3 (1.5.0 non li legge).
+
+🚀 30/12/2026 · 1.6.0 su main b805893. 🟢 PASS Chrome su GitHub Pages, avvio e menu Animali con istruzioni Villa moderna. 👤 Conferma iPhone aperta.

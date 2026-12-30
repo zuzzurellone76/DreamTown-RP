@@ -285,3 +285,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 30/12/2026 · PET · 1.6.0
 
 1.6.0 🟢 PASS 10 suite Node e 9 Playwright Chromium 131 incluse regressione P0, DT-068, boarding, P1 spiaggia/accompagnatori/interni e PET. Villa con 3 animali, percorsi tra mobili, selezione touch 390×844 e cambio da menu. Acquisto pallina presso Cuccioli e frisbee al supermercato, saldo, annullamento, interruzione, monete insufficienti, duplicati tra negozi, zaino, riapertura, recupero v1/v2, lancio e riporto. Prova fisica iPhone aperta.
+
+🚀 30/12/2026 · 1.6.0 su main b805893. 🟢 PASS Chrome su GitHub Pages, avvio e menu Animali con istruzioni Villa moderna. 👤 Conferma iPhone aperta.
