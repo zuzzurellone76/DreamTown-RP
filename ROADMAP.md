@@ -683,3 +683,7 @@ PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×1
 
 ### 30/12/2026 · Approvazione patch BUG-017 / BUG-018 e DT-072
 🔵 Approvazione esplicita utente: correggere associazione gusti gelateria e congedo improvviso visitatori; autorizzata anche estensione trasporto e coerenza sociale DT-072/042/054/068 secondo criteri sopra registrati. Priorità alta, unica patch prima del ciclo AVATAR/SAVE, mantenendo autonomia, consenso, sicurezza minori e otto visitatori. Verificare cause, test mirati e regressione Chromium, aggiornare registri e pubblicare secondo autorizzazione permanente AGENTS.md. Nessun costo esterno autorizzato. Questa registrazione non attesta implementazione, test o deploy.
+
+
+### DT-073 · Versione visibile accanto al nome del gioco · 30/12/2026
+🔵 Richiesta diretta utente: mostrare la versione effettiva della build accanto a DreamTown nell'HUD in alto a sinistra, anche durante il gioco e negli interni. Usare unica fonte di versione coerente con release e titolo, senza valore fisso obsoleto; caratteri compatti leggibili, evitare sovrapposizioni con saldo e zaino su iPhone. Priorità alta per diagnosi bug, integrare nella prossima patch BUG-017/018. Complessità bassa, nessun costo esterno. Test corrispondenza versione, viewport mobile/desktop e regressione HUD. Nessun codice modificato o test eseguito.
