@@ -292,4 +292,6 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 
 🟢 PASS utente 1.6.0. 🟢 PASS 1.7.0 su 10 suite Node e 10 Playwright Chromium (P0, tre P1, dt068, boarding, pets, petplay, pethome e shopping). Carrello misto, saldo insufficiente, selezione vuota e parziale, annullamento, percorso alla cassa, uscita da porta e mappa, persistenza giochi e regressione. Ripetuti shopping e P0 dopo il filtro articoli in pizzeria. ⚪ iPhone fisico da provare.
 
-🚀 30/12/2026 · 1.7.0 su main b246637. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
+🚀 30/12/2026 · 1.7.0 su main b246637. 🟢 PASS Chrome su GitHub Pages, avvio.
+
+🟢 30/12/2026 · PASS utente 1.7.0 · DT-031/067. Collaudo acquisti concluso per carrello, scelta alla cassa e promemoria del commesso. Dispositivo non specificato nella conferma.

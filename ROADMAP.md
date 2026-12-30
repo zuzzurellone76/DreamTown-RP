@@ -586,4 +586,6 @@ Riscontro utente 1.5.0 positivo sulla grafica e sulle altre funzioni, integrazio
 
 🟢 PASS utente 1.6.0. DT-031/067 · Spesa consapevole. Supermercato, Cuccioli (giochi), pizzeria e gelateria usano il carrello della visita. Ogni articolo costa 5 monete virtuali. Toccare 🛒 per togliere prodotti o raggiungere la cassa a piedi. Compro e Lascio aggiornano il totale e le monete mancanti. Solo a pagamento concluso si ricevono gli articoli scelti e si liberano gli altri. Uscendo dalla porta o con la mappa, il commesso invita con gentilezza a pagare, lasciare tutto o continuare la spesa. Nessuna penalità. I giochi per animali restano acquisti unici salvati in locale v3. Saldo, carrello e alimenti restano di sessione. 👤 Collaudo iPhone aperto. Segue PET 2, bisogni e cure reversibili. Ripristino del codice da 30478a1d467c47bc788eaa6cc0bcbd43ea3856ea.
 
-🚀 30/12/2026 · 1.7.0 su main b246637. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
+🚀 30/12/2026 · 1.7.0 su main b246637. 🟢 PASS Chrome su GitHub Pages, avvio.
+
+🟢 30/12/2026 · PASS utente 1.7.0 · DT-031/067. Collaudo acquisti concluso per carrello, scelta alla cassa e promemoria del commesso. Dispositivo non specificato nella conferma.
