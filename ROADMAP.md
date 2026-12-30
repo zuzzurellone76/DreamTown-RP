@@ -707,3 +707,8 @@ BUG-017, BUG-018, DT-072 trasporto e DT-073 · 🟢 PASS automatico. 👤 Collau
 AVATAR/SAVE · Prima versione per un profilo attivo con ID persistente, contatti virtuali, editor, data di fantasia, dotazione e ripresa locale. 🟢 PASS automatico. 👤 Collaudo utente iPhone aperto. Verificare anteprima, movimento, riapertura, esportazione in File e importazione su Safari. Più profili e famiglie restano nell’evoluzione DT-040, feste complete in P8. Per ora il 29 febbraio ricorre negli anni bisestili. Ripristino del codice da be4839451fc20d935463b0e531c31d28af69b067 dopo backup. I client precedenti non leggono dreamtown.game.
 
 🚀 1.15.0 · d4ad112 · GitHub Pages completato. 🟢 PASS online Chrome su indirizzo principale dopo ricarica. Confermati versione, 200 monete, apertura editor, campi compleanno e comando Partita e backup. 👤 Collaudo iPhone aperto.
+
+
+### 30/12/2026 · 1.15.1
+
+DT-055 · Estensione editor e correzioni BUG-019/020. 👤 Ripetere su iPhone il controllo dei colori, delle gambe e dei nuovi abiti dopo la riapertura. Ripristino del codice da 11faa6f632fa30cbfa4db068c4a20cf4cac2afb4 dopo esportazione. La versione precedente non riconosce le nuove opzioni, scegliere capi compatibili prima del ripristino. DT-040 resta separato.

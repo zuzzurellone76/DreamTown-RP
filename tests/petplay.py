@@ -15,7 +15,7 @@ with sync_playwright() as pw:
         tap(label)
     def visit(i):
         ev(f"stop();r=9;[x,y]=item({i});y+=46;use({i})")
-    ev("""localStorage.setItem(petKey, JSON.stringify({version:1,active:'cuccioli-0',animals:[{kind:0,name:'Lillo',id:'cuccioli-0'}]}))""")
+    ev("""localStorage.removeItem(gameKey);localStorage.setItem(petKey, JSON.stringify({version:1,active:'cuccioli-0',animals:[{kind:0,name:'Lillo',id:'cuccioli-0'}]}))""")
     p.reload()
     assert ev("activePet().variant===0&&activePet().name==='Lillo'")
     visit(0)

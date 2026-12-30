@@ -700,3 +700,8 @@ DT-072 e DT-073 · Implementati consenso, accordo di viaggio, salita e discesa, 
 ### 30/12/2026 · 1.15.0
 
 AVATAR/SAVE · DT-021/039/040/044/054/055/072. Editor condiviso per profilo, boutique e parrucchiera. Fisionomie originali con variazioni indipendenti dal genere e identiche collisioni. Scelta guidata accessibile anche dopo l’avvio. Contatti locali dei residenti con livelli sconosciuto, conoscente e amico, soprannome fra amici. Compleanno opzionale e augurio una volta per anno di calendario. Un solo profilo attivo per browser, niente cloud.
+
+
+### 30/12/2026 · 1.15.1
+
+DT-055 · Estensione approvata dello stile avatar. Pantaloni corti, canottiera e quattro cappelli disegnati per l’avatar. Selezione indipendente e persistente, senza nuovi costi. Restano separati gli altri sviluppi della Boutique.

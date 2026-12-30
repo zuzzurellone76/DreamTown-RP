@@ -26,10 +26,11 @@ function doll(g,n=-1,step=0,pose={}){
  g.save();g.scale(wide,tall);g.translate(0,-Math.abs(step)*.35)
  g.save();g.scale(1,1+leg/17)
  for(let sign of [-1,1]){
-  let a=sign*8-6,b=step*sign
-  box(a,-17+b,12,19,player?pants:'#405782')
-  box(a-1,b-2,14,7,player?shoes:'#fff')
-  box(a-1,b+3,14,2,'#c4d6e8')
+  const x=sign*8-6,b=step*sign,fabric=player?pants:'#405782'
+  box(x,-17+b,12,19,a.bottom===0?fabric:s)
+  if(a.bottom===2)box(x,-17+b,12,10,fabric,2)
+  box(x-1,b-2,14,7,player?shoes:'#fff')
+  box(x-1,b+3,14,2,'#c4d6e8')
  }
  g.restore();g.translate(0,-leg)
  for(const sign of [-1,1]){
@@ -37,7 +38,8 @@ function doll(g,n=-1,step=0,pose={}){
   g.save();g.translate(sign*18,-31);g.rotate(-sign*(pose.lift||0));g.translate(-sign*18,31)
   box(arm,-33-b*.7,10,22,s)
   const extra=a.muscle+(a.build===3?1:0)
-  box(arm-extra*.5,-36-b*.7,10+extra,[8,12,20][a.sleeves],top);g.restore()
+  if(a.sleeves!==3)box(arm-extra*.5,-36-b*.7,10+extra,[8,12,20][a.sleeves],top)
+  g.restore()
  }
  box(-14,-38,28,26,top);box(-14,-16,28,4,'#0002')
  g.textAlign='center';g.textBaseline='middle';g.fillStyle='white';g.font='14px system-ui';g.fillText('♥',0,-25)
@@ -70,7 +72,22 @@ function doll(g,n=-1,step=0,pose={}){
   for(const k of [-1,1]){g.beginPath();g.roundRect(k*6.5-5,-52,10,9,a.glasses===1?5:2);g.stroke()}
   box(-2,-49,4,1.4,g.strokeStyle)
  }
- g.font='24px system-ui';if(n<4)g.fillText(player?hat:['🌸','🧢','🦋','🎀','🟠'][n],0,-68);g.restore()
+ const accessory=player?hat:['🌸','🧢','🦋','🎀'][n]
+ if(accessory==='🧢'){
+  box(-19,-72,38,14,'#347cd2',7);box(-3,-74,6,3,'#25518d')
+  box(-20,-61,33,5,'#204b90');box(-3,-68,6,6,'#ffec93')
+ }else if(accessory==='👒'){
+  box(-16,-73,32,15,'#ffdc86',7);box(-16,-65,32,5,'#ed6887')
+  box(-25,-61,50,5,'#f1bc58');box(10,-66,6,6,'#fff6db')
+ }else if(accessory==='🎩'){
+  box(-16,-77,32,19,'#252640');box(-16,-66,32,6,'#9762cd')
+  box(-23,-61,46,5,'#17192b')
+ }else if(accessory==='berretto'){
+  box(-19,-73,38,17,'#228790',8);box(-5,-80,10,10,'#fff6dc',5)
+  box(-21,-63,42,7,'#68d2c8')
+  for(let x=-16;x<=16;x+=4)box(x,-62,1,5,'#309fa1')
+ }else if(accessory){g.font='24px system-ui';g.fillText(accessory,0,-68)}
+ g.restore()
 }
 function auto(t,model=car,angle=heading,rolling=moving,reversing=false){
  const i=['🚗','🚙','🚕','🛻'].indexOf(model),paint=['#fa535e','#4685ec','#ffc337','#ee8ac7'][i]

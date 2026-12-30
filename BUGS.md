@@ -158,3 +158,9 @@ Il test DT-068 con taxi B3 ha fallito una volta dopo la verifica delle 27 mete. 
 ### 30/12/2026 · 1.14.1
 
 BUG-017 · Riprodotto su Chromium a 390×844. Un array condiviso e il disegno a coordinate fisse trasferivano tutto sul cono. Ora stato separato per banco e ricetta memorizzata all’acquisto. BUG-018 · Il seguito si interrompeva senza risposta per distanza, ingresso o auto e il ricambio ignorava la visibilità. Ora attesa fuori dagli interni, pausa durante il viaggio, saluto prima del ricambio e rimozione fuori campo. 🟢 PASS automatico. 👤 In attesa di conferma utente.
+
+
+### 30/12/2026 · 1.15.1
+
+🔴 FAIL utente 1.15.0 · BUG-019 · Campioni pelle visivamente invertiti su iPhone. I valori erano ordinati correttamente, ma i campioni CSS e l’avatar canvas apparivano diversi. Campioni ora su canvas per tutte le palette.
+🔴 FAIL utente 1.15.0 · BUG-020 · Pantaloni visibili sotto la gonna. Il disegno delle gambe ora tiene conto dell’abito e della pelle, anche per i PNG. 👤 Ricontrollo su iPhone aperto per entrambi.

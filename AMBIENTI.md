@@ -386,3 +386,8 @@ Gelateria · Sei preparazioni indipendenti con quattro gusti, massimo tre strati
 ### 30/12/2026 · 1.15.0
 
 Villa moderna e bicicletta iniziali. In strada scegli Auto → Usa la mia bici e pedala con il joystick. Discesa automatica entrando, in acqua e prima dell’auto. Profilo e stile accessibili anche da Boutique e Parrucchiera. Salvataggio degli arredi della villa, degli oggetti posseduti, dei progressi permanenti e della stanza. Al ripristino le azioni in corso si interrompono, gli articoli non pagati tornano sullo scaffale e i passeggeri riprendono le routine.
+
+
+### 30/12/2026 · 1.15.1
+
+Avatar e accessi all’editor da Boutique e Parrucchiera · Stile → Abito, Maniche e Accessorio per pantaloni corti, canottiera e quattro cappelli. Nessuna modifica ai prezzi o alla cassa.

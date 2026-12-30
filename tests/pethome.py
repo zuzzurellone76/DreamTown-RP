@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     ev=p.evaluate
     def tap(name):
         p.get_by_role('button',name=name,exact=True).tap(timeout=10000)
-    ev("""localStorage.setItem(petKey,JSON.stringify({version:2,active:null,animals:[0,3,4].map((kind,i)=>({kind,name:['Nina','Blu','Teo'][i],id:petId(kind,0),variant:0}))}))""")
+    ev("""localStorage.removeItem(gameKey);localStorage.setItem(petKey,JSON.stringify({version:2,active:null,animals:[0,3,4].map((kind,i)=>({kind,name:['Nina','Blu','Teo'][i],id:petId(kind,0),variant:0}))}))""")
     p.reload()
     ev("enterBuilding(0);resident(family[1]).wait=10")
     p.touchscreen.tap(179,362)

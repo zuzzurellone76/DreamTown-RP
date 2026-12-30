@@ -328,3 +328,8 @@ BUG-017 · Ogni banco ha gusti e decorazione propri. Il carrello, la cassa e lo 
 Nuovi profili locali con nome di fantasia, soprannome, genere facoltativo e compleanno senza anno. Editor con quattro schede, anteprima e scelta casuale. Fisionomie per residenti e visitatori. Villa, bici dal menu Auto e 200 monete nelle nuove partite. Se esiste solo un archivio animali precedente si mantiene il saldo iniziale storico di 250. Salvataggio automatico, manuale, backup JSON e reset in due passaggi da Avatar → Partita e backup.
 
 🚀 1.15.0 · d4ad112 · GitHub Pages completato. 🟢 PASS online Chrome su indirizzo principale dopo ricarica. Confermati versione, 200 monete, apertura editor, campi compleanno e comando Partita e backup. 👤 Collaudo iPhone aperto.
+
+
+### 30/12/2026 · 1.15.1
+
+BUG-019 e BUG-020 · Campioni disegnati come l’anteprima e gambe del colore della pelle sotto la gonna. DT-055 · Pantaloni corti, canottiera, visiera, paglia, cappello elegante e berretto invernale. I valori delle opzioni precedenti sono invariati.
