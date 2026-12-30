@@ -698,3 +698,5 @@ PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×1
 BUG-017, BUG-018, DT-072 trasporto e DT-073 · 🟢 PASS automatico. 👤 Collaudo utente aperto. Ripristino dal commit c8b8eec9a8fd99a0a6062803f89b8a9bd9cbb127. Segue AVATAR/SAVE con fisionomie, compleanno e salvataggi locali.
 
 🚀 1.14.1 · 478f70b · 🟢 PASS avvio, titolo e versione in gioco su Chrome all’indirizzo principale GitHub Pages. Il link con parametro ?v=1.14.1 mostrava ancora 1.14.0 durante la verifica. 👤 Collaudo utente aperto.
+
+🟢 PASS utente 1.14.1 · 30/12/2026 · BUG-017, BUG-018 e DT-073. Collaudo chiuso.
