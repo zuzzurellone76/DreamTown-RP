@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.11.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.12.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -39,8 +39,8 @@ main .pay{background:#166a58;color:white}
 .petCard .well{display:block;margin:6px 0 0;background:#d3f5ea;color:#175345;padding:7px 10px}
 #endFetch{position:fixed;left:12px;top:143px;z-index:5;background:#9e364a;color:white;padding:11px 15px;border-radius:20px}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.11.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.11.0"></script><script src="graphics.js?v=1.11.0"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.12.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.12.0"></script><script src="graphics.js?v=1.12.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -636,6 +636,14 @@ function challenge(a,race){
  board()
 }
 
+let placements={}
+function validLineage(a){
+ return a.lineage===undefined||(!a.parents&&Array.isArray(a.lineage)&&a.lineage.length===2&&a.lineage.every(validPetName))
+}
+function validPlacement(a){
+ return a&&Number.isInteger(a.kind)&&a.kind>=0&&a.kind<6&&Number.isInteger(a.variant)&&a.variant>=0&&a.variant<3&&
+ a.id===petId(a.kind,a.variant)&&validPetName(a.name)&&!a.parents&&validLineage(a)&&(!a.training||validTraining(a.training))
+}
 function loadPets(){
  try{
   petSnapshot=localStorage.getItem(petKey)
@@ -646,7 +654,7 @@ function loadPets(){
   for(const a of data.animals){
    if(data.version===1)a.variant=0
    if(!Number.isInteger(a.variant)||a.variant<0||a.variant>2||!Number.isInteger(a.kind)||!objects[9][a.kind]||a.id!==petId(a.kind,a.variant)||
-      ids.has(a.id)||!validPetName(a.name))throw Error()
+      !validLineage(a)||ids.has(a.id)||!validPetName(a.name))throw Error()
    if(a.care!==undefined&&(!Array.isArray(a.care)||a.care.length!==6||a.care.some(v=>!Number.isInteger(v)||v<0||v>100)))throw Error()
    if(a.training!==undefined&&!validTraining(a.training))throw Error()
    levels(a)
@@ -656,17 +664,19 @@ function loadPets(){
    if(!Array.isArray(a.parents)||a.parents.length!==2||new Set(a.parents).size!==2||
     !a.parents.every(id=>data.animals.some(o=>o.id===id&&o.kind===a.kind&&!o.parents&&ageIndex(o)===2)))throw Error()
   }
+  const homes=data.placements===undefined?{}:data.placements
+  if(!homes||typeof homes!=='object'||Array.isArray(homes)||Object.entries(homes).some(([id,a])=>!['0','1','2','3','5','6'].includes(id)||!validPlacement(a)))throw Error()
   if(data.active!==null&&!ids.has(data.active))throw Error()
   if(data.version===3){
    if(!Array.isArray(data.toys)||data.toys.some(id=>!toyList.some(t=>t.id===id)))throw Error()
    ownedToys=[...new Set(data.toys)]
   }
-  family=data.animals;walkingId=data.active
+  placements=homes;family=data.animals;walkingId=data.active
   pet=objects[9][family.find(a=>a.id===walkingId)?.kind]||''
  }catch{petWarning='Salvataggio non disponibile o incompatibile. I dati precedenti sono protetti. Le modifiche valgono solo per questa partita.'}
 }
-function keepPets(animals,active,toys=ownedToys,requireSave=false){
- const next=JSON.stringify({version:3,animals,active,toys})
+function keepPets(animals,active,toys=ownedToys,requireSave=false,homes=placements){
+ const next=JSON.stringify({version:3,animals,active,toys,placements:homes})
  if(!petWarning)try{
   if(localStorage.getItem(petKey)!==petSnapshot){
    say('Animali aggiornati in un’altra scheda. Ricarica prima di continuare.');return false
@@ -675,7 +685,7 @@ function keepPets(animals,active,toys=ownedToys,requireSave=false){
  }catch{petWarning='Salvataggio non disponibile. Le modifiche valgono solo per questa partita.'}
  if(requireSave&&petWarning)return false
  if(toys!==ownedToys&&petWarning){say('Salvataggio non disponibile. Nessun addebito.');return false}
- ownedToys=toys
+ placements=homes;ownedToys=toys
  family=animals;walkingId=active
  pet=objects[9][family.find(a=>a.id===active)?.kind]||''
  return true
@@ -806,6 +816,11 @@ function pets(){
  const panel=document.createElement('div')
  panel.className='petAlbum'
  main.append(panel)
+ if(Object.keys(placements).length){
+  const note=document.createElement('p');note.className='petStatus'
+  note.textContent='🏡 Nuove famiglie · '+Object.entries(placements).map(([id,a])=>a.name+' con '+chatNames[id]).join(' · ')
+  main.append(note)
+ }
  if(!family.length)panel.textContent='Il tuo primo amico ti aspetta da Cuccioli!'
  for(const a of family){
   const card=document.createElement('div')
@@ -814,6 +829,7 @@ function pets(){
   card.prepend(portrait(a))
   card.querySelector('strong').textContent=a.name
   card.querySelector('small').textContent=coats[a.kind][a.variant][0]+' · '+(a.id===walkingId?'Con te':returning.has(a.id)?'Verso casa':'A casa')
+  if(a.lineage)card.querySelector('small').append(' · Genitori: '+a.lineage.join(' e '))
   if(a.parents)card.querySelector('small').append(' · Genitori: '+a.parents.map(id=>family.find(o=>o.id===id).name).join(' e '))
   if(r===0&&atVilla(a))btn(card,'Porta con te',()=>takeFromVilla(a)).setAttribute('aria-label','Porta con te '+a.name)
   const n=needSignal(a)
@@ -1350,6 +1366,213 @@ function petScene(t,queue,sky=queue){
 }
 const topics=chatNames.map(()=>null)
 // Una posizione per personaggio, anche durante il turno; nessuna chat a distanza.
+// DT-072 · Le visite durano una partita. Solo le famiglie residenti vengono salvate.
+const visitorNames=('Aisha Akira Amara Amir Anaya Andrei Anika Aria Arjun Ayla Bao Basim Beatriz Ben Bruno Camila Carlos Celine Chloé Clara Dalia Daniel Diego Dimitri Edda Elias Ella Emil Enzo Erik Estelle Eva Farah Felix Finn Flora Freya Gabriel Gaia Giulia Greta Hana Hassan Hugo Ida Idris Inès Iris Isabel Ivan Jade Jamal Javier Jiho Jonas José Julia Jun Kai Karim Kenji Kiara Kofi Lara Layla Liam Lina Lorena Luca Luis Luna Mai Malik Manuel Marco Marta Mateo Maya Mei Miguel Mila Milo Mina Mira Nadia Naomi Nia Nico Nina Noah Noor Omar Oscar Pablo Paolo Pedro Pia Priya Rafael Ravi Ren Rita Rosa Ryo Salma Samira Sara Sasha Selma Serena Sofía Sven Tala Tariq Theo Tom Uma Vera Viola Wei Yara Yuki Zara Zoé Alice Alessio Aurora Bianca Dario Elena Fabio Gioia Irene Matteo Pietro Valeria').split(' ')
+const guests=[],offers=new Map(),outings=new Map()
+let deck=[],askDelay=10
+function guestAt(i){return guests[i-7]}
+function newGuest(j){
+ if(!deck.length)deck=visitorNames.filter(n=>!chatNames.includes(n))
+ const i=7+j,name=deck.splice(Math.floor(Math.random()*deck.length),1)[0]
+ const start=[0,9,13,2][j],stops=[0,1,2,9,10,12,13,14].filter(id=>id!==start)
+ const goal=stops[Math.floor(Math.random()*stops.length)]
+ const [u,v]=pos(start)
+ guests[j]={i,x:u,y:v,room:-1,face:Math.floor(Math.random()*4),start,goal,wait:4+j*2,path:[],walking:false}
+ chatNames[i]=name;logs[i]='Ciao, sono '+name+'! Sono in visita a DreamTown. 🧳'
+ topics[i]=null;offers.delete(i);outings.delete(i)
+}
+function visitTick(p,dt){
+ p.walking=false
+ if(p.wait>0){p.wait-=dt;return}
+ if(p.follow&&!p.cross){
+  if(car||r>=0||distanceTo(p)>230){p.follow=false;p.path=[]}
+  else if(distanceTo(p)<65)return
+  else if(!p.cross&&(!p.path.length||span(p.path.at(-1),[x,y])>60))p.path=footRoute([p.x,p.y],[x,y])||[]
+  if(!p.path.length)return
+ }
+ if(!p.path.length){
+  if(p.arrived){newGuest(p.i-7);return}
+  p.path=footRoute([p.x,p.y],pos(p.goal))||[]
+  if(!p.path.length){p.wait=2;return}
+ }
+ const q=p.path[0],from=[p.x,p.y],d=span(from,q)
+ if(d<.1){
+  if(waitAtStripe(p,dt))return
+  p.cross=crossingAt(q,p.path[1]);p.path.shift()
+  if(!p.path.length&&!p.follow){
+   if(span([p.x,p.y],pos(p.start))<5){p.arrived=true;p.wait=3}
+   else{p.goal=p.start;p.wait=12}
+  }
+  return
+ }
+ const next=stepAt(from,direction(from,q),Math.min(d,dt*(p.follow?126:62)))
+ if(!p.cross&&!laneFree(...next,null,27))return
+ ;[p.x,p.y]=next;p.walking=true
+}
+function placedPet(i){return i>=7?guestAt(i)?.animal:placements[i]}
+function adoptable(){return family.filter(a=>!returning.has(a.id))}
+function eligible(i){
+ return !car&&i!==4&&canTalk(i)&&!placedPet(i)&&!petWarning&&adoptable().length>0&&!(i>=7&&guestAt(i).arrived)
+}
+function inviteAdoption(i){
+ const list=adoptable(),a=list[Math.floor(Math.random()*list.length)]
+ offers.set(i,{choice:a,asked:true})
+ logs[i]+='\n'+chatNames[i]+' · Mi piacerebbe adottare '+a.name+'. Ne parliamo?'
+}
+function adoptionChat(i,t){
+ const offer=offers.get(i)
+ if(offer?.choice&&/^(no|no grazie|non ora|annulla)[!. ]*$/i.test(t)){
+  offers.delete(i);askDelay=60;return 'Va bene, resta con te!'
+ }
+ if(offer?.choice&&/^(s[iì]|ok|certo|va bene)[!. ]*$/i.test(t))return 'Parliamone! Apri la proposta e scegli con calma.'
+ if(!/\b(adott\w*|adozione|vuoi (?:un |il mio |la mia )(?:cucciol|can|gatt|animale|pet)\w*)/i.test(t)||/\bnon\b/i.test(t))return null
+ if(i===4)return 'Sono piccolo, per adottare serve un adulto!'
+ if(placedPet(i))return 'Mi occupo già di '+placedPet(i).name+'. Grazie!'
+ if(!eligible(i))return petWarning||'Ne riparliamo a piedi con un animale disponibile.'
+ if(offer?.choice)return 'Sì, vorrei adottare '+offer.choice.name+'!'
+ if((offer?.wait||0)>0||Math.random()<.25){
+  offers.set(i,{wait:35});return 'No, grazie. Ora non ho abbastanza tempo per un animale.'
+ }
+ const list=adoptable()
+ const a=list.find(o=>t.toLowerCase().includes(o.name.toLowerCase()))||list[Math.floor(Math.random()*list.length)]
+ offers.set(i,{choice:a})
+ return 'Sì! Mi piacerebbe adottare '+a.name+'. Ne parliamo?'
+}
+function declineOffer(i){
+ offers.set(i,{wait:50});askDelay=50
+ logs[i]+='\n'+chatNames[i]+' · Va bene, nessun problema!'
+ chat(i)
+}
+function adoptionDeal(i,confirming=false){
+ const offer=offers.get(i),a=offer?.choice
+ if(!eligible(i)||!adoptable().includes(a))return say('La proposta non è più disponibile.')
+ menu((confirming?'💕 Confermi? ':'🐾 Adozione · ')+chatNames[i])
+ main.append(portrait(a))
+ const note=document.createElement('p');note.className='careNote'
+ note.textContent=confirming?a.name+' non sarà più tra i tuoi animali. '+(i>=7?'🧳 '+chatNames[i]+' lascerà la città con il piccolo. Non torneranno.':chatNames[i]+' se ne prenderà cura a DreamTown.')+' La scelta è definitiva.':
+  (offer.reply||'Mi piacerebbe adottare '+a.name+'.')+' · '+petSpecies[a.kind]+' · '+coats[a.kind][a.variant][0]
+ main.append(note)
+ if(confirming){
+  btn(main,'Conferma adozione definitiva',()=>{
+   if(!note.isConnected||offers.get(i)!==offer||!eligible(i)||!adoptable().includes(a))return
+   const other=family.filter(o=>o!==a)
+   // Congela i nomi prima che una variante liberata possa essere adottata ancora.
+   const links=family.filter(o=>o.parents?.includes(a.id)||o===a&&o.parents)
+   const copies=links.map(o=>[o,o.parents])
+   for(const [o,ids] of copies){o.lineage=ids.map(id=>family.find(v=>v.id===id).name);delete o.parents}
+   const homes=i>=7?placements:{...placements,[i]:a}
+   const active=a.id===walkingId?null:walkingId
+   if(!keepPets(other,active,ownedToys,true,homes)){
+    for(const [o,ids] of copies){o.parents=ids;delete o.lineage}
+    note.textContent='Adozione non salvata. Il cucciolo resta con te. Ricarica e riprova.';return
+   }
+   if(!active)buddy=null
+   residents.delete(a.id)
+   if(i>=7){const p=guestAt(i);p.animal=a;p.wait=5;p.follow=false;if(!p.cross)p.path=[];p.goal=p.start}
+   offers.clear();askDelay=40
+   logs[i]+='\n'+chatNames[i]+' · Grazie! Mi prenderò cura di '+a.name+'.'
+   say('💕 '+a.name+' ora vive con '+chatNames[i]+'!')
+  })
+  btn(main,'Rivedi la proposta',()=>adoptionDeal(i))
+ }else{
+  btn(main,'Accetto · '+a.name,()=>adoptionDeal(i,true))
+  for(const other of adoptable())if(other!==a){
+   const b=btn(main,'Proponi '+other.name,()=>{
+    if(!offer.round&&Math.random()<.35){offer.reply='Preferirei '+a.name+'. Vuoi pensarci ancora?'}
+    else{offer.choice=other;offer.reply='Sì, anche '+other.name+' mi piace!'}
+    offer.round=true;adoptionDeal(i)
+   })
+   b.prepend(portrait(other))
+  }
+ }
+ btn(main,'Annulla proposta',()=>declineOffer(i))
+}
+function adoptionControls(i){
+ const row=document.createElement('section');main.append(row)
+ const a=placedPet(i),p=guestAt(i)
+ if(p&&!p.arrived&&!p.animal)btn(row,p.follow?'Aspetta qui':'Seguimi',()=>{
+  p.follow=!p.follow;p.wait=0;if(!p.cross)p.path=[]
+  say(p.follow?'Ti seguo a piedi in città!':'Mi fermo un momento.')
+  if(!p.follow)p.wait=12
+ })
+ if(a){
+  const q=petOuting(i)
+  row.append(a.name+' · '+(q.home?'A casa':q.play?'Gioca':'In passeggiata'))
+  if(!q.home&&r<0)btn(row,'🎾 Gioca con '+a.name,()=>{q.play=5;closeBox()})
+ }else if(offers.get(i)?.choice&&eligible(i)){
+  btn(row,'🐾 Apri proposta',()=>adoptionDeal(i))
+  btn(row,'Non ora',()=>declineOffer(i))
+ }
+ return row
+}
+function petOuting(i){
+ if(!outings.has(i))outings.set(i,{time:0,play:0,home:false})
+ return outings.get(i)
+}
+function townPetsTick(dt){
+ if(!guests.length)for(let j=0;j<4;j++)newGuest(j)
+ for(const p of guests)visitTick(p,dt)
+ for(const [id,o] of offers)if(o.wait>0&&(o.wait-=dt)<=0)offers.delete(id)
+ askDelay-=dt
+ for(let i=0;i<chatNames.length;i++){
+  const a=placedPet(i)
+  if(!a)continue
+  const p=chatPosition(i),q=petOuting(i)
+  q.time+=dt;q.play=Math.max(0,q.play-dt)
+  if(i<7){
+   if(!p||p.room>=0||i===rider){q.home=true;q.time=0;q.play=0;continue}
+   if(q.home&&q.time>22){q.home=false;q.time=0}
+   if(!q.home&&q.time>75&&distanceTo(p)>360){q.home=true;q.time=0}
+  }
+  if(q.home)continue
+  if(p&&p.room<0){
+   const here=[p.x,p.y]
+   if(!q.trail||span(here,q.trail.at(-1))>120)q.trail=[here]
+   if(span(here,q.trail.at(-1))>=4)q.trail.push(here)
+   while(q.trail.length>1&&(span(q.trail[1],here)>34||q.trail.length>12))q.trail.shift()
+  }
+  if(q.time>=12&&!q.auto){q.play=5;q.auto=true}
+  if(q.time<12)q.auto=false
+  if(q.time>30&&!q.home&&Math.floor(q.time/25)!==Math.floor((q.time-dt)/25))q.play=5
+ }
+ if(askDelay<=0&&family.length&&!trip&&!lesson&&!car){
+  const i=talkers().find(j=>eligible(j)&&!offers.has(j))
+  if(i!==undefined){
+   inviteAdoption(i);askDelay=55
+   $('#tip').textContent='💬 '+chatNames[i]+' vorrebbe adottare '+offers.get(i).choice.name+' · Apri Chat'
+   till=performance.now()+5000
+  }
+ }
+}
+function drawTownPets(t,queue,test){
+ for(let i=0;i<chatNames.length;i++){
+  const a=placedPet(i),v=guestAt(i)
+  if(!a&&!v&&!offers.get(i)?.asked)continue
+  const p=chatPosition(i)
+  if(!p||p.room!==r||i===rider)continue
+  const u=x+offset(p.x,x,WIDTH),z=y+offset(p.y,y,HEIGHT)
+  if(v){
+   queue(u,z,()=>{ctx.save();ctx.translate(u,z);oval(0,0,20,6,'#183d5033');animateFriend(v.face,v.walking?'walk':'wave',t/1000);round(-46,-106,92,21,'#234060ed',10);text('🧳 '+chatNames[i],0,-96,12);ctx.restore()})
+   if(!car)test(u,z,'💬 '+chatNames[i],()=>chat(i))
+  }
+  if(offers.get(i)?.asked)queue(u,z+1,()=>text('💬🐾',u,z-122,16))
+  if(!a||petOuting(i).home||inBay(p.x,p.y))continue
+  const q=petOuting(i),f=q.play?Math.sin(Math.PI*q.play/5):0
+  const side=outdoorBlock(p.x+36,p.y)||inBay(p.x+36,p.y)?-1:1
+  const trail=q.trail?.[0]
+  const behind=trail&&span(trail,[p.x,p.y])>21
+  const px=behind?x+offset(trail[0],x,WIDTH):u+side*(36+28*f)
+  const py=(behind?y+offset(trail[1],y,HEIGHT):z)+6-12*f
+  queue(px,z+7,()=>{
+   if(q.play){
+    const flight=Math.sin(q.play*Math.PI/5)
+    text('🎾',u+(px-u)*flight,z-24-36*Math.abs(Math.sin(q.play*3)),16)
+   }
+   petArt(ctx,a,px,py,.78,t,p.walking||!!q.play,a.kind===4&&!!q.play)
+  })
+ }
+}
+
 function parkChild(){
  const run=childClock%11000<7200
  const dx=run?-85*Math.cos((childClock%11000)*Math.PI/3600):-85
@@ -1361,6 +1584,7 @@ function chatPosition(i){
   if(i===rider)return car?{room:-1,x,y}:null
   return {...people[i],room:people[i].room}
  }
+ if(i>=7)return guestAt(i)
  if(i===4)return parkChild()
  const p=staff[i-5]
  if(p.away)return {...p,room:-1}
@@ -1381,11 +1605,11 @@ function chat(i){
   menu('💬 Chat','<p>Nessun personaggio a portata di voce. Avvicinati a qualcuno per parlargli.</p>');return
  }
  if(i!==undefined&&!available.includes(i)){menu('💬 Chat','<p>Questo personaggio non è a portata di voce.</p>');return}
- if(i===undefined)i=available[0]
+ if(i===undefined)i=available.find(j=>offers.get(j)?.asked)??available[0]
  menu('💬 '+chatNames[i],'<small>Personaggi virtuali con risposte automatiche. Evita dati personali.</small>')
  chatActive=i
  grid(available.map(j=>chatNames[j]),j=>chat(available[j]))
- const working=i>=5&&!staff[i-5].away
+ const working=i>=5&&i<7&&!staff[i-5].away
  if(i<friends.length&&!car&&(nearby(i)||following===i||r>=0&&canTalk(i)))btn(main,following===i?'Aspetta qui':'Seguimi',()=>{
   if(!canTalk(i))return say('Avvicinati prima!')
   people[i].curb=null;people[i].wait=null;people[i].path=null;people[i].roomPath=null;people[i].roomGoal=null;following=following===i?-1:i;resetCompanion();if(following>=0){try{sound??=new AudioContext();sound.resume().catch(()=>{})}catch{}}const p=people[i];p.gesture=null;if(following<0&&p.room<0&&closestRoad(p.x,p.y).distance<=54)p.curb=curbAt(p.x,p.y);closeBox();say(following<0?(p.curb?'Ti aspetto a bordo strada!':'Ti aspetto qui!'):'Ti seguo, anche negli edifici!')
@@ -1403,11 +1627,12 @@ function chat(i){
   })
   btn(main,'Seguimi',()=>{logs[i]+='\n'+chatNames[i]+' · La mia mamma mi ha detto di non seguire gli sconosciuti.';refresh()})
  }
- if(i>=5){
+ if(i>=5&&i<7){
   const questions=i===5?['Cosa fai al lavoro?','Pattuglie e sicurezza','Oggetti smarriti','Indagini e indizi','Informazioni sulla città']:['Cosa fai al lavoro?','Prodotti del supermercato','Prezzi e offerte','Dove trovo il latte?','Carrello e cassa']
   grid(['💼 Chiedi del lavoro',...questions.slice(1)],j=>askWorker(questions[j]))
  }
  main.insertAdjacentHTML('beforeend','<div class=log></div><form><input maxlength=200 placeholder="Scrivi qui…"><button>Invia</button></form>')
+ let controls=adoptionControls(i)
  let l=$('.log'),input=$('input')
  function refresh(){l.textContent=logs[i];l.scrollTop=l.scrollHeight}
  refresh()
@@ -1415,11 +1640,13 @@ function chat(i){
   if(!canTalk(i))return say('Non è più a portata di voce.')
   if(!t)return
   const response=Dialoghi.respond(t,{
-   id:i,name:chatNames[i],topic:topics[i],places:places.map(p=>p.slice(p.indexOf(' ')+1)),
+   id:i>=7?guestAt(i).face:i,name:chatNames[i],topic:topics[i],places:places.map(p=>p.slice(p.indexOf(' ')+1)),
    room:r,here:r<0?district():places[r],coins,riding:!!car&&rider===i,
    child:i===4,working,job:i===5?'polizia':i===6?'supermercato':null,
    items:[...bagItems,...(packed?['📖']:[]),...(roomKey?['🔑']:[])]
   })
+  const answer=response.text.includes('dati personali')?null:adoptionChat(i,t)
+  if(answer){response.text=answer;controls.remove();controls=adoptionControls(i)}
   topics[i]=response.topic
   logs[i]+='\nTu · '+t+'\n'+chatNames[i]+' · '+response.text;input.value='';refresh()
  }
@@ -3377,7 +3604,7 @@ function waitAtStripe(state,dt){
  return false
 }
 function yieldToWalkers(a,b){
- for(const state of [trip,trip?.friend,...returning.values()]){
+ for(const state of [trip,trip?.friend,...guests,...returning.values()]){
   const c=state?.cross
   if(!c)continue
   const [u,v]=diff(c.center,[a,b])
@@ -3567,7 +3794,7 @@ pedalButton.classList.toggle('fast',!!car&&drivingSpeed()>285)
 if(!box.open){if(lesson?.partner!==4)childClock+=dt*1000;routines(dt);returnStep(dt)}
 if(box.open&&chatActive!==null&&!canTalk(chatActive))say('Non è più a portata di voce.')
 moving=x!==ox||y!==oy;const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
-if(!box.open){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt)}
+if(!box.open){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt);townPetsTick(dt)}
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;const goalAngle=Math.atan2(y-oy,x-ox)+Math.PI/2;heading=trip&&car?heading+Math.atan2(Math.sin(goalAngle-heading),Math.cos(goalAngle-heading))*Math.min(1,dt*17):goalAngle;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-W/scale,y-H/scale,2*W/scale,2*H/scale,r<0?'#99d6a0':'#253952');near=null;let min=85;
@@ -3601,6 +3828,7 @@ for(let j of rows)for(let i of cols){
  }
  }
  drawTraffic(t)
+ drawTownPets(t,queue,test)
  for(const [index,p] of people.concat(staff.filter(q=>q.away)).entries()){
   const col=index<friends.length?index:5+staff.indexOf(p);
   if(p.room>=0&&!p.away||col===rider||(col===2&&miaPlaying()))continue
