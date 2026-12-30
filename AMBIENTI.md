@@ -360,3 +360,7 @@ DT-020/024/036 · PET 4. A tre stelle il comando compare in Animali per il compa
 ### 30/12/2026 · 1.11.0
 
 DT-020/024/036 · PET 4. In Villa moderna aprire Animali → Un nuovo cucciolo. Due adulti della stessa specie (24 punti ciascuno), senza bisogni segnalati, rientrati o con il giocatore, un posto libero. Scegliere un nome di fantasia diverso da quelli dei genitori. Un solo piccolo, terza variante disponibile, senza costi. Schiusa per tartaruga e pappagallo. Uscire prima della fine annulla. Genitori nella scheda, dati locali v3 compatibili. Il compagno attivo rimane invariato.
+
+### 30/12/2026 · 1.12.0
+
+DT-072 · In chat locale scrivi «Vuoi adottare Luna?» oppure rispondi all’invito 💬🐾 del PNG. Apri proposta, accetta o proponi un altro animale, rivedi e conferma oppure annulla. Un posto per ciascuno dei sei residenti abilitati, Lino escluso. Animali in viaggio esclusi. Le adozioni definitive liberano spazio, conservano i nomi dei genitori e proteggono il salvataggio locale dalle modifiche concorrenti. I residenti alternano custodia a casa simulata, passeggiata e gioco. Quattro visitatori 🧳 a rotazione, 136 nomi, chat, seguito a piedi in esterni, attesa, gioco e adozione. Partenza definitiva con il piccolo, nessun archivio dei visitatori tra sessioni. Nessun servizio esterno o pagamento.

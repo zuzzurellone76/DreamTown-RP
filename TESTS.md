@@ -335,3 +335,7 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🟢 PASS 10 suite Node e 16 Playwright Chromium incluse regressione generale, academy.py, learned.py e nursery.py. Verificate sei specie, nomi, capienza, adulti, specie diverse, bisogni, annullamento, conflitto tra schede, riapertura con genitori, giocattoli e compagno. ⚪ Non eseguito su iPhone fisico.
 
 🚀 1.11.0 · 93026d2 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
+
+### 30/12/2026 · 1.12.0
+
+DT-072 · Iniziale FAIL del disegno in p1_interiors.py e della chat dopo adozione, corretti. 🟢 PASS finale 11 suite Node e 18 Playwright Chromium, incluse regressione generale, exchange.py, guestcheck.py e visitors.cjs. Controllati scelta, annullamento, controproposta, iniziativa PNG, rifiuto, minore, conflitto, riapertura, parentela, gioco, casa, seguito e chat visitatori, 28 itinerari a strade libere. Esaminate schermate di proposta e conferma a 390×844. ⚪ Non eseguito su iPhone fisico.

@@ -133,3 +133,7 @@ DT-071 · Segnalazione utente sul criceto davanti al viso. Causa: disegno dei pe
 DT-071 · 🟢 PASS utente 1.9.0 per le modifiche, con segnalazione sulle chiome. In 1.9.1 il pappagallo in volo o su un appoggio alto viene disegnato dopo le chiome. Le zampe si posano sul bordo superiore in base alla scala dell’albero. Stessa regola per le pause spontanee. Invariati appoggi sui tetti, soste al suolo e profondità degli animali terrestri. Causa: ordine di disegno e appoggio al centro della chioma. 🟢 PASS automatico.
 
 🟢 PASS utente 1.9.1 · DT-071. Confermata la correzione del volo e delle soste del pappagallo sulle chiome. Anomalia chiusa.
+
+### 30/12/2026 · 1.12.0
+
+DT-072 · Risolte in sviluppo la collisione fra i nomi delle funzioni del parco e degli animali adottati e la presenza di visitatori fuori campo nel disegno. Ripetuti i test di adozione e ordinamento dei personaggi.
