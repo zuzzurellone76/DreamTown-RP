@@ -119,3 +119,7 @@ Segnalazione utente C3 su 1.3.4. Alternanza di accelerazione e arresto alla sogl
 ### 29/12/2026 · DT-068 · 1.3.6
 
 Il comando Auto assegnava direttamente le coordinate stradali al giocatore. Rimosso il salto. Verifica automatica positiva.
+
+### 30/12/2026 · PET · 1.6.0
+
+1.5.0 · Animali fermi e impossibilità di ripartire con un cucciolo da casa. Risolti con movimento e scelta in villa in 1.6.0. 🟢 PASS automatico. Conferma utente aperta.

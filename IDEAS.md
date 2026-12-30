@@ -605,3 +605,7 @@ DT-020/036 · Tre varianti grafiche per specie (18 esemplari), adozioni distinte
 💡 DT-070 · Il sentiero delle impronte. Al parco si nasconde un oggetto e si collabora con il cucciolo per trovarlo. Il cane annusa, il pappagallo segnala dall’alto, la tartaruga segue tracce di foglie senza limite di tempo. Solo obiettivi raggiungibili e sicuri, attività interrompibile, nessuna penalità. Priorità proposta 🟡 normale. Fattibilità media, dipende da DT-036, navigazione e parco. Nessun costo esterno previsto.
 
 💡 Estensione DT-060 e DT-036 · Album delle prime volte con figurine per il primo riporto, il primo volo e la prima passeggiata. Solo ricordi di gioco locali. Priorità proposta 🟡 normale. Fattibilità alta per figurine, dipendenza dal salvataggio per animale, nessun costo esterno previsto. Entrambe le proposte attendono approvazione.
+
+### 30/12/2026 · PET · 1.6.0
+
+DT-020/024/036 · In Villa moderna gli animali esplorano la stanza e si fermano evitando i mobili. Tocca il cucciolo o scegli Porta con te sulla sua scheda in Animali. Un solo compagno attivo. Reparto Giochi per animali in Cuccioli e Supermercato, accessibile dal menu Animali o usando gli oggetti dei due negozi. Pallina e frisbee, 5 monete virtuali ciascuno, acquisto unico condiviso tra i cuccioli. Disponibili da Zaino e Animali → Gioca. Salvataggio locale v3 conserva i giochi e legge v1/v2. Saldo e altri oggetti restano di sessione.
