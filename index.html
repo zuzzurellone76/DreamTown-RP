@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.10.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.11.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -39,8 +39,8 @@ main .pay{background:#166a58;color:white}
 .petCard .well{display:block;margin:6px 0 0;background:#d3f5ea;color:#175345;padding:7px 10px}
 #endFetch{position:fixed;left:12px;top:143px;z-index:5;background:#9e364a;color:white;padding:11px 15px;border-radius:20px}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.10.1</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.10.1"></script><script src="graphics.js?v=1.10.1"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.11.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.11.0"></script><script src="graphics.js?v=1.11.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -652,6 +652,10 @@ function loadPets(){
    levels(a)
    ids.add(a.id)
   }
+  for(const a of data.animals)if(a.parents!==undefined){
+   if(!Array.isArray(a.parents)||a.parents.length!==2||new Set(a.parents).size!==2||
+    !a.parents.every(id=>data.animals.some(o=>o.id===id&&o.kind===a.kind&&!o.parents&&ageIndex(o)===2)))throw Error()
+  }
   if(data.active!==null&&!ids.has(data.active))throw Error()
   if(data.version===3){
    if(!Array.isArray(data.toys)||data.toys.some(id=>!toyList.some(t=>t.id===id)))throw Error()
@@ -661,7 +665,7 @@ function loadPets(){
   pet=objects[9][family.find(a=>a.id===walkingId)?.kind]||''
  }catch{petWarning='Salvataggio non disponibile o incompatibile. I dati precedenti sono protetti. Le modifiche valgono solo per questa partita.'}
 }
-function keepPets(animals,active,toys=ownedToys){
+function keepPets(animals,active,toys=ownedToys,requireSave=false){
  const next=JSON.stringify({version:3,animals,active,toys})
  if(!petWarning)try{
   if(localStorage.getItem(petKey)!==petSnapshot){
@@ -669,6 +673,7 @@ function keepPets(animals,active,toys=ownedToys){
   }
   localStorage.setItem(petKey,next);petSnapshot=next
  }catch{petWarning='Salvataggio non disponibile. Le modifiche valgono solo per questa partita.'}
+ if(requireSave&&petWarning)return false
  if(toys!==ownedToys&&petWarning){say('Salvataggio non disponibile. Nessun addebito.');return false}
  ownedToys=toys
  family=animals;walkingId=active
@@ -727,6 +732,75 @@ function visitResident(a){
  learnedButtons(main,a)
  btn(main,'🐾 Porta con te',()=>takeFromVilla(a))
 }
+// PET 4 · La nascita è una scelta esplicita, senza timer durante l'assenza.
+function nurseryReason(){
+ if(r!==0)return 'Vai nella Villa moderna per preparare il nido.'
+ if(family.length>=homePlaces)return 'La casa è piena. Ogni cucciolo ha bisogno del suo spazio.'
+ if(family.length!==2||family[0].kind!==family[1].kind)return 'Per accogliere un piccolo servono due adulti della stessa specie.'
+ if(returning.size)return 'Aspetta che tutti siano tornati a casa.'
+ for(const a of family){
+  if(ageIndex(a)<2)return a.name+' deve crescere ancora. Arriva a 24 punti con cure, giochi e allenamento.'
+  const n=needSignal(a)
+  if(n>=0)return a.name+' · '+hints[n]+' Prima prenditi cura di me.'
+ }
+ return petWarning
+}
+function nursery(){
+ menu('🪺 Un nuovo cucciolo')
+ const reason=nurseryReason()
+ if(reason){
+  main.append(reason)
+  btn(main,'🐾 Tutti gli animali',pets)
+  return
+ }
+ const [a,b]=family,kind=a.kind
+ const variant=coats[kind].findIndex((_,v)=>v!==a.variant&&v!==b.variant)
+ const child={kind,variant,id:petId(kind,variant),parents:[a.id,b.id]}
+ const canvas=arena(),g=canvas.getContext('2d')
+ const egg=kind>=4
+ function scene(p){
+  g.fillStyle='#ffedcd';g.fillRect(0,0,560,264)
+  g.fillStyle='#91d4be';g.beginPath();g.ellipse(280,192,253,56,0,0,Math.PI*2);g.fill()
+  const wave=Math.sin(p*Math.PI)
+  petArt(g,a,116+47*wave,184,2.4,800+p*1400,p>0&&p<1)
+  petArt(g,b,444-47*wave,184,2.4,800+p*1400,p>0&&p<1)
+  g.textAlign='center';g.font='72px sans-serif'
+  if(p<.55){g.fillText(egg?'🥚':'🧺',280+wave*Math.sin(p*35)*8,210)}
+  else petArt(g,child,280,210-24*Math.sin((p-.55)*Math.PI/.45),1.7,800+p*1400)
+  if(p>0){g.font='40px sans-serif';g.fillText('💕',280,99-38*wave)}
+ }
+ scene(0)
+ const note=document.createElement('p');note.className='careNote';note.setAttribute('role','status')
+ note.textContent=a.name+' e '+b.name+' possono avere un piccolo. Occuperà l’ultimo posto in casa. Scegli un nome di fantasia.'
+ const name=document.createElement('input')
+ name.setAttribute('aria-label','Nome del piccolo');name.maxLength=16;name.placeholder='Nome del piccolo';name.autocomplete='off'
+ main.append(note,name)
+ const start=btn(main,egg?'🥚 Fai schiudere l’uovo':'💕 Accogli il piccolo',()=>{
+  if(start.disabled||!canvas.isConnected)return
+  child.name=name.value.trim().normalize('NFC')
+  if(!validPetName(child.name)){note.textContent='Scegli un nome con lettere, senza numeri.';name.focus();return}
+  if(family.some(o=>o.name.toLowerCase()===child.name.toLowerCase())){note.textContent='Scegli un nome diverso da quello dei genitori.';return}
+  const reason=nurseryReason()
+  if(reason){note.textContent=reason;return}
+  start.disabled=true;name.disabled=true
+  note.textContent='Il nido è pronto! Se esci ora puoi riprovare più tardi.'
+  const begin=performance.now()
+  function frame(now){
+   if(!box.open||!canvas.isConnected)return
+   const p=Math.max(0,Math.min(1,(now-begin)/2200))
+   scene(p)
+   if(p<1)return requestAnimationFrame(frame)
+   if(nurseryReason()||family[0]!==a||family[1]!==b||!keepPets([...family,child],walkingId,ownedToys,true)){
+    scene(0);note.textContent='Nascita non salvata. Ricarica il gioco e riprova.';return
+   }
+   start.remove();name.remove()
+   note.textContent='Benvenuto, '+child.name+'! Ora siete in tre. Trovi il piccolo in villa.'
+   btn(main,'🐾 Conosci '+child.name,()=>visitResident(child))
+  }
+  requestAnimationFrame(frame)
+ })
+}
+
 function pets(){
  menu('🐾 I miei animali · '+family.length+'/'+homePlaces,'<small>Adotta da Cuccioli. Puoi scegliere chi portare con te anche nella Villa moderna.</small>')
  const panel=document.createElement('div')
@@ -740,6 +814,7 @@ function pets(){
   card.prepend(portrait(a))
   card.querySelector('strong').textContent=a.name
   card.querySelector('small').textContent=coats[a.kind][a.variant][0]+' · '+(a.id===walkingId?'Con te':returning.has(a.id)?'Verso casa':'A casa')
+  if(a.parents)card.querySelector('small').append(' · Genitori: '+a.parents.map(id=>family.find(o=>o.id===id).name).join(' e '))
   if(r===0&&atVilla(a))btn(card,'Porta con te',()=>takeFromVilla(a)).setAttribute('aria-label','Porta con te '+a.name)
   const n=needSignal(a)
   const care=btn(card.querySelector('div'),n<0?'💚 Bisogni e cure':'💛 '+hints[n],()=>carePage(a))
@@ -775,6 +850,7 @@ function pets(){
  }
  if(a&&afloat()&&a.kind===0)btn(main,'🎾 Gioca in acqua',chooseToy)
  else if(a&&(car||afloat()))main.append('Torna a piedi sulla terraferma per giocare insieme.')
+ if(r===0||family.length>=2)btn(main,'🪺 Un nuovo cucciolo',nursery)
  if(isToyShop())btn(main,'🛍️ Giochi per animali',toyShop)
  if(r!==9)btn(main,'📍 Vai a Cuccioli',()=>navigateTo(...pos(9)))
  else main.append('Avvicinati a un animale e premi Usa.')
