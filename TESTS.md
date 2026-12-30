@@ -315,3 +315,7 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🚀 30/12/2026 · 1.9.1 su main f1d7d4e. 🟢 PASS Chrome su GitHub Pages, avvio.
 
 🟢 PASS utente 1.9.1 · DT-071. Confermata la correzione del volo e delle soste del pappagallo sulle chiome. Anomalia chiusa.
+
+### 30/12/2026 · 1.10.0
+
+🟢 PASS 10 suite Node e 14 Playwright Chromium, incluse regressione P0, movimento e traffico, interni, acquisti, accompagnatori, spiaggia, pet e chiome. tests/academy.py su viewport mobile verifica interruzione, premi, memoria con errore e recupero, Coppa, progressi individuali cane e tartaruga, crescita, sete, migrazione e protezione dati non validi. ⚪ Non eseguito su iPhone fisico.

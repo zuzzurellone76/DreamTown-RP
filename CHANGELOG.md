@@ -270,3 +270,7 @@ DT-071 approvata il 30/12/2026, integrazione PET 3 e DT-049. Se ha molta fame, s
 DT-071 · 🟢 PASS utente 1.9.0 per le modifiche, con segnalazione sulle chiome. In 1.9.1 il pappagallo in volo o su un appoggio alto viene disegnato dopo le chiome. Le zampe si posano sul bordo superiore in base alla scala dell’albero. Stessa regola per le pause spontanee. Invariati appoggi sui tetti, soste al suolo e profondità degli animali terrestri.
 
 🚀 30/12/2026 · 1.9.1 su main f1d7d4e. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
+
+### 30/12/2026 · 1.10.0
+
+DT-020/024/036 · PET 4. Approvati e implementati allenamento positivo, comandi, crescita, gioco di memoria e gare. Aprire Allenamento da Animali con compagno a piedi o toccando un residente in Villa moderna. Due comandi comuni e una specialità per specie. Dopo l’animazione fai i complimenti. Tre stelle per imparare un comando. Una stella per ciascuno apre la Coppa delle zampe, 5 prove di precisione contro Pip, senza timer. Memoria con sequenze da 1 a 5. Crescita con lodi, cure utili, riporto e giochi. Giovane a 8 punti, adulto a 24, aumento visibile della taglia. Nessuna penalità per assenza. Progressi individuali locali v3 opzionali, nessun costo.
