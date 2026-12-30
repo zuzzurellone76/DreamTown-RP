@@ -292,3 +292,5 @@ DT-020/024/036 · PET 4. In Villa moderna aprire Animali → Un nuovo cucciolo. 
 ### 30/12/2026 · 1.12.0
 
 DT-072 · In chat locale scrivi «Vuoi adottare Luna?» oppure rispondi all’invito 💬🐾 del PNG. Apri proposta, accetta o proponi un altro animale, rivedi e conferma oppure annulla. Un posto per ciascuno dei sei residenti abilitati, Lino escluso. Animali in viaggio esclusi. Le adozioni definitive liberano spazio, conservano i nomi dei genitori e proteggono il salvataggio locale dalle modifiche concorrenti. I residenti alternano custodia a casa simulata, passeggiata e gioco. Quattro visitatori 🧳 a rotazione, 136 nomi, chat, seguito a piedi in esterni, attesa, gioco e adozione. Partenza definitiva con il piccolo, nessun archivio dei visitatori tra sessioni. Nessun servizio esterno o pagamento.
+
+🚀 1.12.0 · 0b78b07 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.

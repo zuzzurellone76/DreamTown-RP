@@ -339,3 +339,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 30/12/2026 · 1.12.0
 
 DT-072 · Iniziale FAIL del disegno in p1_interiors.py e della chat dopo adozione, corretti. 🟢 PASS finale 11 suite Node e 18 Playwright Chromium, incluse regressione generale, exchange.py, guestcheck.py e visitors.cjs. Controllati scelta, annullamento, controproposta, iniziativa PNG, rifiuto, minore, conflitto, riapertura, parentela, gioco, casa, seguito e chat visitatori, 28 itinerari a strade libere. Esaminate schermate di proposta e conferma a 390×844. ⚪ Non eseguito su iPhone fisico.
+
+🚀 1.12.0 · 0b78b07 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
