@@ -299,3 +299,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 30/12/2026 · 1.8.0
 
 🟢 PASS 1.8.0 su 10 suite Node e 11 Playwright Chromium (P0, tre P1, dt068, boarding, pets, petplay, pethome, shopping e petcare). Touch 390×844, salvataggi precedenti, bisogni individuali, cure animate e interrotte, villa, recupero, felicità dopo riporto, pausa simulata tramite document.hidden, riapertura, protezione dati errati. ⚪ iPhone fisico da provare.
+
+🚀 30/12/2026 · 1.8.0 su main 3cbb814. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.

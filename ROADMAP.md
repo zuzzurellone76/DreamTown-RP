@@ -593,3 +593,5 @@ Riscontro utente 1.5.0 positivo sulla grafica e sulle altre funzioni, integrazio
 ### 30/12/2026 · 1.8.0
 
 DT-020/024/036 · PET 2. In Animali apri Bisogni e cure o il messaggio del singolo cucciolo. In Villa moderna puoi anche toccare un residente. Sei indicatori personali e kit gratuito a casa o in passeggiata a piedi. Alimento per specie, acqua, pulizia, riposino, coccole e cura del malessere con animazioni interrompibili nel pannello. Il riporto aumenta la felicità. Ogni 30 secondi di simulazione attiva i bisogni diminuiscono, più lentamente a casa. La salute cala solo con bisogni molto bassi e recupera con le attenzioni. Nessuna morte o penalità permanente. Nessun recupero del tempo trascorso fuori gioco. Salvataggio locale v3 esteso con campo opzionale care, compatibile con v1–3. Nessun acquisto richiesto. 👤 Collaudo iPhone aperto. Segue PET 3, completare attesa e movimento sicuro, mantenendo le funzioni anticipate. Ripristino del codice da ed6493dbc3e436f738746a000074cdd81e7dc6fb.
+
+🚀 30/12/2026 · 1.8.0 su main 3cbb814. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
