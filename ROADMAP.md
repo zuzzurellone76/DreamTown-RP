@@ -647,3 +647,9 @@ DT-072 · 🔴 Approvata, in sviluppo. Adozioni da parte di PNG e visitatori. Ch
 DT-072 · In chat locale scrivi «Vuoi adottare Luna?» oppure rispondi all’invito 💬🐾 del PNG. Apri proposta, accetta o proponi un altro animale, rivedi e conferma oppure annulla. Un posto per ciascuno dei sei residenti abilitati, Lino escluso. Animali in viaggio esclusi. Le adozioni definitive liberano spazio, conservano i nomi dei genitori e proteggono il salvataggio locale dalle modifiche concorrenti. I residenti alternano custodia a casa simulata, passeggiata e gioco. Quattro visitatori 🧳 a rotazione, 136 nomi, chat, seguito a piedi in esterni, attesa, gioco e adozione. Partenza definitiva con il piccolo, nessun archivio dei visitatori tra sessioni. Nessun servizio esterno o pagamento. 👤 Collaudo iPhone aperto. Rimane aperto anche il collaudo utente delle nascite. Segue PET 5, veterinario. Ripristino del codice da 4d75f5c584f5079fd31f88e3f369de41f967e107.
 
 🚀 1.12.0 · 0b78b07 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
+
+🟢 PASS utente 1.12.0 · DT-072 adozioni e visitatori.
+
+### 30/12/2026 · 1.12.1
+
+DT-072 · Otto visitatori esterni simultanei anziché quattro, otto punti di partenza. Invariati residenti, nomi, ricambio e adozioni. Ripristino da 33fee9c2e9c5a8976dd71484ff87b8a4e4d6151c. 👤 Collaudo aperto.
