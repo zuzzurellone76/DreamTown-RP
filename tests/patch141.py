@@ -1,0 +1,82 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox'])
+    p=b.new_page(viewport={'width':390,'height':844},has_touch=True)
+    errors=[]
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.goto((Path(__file__).resolve().parents[1]/'index.html').as_uri())
+    ev=p.evaluate
+    def tap(name):
+        p.get_by_role('button',name=name,exact=True).tap(timeout=10000)
+    for width in [320,375,390,430,1280]:
+        p.set_viewport_size(dict(width=width,height=844))
+        assert ev("""()=>{const el=$('#build'),a=el.getBoundingClientRect(),b=$('#cash').getBoundingClientRect(),z=$('#bag').getBoundingClientRect()
+        return a.width>0&&a.right<b.left&&b.right<z.left&&z.right<=innerWidth&&document.title.endsWith(el.textContent)}"""),width
+    p.set_viewport_size(dict(width=390,height=844))
+    ev("enterBuilding(11);coins=30")
+    def act(label):
+        tap(label)
+        ev("lessonTick(Infinity,false)")
+    for i in range(6):
+        for f in ['🍓','🥭','🫐','🍫']:
+            ev(f"use({i})")
+            act('+ '+f)
+            assert ev(f"desserts[{i}].layers.join('')==='{f}'&&desserts.every((d,j)=>j==={i}||!d.layers.length)")
+            ev(f"use({i})")
+            act('Assaggia')
+    for i in [0,1,2]:
+        ev(f"use({i})")
+        act('+ 🍓')
+        ev(f"use({i})")
+        act('Metti nel carrello · 5 💵')
+    ev("use(1)")
+    act('+ 🍫')
+    ev("use(1)")
+    act('Metti nel carrello · 5 💵')
+    assert ev("cart.join(' ')==='🍦🍓 🍧🍓 🍨🍓 🍧🍫'")
+    ev("cartMenu()")
+    act("Togli 🍧🍓 Granita")
+    ev("x=90;y=450;checkout()")
+    act('Paga 15 💵')
+    assert ev("coins===15&&bagItems.join(' ')==='🍦🍓 🍨🍓 🍧🍫'&&!cart.length")
+    ev("inventory()")
+    tap("🍧🍫")
+    act('Assaggia')
+    assert ev("bagItems.length===2")
+    print('PASS HUD e gelateria')
+    ev("""exitBuilding();traffic.length=0;x=816;y=1100;Object.assign(guestAt(7),{x:816,y:1120,path:[],wait:12,consent:false,cross:null});chat(7)""")
+    def ask(msg):
+        p.locator('form input').fill(msg)
+        tap('Invia')
+    ask('Vuoi salire in auto?')
+    assert ev("guestAt(7).consent===false&&/Preferisco|dispiace/.test(logs[7])")
+    ask('Andiamo al parco insieme?')
+    assert ev("guestAt(7).plan===places.length&&guestAt(7).follow"),ev("logs[7]")
+    name=ev('chatNames[7]')
+    ev("closeBox();garageMenu()")
+    tap('🚙')
+    tap(name)
+    assert ev("!!trip?.pickup&&!car")
+    p.wait_for_function("car==='🚙'&&rider===7",timeout=10000)
+    assert ev("canTalk(7)&&!canTalk(4)&&guestRide(guestAt(8)).includes('posto')")
+    ev("garageMenu()")
+    tap("Scendi")
+    p.wait_for_function("!guestAt(7).disembarking")
+    assert ev("rider<0&&guestAt(7).follow&&closestRoad(guestAt(7).x,guestAt(7).y).distance>=61")
+    ev("farewell(guestAt(7))")
+    assert ev("logs[7].includes('devo andare')&&chatNames[7]==='"+name+"'")
+    assert ev("""()=>{const g=guestAt(7);for(let n=0;n<6000&&guestAt(7)===g;n++)visitTick(g,.05)
+    return guestAt(7)!==g&&!guestVisible(g)&&guests.length===8}""")
+    ev("""stop();x=858;y=1100;car='🚗';rider=-1;Object.assign(guestAt(8),{x:816,y:1120,path:[],wait:12,consent:true,cross:null});garageMenu()""")
+    tap("Fai salire "+ev('chatNames[8]'))
+    p.wait_for_function('rider===8',timeout=8000)
+    ev("garageMenu()")
+    tap("Fai scendere "+ev('chatNames[8]'))
+    ev("closeBox()")
+    p.wait_for_function('rider===-1&&!guestAt(8).disembarking')
+    assert ev("car==='🚗'&&closestRoad(guestAt(8).x,guestAt(8).y).distance>=61")
+    assert not errors,errors
+    print('PASS accordo, rifiuto, posto, viaggio, discesa, congedo e ricambio')
+    b.close()

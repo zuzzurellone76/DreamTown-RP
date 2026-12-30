@@ -312,3 +312,8 @@ DT-020/024/036 · PET 5. Da Animali presso Cuccioli, visita animata del compagno
 PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×10 e le 16 sedi esistenti. Veterinario E1, banco 🩺 per le visite. Pensione animali E2, campanello 🛎️ per affido e ritiro. Entrambi disponibili sulla mappa, nella chat e dal menu Animali nella sede pertinente. Cuccioli B3 conserva adozioni, alimentazione e acquisti. Pet sitter in villa e custodie v3 invariati.
 
 🚀 1.14.0 · 3772e3a · 🟢 PASS avvio online su Chrome e mappa con le due nuove destinazioni. 👤 Collaudo iPhone aperto.
+
+
+### 30/12/2026 · 1.14.1
+
+BUG-017 · Ogni banco ha gusti e decorazione propri. Il carrello, la cassa e lo zaino conservano la ricetta scelta. BUG-018 / DT-072 · I visitatori adulti possono accettare o rifiutare i passaggi. Se avete concordato una meta, scegli il loro nome in Auto. Saluto e uscita fuori campo. DT-073 · Versione accanto al nome anche sugli schermi piccoli.

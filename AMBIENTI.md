@@ -376,3 +376,8 @@ DT-020/024/036 · PET 5. Da Animali presso Cuccioli, visita animata del compagno
 ### 30/12/2026 · 1.14.0
 
 PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×10 e le 16 sedi esistenti. Veterinario E1, banco 🩺 per le visite. Pensione animali E2, campanello 🛎️ per affido e ritiro. Entrambi disponibili sulla mappa, nella chat e dal menu Animali nella sede pertinente. Cuccioli B3 conserva adozioni, alimentazione e acquisti. Pet sitter in villa e custodie v3 invariati.
+
+
+### 30/12/2026 · 1.14.1
+
+Gelateria · Sei preparazioni indipendenti con quattro gusti, massimo tre strati e ciliegia. Ogni ricetta distinta costa 5 monete come il prodotto semplice. Durante la spesa si possono togliere singole varianti. In città gli otto visitatori possono salire con il giocatore, anche ad auto ferma. Se hanno adottato un cucciolo ripartono con lui.

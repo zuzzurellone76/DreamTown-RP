@@ -43,7 +43,7 @@ const ctx=new CanvasModel();
 const scope=vm.createContext({
   Path2D:Path,ctx,
   wrap:(n,p)=>n-Math.floor(n/p)*p,tree(){},round(){},text(){},
-  x:0,y:0,car:'',rider:-1,surf:false,heading:0, friends:['Sofia','Leo','Mia','Emma'],say(){},
+  x:0,y:0,car:'',rider:-1,surf:false,heading:0, chatNames:['Sofia','Leo','Mia','Emma'],say(){},
 });
 vm.runInContext(body,scope);
 const ev=s=>vm.runInContext(s,scope);

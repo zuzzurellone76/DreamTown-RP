@@ -17,7 +17,7 @@ run(10,3,'cassa');for(let t=0;trip&&t<300;t++){const q=autoStep(5.8,.04);if(q)[x
 # Pizzeria
 for(let a of ['Stendi','pomodoro','Inforna'])run(6,0,a);for(let n=4;n;n--){run(6,2,'Servi');run(6,-1,'Sofia');if(slices!==n-1)return false}return !dough
 # Gelateria
-for(let a of ['+ 🍓','+ 🥭','+ 🍫','Decora'])run(11,0,a);scenery(0);run(11,0,'Assaggia');return scoops.join('')==='🍓🥭'&&!decor
+for(let a of ['+ 🍓','+ 🥭','+ 🍫','Decora'])run(11,0,a);scenery(0);run(11,0,'Assaggia');return desserts[0].layers.join('')==='🍓🥭'&&!desserts[0].cherry
 # Boutique
 let old=shirt;run(5,0,'Prova');run(5,-1,'Annulla');return shirt===old
 run(5,2,'Prova');run(5,-1,'Conferma');run(5,5,'pacchetto');return outfit.shoes==='#ff7499'

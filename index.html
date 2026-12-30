@@ -1,11 +1,11 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.14.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.14.1</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
 @media(max-width:410px){
 header{gap:4px;left:6px;right:6px;justify-content:space-between}
 header b,#bag{font-size:12px;padding:8px;white-space:nowrap}
-header small{display:none}nav{top:54px;gap:4px;right:5px;max-height:calc(100dvh - 200px)}
+header small{display:inline;font-size:11px}nav{top:54px;gap:4px;right:5px;max-height:calc(100dvh - 200px)}
 nav button{padding:5px;font-size:10px}nav i{font-size:20px}
 #tip{max-width:70%;left:44%;font-size:12px;padding:7px}
 }
@@ -38,10 +38,12 @@ main .pay{background:#166a58;color:white}
 .careScene{display:block;width:100%;height:auto;position:static;background:#fff2df;border-radius:20px;margin-bottom:12px}
 .petCard .well{display:block;margin:6px 0 0;background:#d3f5ea;color:#175345;padding:7px 10px}
 #endFetch{position:fixed;left:12px;top:143px;z-index:5;background:#9e364a;color:white;padding:11px 15px;border-radius:20px}
+@media(max-width:355px){header b,#bag{font-size:11px;padding:6px 4px}header{gap:2px}}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.14.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.14.0"></script><script src="graphics.js?v=1.14.0"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.14.1"></script><script src="graphics.js?v=1.14.1"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
+if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta|🩺 Veterinario|🧸 Pensione animali'.split('|');
 let objects=['🛋️ 📺 🛏️ 🪴 🍳 🧸','📚 📝 🎒 🪑 🌍 🎨','🛏️ 🩺 🧸 💻 🪴 🛋️','🛏️ 🐚 🛋️ 🏄 🌴 🍹','💻 🔐 💰 🪴 🪑 📁','👗 👒 👟 🪞 🎀 🛍️','🍕 🥤 🍽️ 🧑‍🍳 🍅 🪑','🛏️ 🎹 🛋️ 🌸 🪞 🧸','📻 💻 🔎 🪑 📋 🚨','🐶 🐱 🐰 🐹 🦜 🐢','🍎 🥐 🍉 🛒 🥛 🍓','🍦 🍧 🍨 🍓 🍪 🧁','🛎️ 🛏️ 🛁 🛋️ 📺 🪴','📽️ 🍿 🎟️ 🪑 🥤 🎬','✂️ 🪞 🎀 🧴 💇 🌸','👑 💎 📚 🕯️ 🛏️ 🗝️','🩺 🔎 🩹 🪴 📋 🧼','🛎️ 🧸 🛏️ 🥣 🎾 🪴'].map(a=>a.split(' '));
@@ -192,7 +194,7 @@ const productNames={
  '🍦':'Gelato','🍧':'Granita','🍨':'Coppa','🍪':'Biscotto','🧁':'Dolcetto'
 }
 const toyFor=icon=>toyList.find(t=>t.icon===icon)
-const productLabel=icon=>icon+' '+(toyFor(icon)?.name||productNames[icon]||'Articolo')
+const productLabel=icon=>icon+' '+(toyFor(icon)?.name||productNames[icon]||productNames[dessertIcon(icon)]||'Articolo')
 const nearCounter=()=>shopRooms.includes(r)&&Math.hypot(x-counter[0],y-counter[1])<85
 const cartButton=$('#basket')
 function updateCart(){
@@ -203,9 +205,15 @@ function shelf(icon){
  if(!shopRooms.includes(r)||lesson)return
  const remove=cart.includes(icon),toy=toyFor(icon)
  if(toy&&ownedToys.includes(toy.id))return
- beginActivity(icon,remove?'Riponi':'Metti nel carrello','sort','🛒',()=>{
+ beginActivity(r===11?dessertIcon(icon):icon,remove?'Riponi':'Metti nel carrello','sort','🛒',()=>{
   if(remove)cart.splice(cart.indexOf(icon),1)
-  else if(!cart.includes(icon))cart.push(icon)
+  else if(!cart.includes(icon)){
+   cart.push(icon)
+   if(r===11){
+    const i=objects[11].indexOf(dessertIcon(icon))
+    if(i>=0&&recipe(i)===icon)desserts[i]={layers:[],cherry:''}
+   }
+  }
   updateCart()
   say(remove?'Rimesso a posto!':icon+' nel carrello · Tocca 🛒 per andare alla cassa')
  })
@@ -1557,17 +1565,93 @@ function newGuest(j){
  chatNames[i]=name;logs[i]='Ciao, sono '+name+'! Sono in visita a DreamTown. 🧳'
  topics[i]=null;offers.delete(i);outings.delete(i)
 }
+// Una promessa vale per l'uscita corrente. Un rifiuto resta valido se si riapre Auto.
+function guestRide(p){
+ if(p.arrived||p.animal)return 'Devo ripartire, facciamo un’altra volta!'
+ if(p.cross)return 'Finisco di attraversare, poi riproviamo!'
+ if(rider>=0&&rider!==p.i)return 'Non c’è posto. Andiamo a piedi oppure torna a prendermi!'
+ if(p.plan==null&&p.consent==null)p.consent=Math.random()<.65
+ if(p.plan==null&&!p.consent)return p.face%2?'Preferisco andare a piedi, grazie!':'Mi dispiace, oggi non ne ho voglia.'
+ p.consent=true
+ return ''
+}
+function guestReply(i,t,response){
+ const p=guestAt(i)
+ if(!p)return
+ const ride=/\b(auto|macchina|passaggio)\b/i.test(t)
+ const invite=/\b(andiamo|vieni|giochiamo|prendiamo|accompagni|andare|venire)\b/i.test(t)
+ if(!ride&&!invite&&topics[i]!=='destination')return
+ if(/\b(non|no|dove)\b/i.test(t))return
+ if(car&&rider===i)return ride?'Sono già in auto con te!':null
+ if(p.arrived||p.animal)return 'Devo ripartire, ci vediamo!'
+ if(Number.isInteger(response.topic)&&(invite||topics[i]==='destination')){
+  p.plan=response.topic;p.follow=true;p.wait=0;p.consent=true
+  if(!p.cross)p.path=[]
+  return 'Volentieri! '+(places[p.plan]||['Parco','Spiaggia'][p.plan-places.length])+' insieme! Ti seguo. Se andiamo in auto scegli il mio nome.'
+ }
+ if(ride)return guestRide(p)||'Sì, salgo volentieri! Apri Auto e scegli il mio nome.'
+}
+function guestVisible(p){
+ if(r>=0||typeof innerWidth!=='number')return false
+ const scale=Math.min(1.2,innerWidth/460)
+ return Math.abs(offset(p.x,x,WIDTH))*scale<innerWidth*.55+85&&Math.abs(offset(p.y,y,HEIGHT))*scale<innerHeight*.55+155
+}
+function farewell(p){
+ p.follow=false;p.plan=null;p.consent=null;p.arrived=true;p.wait=3;p.path=[]
+ const line='Ciao, devo andare! A presto!'
+ logs[p.i]+='\n'+chatNames[p.i]+' · '+line
+ if(guestVisible(p)&&distanceTo(p)<300)say(chatNames[p.i]+' · '+line)
+}
 function visitTick(p,dt){
  p.walking=false
+ if(p.board){
+  const b=p.board
+  if(!car||car!==b.model||rider>=0||gap(x,y,b)>1||(b.time+=dt)>15){
+   p.board=null;p.path=b.path.slice(0,-1);if(!p.path.length)p.cross=null;return say(chatNames[p.i]+' · Aspettami sul marciapiede!')
+  }
+  const pt=b.path[0],d=gap(...pt,p)
+  if(d<.1){
+   if(waitAtStripe(b,dt))return
+   p.cross=crossingAt(pt,b.path[1]);b.path.shift()
+   if(!b.path.length){p.board=null;rider=p.i;resetCompanion();say(chatNames[rider]+' a bordo!')}
+   return
+  }
+  const next=stepAt([p.x,p.y],direction([p.x,p.y],pt),Math.min(d,dt*165))
+  if(laneFree(...next,null,27)){[p.x,p.y]=next;p.walking=true}
+  return
+ }
+ if(p.disembarking){
+  const pt=p.path[0],d=gap(...pt,p)
+  if(d>.1){
+   const next=stepAt([p.x,p.y],direction([p.x,p.y],pt),Math.min(d,dt*165))
+   if(laneFree(...next,null,27)){[p.x,p.y]=next;p.walking=true}
+   return
+  }
+  p.disembarking=false;p.path=[];p.follow=p.plan!=null;p.plan=null;p.wait=p.follow?0:8
+  return
+ }
+ if(p.i===rider){p.x=x;p.y=y;return}
+ if(trip?.friend?.p===p){escortWalk(p,dt);return}
  if(p.wait>0){p.wait-=dt;return}
+ if(p.arrived&&!p.cross&&!guestVisible(p)){
+  newGuest(p.i-7)
+  const next=guestAt(p.i)
+  if(guestVisible(next)){next.x=p.x;next.y=p.y}
+  return
+ }
  if(p.follow&&!p.cross){
-  if(car||r>=0||distanceTo(p)>230){p.follow=false;p.path=[]}
+  if(r>=0)return
+  if(car&&distanceTo(p)<=160)return
+  if(car||distanceTo(p)>220&&!trip&&p.plan==null){farewell(p);return}
   else if(distanceTo(p)<65)return
   else if(!p.cross&&(!p.path.length||span(p.path.at(-1),[x,y])>60))p.path=footRoute([p.x,p.y],[x,y])||[]
   if(!p.path.length)return
  }
  if(!p.path.length){
-  if(p.arrived){newGuest(p.i-7);return}
+  if(p.arrived){
+   // Continua lungo i marciapiedi finché è fuori campo.
+   p.goal=visitorStarts.reduce((best,id)=>span([x,y],pos(id))>span([x,y],pos(best))?id:best)
+  }
   p.path=footRoute([p.x,p.y],pos(p.goal))||[]
   if(!p.path.length){p.wait=2;return}
  }
@@ -1576,12 +1660,13 @@ function visitTick(p,dt){
   if(waitAtStripe(p,dt))return
   p.cross=crossingAt(q,p.path[1]);p.path.shift()
   if(!p.path.length&&!p.follow){
-   if(span([p.x,p.y],pos(p.start))<5){p.arrived=true;p.wait=3}
+   if(p.arrived)return
+   if(span([p.x,p.y],pos(p.start))<5){farewell(p)}
    else{p.goal=p.start;p.wait=12}
   }
   return
  }
- const next=stepAt(from,direction(from,q),Math.min(d,dt*(p.follow?126:62)))
+ const next=stepAt(from,direction(from,q),Math.min(d,dt*(p.follow?180:62)))
  if(!p.cross&&!laneFree(...next,null,27))return
  ;[p.x,p.y]=next;p.walking=true
 }
@@ -1644,7 +1729,7 @@ function adoptionDeal(i,confirming=false){
    }
    if(!active)buddy=null
    residents.delete(a.id)
-   if(i>=7){const p=guestAt(i);p.animal=a;p.wait=5;p.follow=false;if(!p.cross)p.path=[];p.goal=p.start}
+   if(i>=7){const p=guestAt(i);p.animal=a;p.wait=5;p.follow=false;p.plan=null;if(!p.cross)p.path=[];p.goal=p.start}
    offers.clear();askDelay=40
    logs[i]+='\n'+chatNames[i]+' · Grazie! Mi prenderò cura di '+a.name+'.'
    say('💕 '+a.name+' ora vive con '+chatNames[i]+'!')
@@ -1666,8 +1751,8 @@ function adoptionDeal(i,confirming=false){
 function adoptionControls(i){
  const row=document.createElement('section');main.append(row)
  const a=placedPet(i),p=guestAt(i)
- if(p&&!p.arrived&&!p.animal)btn(row,p.follow?'Aspetta qui':'Seguimi',()=>{
-  p.follow=!p.follow;p.wait=0;if(!p.cross)p.path=[]
+ if(p&&!p.disembarking&&!car&&!p.arrived&&!p.animal)btn(row,p.follow?'Aspetta qui':'Seguimi',()=>{
+  p.follow=!p.follow;p.wait=0;if(!p.follow){p.plan=null;p.consent=null}if(!p.cross)p.path=[]
   say(p.follow?'Ti seguo a piedi in città!':'Mi fermo un momento.')
   if(!p.follow)p.wait=12
  })
@@ -1761,7 +1846,7 @@ function chatPosition(i){
   if(i===rider)return car?{room:-1,x,y}:null
   return {...people[i],room:people[i].room}
  }
- if(i>=7)return guestAt(i)
+ if(i>=7)return i===rider?{x,y,room:-1}:guestAt(i)
  if(i===4)return parkChild()
  const p=staff[i-5]
  if(p.away)return {...p,room:-1}
@@ -1824,6 +1909,7 @@ function chat(i){
   })
   const answer=response.text.includes('dati personali')?null:adoptionChat(i,t)
   if(answer){response.text=answer;controls.remove();controls=adoptionControls(i)}
+  if(!answer&&i>=7&&!response.text.includes('dati personali'))response.text=guestReply(i,t,response)||response.text
   topics[i]=response.topic
   logs[i]+='\nTu · '+t+'\n'+chatNames[i]+' · '+response.text;input.value='';refresh()
  }
@@ -1942,7 +2028,8 @@ function use(i){
  const act=(label,m=mode,s=icon,done)=>add(label,()=>beginActivity(o,label,m,s,done));
  if(isToyShop())add('🛍️ Giochi per animali',toyShop)
  if([6,10,11].includes(r)&&productNames[o]){
-  add(cart.includes(o)?'Rimetti sullo scaffale':'Metti nel carrello · 5 💵',()=>shelf(o))
+  const key=r===11?recipe(i):o
+  add(cart.includes(key)?'Rimetti sullo scaffale':'Metti nel carrello · 5 💵',()=>shelf(key))
  }
  if(cart.length&&shopRooms.includes(r))add('Alla cassa',goToCounter)
  if(special(i,o,mode,icon,title))return;
@@ -1991,10 +2078,11 @@ function inventory(){
  if(bagItems.includes('🏄'))btn(main,'🏖️ Vai in spiaggia',()=>visitParkOrBeach(1));if(held)btn(main,'Riponi '+held,()=>{held='';closeBox()})
  if(!bagItems.length&&!packed&&!roomKey&&!ownedToys.length)main.append('Ancora vuoto')
  grid(bagItems,(j,a)=>{
+  const base=dessertIcon(a)
   menu(a+' · Zaino')
-  btn(main,'Tieni in mano',()=>{held=a;closeBox()})
-  if(['🍏','🥕','🥛','🍎','🍉','🍓','🥐','🍕','🍦','🥤','🍪','🧁','🍧','🍨'].includes(a))
-   action('Assaggia','drink',a,()=>{bagItems.splice(j,1);if(held===a)held='';say('Che bontà!')})
+  btn(main,'Tieni in mano',()=>{held=base;closeBox()})
+  if(['🍏','🥕','🥛','🍎','🍉','🍓','🥐','🍕','🍦','🥤','🍪','🧁','🍧','🍨'].includes(base))
+   action('Assaggia','drink',base,()=>{bagItems.splice(j,1);if(held===base)held='';say('Che bontà!')})
  })
 }
 function action(label,mode,icon,done,object=icon){
@@ -2062,11 +2150,12 @@ function special(i,o,m,s,title){
   })
  }
  if(r===11){
-  tray('Fino a tre gusti, dal basso verso l’alto',scoops.join(' ')+decor||'🍦')
+  const dish=desserts[i],scoops=dish.layers
+  tray(productNames[o]+' · Fino a tre gusti, dal basso verso l’alto',recipe(i))
   if(scoops.length<3)for(const f of flavors)action('+ '+f,'mix',f,()=>scoops.push(f))
   if(scoops.length){
-   action('Decora','pour','🍒',()=>{decor='🍒'},'🍦')
-   action('Assaggia','hold',scoops.at(-1),()=>{scoops.pop();decor=''})
+   action('Decora','pour','🍒',()=>{dish.cherry='🍒'},o)
+   action('Assaggia','hold',scoops.at(-1),()=>{scoops.pop();dish.cherry=''})
   }
  }
  if(r===5){
@@ -2202,7 +2291,11 @@ function scenery(t,queue=(a,b,draw)=>draw()){
  if(r===0&&tv){text('🐥',270+Math.sin(t/350)*9,138,20)}
  if(r===6&&guest>=0&&people[guest]?.room!==r)queue(365,248,()=>{ctx.save();ctx.translate(365,248);doll(ctx,guest);text('🍕',16,-21,23);ctx.restore()})
  if(r===6&&slices)for(let j=0;j<slices;j++)text('🍕',429+14*j,161,16)
- if(r===11&&scoops.length){text('🍦',90,150,44);scoops.forEach((f,j)=>oval(90,134-j*13,15,12,palette[flavors.indexOf(f)]));text(decor,90,133-scoops.length*13,19)}
+ if(r===11)desserts.forEach(({layers,cherry},i)=>{
+  const [u,z]=item(i)
+  layers.forEach((f,j)=>oval(u,z-13-j*11,14,10,palette[flavors.indexOf(f)]))
+  if(cherry)text(cherry,u,z-15-layers.length*11,18)
+ })
  if(r===13&&t<film){round(160,179,220,100,'#263257',10);for(let n=0;n<12;n++)oval(170+(n*51+t*.04)%196,187+n*31%81,2,2,'white');text('🪐',254,230,50);text('🚀',263+Math.sin(t/950)*78,223+Math.cos(t/950)*31,26);if(people[2].room!==r)queue(180,356,()=>{ctx.save();ctx.translate(180,356);doll(ctx,2);ctx.restore()})}
 }
 
@@ -2373,9 +2466,10 @@ function approachCar(model,j){
  for(const {seat,curb,angle} of spots){
   const path=footRoute(origin,curb)
   if(!path)continue
-  const p=people[j-1],escort=p&&footRoute([p.x,p.y],curb)
+  const p=guestAt(j-1)||people[j-1],escort=p&&footRoute([p.x,p.y],curb)
   if(p&&!escort)continue
-  stop();resetCompanion();following=j-1;hop=0
+  stop();resetCompanion();following=j>=8?-1:j-1
+  if(j>=8){p.path=[];p.wait=0;p.follow=true};hop=0
   trip={path:path.concat([seat]),car,wait:0,pickup:{model,j,angle,x:seat[0],y:seat[1]}}
   if(p)trip.friend={p,path:escort.concat([seat])}
   return say(model+' Raggiungi l’auto sul bordo della strada')
@@ -2384,7 +2478,7 @@ function approachCar(model,j){
 }
 function boardCar(model,j,angle=heading){
  heading=angle
- car=model;rider=j-1;surf=false;say(model+' '+(friends[rider]||'In viaggio'))
+ car=model;rider=j-1;surf=false;say(model+' '+(chatNames[rider]||'In viaggio'))
 }
 // DT-016/017: il disco di raggio 26 contiene carrozzeria e specchietti a ogni angolo.
 const carScale=.49,carRadius=26
@@ -2618,8 +2712,12 @@ function wrap(n,period){return n-Math.floor(n/period)*period}
 [x,y]=pos(0);
 objects[0].push('🚿','🧊')
 activities[0].push(['Fai la doccia','shower','💧'],['Frigo','sort','🧊'])
-const cart=[],scoops=[],flavors=['🍓','🥭','🫐','🍫'],palette=['#fa7794','#ffbc48','#9289de','#86503e']
-let dough=0,slices=0,decor='',guest=-1
+// La ricetta resta sul proprio banco. Nel carrello entra una copia immutabile.
+const desserts=objects[11].map(()=>({layers:[],cherry:''}))
+const dessertIcon=a=>Array.from(a)[0]
+const recipe=i=>objects[11][i]+desserts[i].layers.join('')+desserts[i].cherry
+const cart=[],flavors=['🍓','🥭','🫐','🍫'],palette=['#fa7794','#ffbc48','#9289de','#86503e']
+let dough=0,slices=0,guest=-1
 let outfit=null
 function applyLook(a){({shirt,pants,shoes,hat,cut}=a)}
 function fitting(i,s){
@@ -2822,7 +2920,14 @@ function curbAt(x0,y0){
 }
 function dropPassenger(){
  if(car&&rider>=0){
-  resetCompanion();const p=people[rider]
+  resetCompanion()
+  if(rider>=7){
+   const visitor=guestAt(rider),curb=curbAt(x,y)
+   if(!curb)return false
+   Object.assign(visitor,{x,y,path:[curb],wait:0,cross:null,follow:false,consent:null,disembarking:true})
+   rider=-1;return true
+  }
+  const p=people[rider]
   p.wait=null;p.path=null;p.x=x;p.y=y
   p.curb=curbAt(x,y)
  }
@@ -2830,7 +2935,7 @@ function dropPassenger(){
 }
 function leaveCar(){
  following=-1;resetCompanion();pedal=null
- dropPassenger()
+ if(dropPassenger()===false){say('Fermati vicino a un marciapiede');return false}
  car=''
 }
 // DT-049/042/047 · Reazioni contestuali. Lo stato appartiene all'accompagnatore
@@ -3036,7 +3141,7 @@ function garageMenu(){
  menu(car?'🚗 In viaggio':'Scegli un veicolo')
  if(car){
   const available=i=>car&&rider<0&&people[i].room<0&&distanceTo(people[i])<=pickupRange(i)
-  if(rider>=0)btn(main,'Fai scendere '+friends[rider],()=>{dropPassenger();garageMenu()})
+  if(rider>=0)btn(main,'Fai scendere '+chatNames[rider],()=>{if(dropPassenger()===false)return say('Avvicinati al marciapiede');garageMenu()})
   else friends.forEach((name,i)=>{
    if(available(i))btn(main,'Fai salire '+name,()=>{
     if(!available(i))return garageMenu()
@@ -3045,13 +3150,29 @@ function garageMenu(){
     closeBox();say(name+' a bordo!')
    })
   })
-  return btn(main,'Scendi',()=>{leaveCar();closeBox();say('A piedi')})
+  for(const p of guests)if(!p.arrived&&!p.animal&&!p.disembarking&&p.i!==rider&&distanceTo(p)<=115){
+   btn(main,'Fai salire '+chatNames[p.i],()=>{
+    if(guests.some(g=>g.board))return say('Aspetta, sta salendo un passeggero!')
+    const reason=guestRide(p)
+    if(reason)return say(chatNames[p.i]+' · '+reason)
+    const curb=curbAt(x,y),path=curb&&footRoute([p.x,p.y],curb)
+    if(!path)return say('Accosta più vicino al marciapiede!')
+    stop();closeBox();p.path=[];p.wait=0;p.board={path:path.concat([[x,y]]),x,y,model:car,time:0}
+   })
+  }
+  return btn(main,'Scendi',()=>{if(leaveCar()!==false)say('A piedi')})
  }
  grid(['🚗','🚙','🚕','🛻'],(i,a)=>{
   menu('Con chi viaggi?','<small>Partenza dalla strada più vicina · Auto per scendere</small>')
   const seats=[-1,...people.map((_,k)=>k).filter(nearby)]
-  grid(seats.map(k=>k<0?'Solo io':friends[k]),slot=>{
+  for(const p of guests)if(!p.arrived&&!p.animal&&!p.disembarking&&distanceTo(p)<=115)seats.push(p.i)
+  grid(seats.map(k=>k<0?'Solo io':chatNames[k]),slot=>{
    const j=seats[slot]+1
+   if(j>=8){
+    const p=guestAt(j-1),reason=guestRide(p)
+    if(reason)return say(chatNames[p.i]+' · '+reason)
+    return approachCar(a,j)
+   }
    if(j&&!nearby(j-1)){closeBox();return say(friends[j-1]+' è distante. Avvicinati prima!')}
    approachCar(a,j)
   })
@@ -3061,14 +3182,14 @@ function vehicle(t){
  ctx.save();ctx.scale(carScale,carScale);auto(t);ctx.save();ctx.rotate(heading)
  round(-19,-24,38,23,'#c7ebff',6)
  for(let j=0;j<(rider<0?1:2);j++){
-  ctx.save();ctx.translate(j?9:-9,-6);ctx.scale(.21,.21);const g=j?companionFor(rider)?.gesture:null;doll(ctx,j?rider:-1,0,{look:g?3*Math.sin(g.time*3):0,lift:g?.kind==='wave'?1.5:0});ctx.restore()
+  ctx.save();ctx.translate(j?9:-9,-6);ctx.scale(.21,.21);const g=j?companionFor(rider)?.gesture:null;doll(ctx,j?(guestAt(rider)?.face??rider):-1,0,{look:g?3*Math.sin(g.time*3):0,lift:g?.kind==='wave'?1.5:0});ctx.restore()
  }
  ctx.translate(-9,-7);ctx.rotate(steer)
  oval(0,0,6,6,'#253951');oval(0,0,4,4,'#a4ced5');rect(-5,-1,10,2,'#253951')
  for(let j of [-5,5])oval(j,0,2,2,skin)
  ctx.restore()
  ctx.restore()
- if(rider>=0){round(-39,-51,78,21,'#244061',9);text(friends[rider],0,-40,13)
+ if(rider>=0){round(-39,-51,78,21,'#244061',9);text(chatNames[rider],0,-40,13)
   const g=companionFor(rider)?.gesture
   if(g?.kind==='comment'&&g.time<2.8){
    const lines=['Che bel giro!','Guarda che strada!','Mi piace viaggiare!','Che panorama!']
@@ -3887,7 +4008,7 @@ function autoStep(speed,dt){
  if(r!==(trip.room??-1)||trip.car!==car||v||w||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight){trip=null;return}
  const [u,z]=trip.path[0],dx=offset(u,x,WIDTH),dy=offset(z,y,HEIGHT),len=Math.hypot(dx,dy)
  if(trip.pickup){
-  if(trip.friend&&following!==trip.pickup.j-1){trip=null;return say('Il tuo amico è distante')}
+  if(trip.friend&&trip.pickup.j<8&&following!==trip.pickup.j-1){trip=null;return say('Il tuo amico è distante')}
   if(trip.path.length===2&&len<.1&&trip.friend?.path.length>1){
    if((trip.wait+=dt)>20){trip=null;say('Aspetta il tuo amico e riprova')}
    return

@@ -690,3 +690,8 @@ PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×1
 
 ### 30/12/2026 · DT-021/044/055/072 — fisionomie individuali nel ciclo AVATAR/SAVE
 🔵 Estensione richiesta direttamente dall'utente: editor con varianti indipendenti di forma viso, occhi, sopracciglia, bocca, naso, orecchie, altezza e corporatura (snella, media, robusta, atletica e proporzioni), carnagione, capelli, accessori ed espressioni; anteprima e persistenza locale. Nessun giudizio o vantaggio legato al corpo, nessuna limitazione per genere. Riutilizzare lo stesso renderer parametrico per giocatore, residenti e visitatori, con combinazioni differenziate e stabili per identità durante la permanenza, abiti e animazioni adattati, collisioni e punti di ancoraggio coerenti. Per nomi evocativi di serie TV, soltanto richiami generici di stile, capelli e corporatura, mantenendo identità e design originali secondo AGENTS.md; niente copie fedeli di attori/personaggi, loghi o asset protetti. Priorità primaria nel ciclo AVATAR/SAVE dopo patch BUG-017/018/DT-073. Test varietà visiva, stabilità, salvataggio/migrazione, animazioni, accessori, interni/esterni, auto, touch e prestazioni con otto visitatori. Complessità medio-alta, costo esterno stimato zero. Numero preciso di varianti e combinazioni da calibrare; nessun codice o test eseguito.
+
+
+### 30/12/2026 · 1.14.1
+
+DT-072 e DT-073 · Implementati consenso, accordo di viaggio, salita e discesa, congedo e versione mobile ricavata dal titolo. Il rifiuto resta valido per la visita salvo nuovo accordo o cambio di programma. 👤 Collaudo utente.
