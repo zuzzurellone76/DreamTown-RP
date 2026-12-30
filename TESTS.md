@@ -374,3 +374,5 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 ### 30/12/2026 · 1.14.1
 
 🟢 PASS finale 11 suite Node e 20 Playwright Chromium 131. Adeguati gli assert su versione e ricetta, e il contesto isolato del test geometria dopo il primo FAIL per chatNames mancante. Ripetizione geometria PASS. tests/patch141.py verifica HUD a 320/375/390/430/1280, 6×4 abbinamenti, varianti, reso, pagamento misto, zaino, rifiuto, accordo parco, posto occupato, salita insieme e ad auto ferma, marciapiede, saluto e ricambio fuori campo. Regressione inclusi taxi B3, chat minori, adozioni e negozi. ⚪ iPhone fisico non verificato.
+
+🚀 1.14.1 · 478f70b · 🟢 PASS avvio, titolo e versione in gioco su Chrome all’indirizzo principale GitHub Pages. Il link con parametro ?v=1.14.1 mostrava ancora 1.14.0 durante la verifica. 👤 Collaudo utente aperto.
