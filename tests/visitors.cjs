@@ -12,7 +12,7 @@ r=-1
 for(let j=0;j<8;j++)newGuest(j)
 assert.equal(new Set(chatNames).size,15)
 assert.equal(new Set(guests.map(p=>p.start)).size,8)
-assert.equal(new Set(visitorNames).size,193)
+assert.equal(new Set(visitorNames).size,203)
 assert.equal(visitorNames.length,new Set(visitorNames).size)
 assert(visitorNames.every(n=>!chatNames.slice(0,7).includes(n)))
 let count=0
