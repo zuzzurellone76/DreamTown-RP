@@ -612,6 +612,8 @@ DT-071 approvata il 30/12/2026, integrazione PET 3 e DT-049. Se ha molta fame, s
 
 ### 30/12/2026 · 1.9.1
 
-DT-071 · 🟢 PASS utente 1.9.0 per le modifiche, con segnalazione sulle chiome. In 1.9.1 il pappagallo in volo o su un appoggio alto viene disegnato dopo le chiome. Le zampe si posano sul bordo superiore in base alla scala dell’albero. Stessa regola per le pause spontanee. Invariati appoggi sui tetti, soste al suolo e profondità degli animali terrestri. 👤 Collaudo iPhone aperto. Segue PET 4, addestramento positivo e crescita. Ripristino del codice da d1712126279197d0ffa5271a89b2710466f98d3d.
+DT-071 · 🟢 PASS utente 1.9.0 per le modifiche, con segnalazione sulle chiome. In 1.9.1 il pappagallo in volo o su un appoggio alto viene disegnato dopo le chiome. Le zampe si posano sul bordo superiore in base alla scala dell’albero. Stessa regola per le pause spontanee. Invariati appoggi sui tetti, soste al suolo e profondità degli animali terrestri. Segue PET 4, addestramento positivo e crescita. Ripristino del codice da d1712126279197d0ffa5271a89b2710466f98d3d.
 
-🚀 30/12/2026 · 1.9.1 su main f1d7d4e. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
+🚀 30/12/2026 · 1.9.1 su main f1d7d4e. 🟢 PASS Chrome su GitHub Pages, avvio.
+
+🟢 PASS utente 1.9.1 · DT-071. Confermata la correzione del volo e delle soste del pappagallo sulle chiome. Anomalia chiusa.
