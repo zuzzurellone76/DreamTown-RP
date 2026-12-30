@@ -137,3 +137,7 @@ DT-071 · 🟢 PASS utente 1.9.0 per le modifiche, con segnalazione sulle chiome
 ### 30/12/2026 · 1.12.0
 
 DT-072 · Risolte in sviluppo la collisione fra i nomi delle funzioni del parco e degli animali adottati e la presenza di visitatori fuori campo nel disegno. Ripetuti i test di adozione e ordinamento dei personaggi.
+
+
+### BUG-017 · Gelateria — associazione gusti · 30/12/2026
+🔴 Segnalazione utente iPhone: tutti i gusti vengono caricati nel primo tipo di gelato. Screenshot Gelateria ore 21:41; versione non visibile, ultima release documentata 1.13.0. Priorità alta. Verificare associazione tra prodotto selezionato, gusto, variante e carrello, identificativi e gestori dei menu. Atteso: ciascun gusto associato al prodotto scelto, quantità e saldo corretti, nessuna confluenza indebita nel primo tipo. Test ogni tipo/gusto, acquisti misti, rimozione, cassa, inventario e regressione altri negozi. Causa da accertare; correzione e collaudo non ancora eseguiti. Integrare nella prossima patch correttiva.
