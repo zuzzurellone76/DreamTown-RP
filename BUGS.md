@@ -149,3 +149,7 @@ Il test DT-068 con taxi B3 ha fallito una volta dopo la verifica delle 27 mete. 
 
 ### BUG-018 · Visitatori occasionali — congedo improvviso · 30/12/2026
 🔴 Segnalazione utente: visitatori talvolta spariscono mentre seguono il giocatore; non possono salire in auto (limitazione attuale documentata DT-072, non regressione accertata). Priorità alta. Verificare timer di ricambio e stato seguito. Atteso: congedo comunicato, allontanamento fisico, nessuna sparizione visibile. Causa da verificare; nessun test o correzione eseguiti.
+
+
+### 30/12/2026 · Approvazione patch BUG-017 / BUG-018 e DT-072
+🔵 Approvazione esplicita utente: correggere associazione gusti gelateria e congedo improvviso visitatori; autorizzata anche estensione trasporto e coerenza sociale DT-072/042/054/068 secondo criteri sopra registrati. Priorità alta, unica patch prima del ciclo AVATAR/SAVE, mantenendo autonomia, consenso, sicurezza minori e otto visitatori. Verificare cause, test mirati e regressione Chromium, aggiornare registri e pubblicare secondo autorizzazione permanente AGENTS.md. Nessun costo esterno autorizzato. Questa registrazione non attesta implementazione, test o deploy.
