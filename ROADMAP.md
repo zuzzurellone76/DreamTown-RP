@@ -655,3 +655,7 @@ DT-072 · In chat locale scrivi «Vuoi adottare Luna?» oppure rispondi all’in
 DT-072 · Otto visitatori esterni simultanei anziché quattro, otto punti di partenza. Invariati residenti, nomi, ricambio e adozioni. Ripristino da 33fee9c2e9c5a8976dd71484ff87b8a4e4d6151c. 👤 Collaudo aperto.
 
 🚀 1.12.1 · 4ef0575 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
+
+🟢 PASS utente 1.12.1 · Otto visitatori.
+
+DT-072 · 30/12/2026 · Patch approvata pronta sul ramo dt-072-nomi-visitatori, commit 72521160d16d4ed55f13ff590d1fcf927844d921. Integrare nel prossimo sviluppo prima della regressione e del deploy. 57 nuovi nomi singoli, da 136 a 193. Restano 8 visitatori originali senza identità, sembianze o comportamenti associati. Emma già residente, Lara e Mina già presenti. Nessuna pubblicazione della patch ora.

@@ -349,3 +349,7 @@ DT-072 · Iniziale FAIL del disegno in p1_interiors.py e della chat dopo adozion
 DT-072 · Otto visitatori esterni simultanei anziché quattro, otto punti di partenza. Invariati residenti, nomi, ricambio e adozioni. 🟢 PASS 11 suite Node e 18 Chromium, inclusi 56 itinerari a strade libere. Durata simulata per visita 38–115 s, media 72 s senza interazioni.
 
 🚀 1.12.1 · 4ef0575 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
+
+🟢 PASS utente 1.12.1 · Otto visitatori.
+
+DT-072 · 30/12/2026 · Patch approvata pronta sul ramo dt-072-nomi-visitatori, commit 72521160d16d4ed55f13ff590d1fcf927844d921. Integrare nel prossimo sviluppo prima della regressione e del deploy. 57 nuovi nomi singoli, da 136 a 193. Restano 8 visitatori originali senza identità, sembianze o comportamenti associati. Emma già residente, Lara e Mina già presenti. Nessuna pubblicazione della patch ora. 🟢 PASS locale visitors.cjs, guestcheck.py ed exchange.py. Regressione generale da eseguire con la prossima versione.
