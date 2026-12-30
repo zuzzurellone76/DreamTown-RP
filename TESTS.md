@@ -359,3 +359,5 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 ### 30/12/2026 · 1.13.0
 
 🟢 PASS finale 11 suite Node e 19 Playwright Chromium, incluse regressione generale, 203 nomi distinti, visita interrotta e completa, scelta errata, pensione, ritiro, pet sitter, cure, riapertura, conflitto e saldo. Primo test petservices.py fallito perché specie diverse impedivano di raggiungere il controllo custodia nel nido. Ripetuto con due cani, PASS. Esaminate schermate visita 390×844. ⚪ Non eseguito su iPhone fisico.
+
+🚀 1.13.0 · 4b8b847 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
