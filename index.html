@@ -1544,13 +1544,14 @@ function townPetsTick(dt){
   }
  }
 }
-function drawTownPets(t,queue,test){
+function drawTownPets(t,queue,test,L,R,T,B){
  for(let i=0;i<chatNames.length;i++){
   const a=placedPet(i),v=guestAt(i)
   if(!a&&!v&&!offers.get(i)?.asked)continue
   const p=chatPosition(i)
   if(!p||p.room!==r||i===rider)continue
   const u=x+offset(p.x,x,WIDTH),z=y+offset(p.y,y,HEIGHT)
+  if(u<L||u>R||z<T||z>B)continue
   if(v){
    queue(u,z,()=>{ctx.save();ctx.translate(u,z);oval(0,0,20,6,'#183d5033');animateFriend(v.face,v.walking?'walk':'wave',t/1000);round(-46,-106,92,21,'#234060ed',10);text('🧳 '+chatNames[i],0,-96,12);ctx.restore()})
    if(!car)test(u,z,'💬 '+chatNames[i],()=>chat(i))
@@ -3828,7 +3829,7 @@ for(let j of rows)for(let i of cols){
  }
  }
  drawTraffic(t)
- drawTownPets(t,queue,test)
+ drawTownPets(t,queue,test,L,R,T,B)
  for(const [index,p] of people.concat(staff.filter(q=>q.away)).entries()){
   const col=index<friends.length?index:5+staff.indexOf(p);
   if(p.room>=0&&!p.away||col===rider||(col===2&&miaPlaying()))continue
