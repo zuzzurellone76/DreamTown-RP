@@ -311,3 +311,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 30/12/2026 · 1.9.1
 
 🟢 PASS utente 1.9.0 salvo chiome. 🟢 PASS 1.9.1 su 10 suite Node e 13 Playwright Chromium. Nuovo test canopy.py per villa, tetto, bosco J3, volo, sosta alta e al suolo, criceto. Verifica visiva villa e bosco a 390×844. Ripetuti canopy, petwalk e P0 dopo il ritocco delle pause spontanee. ⚪ iPhone fisico da provare.
+
+🚀 30/12/2026 · 1.9.1 su main f1d7d4e. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
