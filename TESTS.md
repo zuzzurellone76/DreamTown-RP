@@ -307,3 +307,7 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🟢 PASS 1.9.0 su 10 suite Node e 12 Playwright Chromium (P0, tre P1, dt068, boarding, pets, petplay, pethome, shopping, petcare, petwalk). Touch 390×844, verifica visiva criceto al parco, profondità e lato, arresto, cura, riporto lungo ripetuto e in movimento, chiusura differita, esplorazione libera, attesa a riva e ricongiungimento, volo tra appoggi, coccole e turni con amico. Iniziale FAIL P0 alla salita di Mia, riposizionamento di test ora azzera anche il compagno animale, regressione ripetuta con successo. ⚪ iPhone fisico da provare.
 
 🚀 30/12/2026 · 1.9.0 su main 0832494. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
+
+### 30/12/2026 · 1.9.1
+
+🟢 PASS utente 1.9.0 salvo chiome. 🟢 PASS 1.9.1 su 10 suite Node e 13 Playwright Chromium. Nuovo test canopy.py per villa, tetto, bosco J3, volo, sosta alta e al suolo, criceto. Verifica visiva villa e bosco a 390×844. Ripetuti canopy, petwalk e P0 dopo il ritocco delle pause spontanee. ⚪ iPhone fisico da provare.

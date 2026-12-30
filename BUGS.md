@@ -127,3 +127,7 @@ Il comando Auto assegnava direttamente le coordinate stradali al giocatore. Rimo
 ### 30/12/2026 · 1.9.0
 
 DT-071 · Segnalazione utente sul criceto davanti al viso. Causa: disegno dei pet dopo tutti gli attori. Ora profondità per posizione dei piedi e affiancamento quando libero il passaggio. Risolta anche la scomparsa in baia. 🟢 PASS automatico. Conferma utente aperta.
+
+### 30/12/2026 · 1.9.1
+
+DT-071 · 🟢 PASS utente 1.9.0 per le modifiche, con segnalazione sulle chiome. In 1.9.1 il pappagallo in volo o su un appoggio alto viene disegnato dopo le chiome. Le zampe si posano sul bordo superiore in base alla scala dell’albero. Stessa regola per le pause spontanee. Invariati appoggi sui tetti, soste al suolo e profondità degli animali terrestri. Causa: ordine di disegno e appoggio al centro della chioma. 🟢 PASS automatico. Conferma utente aperta.

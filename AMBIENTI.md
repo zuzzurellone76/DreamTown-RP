@@ -344,3 +344,7 @@ DT-020/024/036 · PET 2. In Animali apri Bisogni e cure o il messaggio del singo
 ### 30/12/2026 · 1.9.0
 
 DT-071 approvata il 30/12/2026, integrazione PET 3 e DT-049. Se ha molta fame, sete, sonno o malessere, il cucciolo chiede cure prima di giocare e può fermarsi al sicuro. La bassa felicità da sola consente ancora il gioco. Guinzaglio di 68 unità con arresto dell’avatar, posizione laterale e profondità corretta. Da libero esplora fino a circa 190 unità e riprende a vagare dopo 3,5 secondi di attesa tra lanci. Pallina e frisbee senza limite numerico di lancio su percorsi liberi. Riporto verso la posizione aggiornata, anche in movimento nello stesso ambiente. Fine gioco attende la consegna se il lancio è in corso. In baia il cane nuota e riporta, il pappagallo vola, gli altri aspettano sulla riva. Fai un giro mantiene il pappagallo in esplorazione tra appoggi vicini fino al richiamo. Con un amico al seguito vicino a piedi su percorso libero, Animali propone coccole e lanci a turno. Salvataggi invariati, nessun servizio a pagamento.
+
+### 30/12/2026 · 1.9.1
+
+DT-071 · 🟢 PASS utente 1.9.0 per le modifiche, con segnalazione sulle chiome. In 1.9.1 il pappagallo in volo o su un appoggio alto viene disegnato dopo le chiome. Le zampe si posano sul bordo superiore in base alla scala dell’albero. Stessa regola per le pause spontanee. Invariati appoggi sui tetti, soste al suolo e profondità degli animali terrestri.
