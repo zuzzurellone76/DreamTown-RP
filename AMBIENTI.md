@@ -332,3 +332,7 @@ DT-020/024/036 · In Villa moderna gli animali esplorano la stanza e si fermano 
 ### 30/12/2026 · 1.7.0
 
 DT-031/067 · Spesa consapevole. Supermercato, Cuccioli (giochi), pizzeria e gelateria usano il carrello della visita. Ogni articolo costa 5 monete virtuali. Toccare 🛒 per togliere prodotti o raggiungere la cassa a piedi. Compro e Lascio aggiornano il totale e le monete mancanti. Solo a pagamento concluso si ricevono gli articoli scelti e si liberano gli altri. Uscendo dalla porta o con la mappa, il commesso invita con gentilezza a pagare, lasciare tutto o continuare la spesa. Nessuna penalità. I giochi per animali restano acquisti unici salvati in locale v3. Saldo, carrello e alimenti restano di sessione.
+
+### 30/12/2026 · 1.8.0
+
+DT-020/024/036 · PET 2. In Animali apri Bisogni e cure o il messaggio del singolo cucciolo. In Villa moderna puoi anche toccare un residente. Sei indicatori personali e kit gratuito a casa o in passeggiata a piedi. Alimento per specie, acqua, pulizia, riposino, coccole e cura del malessere con animazioni interrompibili nel pannello. Il riporto aumenta la felicità. Ogni 30 secondi di simulazione attiva i bisogni diminuiscono, più lentamente a casa. La salute cala solo con bisogni molto bassi e recupera con le attenzioni. Nessuna morte o penalità permanente. Nessun recupero del tempo trascorso fuori gioco. Salvataggio locale v3 esteso con campo opzionale care, compatibile con v1–3. Nessun acquisto richiesto.

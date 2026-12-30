@@ -295,3 +295,7 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🚀 30/12/2026 · 1.7.0 su main b246637. 🟢 PASS Chrome su GitHub Pages, avvio.
 
 🟢 30/12/2026 · PASS utente 1.7.0 · DT-031/067. Collaudo acquisti concluso per carrello, scelta alla cassa e promemoria del commesso. Dispositivo non specificato nella conferma.
+
+### 30/12/2026 · 1.8.0
+
+🟢 PASS 1.8.0 su 10 suite Node e 11 Playwright Chromium (P0, tre P1, dt068, boarding, pets, petplay, pethome, shopping e petcare). Touch 390×844, salvataggi precedenti, bisogni individuali, cure animate e interrotte, villa, recupero, felicità dopo riporto, pausa simulata tramite document.hidden, riapertura, protezione dati errati. ⚪ iPhone fisico da provare.
