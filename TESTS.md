@@ -325,3 +325,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 30/12/2026 · 1.10.1
 
 🟢 PASS 10 suite Node e 15 Playwright Chromium incluse regressione P0, academy.py e learned.py. Verificati comandi bloccati a due stelle, sblocco a tre, progressi invariati, villa, otto pose distinte con centro fisso per specie. Esaminate visivamente le 48 pose. ⚪ Non eseguito su iPhone fisico.
+
+🚀 1.10.1 · 67e1c2d · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.

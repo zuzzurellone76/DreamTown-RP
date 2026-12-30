@@ -627,3 +627,5 @@ DT-020/024/036 · PET 4. Approvati e implementati allenamento positivo, comandi,
 ### 30/12/2026 · 1.10.1
 
 DT-020/024/036 · PET 4. A tre stelle il comando compare in Animali per il compagno a piedi e nella scheda del residente toccato in villa. Valgono anche le stelle già salvate. Le esibizioni rispettano i bisogni e non assegnano punti. Girati usa otto pose a intervalli di 45° sul posto per le sei specie, anche in allenamento. Vola in cerchio resta distinto. 👤 Collaudo iPhone aperto. Ripristino da ae2d7ef6bfadb1ba68c7afd41884b1344f44c391.
+
+🚀 1.10.1 · 67e1c2d · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
