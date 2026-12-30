@@ -617,3 +617,12 @@ DT-031/067 · Spesa consapevole. Supermercato, Cuccioli (giochi), pizzeria e gel
 ### 30/12/2026 · 1.8.0
 
 DT-020/024/036 · PET 2. In Animali apri Bisogni e cure o il messaggio del singolo cucciolo. In Villa moderna puoi anche toccare un residente. Sei indicatori personali e kit gratuito a casa o in passeggiata a piedi. Alimento per specie, acqua, pulizia, riposino, coccole e cura del malessere con animazioni interrompibili nel pannello. Il riporto aumenta la felicità. Ogni 30 secondi di simulazione attiva i bisogni diminuiscono, più lentamente a casa. La salute cala solo con bisogni molto bassi e recupera con le attenzioni. Nessuna morte o penalità permanente. Nessun recupero del tempo trascorso fuori gioco. Salvataggio locale v3 esteso con campo opzionale care, compatibile con v1–3. Nessun acquisto richiesto.
+
+### DT-071 · Ascolta il tuo cucciolo · 30/12/2026
+
+💡 Da approvare · 🟠 Alta · PET 3, estensione DT-020/024/036. Imparare a riconoscere i bisogni e rispettare le pause.
+- Fame, sete, stanchezza o malessere marcati fanno rimandare il gioco con un segnale e una richiesta di cura. Poca felicità da sola consente ancora di giocare.
+- Libero, cerca un posto tranquillo vicino. Al guinzaglio rallenta e si ferma in sicurezza dopo eventuali attraversamenti. Nessuno strattone, fuga o blocco del giocatore.
+- Cura accessibile dal messaggio, reazione affettuosa secondo la specie e invito spontaneo al gioco appena sta bene.
+- Accettazione: verificare sicurezza, richiamo, accesso alle cure, riporto anche da Zaino, ripresa dopo la cura e assenza di penalità offline.
+- Fattibile, complessità media. Riusa indicatori PET 2 e percorsi PET 3. Nessun costo esterno previsto. Soglie da calibrare.
