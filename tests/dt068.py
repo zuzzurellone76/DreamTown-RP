@@ -28,14 +28,14 @@ with sync_playwright() as pw:
     p.locator('#stick').tap()
     assert ev('!trip')
     print("fase 0")
-    # Verify all 25 destination handlers before the next animation frame.
+    # Verify all 27 destination handlers before the next animation frame.
     p.set_viewport_size(dict(width=390,height=844))
     assert ev("""()=>{
         traffic.length=0;map()
-        for(let i=0;i<25;i++){
+        for(let i=0;i<27;i++){
             x=180;y=310;r=-1
             const buttons=[...main.querySelectorAll('button')]
-            if(buttons.length!==25)throw Error(buttons.length)
+            if(buttons.length!==27)throw Error(buttons.length)
             buttons[i].click()
             if(!trip||box.open||x!==180||y!==310)throw Error(buttons[i].innerText)
         }
@@ -58,7 +58,7 @@ with sync_playwright() as pw:
     assert ev("car==='🚗'&&rider===1&&trip&&x<4000")
     p.wait_for_function('!trip&&Math.abs(x-4520)<1',timeout=60000)
     assert ev("rider===1&&car==='🚗'")
-    print('PASS 25 destinazioni, scuola, uscita verso spiaggia, auto con passeggero')
+    print('PASS 27 destinazioni, scuola, uscita verso spiaggia, auto con passeggero')
     # B3: test dei punti di passaggio con simulazione del tempo e taxi controllato.
     assert ev("""()=>{
         stop();car='';rider=-1;following=0;x=816;y=1100

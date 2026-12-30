@@ -67,10 +67,10 @@ function tree(a,b,t,layer=0){
  oval(a,b-42,28,29,'#29825b');oval(a-5,b-49,23,22,'#54b973');oval(a-12,b-56,11,9,'#89d879')
 }
 function facade(i,name,t){
- let base=['#fff1dd','#f0c797','#e6f4fb','#ade1ed','#d6e2ea','#f6c4df','#ffdbaa','#ffcadd','#accae1','#c4e7ca','#deebae','#ffdad7','#ded6ff','#c6b7e9','#ffcbde','#ebd2b2'][i]
+ let base=['#fff1dd','#f0c797','#e6f4fb','#ade1ed','#d6e2ea','#f6c4df','#ffdbaa','#ffcadd','#accae1','#c4e7ca','#deebae','#ffdad7','#ded6ff','#c6b7e9','#ffcbde','#ebd2b2','#bbede5','#ffdc9c'][i]
  round(-130,-224,280,217,'#193d5033');round(-140,-235,280,215,base,9)
  round(-145,-240,290,24,'#354961');round(-139,-236,278,7,'#688297')
- if([0,3,7,15].includes(i)){
+ if([0,3,7,15,17].includes(i)){
   ctx.fillStyle=i===7?'#bf557a':'#506786';ctx.beginPath();ctx.moveTo(-145,-232);ctx.lineTo(0,-277);ctx.lineTo(145,-232);ctx.fill()
  }
  function windowPane(a,b,w,h){
@@ -85,9 +85,12 @@ function facade(i,name,t){
   if([5,6,10,11,14].includes(i))for(let j=0;j<7;j++)round(k*89-35+j*10,-91,10,17,j%2?'#fff':'#eb657d',3)
   if(i===4)round(k*48-6,-90,12,71,'white')
  }
+ if(i===16){round(-24,-273,48,48,'#138977',10);rect(-5,-266,10,34,'white');rect(-17,-254,34,10,'white')}
+ if(i===17)text('🐾',0,-249,25)
  if(i===2){rect(-7,-261,14,36,'#ea5164');rect(-18,-250,36,14,'#ea5164')}
  round(-31,-87,62,68,'#30425a');round(-25,-82,50,59,'#8dc6de');rect(-1,-82,3,59,'white')
  for(let a of [-7,7])round(a-1,-55,3,12,'#fff')
  round(-45,-21,90,8,'#e2edf2');round(-55,-13,110,6,'#bacad4')
  text('▼',0,3+Math.sin(t/320)*3,15)
 }
+

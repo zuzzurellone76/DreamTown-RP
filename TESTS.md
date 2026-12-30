@@ -361,3 +361,9 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 🟢 PASS finale 11 suite Node e 19 Playwright Chromium, incluse regressione generale, 203 nomi distinti, visita interrotta e completa, scelta errata, pensione, ritiro, pet sitter, cure, riapertura, conflitto e saldo. Primo test petservices.py fallito perché specie diverse impedivano di raggiungere il controllo custodia nel nido. Ripetuto con due cani, PASS. Esaminate schermate visita 390×844. ⚪ Non eseguito su iPhone fisico.
 
 🚀 1.13.0 · 4b8b847 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
+
+🟢 PASS utente 1.13.0 · Servizi PET 5. Richiesta separazione delle sedi.
+
+### 30/12/2026 · 1.14.0
+
+🟢 PASS finale 11 suite Node e 19 Playwright Chromium. Aggiornate prove per versione, 18 sedi, 78 lotti boschivi, 27 destinazioni e dipendenza tile del modello stradale. Test B3 taxi inizialmente FAIL poi PASS senza modifiche. Verificati 729 percorsi a piedi e 729 in auto, interni, ingresso/uscita, chat, menu Cuccioli, visita, pensione, ritiro dopo riapertura, pet sitter. Esaminate schermate 390×844. ⚪ Non eseguito su iPhone fisico.

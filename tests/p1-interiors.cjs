@@ -10,8 +10,8 @@ vm.runInContext(html.split('<script>').pop().split('</script>')[0],scope)
 const ev=s=>vm.runInContext(s,scope)
 ev('traffic.length=0')
 
-// All 16 rooms, both door transitions, clear path and obstacle avoidance.
-for(let id=0;id<16;id++){
+// All 18 rooms, both door transitions, clear path and obstacle avoidance.
+for(let id=0;id<18;id++){
  ev(`r=-1;following=1;[x,y]=pos(${id});Object.assign(people[1],{room:-1,x:x-45,y:y+15});enterBuilding(${id})`)
  assert(ev(`following===1&&r===${id}&&people[1].room===r&&canTalk(1)&&!nearby(1)&&!block(people[1].x,people[1].y)`))
  ev('x=270;y=230')
@@ -41,4 +41,5 @@ assert(ev('distanceTo(people[0])>=34&&!outdoorBlock(people[0].x,people[0].y)'))
 // attuale: durante le uscite devono usare il percorso esterno ordinario.
 ev('following=-1;staff[0].away=true;Object.assign(staff[0],{x:180,y:332,home:300,homeY:332,wait:0,path:[[300,332]]});returnStep(.04)')
 assert(ev('staff[0].x>180&&staff[0].away'))
-console.log('PASS 16 interni, porte, collisioni, chat, rientro autonomo e separazione a terra')
+console.log('PASS 18 interni, porte, collisioni, chat, rientro autonomo e separazione a terra')
+

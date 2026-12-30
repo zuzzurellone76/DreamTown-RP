@@ -40,5 +40,5 @@ for(const [a,b,u,z] of [[911,1190,650,885],[859,1020,1120,1355],[610,911,1120,88
  const q=closestRoad(a,b)
  assert(Math.abs(dx*(b-q.py)-dy*(a-q.px)-26)<.01,'corsia errata')
 }
-console.log('PASS 625 percorsi pedonali, 625 in auto con campioni asfalto, quattro direzioni B3')
+console.log('PASS 729 percorsi pedonali, 729 in auto con campioni asfalto, quattro direzioni B3')
 `)(...Object.values(env))

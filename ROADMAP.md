@@ -667,3 +667,9 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 DT-020/024/036 · PET 5. Da Animali presso Cuccioli, visita animata del compagno in tre passaggi con scelta degli strumenti e possibilità di interrompere. Alla fine salute al 100%, conteggio visite e indicazione del prossimo bisogno. Pensione con ritiro sul posto senza altro compagno. Pet sitter in Villa moderna per i residenti. Custodia gratuita, progressiva durante la partita, nessuna perdita per assenza. Posti riservati, niente adozione o nido durante la custodia. Salvataggi locali v3 compatibili. DT-072 integrata la patch nomi inclusa Mako Mermaids, 203 nomi e 8 visitatori. 👤 Collaudo iPhone aperto. Professioni giocabili separate dai servizi. Dopo il ciclo PET priorità a creazione personaggio, compleanno e salvataggio locale con reset. Ripristino del codice da 702c953e8c3b6a7b7d7effc769337f9db20c21f3.
 
 🚀 1.13.0 · 4b8b847 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
+
+🟢 PASS utente 1.13.0 · Servizi PET 5. Richiesta separazione delle sedi.
+
+### 30/12/2026 · 1.14.0
+
+PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×10 e le 16 sedi esistenti. Veterinario E1, banco 🩺 per le visite. Pensione animali E2, campanello 🛎️ per affido e ritiro. Entrambi disponibili sulla mappa, nella chat e dal menu Animali nella sede pertinente. Cuccioli B3 conserva adozioni, alimentazione e acquisti. Pet sitter in villa e custodie v3 invariati. 👤 Collaudo aperto. Segue creazione personaggio e salvataggio locale. Ripristino da 082654744a4c37c54ec8a1e796f061ef0d4ffa96.

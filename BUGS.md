@@ -141,3 +141,7 @@ DT-072 · Risolte in sviluppo la collisione fra i nomi delle funzioni del parco 
 
 ### BUG-017 · Gelateria — associazione gusti · 30/12/2026
 🔴 Segnalazione utente iPhone: tutti i gusti vengono caricati nel primo tipo di gelato. Screenshot Gelateria ore 21:41; versione non visibile, ultima release documentata 1.13.0. Priorità alta. Verificare associazione tra prodotto selezionato, gusto, variante e carrello, identificativi e gestori dei menu. Atteso: ciascun gusto associato al prodotto scelto, quantità e saldo corretti, nessuna confluenza indebita nel primo tipo. Test ogni tipo/gusto, acquisti misti, rimozione, cassa, inventario e regressione altri negozi. Causa da accertare; correzione e collaudo non ancora eseguiti. Integrare nella prossima patch correttiva.
+
+### 30/12/2026 · 1.14.0
+
+Il test DT-068 con taxi B3 ha fallito una volta dopo la verifica delle 27 mete. Ripetuto integralmente senza modifiche, PASS. Causa non accertata, monitorare.
