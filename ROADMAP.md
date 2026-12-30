@@ -635,3 +635,5 @@ DT-020/024/036 · PET 4. A tre stelle il comando compare in Animali per il compa
 ### 30/12/2026 · 1.11.0
 
 DT-020/024/036 · PET 4. In Villa moderna aprire Animali → Un nuovo cucciolo. Due adulti della stessa specie (24 punti ciascuno), senza bisogni segnalati, rientrati o con il giocatore, un posto libero. Scegliere un nome di fantasia diverso da quelli dei genitori. Un solo piccolo, terza variante disponibile, senza costi. Schiusa per tartaruga e pappagallo. Uscire prima della fine annulla. Genitori nella scheda, dati locali v3 compatibili. Il compagno attivo rimane invariato. 👤 Collaudo iPhone aperto. Segue PET 5, veterinario, quindi pensione e pet sitter. Ripristino del codice da fcadce2282bcef9a5b883ea4f4b087fec7284c3b.
+
+🚀 1.11.0 · 93026d2 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.

@@ -333,3 +333,5 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 ### 30/12/2026 · 1.11.0
 
 🟢 PASS 10 suite Node e 16 Playwright Chromium incluse regressione generale, academy.py, learned.py e nursery.py. Verificate sei specie, nomi, capienza, adulti, specie diverse, bisogni, annullamento, conflitto tra schede, riapertura con genitori, giocattoli e compagno. ⚪ Non eseguito su iPhone fisico.
+
+🚀 1.11.0 · 93026d2 · 🟢 PASS avvio online su Chrome. 👤 Collaudo iPhone aperto.
