@@ -123,3 +123,7 @@ Il comando Auto assegnava direttamente le coordinate stradali al giocatore. Rimo
 ### 30/12/2026 · PET · 1.6.0
 
 1.5.0 · Animali fermi e impossibilità di ripartire con un cucciolo da casa. Risolti con movimento e scelta in villa in 1.6.0. 🟢 PASS automatico. Conferma utente aperta.
+
+### 30/12/2026 · 1.9.0
+
+DT-071 · Segnalazione utente sul criceto davanti al viso. Causa: disegno dei pet dopo tutti gli attori. Ora profondità per posizione dei piedi e affiancamento quando libero il passaggio. Risolta anche la scomparsa in baia. 🟢 PASS automatico. Conferma utente aperta.
