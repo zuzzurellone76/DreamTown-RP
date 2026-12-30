@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.10.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.10.1</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -39,8 +39,8 @@ main .pay{background:#166a58;color:white}
 .petCard .well{display:block;margin:6px 0 0;background:#d3f5ea;color:#175345;padding:7px 10px}
 #endFetch{position:fixed;left:12px;top:143px;z-index:5;background:#9e364a;color:white;padding:11px 15px;border-radius:20px}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.10.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.10.0"></script><script src="graphics.js?v=1.10.0"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.10.1</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.10.1"></script><script src="graphics.js?v=1.10.1"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -68,7 +68,7 @@ const coats=[
  [['Smeraldo','#58c986','#127c81'],['Ara','#fa605b','#3767c7'],['Cielo','#52bce3','#435db6']],
  [['Oliva','#a4d76d','#327857'],['Lago','#5ed2b6','#226881'],['Sabbia','#f3c472','#967046']]
 ]
-function petArt(g,a,u,z,size,t,walk=false,fly=false,skill=0){
+function petArt(g,a,u,z,size,t,walk=false,fly=false,skill=0,pose=0){
  if(size<=1)size*=1+ageIndex(a)*.075
  const k=a.kind,[,fur,trim]=coats[k][a.variant],ink='#342a41',milk='#fff6df',wave=Math.sin(t/90)
  const dot=(x,y,w,h,c,angle=0)=>{
@@ -80,6 +80,58 @@ function petArt(g,a,u,z,size,t,walk=false,fly=false,skill=0){
  g.save();g.translate(u,z);g.scale(size,size)
  if(!fly)dot(0,0,20,4,'#24304730')
  g.translate(0,-(walk?Math.abs(wave)*(k===2?10:k===5?1:3):Math.sin(t/360)*.7))
+ if(pose){
+  // Otto viste a intervalli di 45°. Il centro a terra rimane fisso.
+  const angle=(pose+(k===5?2:0))*Math.PI/4
+  const side=Math.sin(angle),front=Math.cos(angle),back=front<-.01
+  const paw=k===4?'#f7ac39':trim
+  if(k===5){
+   const head=()=>{
+    dot(17*side,-11+7*front,9,8,fur)
+    if(!back)for(const d of [-1,1])if(d*side>-.9)dot(18*side+d*4*front,-12+7*front,2,2.6,ink)
+   }
+   if(back)head()
+   for(const d of [-1,1])for(const j of [-1,1])
+    dot(12*d*front+12*j*side,-8+5*(j*front-d*side),5,4,fur)
+   dot(0,-13,16+3*Math.abs(side),13,trim)
+   dot(0,-15,13,10,fur)
+   for(const j of [-1,0,1])dot(j*8,-16+Math.abs(j)*3,3,4,trim)
+   if(!back)head()
+  }else{
+   const tail=()=>{
+    if(k<2)dot(-14*side,-12,5,11,trim,-side*.82)
+    else dot(-13*side,-9,k===4?5:6,k===4?10:5,k===4?trim:milk,-side*.8)
+   }
+   if(!back)tail()
+   dot(0,-13,15,13,fur)
+   if(front>0)dot(8*side,-10,10*front,9,milk)
+   for(const d of [-1,1])dot(d*8,-3+(pose%2?d:0),6,3,paw)
+   if(back)tail()
+   const ear=d=>{
+    const ex=d*12*front-6*side
+    if(k===0)dot(ex,-28,8,13,trim,-d*front*.32)
+    if(k===1)tri(ex,-31,7,14,trim)
+    if(k===2){dot(ex,-40,6,14,fur,d*.19);if(!back)dot(ex,-40,3,10,'#f2a6a8')}
+    if(k===3)dot(ex,-34,8,8,trim)
+   }
+   for(const d of [-1,1])ear(d)
+   dot(3*side,-25,17,14,fur)
+   if(k===4){dot(2*side,-38,4,7,trim,.65);for(const d of [-1,1])dot(d*12*front-6*side,-14,6,10,trim,-side*.35)}
+   if(!back){
+    for(const d of [-1,1])if(d*side<.7){
+     const eye=14*side+d*8*front
+     if(k===4)dot(eye,-26,6,8,milk)
+     if(k===0&&d===-1)dot(eye,-26,6,8,trim)
+     dot(eye,-26,2.8,3.7,ink);dot(eye+1,-27,1,1,'white')
+     dot(eye,-20,3,1.7,'#ff9394')
+    }
+    if(k===4)tri(19*side,-24,5,-8,'#ffad29')
+    else{dot(17*side,-19,6,4,milk);dot(20*side,-21,2.8,2,k===0?ink:'#b75564')}
+   }
+   if(k===0||k===3)ear(side>0?-1:1)
+  }
+  g.restore();return
+ }
  if(k===5){
   for(const s of [-1,1])for(const j of [0,1])dot(s*14,-4-j*10+(walk?s*wave*2:0),6,4,fur)
   dot(-3,-13,19,14,trim);dot(-4,-15,15,10,fur)
@@ -403,7 +455,7 @@ function academy(a,feedback=''){
  info.textContent=petAge(a)+' · '+p.xp+' punti'+(age<2?' · '+([8,24][age]-p.xp)+' alla prossima tappa':' 🌟')
  main.append(info)
  const note=document.createElement('small')
- note.textContent=feedback||'Scegli un comando e fai i complimenti. Tre stelle per impararlo. Anche le cure utili e il riporto aiutano a crescere.'
+ note.textContent=feedback||'Scegli un comando e fai i complimenti. Con tre stelle puoi usarlo anche fuori dall’allenamento. Anche le cure utili e il riporto aiutano a crescere.'
  main.append(note)
  const ready=fn=>()=>{if(canCare(a)&&!offerCare(a))fn()}
  commands(a).forEach((label,i)=>{
@@ -423,21 +475,12 @@ function arena(){
  main.append(canvas)
  return canvas
 }
-function trick(canvas,a,i,done){
- const g=canvas.getContext('2d')
- let last=performance.now(),elapsed=0
- function frameTrick(t){
-  if(!box.open||!canvas.isConnected)return
-  if(!document.hidden)elapsed+=Math.max(0,Math.min(70,t-last))
-  last=t
-  const p=Math.min(1,elapsed/1150),turn=p*2*Math.PI,h=Math.sin(p*Math.PI),k=a.kind
-  g.fillStyle='#cef1ff';g.fillRect(0,0,560,264)
-  g.fillStyle='#93d7a4';g.fillRect(0,177,560,90)
-  g.fillStyle='#ffe9b7';g.beginPath();g.ellipse(280,211,176,32,0,0,Math.PI*2);g.fill()
-  g.save();g.translate(280,210)
+function drawCommand(g,a,i,p,t){
+  const turn=p*2*Math.PI,h=Math.sin(p*Math.PI),k=a.kind
+  g.save()
   let fly=false,walk=false
   if(i===0)g.rotate(Math.sin(2*turn)*.21)
-  if(i===1){g.translate(94*Math.sin(turn),-32*(1-Math.cos(turn)));walk=true;g.scale(Math.cos(turn)<0?-1:1,1)}
+
   if(i===2){
    if(k===1)g.rotate(.14*Math.sin(turn*3))
    if(k===2){g.translate(55*Math.sin(turn),-62*Math.abs(Math.sin(turn)));walk=true}
@@ -449,10 +492,52 @@ function trick(canvas,a,i,done){
    }
    if(k===4){g.translate(Math.sin(turn)*138,-75*h);fly=true}
   }
-  petArt(g,a,0,0,2.7,t,walk,fly,i===2?h:0)
+  petArt(g,a,0,0,2.7,t,walk,fly,i===2?h:0,i===1?Math.floor(p*8)%8:0)
   g.restore()
   g.font='32px sans-serif';g.textAlign='center'
-  if(i===0||i===2&&k===1)g.fillText(i===0?'👋':'💕',384,100-35*h)
+  if(i===0||i===2&&k===1)g.fillText(i===0?'👋':'💕',104,-110-35*h)
+}
+function learnedButtons(parent,a){
+ commands(a).forEach((label,i)=>{
+  if(a.training?.stars[i]!==3)return
+  btn(parent,label,()=>{
+   if(!canCare(a)||offerCare(a))return
+   const q=atVilla(a)?resident(a):getBuddy()
+   if(q.game||q.stroke)return
+   closeBox()
+   q.showTrick={i,time:0}
+   q.orbit=0;q.invite=0;q.walk=false
+   say(a.name+', '+label+'!')
+  })
+ })
+}
+function showing(q,dt,stop=false){
+ if(!q.showTrick)return false
+ if(stop||(q.showTrick.time+=dt)>=1.15){delete q.showTrick;return false}
+ return true
+}
+function perform(q,a,u,z,t,size=.82){
+ const {i,time}=q.showTrick
+ ctx.save();ctx.translate(u,z)
+ const scale=size*(1+ageIndex(a)*.075)/2.7
+ ctx.scale(scale,scale)
+ drawCommand(ctx,a,i,time/1.15,t)
+ ctx.restore()
+}
+function trick(canvas,a,i,done){
+ const g=canvas.getContext('2d')
+ let last=performance.now(),elapsed=0
+ function frameTrick(t){
+  if(!box.open||!canvas.isConnected)return
+  if(!document.hidden)elapsed+=Math.max(0,Math.min(70,t-last))
+  last=t
+  const p=Math.min(1,elapsed/1150)
+  g.fillStyle='#cef1ff';g.fillRect(0,0,560,264)
+  g.fillStyle='#93d7a4';g.fillRect(0,177,560,90)
+  g.fillStyle='#ffe9b7';g.beginPath();g.ellipse(280,211,176,32,0,0,Math.PI*2);g.fill()
+  g.save();g.translate(280,210)
+  drawCommand(g,a,i,p,t)
+  g.restore()
   if(p<1)requestAnimationFrame(frameTrick)
   else done()
  }
@@ -473,7 +558,7 @@ function practice(a,i){
   praise.disabled=true
   const mastered=training(a).stars[i]===2
   const result=award(a,1,p=>p.stars[i]=Math.min(3,p.stars[i]+1))
-  if(result!==false)academy(a,(mastered?'Comando imparato! ':'Ottimo lavoro! ')+'+1 punto'+result)
+  if(result!==false)academy(a,(mastered?'Comando sbloccato anche fuori dall’allenamento! ':'Ottimo lavoro! ')+'+1 punto'+result)
  })
  praise.disabled=true
  trick(canvas,a,i,()=>{praise.disabled=false})
@@ -605,6 +690,7 @@ function wanderVilla(dt){
  for(const a of family.filter(atVilla)){
   const q=resident(a)
   q.walk=false
+  if(showing(q,dt))continue
   if(q.path.length){
    if(petMove(q,q.path[0],dt*petPace[a.kind]*.54))q.path.shift()
    returnPause(q)
@@ -638,6 +724,7 @@ function visitResident(a){
  main.append(portrait(a))
  btn(main,'💚 Bisogni e cure',()=>carePage(a))
  btn(main,'🌟 Allenamento',()=>academy(a))
+ learnedButtons(main,a)
  btn(main,'🐾 Porta con te',()=>takeFromVilla(a))
 }
 function pets(){
@@ -666,6 +753,7 @@ function pets(){
   const actions=document.createElement('section');main.append(actions)
   const control=(label,fn)=>btn(actions,label,()=>{closeBox();fn()})
   if(!b.game&&!b.stroke)control('🌟 Allenamento',()=>academy(a))
+  if(!b.game&&!b.stroke)learnedButtons(actions,a)
   control('🎾 Gioca',()=>{if(!offerCare(a))chooseToy()})
   if(playFriend()){
    control('🎾 Gioca con '+friends[following],()=>{if(!offerCare(a))chooseToy(following)})
@@ -1040,6 +1128,7 @@ function petTick(dt){
  const b=getBuddy(),a=b.a,bird=a.kind===4,here=[x,y]
  b.walk=false;b.timer+=dt;b.heart=Math.max(0,(b.heart||0)-dt)
  b.invite=Math.max(0,(b.invite||0)-dt)
+ if(showing(b,dt,car||afloat()||b.game||b.stroke))return
  if(car){resetPlay(b);b.shore=false;b.p=here;return}
  if(b.catchup&&span(b.p,here)<40)b.catchup=false
  if(b.stroke)return strokeTick(b,dt)
@@ -1122,14 +1211,14 @@ function petScene(t,queue,sky=queue){
   for(const a of family.filter(atVilla)){
    const q=resident(a)
    oval(...bedPoint(a),30,10,'#da9c82')
-   queue(...q.p,()=>petArt(ctx,a,...q.p,.82,t,q.walk,a.kind===4&&q.walk))
+   queue(...q.p,()=>q.showTrick?perform(q,a,...q.p,t):petArt(ctx,a,...q.p,.82,t,q.walk,a.kind===4&&q.walk))
   }
  }
  if(!walkingId||car)return
  const b=getBuddy(),bird=b.a.kind===4
  let [u,z]=screen(b.p)
  const held=bird||b.mode==='arms'&&!b.game&&span(b.p,[x,y])<8
- const above=bird&&r<0&&(b.orbit||b.catchup||b.game||b.rest&&(b.walk||b.rest.high)||b.mode==='explore'&&(!b.landed||b.perch?.high))
+ const above=bird&&r<0&&(b.showTrick||b.orbit||b.catchup||b.game||b.rest&&(b.walk||b.rest.high)||b.mode==='explore'&&(!b.landed||b.perch?.high))
  const layer=above?sky:queue
  layer(u,held?y+1:z,()=>{
  if(b.game){
@@ -1177,6 +1266,7 @@ function petScene(t,queue,sky=queue){
   if(!b.heart)text(ownedToys.includes('ball')?'🎾':'💕',u,z-48,20)
  }
  const heldPet=b.mode!=='explore'&&!b.stroke&&!b.rest&&!b.catchup&&!b.join&&!b.game&&(bird||b.mode==='arms'&&span(b.p,[x,y])<8)
+ if(b.showTrick)return perform(b,b.a,u,z,t,heldPet?.61:.82)
  petArt(ctx,b.a,u,z,heldPet&&!b.orbit ? .61 : .82,t,b.walk,!!b.orbit||bird&&(!!b.game||b.mode==='explore'&&!b.landed))
  if(!bird&&heldPet)for(const side of [-1,1])oval(x+side*10,y-19,5,4,skin)
  if(b.heart)text('💕',u,z-55,21)
