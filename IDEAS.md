@@ -695,3 +695,8 @@ PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×1
 ### 30/12/2026 · 1.14.1
 
 DT-072 e DT-073 · Implementati consenso, accordo di viaggio, salita e discesa, congedo e versione mobile ricavata dal titolo. Il rifiuto resta valido per la visita salvo nuovo accordo o cambio di programma. 👤 Collaudo utente.
+
+
+### 30/12/2026 · 1.15.0
+
+AVATAR/SAVE · DT-021/039/040/044/054/055/072. Editor condiviso per profilo, boutique e parrucchiera. Fisionomie originali con variazioni indipendenti dal genere e identiche collisioni. Scelta guidata accessibile anche dopo l’avvio. Contatti locali dei residenti con livelli sconosciuto, conoscente e amico, soprannome fra amici. Compleanno opzionale e augurio una volta per anno di calendario. Un solo profilo attivo per browser, niente cloud.

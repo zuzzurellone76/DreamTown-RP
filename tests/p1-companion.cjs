@@ -41,5 +41,6 @@ ev('following=-1;companionTick(.04)');assert(ev('companion===null'))
 ev('car="🚗";rider=3;companionTick(.04)');assert(ev('companion.id===3&&companion.zone==="car"'))
 ev('rider=-1;companionTick(.04)');assert(ev('companion===null'))
 for (const [zone,xy] of [['park',[180,2130]],['grass',[1120,2140]],['wood',[2100,2460]]]){ev(`car='';following=0;[x,y]=${JSON.stringify(xy)};people[0].x=x+25;people[0].y=y;resetCompanion();companionTick(.65)`);assert.equal(ev('companion.zone'),zone);assert(ev('!!companion.gesture'))}
-assert(ev('coins===250&&bagItems.length===0'))
+assert(ev('coins===200&&bagItems.length===0'))
 console.log('PASS accompagnatori: 4 amici, spruzzi e reazioni, surf con distanza, riva, attesa sicura, interruzione, passeggero, inventario')
+

@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     ev("Math.random=window.dtRandom;bagItems.push('🏄')")
     p.get_by_role('button',name='🏄 Surfa',exact=True).tap()
     p.wait_for_function('companionSurf(0)&&!companion.reaction')
-    assert ev("bagItems.length===1&&bagItems[0]==='🏄'&&coins===250")
+    assert ev("bagItems.length===1&&bagItems[0]==='🏄'&&coins===200")
     # Verify both boards are drawn with distinct actual fill colours.
     assert ev("""()=>{const old=oval,colors=[];try{
       oval=(a,b,c,d,col)=>{colors.push(col);old(a,b,c,d,col)}

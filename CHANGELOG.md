@@ -321,3 +321,8 @@ BUG-017 · Ogni banco ha gusti e decorazione propri. Il carrello, la cassa e lo 
 🚀 1.14.1 · 478f70b · 🟢 PASS avvio, titolo e versione in gioco su Chrome all’indirizzo principale GitHub Pages. Il link con parametro ?v=1.14.1 mostrava ancora 1.14.0 durante la verifica. 👤 Collaudo utente aperto.
 
 🟢 PASS utente 1.14.1 · 30/12/2026 · BUG-017, BUG-018 e DT-073. Collaudo chiuso.
+
+
+### 30/12/2026 · 1.15.0
+
+Nuovi profili locali con nome di fantasia, soprannome, genere facoltativo e compleanno senza anno. Editor con quattro schede, anteprima e scelta casuale. Fisionomie per residenti e visitatori. Villa, bici dal menu Auto e 200 monete nelle nuove partite. Se esiste solo un archivio animali precedente si mantiene il saldo iniziale storico di 250. Salvataggio automatico, manuale, backup JSON e reset in due passaggi da Avatar → Partita e backup.

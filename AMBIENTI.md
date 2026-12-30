@@ -381,3 +381,8 @@ PET 5 · Due lotti boschivi senza edifici convertiti mantenendo la griglia 10×1
 ### 30/12/2026 · 1.14.1
 
 Gelateria · Sei preparazioni indipendenti con quattro gusti, massimo tre strati e ciliegia. Ogni ricetta distinta costa 5 monete come il prodotto semplice. Durante la spesa si possono togliere singole varianti. In città gli otto visitatori possono salire con il giocatore, anche ad auto ferma. Se hanno adottato un cucciolo ripartono con lui.
+
+
+### 30/12/2026 · 1.15.0
+
+Villa moderna e bicicletta iniziali. In strada scegli Auto → Usa la mia bici e pedala con il joystick. Discesa automatica entrando, in acqua e prima dell’auto. Profilo e stile accessibili anche da Boutique e Parrucchiera. Salvataggio degli arredi della villa, degli oggetti posseduti, dei progressi permanenti e della stanza. Al ripristino le azioni in corso si interrompono, gli articoli non pagati tornano sullo scaffale e i passeggeri riprendono le routine.

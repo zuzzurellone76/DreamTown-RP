@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.14.1' in p.title();assert not errors,errors
+ assert '1.15.0' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -175,7 +175,7 @@ with sync_playwright() as pw:
  assert ev("!car&&rider===-1")
  print('PASS raccordi tastiera e discesa')
  # Nuova pagina per la regressione generale e per la scuola.
- p.reload();p.wait_for_function("typeof special==='function'")
+ ev("suspended=true;localStorage.removeItem(gameKey);localStorage.removeItem(petKey)");p.reload();p.wait_for_function("typeof special==='function'")
  ev("travel(1)")
  p.get_by_text('🚪 Entra',exact=True).tap()
  ev("[x,y]=item(0);y+=48")
@@ -223,7 +223,7 @@ with sync_playwright() as pw:
   ev("use(1)")
   p.get_by_text('Apri la cassaforte',exact=True).tap()
   p.get_by_text('8',exact=True).tap()
- assert ev('coins===350')
+ assert ev('coins===300')
  ev("r=6;coins=0;use(0)")
  p.get_by_text('Metti nel carrello',exact=False).first.tap()
  p.wait_for_function('cart.length===1')
@@ -246,7 +246,7 @@ with sync_playwright() as pw:
  assert not errors,errors
  print('PASS regressione')
  p.set_viewport_size({'width':390,'height':844})
- p.reload()
+ ev("suspended=true;localStorage.removeItem(gameKey);localStorage.removeItem(petKey)");p.reload()
  # DT-049: the old dialogue regression now places both speakers in voice range.
  ev('people[1].x=x+45;people[1].y=y')
  p.get_by_text('Chat',exact=False).first.tap()
@@ -265,7 +265,7 @@ with sync_playwright() as pw:
  ask('Non voglio il gelato','cambiamo')
  ask('Dove?', 'Non ho capito')
  ask('Come ti chiami?', 'Sofia')
- ask('Quante monete ho?', '250')
+ ask('Quante monete ho?', '200')
  ask('Come faccio a prendere la pizza?', 'Pizzeria')
  ask('Il tuo telefono?', 'dati personali')
  ask('<b>xyz</b>', 'Non ho capito')
@@ -644,7 +644,7 @@ with sync_playwright() as pw:
  }""")
 
  # DT-049/050/053: real dialog and proximity, stable identities, public play.
- p.reload()
+ ev("suspended=true;localStorage.removeItem(gameKey);localStorage.removeItem(petKey)");p.reload()
  ev("r=-1;car='';rider=-1;x=180;y=310")
  p.get_by_role('button',name='Chat').tap()
  assert p.get_by_role('button',name='Sofia',exact=True).count()==1

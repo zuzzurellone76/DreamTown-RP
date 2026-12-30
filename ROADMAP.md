@@ -700,3 +700,8 @@ BUG-017, BUG-018, DT-072 trasporto e DT-073 · 🟢 PASS automatico. 👤 Collau
 🚀 1.14.1 · 478f70b · 🟢 PASS avvio, titolo e versione in gioco su Chrome all’indirizzo principale GitHub Pages. Il link con parametro ?v=1.14.1 mostrava ancora 1.14.0 durante la verifica. 👤 Collaudo utente aperto.
 
 🟢 PASS utente 1.14.1 · 30/12/2026 · BUG-017, BUG-018 e DT-073. Collaudo chiuso.
+
+
+### 30/12/2026 · 1.15.0
+
+AVATAR/SAVE · Prima versione per un profilo attivo con ID persistente, contatti virtuali, editor, data di fantasia, dotazione e ripresa locale. 🟢 PASS automatico. 👤 Collaudo utente iPhone aperto. Verificare anteprima, movimento, riapertura, esportazione in File e importazione su Safari. Più profili e famiglie restano nell’evoluzione DT-040, feste complete in P8. Per ora il 29 febbraio ricorre negli anni bisestili. Ripristino del codice da be4839451fc20d935463b0e531c31d28af69b067 dopo backup. I client precedenti non leggono dreamtown.game.

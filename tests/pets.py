@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     for i,name in enumerate(['Pongo','Lulù','Fiocco']):
         adopt(i,name)
         assert ev('family.length')==i+1
-    assert ev("pet==='🐰'&&coins===250&&!bagItems.length")
+    assert ev("pet==='🐰'&&coins===200&&!bagItems.length")
     visit(3)
     tap('💕 Adotta')
     assert ev('family.length===3&&!box.open')
