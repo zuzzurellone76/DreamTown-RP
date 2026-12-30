@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.8.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.9.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -37,9 +37,10 @@ main .pay{background:#166a58;color:white}
 .careNote{background:#ffefd6;color:#60412b;border-radius:16px;padding:12px}
 .careScene{display:block;width:100%;height:auto;position:static;background:#fff2df;border-radius:20px;margin-bottom:12px}
 .petCard .well{display:block;margin:6px 0 0;background:#d3f5ea;color:#175345;padding:7px 10px}
+#endFetch{position:fixed;left:12px;top:143px;z-index:5;background:#9e364a;color:white;padding:11px 15px;border-radius:20px}
 </style>
-<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.8.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.8.0"></script><script src="graphics.js?v=1.8.0"></script><script>
+<canvas id=c></canvas><header><b>🏙️ DreamTown <small>1.9.0</small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
+<script src="dialoghi.js?v=1.9.0"></script><script src="graphics.js?v=1.9.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=250,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
 const places='🏡 Villa moderna|🏫 Scuola|🏥 Ospedale|🏖️ Casa sul mare|🏦 Banca|👗 Boutique|🍕 Pizzeria|🏠 Casa rosa|🚓 Polizia|🐾 Cuccioli|🛒 Supermercato|🍦 Gelateria|🏨 Hotel|🎬 Cinema|💇 Parrucchiera|🏰 Villa segreta'.split('|');
@@ -56,7 +57,7 @@ function closeBox(){chatActive=null;box.close()}$('#back').onclick=closeBox;box.
 function grid(list,fn){let s=document.createElement('section');main.append(s);list.forEach((a,i)=>btn(s,a,()=>fn(i,a)));return s}
 function say(t){closeBox();$('#tip').textContent=t;till=performance.now()+3000}
 // Posizionamento per i vecchi collaudi automatici. Nessun comando di gioco lo richiama.
-function travel(i){leaveCar();r=-1;[x,y]=pos(i);say('Premi Entra per visitare il posto')}
+function travel(i){leaveCar();buddy=null;r=-1;[x,y]=pos(i);say('Premi Entra per visitare il posto')}
 function map(){menu('🗺️ Dove vuoi andare?');atlas();let ids=[...doors.keys()];grid(ids.map(id=>places[id]),i=>navigateTo(...pos(ids[i])));grid(['🌳 Parco','🏖️ Spiaggia'],visitParkOrBeach)}
 
 const coats=[
@@ -257,13 +258,14 @@ function toyShop(){
  }
  if(cart.length)btn(main,'Alla cassa',goToCounter)
 }
-function chooseToy(){
+function chooseToy(partner=-1){
+ if(!Number.isInteger(partner))partner=-1
  menu('🎒 Giochi per animali','<small>Scegli cosa lanciare al tuo compagno.</small>')
  for(const toy of toyList)if(ownedToys.includes(toy.id)){
   btn(main,toy.icon+' '+toy.name,()=>{
    if(!walkingId)return say('Porta con te un cucciolo dalla villa')
-   if(car||afloat())return say('Torna a piedi sulla terraferma')
-   closeBox();startFetch(getBuddy(),toy)
+   if(car||afloat()&&activePet().kind!==0)return say('Torna a piedi sulla terraferma')
+   closeBox();startFetch(getBuddy(),toy,partner)
   })
  }
  if(!ownedToys.length)main.append('Cerca la pallina o il frisbee nel reparto Giochi per animali.')
@@ -306,7 +308,7 @@ function canCare(a){
 }
 function carePage(a,message=''){
  menu('🐾 '+a.name)
- const m=levels(a),i=priority(a)
+ const m=levels(a),i=needSignal(a)
  const note=document.createElement('p')
  note.className='careNote'
  note.textContent=message||(i<0?'Sto bene!':hints[i])
@@ -363,8 +365,13 @@ function careAction(a,j,label){
   m[j]=100
   m[4]=Math.min(100,m[4]+4)
   if(!keepPets(family,walkingId)){a.care=old;return}
-  const next=priority(a)
-  carePage(a,['Che buono!','Che freschezza!','Tutto pulito!','Che bella dormita!','Ti voglio bene!','Mi sento meglio!'][j]+(next>=0?' '+hints[next]:' 💕'))
+  const next=needSignal(a)
+  if(a.id===walkingId){
+   const b=getBuddy()
+   b.paused=false;b.rest=null;b.heart=2
+   if(next<0){b.invite=5;b.orbit=0}
+  }
+  carePage(a,['Che buono!','Che freschezza!','Tutto pulito!','Che bella dormita!','Ti voglio bene!','Mi sento meglio!'][j]+(next>=0?' '+hints[next]:' 💕 Giochiamo?'))
  }
  requestAnimationFrame(animate)
 }
@@ -470,7 +477,7 @@ function pets(){
   card.querySelector('strong').textContent=a.name
   card.querySelector('small').textContent=coats[a.kind][a.variant][0]+' · '+(a.id===walkingId?'Con te':returning.has(a.id)?'Verso casa':'A casa')
   if(r===0&&atVilla(a))btn(card,'Porta con te',()=>takeFromVilla(a)).setAttribute('aria-label','Porta con te '+a.name)
-  const n=priority(a)
+  const n=needSignal(a)
   const care=btn(card.querySelector('div'),n<0?'💚 Bisogni e cure':'💛 '+hints[n],()=>carePage(a))
   care.className='well'
   care.setAttribute('aria-label','Bisogni e cure di '+a.name)
@@ -481,11 +488,15 @@ function pets(){
   const b=getBuddy(),bird=a.kind===4
   const actions=document.createElement('section');main.append(actions)
   const control=(label,fn)=>btn(actions,label,()=>{closeBox();fn()})
-  control('🎾 Gioca',chooseToy)
+  control('🎾 Gioca',()=>{if(!offerCare(a))chooseToy()})
+  if(playFriend()){
+   control('🎾 Gioca con '+friends[following],()=>{if(!offerCare(a))chooseToy(following)})
+   if(!b.game)control('💕 Coccole da '+friends[following],()=>friendStroke(b))
+  }
   control('📣 Richiama',()=>{resetPlay(b);b.mode=bird?'shoulder':'lead';say(a.name+', vieni!')})
   if(bird){
    control('🦜 Sulla spalla',()=>{resetPlay(b);b.mode='shoulder';say('Sulla spalla!')})
-   control('🪽 Fai un giro',()=>{resetPlay(b);b.mode='shoulder';b.orbit=.01})
+   control('🪽 Fai un giro',()=>{resetPlay(b);b.mode='explore';b.perch=null;b.orbit=0})
   }else{
    control(b.mode==='free'?'🪢 Guinzaglio':'🐾 Libera',()=>{
     resetPlay(b);b.mode=b.mode==='free'?'lead':'free';b.next=.1;say(b.mode==='free'?'Esplora qui vicino!':'Al guinzaglio')
@@ -496,7 +507,8 @@ function pets(){
   }
   btn(main,'🏡 Lascia a casa',()=>sendHome(a))
  }
- if(a&&(car||afloat()))main.append('Torna a piedi sulla terraferma per giocare insieme.')
+ if(a&&afloat()&&a.kind===0)btn(main,'🎾 Gioca in acqua',chooseToy)
+ else if(a&&(car||afloat()))main.append('Torna a piedi sulla terraferma per giocare insieme.')
  if(isToyShop())btn(main,'🛍️ Giochi per animali',toyShop)
  if(r!==9)btn(main,'📍 Vai a Cuccioli',()=>navigateTo(...pos(9)))
  else main.append('Avvicinati a un animale e premi Usa.')
@@ -560,12 +572,13 @@ function petLine(from,to){
 function getBuddy(){
  const a=activePet()
  if(!buddy||buddy.a!==a||buddy.room!==r){
-  buddy={a,room:r,p:[x,y],mode:a.kind===4?'shoulder':'lead',timer:0,next:8,orbit:0,trail:[]}
+  const explore=buddy?.a===a&&buddy.mode==='explore'
+  buddy={a,room:r,p:[x,y],mode:explore?'explore':a.kind===4?'shoulder':'lead',timer:0,next:8,orbit:0,trail:[]}
  }
  return buddy
 }
 function resetPlay(b){
- b.join=null;b.game=null;b.orbit=0;b.roam=null;b.next=9;b.trail=[]
+ b.stroke=null;b.perch=null;b.landed=false;b.catchup=span(b.p,[x,y])>leadLength;b.rest=null;b.paused=false;b.join=null;b.game=null;b.orbit=0;b.roam=null;b.next=9;b.trail=[]
 }
 function bedPoint(a){return [155+110*family.indexOf(a),405]}
 function homeTrip(a){
@@ -609,15 +622,231 @@ function travelPets(dt){
 function playArea(p){
  return r>=0?!roomBlock(r,...p):pavement(p)
 }
-function startFetch(b,toy){
+// DT-071. Il guinzaglio si riaggancia solo quando il compagno è di nuovo vicino.
+const leadLength=68
+function restNeed(a){
+ const m=levels(a)
+ if(m[5]<75)return 5
+ return [1,0,3].find(i=>m[i]<=30)??-1
+}
+function needSignal(a){
+ const n=restNeed(a)
+ return n>=0?n:priority(a)
+}
+function safeThrow(b,from,to){
+ if(r>=0||b.a.kind!==0)return petLine(from,to)
+ const d=direction(from,to),len=span(from,to)
+ for(let i=0;i<len;i+=4){
+  const q=stepAt(from,d,i)
+  if(!inBay(...q)&&!pavement(q))return false
+ }
+ return inBay(...to)||pavement(to)
+}
+function constrainLead(ox,oy){
+ const b=buddy
+ if(b&&b.a===activePet()&&r<0&&afloat()&&!inBay(ox,oy))b.bank=[ox,oy]
+ if(!walkingId||car||!b||b.a!==activePet()||b.room!==r||b.mode!=='lead'||b.game||b.join||b.catchup||b.shore)return
+ const d=span(b.p,[x,y])
+ if(b.paused&&(!playArea([x,y])||restNeed(b.a)<0))b.paused=false
+ if(d<=leadLength||d<=span(b.p,[ox,oy]))return
+ if(afloat()&&b.a.kind!==0&&!b.paused)return
+ x=ox;y=oy
+ if(b.paused&&!box.open){
+  trip=null
+  if(performance.now()>till)say(b.a.name+' · '+hints[restNeed(b.a)]+' · Apri Animali')
+ }
+}
+function endFetch(){
+ if(!buddy?.game)return
+ if(!buddy.game.aim){buddy.game.end=true;return say('Finisco appena torna il gioco 🐾')}
+ resetPlay(buddy)
+ say('Gioco finito! Oggetto nello zaino.')
+}
+function offerCare(a){
+ const n=restNeed(a)
+ if(n<0)return false
+ carePage(a,hints[n]+' Prima mi aiuti? Poi giochiamo!')
+ return true
+}
+function playFriend(i=following){
+ const p=people[i]
+ return i>=0&&i===following&&p&&p.room===r&&distanceTo(p)<190&&!car&&!afloat()&&petLine([x,y],[p.x,p.y])?p:null
+}
+function friendStroke(b){
+ const p=playFriend()
+ if(!p||!petLine(b.p,[p.x,p.y]))return say('Trova uno spazio libero vicino al tuo amico')
+ resetPlay(b);b.stroke={id:following,time:0}
+}
+function strokeTick(b,dt){
+ const s=b.stroke,p=playFriend(s.id)
+ if(!p||moving||!petLine(b.p,[p.x,p.y])){b.stroke=null;return}
+ const q=[p.x,p.y]
+ if(span(b.p,q)>30){petMove(b,q,dt*150);return}
+ s.time+=dt
+ if(s.time<1.6)return
+ b.stroke=null;b.heart=2
+ const m=levels(b.a);m[4]=Math.min(100,m[4]+12)
+ keepPets(family,walkingId)
+ say(friends[s.id]+' ha accarezzato '+b.a.name+' 💕')
+}
+// Appoggi reali della stanza e del quartiere, in coordinate del mondo.
+function perches(here){
+ const list=[]
+ const add=(u,z)=>{const d=span(here,[u,z]);if(d>50&&d<245)list.push([u,z])}
+ if(r>=0){
+  objects[r].forEach((_,i)=>{const [u,z]=item(i);add(u,z-32)})
+ }else{
+  for(const [u,z,s] of wood)add(u,z-45*s)
+  for(const [u,z] of doors.values()){
+   add(u-132,z-25);add(u+132,z-25);add(u,z-228)
+   add(u-156,z-50);add(u+156,z-50)
+  }
+  for(const side of [-1,1]){
+   for(const h of [-204,-46])add(CENTER+side*130,beachY+310+h-44)
+   for(let j=0;j<5;j++)for(let i=0;i<4;i++)if(tile(i,j)==null&&(j!==4||i>1)){
+    for(const h of [-46,-167])add(i*CELL+CENTER+side*112,j*CELL+310+h-44)
+   }
+  }
+  add(palmSpot[0],palmSpot[1]-38)
+ }
+ return list.sort((a,b)=>span(a,here)-span(b,here))
+}
+function exploreSky(b,here,dt){
+ if(!b.perch||span(b.perch,here)>255||(b.landed&&(b.next-=dt)<=0)){
+  const spots=perches(here)
+  b.perch=spots.find(q=>!b.perch||span(q,b.perch)>25)||spots[0]||stepAt(here,[Math.cos(b.timer),Math.sin(b.timer)],110)
+  b.landed=false;b.next=2.8
+ }
+ b.landed=petMove(b,b.perch,dt*265,false)
+}
+function followFetch(b,goal,dt,speed){
+ const g=b.game
+ const fly=b.a.kind===4
+ if(fly||safeThrow(b,b.p,goal)){
+  g.route=null
+  return petMove(b,goal,speed*dt,false)
+ }
+ // Ricalcola il tragitto durante il rientro se il giocatore cambia direzione.
+ g.retry=(g.retry||0)-dt
+ if(g.retry<=0){
+  g.retry=.45
+  g.route=r>=0?roomRoute(r,...b.p,...goal):footRoute(b.p,goal)
+ }
+ const q=g.route?.[0]
+ if(q&&petMove(b,q,dt*speed))g.route.shift()
+ return false
+}
+function fetchTick(b,here,dt){
+ const g=b.game,a=b.a
+ if(g.aim){
+  g.idle=moving?0:(g.idle||0)+dt
+  if(b.mode==='free'&&g.idle>3.5&&playArea(here)&&playArea(b.p)){
+   if(!g.roam||span(g.roam,b.p)<2){
+    const angle=Math.random()*Math.PI*2
+    const q=stepAt(here,[Math.cos(angle),Math.sin(angle)],80+Math.random()*105)
+    if(petLine(here,q)&&petLine(b.p,q))g.roam=q
+   }
+   if(g.roam)petMove(b,g.roam,dt*petPace[a.kind]*.7)
+   return
+  }
+  if(span(b.p,here)>24)followFetch(b,here,dt,215)
+  return
+ }
+ g.time+=dt
+ if(g.time<=g.toy.flight)return
+ if(!g.back){
+  if(petMove(b,g.target,dt*petPace[a.kind]*1.35,a.kind!==4&&a.kind!==0))g.back=true
+  return
+ }
+ if(!followFetch(b,here,dt,Math.max(petPace[a.kind]*1.35,moving?225:0)))return
+ b.heart=1.6;levels(a)[4]=Math.min(100,levels(a)[4]+15)
+ keepPets(family,walkingId)
+ b.game={aim:true,toy:g.toy,partner:g.partner,friendTurn:!g.friendTurn}
+ if(g.end)return endFetch()
+ const p=b.game.friendTurn&&playFriend(g.partner)
+ say(p?'Tocca dove farà il lancio '+friends[g.partner]:'💕 Bravissimo, '+a.name+'! Lancia ancora')
+}
+function startFetch(b,toy,partner=-1){
  if(!toy||!ownedToys.includes(toy.id))return chooseToy()
- if(!playArea([x,y])||!playArea(b.p))return say('Trova uno spazio lontano dalla strada')
- resetPlay(b);b.game={aim:true,toy};say('Tocca un punto libero vicino per lanciare '+toy.icon)
+ if(offerCare(b.a))return
+ if(b.shore||b.join||!safeThrow(b,b.p,[x,y]))return say('Aspetta il tuo cucciolo in uno spazio libero')
+ resetPlay(b)
+ b.game={aim:true,toy,partner,friendTurn:partner>=0}
+ if(partner>=0)return say('Tocca dove farà il lancio '+friends[partner])
+ say('Tocca dove lanciare '+toy.icon+' · Guinzaglio sganciato')
 }
 function throwBall(b,point){
- const d=span([x,y],point)
- if(d<32||d>165||!petLine([x,y],point)||!petLine(b.p,point))return say('Tocca più vicino, lontano da ostacoli e strade')
- b.game={start:[x,y],target:point,time:0,toy:b.game.toy}
+ if(offerCare(b.a))return
+ const {toy,partner,friendTurn}=b.game
+ const p=friendTurn&&playFriend(partner),start=p?[p.x,p.y]:[x,y]
+ if(!safeThrow(b,start,point)||!safeThrow(b,b.p,point))return say('Scegli un percorso libero da strade e ostacoli')
+ b.game={start,target:point,time:0,toy,partner,friendTurn:!!p}
+}
+function quietSpot(b,here){
+ if(b.a.kind===4&&r<0){
+  const tree=[palmSpot,...wood].find(p=>span(here,p)<190&&playArea(p))
+  if(tree)return tree.slice(0,2)
+ }
+ for(let i=0;i<12;i++){
+  const q=stepAt(here,[Math.cos(i*.52),Math.sin(i*.52)],130)
+  if(petLine(b.p,q)&&petLine(here,q))return q
+ }
+ return b.p
+}
+function takeBreak(b,here,dt){
+ const n=needSignal(b.a),bird=b.a.kind===4
+ b.paused=false
+ if(restNeed(b.a)<0)b.wasTired=null
+ if(n<0||b.mode==='arms'||b.invite>0||b.catchup||!playArea(here)||!playArea(b.p)){
+  b.rest=null;return false
+ }
+ if(b.mode==='lead'){
+  if(restNeed(b.a)<0||!petLine(b.p,here))return false
+  if(b.wasTired==null)b.wasTired=.6
+  if(b.wasTired>0){
+   b.wasTired-=dt
+   if(span(b.p,here)>28)petMove(b,here,dt*40)
+   return true
+  }
+  b.paused=true;b.trail=[];return true
+ }
+ if(!b.rest){b.rest=quietSpot(b,here);b.orbit=0}
+ if(bird&&span(b.p,here)>215){b.catchup=true;b.rest=null;return false}
+ if(span(b.p,here)>215){b.rest=null;return false}
+ if(!bird&&!petLine(b.p,b.rest)){b.rest=null;return false}
+ if(span(b.p,b.rest)>1)petMove(b,b.rest,petPace[b.a.kind]*dt*.65,!bird)
+ return true
+}
+function waterBuddy(b,here,dt){
+ const k=b.a.kind
+ if(afloat()&&k!==0&&k!==4){
+  if(!b.shore){
+   resetPlay(b);b.shore=true
+   if(inBay(...b.p))b.p=[beachX,beachY+216]
+   b.bankPath=null
+   if(!box.open)say(b.a.name+' ti aspetta a riva 🐾')
+  }
+  if(b.bank&&span(b.bank,b.p)>8&&petLine(b.p,b.bank))petMove(b,b.bank,140*dt)
+  return true
+ }
+ if(b.shore){
+  if(!b.bankPath)b.bankPath=petLine(b.p,here)?[here]:footRoute(b.p,here)||[]
+  if(petLine(b.p,here))b.bankPath=[here]
+  const q=b.bankPath[0]
+  if(q&&petMove(b,q,dt*155))b.bankPath.shift()
+  if(span(b.p,here)<32&&petLine(b.p,here)){if(b.savedGame){b.game=b.savedGame;b.savedGame=null}b.shore=false;b.bankPath=null;b.trail=[]}
+  else if(!b.bankPath.length)b.bankPath=null
+  return true
+ }
+ if(k===0&&r<0&&(afloat()||inBay(...b.p))){
+  b.paused=false;b.rest=null
+  if(span(b.p,here)>23){
+   const q=stepAt(b.p,direction(b.p,here),205*dt)
+   if(!outdoorBlock(...q)&&laneFree(...q,null,39))petMove(b,here,205*dt,false)
+  }
+  return true
+ }
+ return false
 }
 function petTick(dt){
  travelPets(dt)
@@ -625,25 +854,29 @@ function petTick(dt){
  if(!walkingId)return
  const b=getBuddy(),a=b.a,bird=a.kind===4,here=[x,y]
  b.walk=false;b.timer+=dt;b.heart=Math.max(0,(b.heart||0)-dt)
- if(car||afloat()){resetPlay(b);b.p=here;return}
+ b.invite=Math.max(0,(b.invite||0)-dt)
+ if(car){resetPlay(b);b.shore=false;b.p=here;return}
+ if(b.catchup&&span(b.p,here)<40)b.catchup=false
+ if(b.stroke)return strokeTick(b,dt)
+ if(b.game&&afloat()&&a.kind!==0&&a.kind!==4){
+  b.savedGame=b.game;b.game=null
+ }
+ if(b.catchup&&!bird&&!b.game&&!afloat()&&!b.shore&&!b.join&&playArea(here)&&playArea(b.p)&&!petLine(b.p,here)){
+  b.join=r<0?footRoute(b.p,here):roomRoute(r,...b.p,x,y)
+ }
+ if(!b.game&&waterBuddy(b,here,dt))return
  if(b.join){
-  if(moving)b.join=roomRoute(0,...b.p,x,y)||b.join
+  if(moving&&r>=0)b.join=roomRoute(r,...b.p,x,y)||b.join
   if(b.join.length&&petMove(b,b.join[0],petPace[a.kind]*dt))b.join.shift()
   if(!b.join.length)b.join=null
   return
  }
- if(b.game&&(moving||lesson))resetPlay(b)
- if(b.game){
-  const game=b.game
-  if(game.aim)return
-  game.time+=dt
-  if(game.time>game.toy.flight&&petMove(b,game.back?here:game.target,petPace[a.kind]*dt*1.35,!bird)){
-   if(!game.back)game.back=true
-   else{b.game=null;b.heart=1.6;levels(a)[4]=Math.min(100,levels(a)[4]+15);keepPets(family,walkingId);say('💕 Bravissimo, '+a.name+'!')}
-  }
-  return
- }
+
+ if(b.game)return fetchTick(b,here,dt)
+ if(bird&&b.mode==='explore')return exploreSky(b,here,dt)
+ if(takeBreak(b,here,dt))return
  if(bird){
+  if(span(b.p,here)>32){b.catchup=true;petMove(b,here,dt*240,false);return}
   b.p=here
   if(r<0&&!b.orbit&&(b.next-=dt)<=0)b.orbit=.01
   if(b.orbit&&(b.orbit+=dt)>4){b.orbit=0;b.next=10+Math.random()*9}
@@ -654,17 +887,28 @@ function petTick(dt){
   b.p=here;return
  }
  const d=span(b.p,here)
- if(b.mode==='free'&&!moving&&d<105&&playArea(here)){
+ if(b.mode==='free'&&!b.catchup&&!b.invite&&!moving&&d<210&&playArea(here)){
   if((b.next-=dt)<=0){
    b.next=1.4+Math.random()*1.5
    const angle=Math.random()*Math.PI*2
-   const q=stepAt(here,[Math.cos(angle),Math.sin(angle)],40+Math.random()*50)
+   const q=stepAt(here,[Math.cos(angle),Math.sin(angle)],95+Math.random()*95)
    if(petLine(here,q)&&petLine(b.p,q))b.roam=q
   }
   if(b.roam){if(petMove(b,b.roam,petPace[a.kind]*dt))b.roam=null;return}
   if(d>22)return
  }
  b.roam=null
+ // Mantieni il lato scelto finché il corridoio è libero.
+ if(!b.catchup&&d<85&&petLine(b.p,here)){
+  b.side??=offset(b.p[0],x,WIDTH)<0?-1:1
+  for(const side of [b.side,-b.side]){
+   const flank=normPoint(x+side*46,y+8)
+   if(!petLine(here,flank)||!petLine(b.p,flank))continue
+   b.side=side;b.trail=[]
+   petMove(b,flank,dt*Math.max(petPace[a.kind],moving?175:0))
+   return
+  }
+ }
  // Segue le orme dell'avatar nei passaggi stretti.
  if(moving&&(!b.trail.length||span(b.trail.at(-1),here)>6))b.trail.push(here)
  if(d>25){
@@ -681,49 +925,74 @@ function petTick(dt){
   }
  }
 }
-function petScene(t){
+function petScene(t,queue){
  const screen=p=>[x+offset(p[0],x,WIDTH),y+offset(p[1],y,HEIGHT)]
  for(const q of returning.values())if(r===q.room){
   const [u,z]=screen(q.p)
-  if(q.bird)petArt(ctx,q.a,u,z-55,.82,t,true,true)
-  else petArt(ctx,q.a,u,z,.84,t,q.walk)
+  queue(u,z,()=>{if(q.bird)petArt(ctx,q.a,u,z-55,.82,t,true,true)
+   else petArt(ctx,q.a,u,z,.84,t,q.walk)})
  }
  if(r===0){
   for(const a of family.filter(atVilla)){
    const q=resident(a)
    oval(...bedPoint(a),30,10,'#da9c82')
-   petArt(ctx,a,...q.p,.82,t,q.walk,a.kind===4&&q.walk)
+   queue(...q.p,()=>petArt(ctx,a,...q.p,.82,t,q.walk,a.kind===4&&q.walk))
   }
  }
- if(!walkingId||car||afloat())return
+ if(!walkingId||car)return
  const b=getBuddy(),bird=b.a.kind===4
  let [u,z]=screen(b.p)
+ const held=bird||b.mode==='arms'&&!b.game&&span(b.p,[x,y])<8
+ queue(u,held?y+1:z,()=>{
  if(b.game){
   const f=b.game
   if(f.aim){
-   ctx.save();ctx.strokeStyle='#209b87';ctx.lineWidth=2;ctx.setLineDash([6,7])
-   ctx.beginPath();ctx.arc(x,y,150,0,Math.PI*2);ctx.stroke();ctx.restore()
-  }else{
+   const p=f.friendTurn&&playFriend(f.partner)
+   const [ax,ay]=p?screen([p.x,p.y]):[x,y]
+   text(f.toy.icon,ax+18,ay-25,21)
+  }
+  else{
    const h=Math.min(1,f.time/f.toy.flight),[dx,dy]=diff(f.start,f.target)
    const disc=f.toy.id==='disc'
    ctx.save()
-   ctx.translate(f.back?u+12:x+h*dx,f.back?z-13:y+h*dy-20*(1-h)-(disc?14:35)*Math.sin(h*Math.PI))
+   const [sx,sy]=screen(f.start)
+   ctx.translate(f.back?u+12:sx+h*dx,f.back?z-13:sy+h*dy-20*(1-h)-(disc?14:35)*Math.sin(h*Math.PI))
    if(disc&&!f.back)ctx.rotate(h*4*Math.PI)
    text(f.toy.icon,0,0,disc?26:20)
    ctx.restore()
   }
- }else if(bird&&!b.join){
+ }else if(bird&&b.mode==='explore'){
+  if(!b.landed)z-=Math.min(38,span(b.p,b.perch||b.p))*(.8+.2*Math.sin(t/180))
+ }else if(bird&&!b.stroke&&!b.join&&!b.rest&&!b.catchup){
   const h=b.orbit*Math.PI/2
   u=x+24+100*Math.sin(h);z=y-34-44*(1-Math.cos(h))
  }else if(b.mode==='arms'){z-=13*Math.max(0,1-span(b.p,[x,y])/32)}
- else if(b.mode==='lead'){
+ else if(b.mode==='lead'&&!b.catchup&&!b.join&&!b.shore){
   ctx.save();ctx.lineWidth=3;ctx.strokeStyle='#156580';ctx.beginPath()
   ctx.moveTo(x+(u<x?-18:18),y-17);ctx.quadraticCurveTo((x+u)/2,(y+z)/2+4,u,z-10);ctx.stroke();ctx.restore()
  }
- const heldPet=!b.join&&!b.game&&(bird||b.mode==='arms'&&span(b.p,[x,y])<8)
- petArt(ctx,b.a,u,z,heldPet&&!b.orbit ? .61 : .82,t,b.walk,!!b.orbit||bird&&!!b.game)
+ const n=needSignal(b.a)
+ if(b.shore)text('🐾',u,z-42,18)
+ else if((b.paused||b.rest||n===2)&&n>=0){
+  text(['🥣','💧','🧽','💤','💕','🩹'][n],u,z-53+3*Math.sin(t/240),20)
+  if(n===2)u+=2*Math.sin(t/40)
+  if(n===3)z+=6
+  if(n===0&&!bird)text('🥣',u+20,z,16)
+  if(bird&&b.rest)z-=36
+ }
+ if(r<0&&inBay(...b.p)&&!bird){
+  oval(u,z,24,7,'#c7ffffaa');z+=3*Math.sin(t/150)
+  if(t-splashStart<700)text('💦',u,z-35,23)
+ }
+ if(b.invite&&!b.game&&!b.shore){
+  z-=Math.abs(Math.sin(t/180))*(bird?12:b.a.kind===5?2:6)
+  if(!b.heart)text(ownedToys.includes('ball')?'🎾':'💕',u,z-48,20)
+ }
+ const heldPet=b.mode!=='explore'&&!b.stroke&&!b.rest&&!b.catchup&&!b.join&&!b.game&&(bird||b.mode==='arms'&&span(b.p,[x,y])<8)
+ petArt(ctx,b.a,u,z,heldPet&&!b.orbit ? .61 : .82,t,b.walk,!!b.orbit||bird&&(!!b.game||b.mode==='explore'&&!b.landed))
  if(!bird&&heldPet)for(const side of [-1,1])oval(x+side*10,y-19,5,4,skin)
  if(b.heart)text('💕',u,z-55,21)
+ })
 }
 const topics=chatNames.map(()=>null)
 // Una posizione per personaggio, anche durante il turno; nessuna chat a distanza.
@@ -2045,7 +2314,7 @@ function vehicle(t){
 function visitParkOrBeach(i){navigateTo(CENTER+i*CELL,4*CELL+290)}
 // Solo preparazione degli scenari nei test esistenti.
 function outing(i){
- finishLesson();leaveCar();r=-1;x=CENTER+i*CELL;y=4*CELL+290
+ finishLesson();leaveCar();buddy=null;r=-1;x=CENTER+i*CELL;y=4*CELL+290
  say(i?'Cammina verso l’acqua':'Avvicinati all’altalena o a Mia')
 }
 function garden(u,z,t,test,queue=null){
@@ -2474,7 +2743,10 @@ function drawFriendActor(p,col,n,px,py,t){
   ctx.translate(0,Math.sin(t/500+col)*1.5);const g=p.resting&&col!==following?p.gesture:null
   const shared=beachBusy(col);const relaxing=!shared&&col!==following&&pastime(p,t)
   const cg=col===following?companionFor(col)?.gesture:null
-  const kind=cg?.kind??(relaxing?(p.visit==='grass'?'dance':p.visit==='beach'?'look':'tap'):g?.kind)
+  const affection=buddy?.stroke?.id===col&&buddy.stroke.time>0
+  const toss=buddy?.game?.partner===col&&buddy.game.friendTurn&&buddy.game.time<.6
+  if(affection)text('💕',0,-76,18)
+  const kind=affection||toss?'tap':cg?.kind??(relaxing?(p.visit==='grass'?'dance':p.visit==='beach'?'look':'tap'):g?.kind)
   animateFriend(p.face??col,shared?'tap':p.walking||col===following&&moving?'walk':kind,shared||relaxing?t/1000:cg?cg.time:g?g.time:t/1000);
   if(!shared&&!p.walking&&!moving&&cg)drawCompanionGesture(col,cg)
   if(shared&&lesson.mode==='sandcastle')text('🪣',22,-15+Math.sin(t/170)*6,22)
@@ -2933,6 +3205,7 @@ if(beforeRoom!==r){ox=a=x;oy=b=y}
 if(next){[a,b]=next}
 if(next&&!car){x=a;y=b}else
 if(car)drive(a,b);else{if(!block(a,y)&&(r>=0||laneFree(a,y,null,41)))x=a;if(!block(x,b)&&(r>=0||laneFree(x,b,null,41)))y=b}
+if(beforeRoom===r)constrainLead(ox,oy)
 const nowWet=afloat();if(!nowWet)surf=false;const label=car?'⚡ Accelera':nowWet?(surf?'🏄 Cavalca':'🏊 Nuota'):'⬆️ Salta'
 $('#splash').hidden=!nowWet||surf
 if(pedalButton.textContent!==label)pedalButton.textContent=label
@@ -3006,6 +3279,7 @@ if(r>=0){
  }
 scenery(t,queue);queue(x,y,()=>{if(!afloat())oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
 if(!afloat()){surf=false;strokeUntil=0;splashStart=-Infinity}if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));doll(ctx,-1,moving?Math.sin(stride)*5:0);if(shoes!=='white')for(let sign of [-1,1])round(sign*8-7,(moving?Math.sin(stride)*5*sign:0)-2,16,6,shoes,2);if(held)text(held,21,-20,22);}ctx.restore()});
+petScene(t,queue)
 // Ordine prospettico: piedi più lontani (y minore) prima, anche per l'avatar.
 actors.sort((a,b)=>a.b-b.b||a.a-b.a).forEach(o=>o.draw());
 if(r<0)for(const [a,b,s] of crowns){
@@ -3013,7 +3287,8 @@ if(r<0)for(const [a,b,s] of crowns){
  if(Math.abs(x-a)<28*s+24&&Math.abs(y-42-b+42*s)<90)ctx.globalAlpha=.55
  tree(0,0,t,2);ctx.restore()
 } 
-petScene(t)
+$('#endFetch').hidden=!(walkingId&&buddy?.game&&!car)
+$('#endFetch').disabled=!!buddy?.game?.end
 if(shade)shade()
 drawTrip()
 if(r>=0&&dimRooms.has(r))rect(0,0,540,545,"#09194155")
