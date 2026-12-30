@@ -145,3 +145,7 @@ DT-072 · Risolte in sviluppo la collisione fra i nomi delle funzioni del parco 
 ### 30/12/2026 · 1.14.0
 
 Il test DT-068 con taxi B3 ha fallito una volta dopo la verifica delle 27 mete. Ripetuto integralmente senza modifiche, PASS. Causa non accertata, monitorare.
+
+
+### BUG-018 · Visitatori occasionali — congedo improvviso · 30/12/2026
+🔴 Segnalazione utente: visitatori talvolta spariscono mentre seguono il giocatore; non possono salire in auto (limitazione attuale documentata DT-072, non regressione accertata). Priorità alta. Verificare timer di ricambio e stato seguito. Atteso: congedo comunicato, allontanamento fisico, nessuna sparizione visibile. Causa da verificare; nessun test o correzione eseguiti.
