@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     animals[2].parents=animals.slice(0,2).map(a=>a.id)
     localStorage.setItem(petKey,JSON.stringify({version:3,active:animals[0].id,toys:['ball'],animals}))}""")
     p.reload()
-    p.wait_for_function('guests.length===4')
+    p.wait_for_function('guests.length===8')
     def send(msg):
         p.locator('form input').fill(msg)
         tap('Invia')
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
     tap('Conferma adozione definitiva')
     assert ev("placedPet(0).name==='Rex'&&!walkingId&&family.length===2")
     p.reload()
-    p.wait_for_function("guests.length===4")
+    p.wait_for_function("guests.length===8")
     assert ev("!petWarning&&family[1].lineage.join()==='Rex,Luna'&&placedPet(0).name==='Rex'&&ownedToys[0]==='ball'")
     ev("x=people[0].x;y=people[0].y;chat(0)")
     tap('🎾 Gioca con Rex')

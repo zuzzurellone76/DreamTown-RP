@@ -9,11 +9,12 @@ for(const name of ['dialoghi.js','graphics.js','index.html']){
 new Function(...Object.keys(env),script+`
 traffic.length=0
 r=-1
-for(let j=0;j<4;j++)newGuest(j)
-assert.equal(new Set(chatNames).size,11)
+for(let j=0;j<8;j++)newGuest(j)
+assert.equal(new Set(chatNames).size,15)
+assert.equal(new Set(guests.map(p=>p.start)).size,8)
 assert.equal(new Set(visitorNames).size,136)
 let count=0
-for(let j=0;j<4;j++){
+for(let j=0;j<8;j++){
  for(const stop of [0,1,2,9,10,12,13,14]){
   const p=guests[j]
   if(stop===p.start)continue

@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     ev=p.evaluate
     def tap(name):
         p.get_by_role('button',name=name,exact=True).tap(timeout=10000)
-    p.wait_for_function("guests.length===4")
+    p.wait_for_function("guests.length===8")
     ev("x=guestAt(7).x;y=guestAt(7).y;chat(7)")
     p.locator('form input').fill('Ciao')
     tap('Invia')
