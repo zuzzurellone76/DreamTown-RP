@@ -383,3 +383,5 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 ### 30/12/2026 · 1.15.0
 
 🟢 PASS finale 11 suite Node e 22 Playwright Chromium 131. tests/avatar15.py e tests/looks15.py coprono creazione, 29 febbraio, identità, amicizia, bici, chiusura e riapertura, monete, inventario, arredi, bisogni, auto, dati corrotti, backup e ripristino, conflitto, reset selettivo e annullamento, 320 px, 36 anteprime, otto visitatori, pagamento interrotto e completato. Primo test del giorno non riuscito per etichetta non univoca, aggiunte etichette accessibili e ripetuto con esito positivo. Regressione inclusi PET v1–3, touch, tastiera, surf, negozi, chat, taxi e visitatori. Test con 200 monete aggiornati e fasi indipendenti isolate nel contesto di prova. ⚪ Safari iPhone fisico non eseguito. Backup consigliato prima di cancellare i dati del sito.
+
+🚀 1.15.0 · d4ad112 · GitHub Pages completato. 🟢 PASS online Chrome su indirizzo principale dopo ricarica. Confermati versione, 200 monete, apertura editor, campi compleanno e comando Partita e backup. 👤 Collaudo iPhone aperto.
