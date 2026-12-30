@@ -321,3 +321,7 @@ Criteri da collaudare: tap e mouse sul punto/lotto (incluse variazioni viewport 
 🟢 PASS 10 suite Node e 14 Playwright Chromium, incluse regressione P0, movimento e traffico, interni, acquisti, accompagnatori, spiaggia, pet e chiome. tests/academy.py su viewport mobile verifica interruzione, premi, memoria con errore e recupero, Coppa, progressi individuali cane e tartaruga, crescita, sete, migrazione e protezione dati non validi. ⚪ Non eseguito su iPhone fisico.
 
 🚀 30/12/2026 · 1.10.0 su main 510da3f. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
+
+### 30/12/2026 · 1.10.1
+
+🟢 PASS 10 suite Node e 15 Playwright Chromium incluse regressione P0, academy.py e learned.py. Verificati comandi bloccati a due stelle, sblocco a tre, progressi invariati, villa, otto pose distinte con centro fisso per specie. Esaminate visivamente le 48 pose. ⚪ Non eseguito su iPhone fisico.

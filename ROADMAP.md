@@ -623,3 +623,7 @@ DT-071 · 🟢 PASS utente 1.9.0 per le modifiche, con segnalazione sulle chiome
 DT-020/024/036 · PET 4. Approvati e implementati allenamento positivo, comandi, crescita, gioco di memoria e gare. Aprire Allenamento da Animali con compagno a piedi o toccando un residente in Villa moderna. Due comandi comuni e una specialità per specie. Dopo l’animazione fai i complimenti. Tre stelle per imparare un comando. Una stella per ciascuno apre la Coppa delle zampe, 5 prove di precisione contro Pip, senza timer. Memoria con sequenze da 1 a 5. Crescita con lodi, cure utili, riporto e giochi. Giovane a 8 punti, adulto a 24, aumento visibile della taglia. Nessuna penalità per assenza. Progressi individuali locali v3 opzionali, nessun costo. 👤 Collaudo iPhone aperto. Riproduzione separata da questa versione, da trattare prima di PET 5. Ripristino del codice da 1922a366d8c670e239436e83d1f2bf7bd49040c8.
 
 🚀 30/12/2026 · 1.10.0 su main 510da3f. 🟢 PASS Chrome su GitHub Pages, avvio. 👤 Conferma iPhone aperta.
+
+### 30/12/2026 · 1.10.1
+
+DT-020/024/036 · PET 4. A tre stelle il comando compare in Animali per il compagno a piedi e nella scheda del residente toccato in villa. Valgono anche le stelle già salvate. Le esibizioni rispettano i bisogni e non assegnano punti. Girati usa otto pose a intervalli di 45° sul posto per le sei specie, anche in allenamento. Vola in cerchio resta distinto. 👤 Collaudo iPhone aperto. Ripristino da ae2d7ef6bfadb1ba68c7afd41884b1344f44c391.
