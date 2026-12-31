@@ -712,3 +712,5 @@ AVATAR/SAVE · Prima versione per un profilo attivo con ID persistente, contatti
 ### 30/12/2026 · 1.15.1
 
 DT-055 · Estensione editor e correzioni BUG-019/020. 👤 Ripetere su iPhone il controllo dei colori, delle gambe e dei nuovi abiti dopo la riapertura. Ripristino del codice da 11faa6f632fa30cbfa4db068c4a20cf4cac2afb4 dopo esportazione. La versione precedente non riconosce le nuove opzioni, scegliere capi compatibili prima del ripristino. DT-040 resta separato.
+
+🚀 31/12/2026 · 1.15.1 · 1ad20df · GitHub Pages completato. 🟢 PASS online Chrome, versione in gioco e sei opzioni verificate in Avatar → Stile. 👤 Ricontrollo Safari iPhone aperto.

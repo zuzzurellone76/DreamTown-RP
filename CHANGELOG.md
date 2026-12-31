@@ -333,3 +333,5 @@ Nuovi profili locali con nome di fantasia, soprannome, genere facoltativo e comp
 ### 30/12/2026 · 1.15.1
 
 BUG-019 e BUG-020 · Campioni disegnati come l’anteprima e gambe del colore della pelle sotto la gonna. DT-055 · Pantaloni corti, canottiera, visiera, paglia, cappello elegante e berretto invernale. I valori delle opzioni precedenti sono invariati.
+
+🚀 31/12/2026 · 1.15.1 · 1ad20df · GitHub Pages completato. 🟢 PASS online Chrome, versione in gioco e sei opzioni verificate in Avatar → Stile. 👤 Ricontrollo Safari iPhone aperto.

@@ -390,3 +390,5 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 ### 30/12/2026 · 1.15.1
 
 🔴 FAIL utente 1.15.0 · BUG-019/020. 🟢 PASS finale 1.15.1 · 11 suite Node e 23 Playwright Chromium 131. tests/style151.py su touch 390×844 scuro verifica i cinque campioni e i pixel del volto, tre abiti, canottiera, quattro cappelli distinti e persistenza. Prima prova del braccio coperta dai capelli, ripetuta a capelli corti. Test petplay e pethome inizialmente falliti sul saldo, ripetuti con il solo archivio animali precedente isolato dalla partita automatica. PASS regressione incluse città, animali, negozi, chat, auto e backup. ⚪ Safari iPhone fisico da ricontrollare.
+
+🚀 31/12/2026 · 1.15.1 · 1ad20df · GitHub Pages completato. 🟢 PASS online Chrome, versione in gioco e sei opzioni verificate in Avatar → Stile. 👤 Ricontrollo Safari iPhone aperto.
