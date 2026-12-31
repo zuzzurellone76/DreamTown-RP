@@ -396,3 +396,5 @@ Letto interattivo nella cameretta della Villa moderna, risveglio, riordino guida
 ### 31/12/2026 · 1.21.1
 
 BUG-022 · Eliminato il vecchio letto fisso del salotto della Villa moderna e liberato il passaggio. Nessun cambiamento ai salvataggi.
+
+🚀 1.21.1 · dca2896 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Verifica utente BUG-022 aperta.
