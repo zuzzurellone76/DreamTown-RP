@@ -733,3 +733,9 @@ DT-053/055 · Per tutte le abitazioni attuali e future adottare il modello della
 ### 31/12/2026 · 1.17.0
 
 DT-033/040/026 · Realizzata la base residenziale. Proprietà e occupazione sono distinte e associate al profilo. Le assegnazioni iniziali sono fisse, senza introdurre parentele o transazioni. Per le abitazioni future resta il modello di accesso della Villa moderna.
+
+### 31/12/2026 · Dialoghi sulle residenze
+
+💡 DT-074 · Dove abiti? · 🟠 Priorità alta proposta · Dialoghi e abitazioni
+Collegare DT-041 al registro delle residenze della 1.17.0 per orientarsi parlando con i PNG. Riconoscere «Dove abiti?», «Dove vivi?», «Qual è casa tua?» e varianti. Il residente indica il nome della casa. A «Dov’è?» o «Vicino a cosa?» nello stesso dialogo aggiunge il lotto e un riferimento vicino verificato sulla mappa. Per «Abiti vicino a…?» verificare il luogo richiesto. Se la domanda chiede già la posizione, dare subito le indicazioni. Evitare riferimenti ambigui dopo cambio di argomento o interlocutore. I visitatori spiegano che sono di passaggio. Solo luoghi di fantasia, conservare filtri sui dati personali e tutele dei minori.
+Accettazione con varianti, domande consecutive, cambio PNG, casa condivisa, visitatori e aggiornamento della residenza. Fattibilità alta, dipende da registro, coordinate e contesto della chat. Costo esterno stimato zero. Sviluppo da approvare.

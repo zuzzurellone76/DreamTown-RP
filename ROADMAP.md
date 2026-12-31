@@ -751,3 +751,8 @@ DT-033/040/026 · Prima fase residenze, proprietari e lotti. Registro in Mappa e
 Ripristino alla revisione 1925dbdd626300c22a211df76ad513165c501098. Prima uscire dalle nuove case, salvare all’esterno ed esportare il backup. La versione precedente non conosce gli ID dei nuovi interni.
 
 🚀 1.17.0 · e258c6d · GitHub Pages completato. 🟢 PASS online Chrome per versione, mappa e registro delle sette case. 👤 Collaudo iPhone aperto.
+
+### 31/12/2026 · Collaudo 1.17.0
+
+🟢 PASS utente per DreamTown 1.17.0, residenze, proprietari e lotti. Collaudo chiuso. Dispositivo non specificato nel riscontro.
+Prossimo sviluppo approvato DT-012/055/053, specchio della Villa moderna. DT-074 proposta collegata al registro delle abitazioni, da approvare.

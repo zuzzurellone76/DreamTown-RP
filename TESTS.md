@@ -420,3 +420,7 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 🟢 PASS finale per 11 suite Node e 27 Playwright Chromium, incluse le ripetizioni. Verificati 7 immobili, 8 residenti, 24 postazioni, vecchio salvataggio, rifiuto duplicati, ingressi e ripresa, porte, profili, avatar, visitatori, animali, acquisti e movimento. 31 destinazioni, 961 coppie a piedi e 961 in auto. Primo giro 🔴 FAIL durante modifiche al codice e aggiornamento conteggi, ripetute con successo le suite interessate. DT-068 taxi e patch141 disponibilità posto falliti al primo giro e passati in isolamento. ⚪ iPhone fisico da verificare.
 
 🚀 1.17.0 · e258c6d · GitHub Pages completato. 🟢 PASS online Chrome per versione, mappa e registro delle sette case. 👤 Collaudo iPhone aperto.
+
+### 31/12/2026 · Collaudo 1.17.0
+
+🟢 PASS utente per DreamTown 1.17.0, residenze, proprietari e lotti. Collaudo chiuso. Dispositivo non specificato nel riscontro.
