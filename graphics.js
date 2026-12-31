@@ -21,6 +21,8 @@ function doll(g,n=-1,step=0,pose={}){
  let player=n<0,top=player?shirt:['#f770a0','#428bea','#a175ea','#39baad','#f29434','#2863ac','#eeeac7'][n],
  h=player?hair:['#733e25','#382627','#422537','#bb7337','#53332f','#492437','#59322c'][n],
  s=personSkin(n),style=player?cut:[2,0,1,1,0,2,0][n]
+ const arrangement=player?(pose.arrangement??profile.arrangement??0):0
+ const blush=player?(pose.blush??profile.blush??0):0
  const a=pose.shape||(player?profile.shape:npcShape(11+n*17))
  const wide=[.88,1,1.17,1.09][a.build],tall=[.89,1,1.11][a.height],leg=(a.legs-1)*3
  g.save();g.scale(wide,tall);g.translate(0,-Math.abs(step)*.35)
@@ -42,24 +44,27 @@ function doll(g,n=-1,step=0,pose={}){
   g.restore()
  }
  box(-14,-38,28,26,top);box(-14,-16,28,4,'#0002')
- g.textAlign='center';g.textBaseline='middle';g.fillStyle='white';g.font='14px system-ui';g.fillText('♥',0,-25)
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='white';g.font='14px system-ui';if(!pose.back)g.fillText('♥',0,-25)
  if(a.bottom===1){
   g.fillStyle=player?pants:'#405782';g.beginPath();g.moveTo(-14,-16);g.lineTo(14,-16);g.lineTo(19,-6);g.lineTo(-19,-6);g.fill()
  }
  g.translate(pose.look||0,-36);g.scale(1/Math.sqrt(wide),1/Math.sqrt(tall));g.translate(0,36)
+ if(arrangement===1)for(const k of [-1,1]){
+  box(k*19-7,-62,14,18,h,7);box(k*17-4,-59,8,4,top)
+ }
  box(-18,-67,36,33,h,7)
- if(style)for(let a of [-21,15])box(a,-59,6,style===1?34:16,h)
+ if(style&&arrangement!==1)for(let a of [-21,15])box(a,-59,6,style===1?34:16,h)
  const iris=['#382637','#356271','#3d6348','#87512e'][a.iris]
  for(const k of [-1,1])box(k*15-2,-49,4+a.ears,5+a.ears*2,s,3)
  box(-15,-58,30,23,s,[4,9,11][a.face])
  if(a.face===2)box(-13,-49,26,15,s,7)
  box(-15,-61,18,6,h)
- if(style===3)for(let i=-16;i<17;i+=8)box(i-5,-65,11,11,h,6)
+ if(arrangement===2||(!arrangement&&style===3))for(let i=-16;i<17;i+=8)box(i-5,-65,11,11,h,6)
  for(const k of [-1,1]){
   g.save();g.translate(k*6,-52);g.rotate(k*(a.brows-1)*.23);box(-3,-2,6,1.5,h);g.restore()
   if(a.eyes===2)box(k*6-2.5,-48,5,1.8,iris)
   else {box(k*6-2,-50,4+a.eyes,5+a.eyes,iris);box(k*6-1,-49.6,1.5,1.6,'white')}
-  box(k*10-2,-44,5,2,'#ed818177')
+  box(k*10-3,-44,6,blush?4:2,['#ed818177','#ee5285cc','#f48442dd','#c376decc'][blush])
   if(a.freckles)for(let j=0;j<3;j++)box(k*(8+j*2),-45+j%2,1.2,1.2,'#783c36ad')
  }
  if(a.nose)box(-a.nose,-46,a.nose*2,a.nose+1,'#873a343d')
@@ -71,6 +76,10 @@ function doll(g,n=-1,step=0,pose={}){
   g.strokeStyle=a.glasses===1?'#293954':'#9e4068';g.lineWidth=1.35
   for(const k of [-1,1]){g.beginPath();g.roundRect(k*6.5-5,-52,10,9,a.glasses===1?5:2);g.stroke()}
   box(-2,-49,4,1.4,g.strokeStyle)
+ }
+ if(pose.back){
+  box(-18,-67,36,style===1&&!arrangement?42:33,h,8)
+  for(const k of [-12,-5,2,9])box(k,-62,2,15,'#ffffff22')
  }
  const accessory=player?hat:['🌸','🧢','🦋','🎀'][n]
  if(accessory==='🧢'){

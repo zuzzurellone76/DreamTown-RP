@@ -28,8 +28,10 @@ with sync_playwright() as pw:
     assert ev('box.scrollWidth<=box.clientWidth+1')
     p.get_by_role('button',name='🏡 Casa Felce',exact=False).tap()
     assert 'Nora e Lino' in p.locator('dialog').inner_text()
+    # Registra la partenza nello stesso evento, prima che avanzi il primo frame.
+    ev("document.addEventListener('click',()=>window.departureX=x,{once:true})")
     tap('🧭 Vai alla casa')
-    assert ev('trip.path.at(-1).join()===pos(20).join()&&x===180')
+    assert ev('trip.path.at(-1).join()===pos(20).join()&&window.departureX===180')
     ev('stop();map()')
     tap('🏘️ Case e residenti')
     assert ev('main.querySelectorAll("button").length===8')

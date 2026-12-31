@@ -176,3 +176,8 @@ Osservazione di regressione DT-068 · Un esito negativo su taxi e svolta B3 in p
 ### 31/12/2026 · 1.17.0
 
 Risolto errore di sintassi nella scheda casa durante lo sviluppo. Monitorare le asserzioni intermittenti sul taxi e sul posto libero per il secondo ospite. Le prove isolate sono passate, causa non accertata.
+
+
+### 31/12/2026 · 1.18.0
+
+Allineato il controllo del titolo. homes17 ora campiona la partenza nell’evento di clic e canopy controlla il posatoio nello stesso aggiornamento, per evitare interferenze dei fotogrammi successivi. DT-068 taxi intermittente in parallelo, ripetizione originale e isolata positive, causa non accertata. Nessuna modifica al traffico.

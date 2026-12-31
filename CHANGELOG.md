@@ -356,3 +356,8 @@ Villa moderna · Passaggio laterale fra salotto e cameretta. Apertura progressiv
 Mappa → Case e residenti permette di consultare proprietario, abitanti e indirizzo e avviare il percorso. Avatar → La mia casa apre la scheda personale. Quattro nuove abitazioni, assegnazioni per profilo e compatibilità con i salvataggi precedenti.
 
 🚀 1.17.0 · e258c6d · GitHub Pages completato. 🟢 PASS online Chrome per versione, mappa e registro delle sette case. 👤 Collaudo iPhone aperto.
+
+
+### 31/12/2026 · 1.18.0
+
+Villa moderna, cameretta. Tocco sullo specchio o Usa → Specchiati, avvicinamento a piedi e riflesso personalizzato. Piega, trucco sulle guance e lavaggio al lavabo con bersagli touch, modalità rapida, annullamento e salvataggio per profilo. Chat DT-074 con domande sulla casa, lotto e punti di riferimento.

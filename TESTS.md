@@ -424,3 +424,8 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 ### 31/12/2026 · Collaudo 1.17.0
 
 🟢 PASS utente per DreamTown 1.17.0, residenze, proprietari e lotti. Collaudo chiuso. Dispositivo non specificato nel riscontro.
+
+
+### 31/12/2026 · 1.18.0
+
+🟢 PASS finale 11 suite Node e 28 Chromium Playwright incluse ripetizioni. mirror18.py touch 320×568, accesso da Usa e tocco diretto, arrivo e orientamento, bersagli, conferma, annullamento, profilo dopo ricarica, lavaggio interrotto e completato, modalità rapida. Dialoghi dei sei residenti adulti, visita, minore, filtro privacy e chat di Sofia con seguito. Regressione su interni, percorsi, profili, stile, animali e negozi. 🔴 Primo giro negativo per versione attesa precedente, temporizzazione di homes17 e canopy e caso taxi DT-068. 🟢 PASS dopo aggiornamento test e ripetizione del caso taxi anche con test originale. ⚪ Dispositivo iPhone fisico e valutazione visiva utente da effettuare.

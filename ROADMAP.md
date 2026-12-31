@@ -756,3 +756,8 @@ Ripristino alla revisione 1925dbdd626300c22a211df76ad513165c501098. Prima uscire
 
 🟢 PASS utente per DreamTown 1.17.0, residenze, proprietari e lotti. Collaudo chiuso. Dispositivo non specificato nel riscontro.
 Prossimo sviluppo approvato DT-012/055/053, specchio della Villa moderna. DT-074 proposta collegata al registro delle abitazioni, da approvare.
+
+
+### 31/12/2026 · 1.18.0
+
+DT-074 approvata e sviluppata. DT-012/055/053, realizzato il pilota specchio nella cameretta della Villa moderna. Prossimo passo dopo collaudo utente, cura personale in bagno, a partire dalla doccia. Restano da sviluppare le altre postazioni. Nessun servizio esterno. Per il ripristino esportare il salvataggio e ripristinare il codice della revisione 79e17cfdf29d3425555a0425ad5dfde4d4ed60e0. I campi facoltativi del profilo non richiedono migrazione.

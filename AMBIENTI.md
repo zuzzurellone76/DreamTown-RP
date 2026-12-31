@@ -421,3 +421,8 @@ Per tutte le abitazioni attuali e future adottare il modello della Villa moderna
 ### 31/12/2026 · 1.17.0
 
 Villa moderna A1 del giocatore, Casa rosa D2 di Sofia, Casa sul mare D1 di Leo. Quattro lotti prima boschivi ospitano Casa Glicine G2 di Mia, Casa Limone I2 di Emma, Casa Felce E8 di Nora con Lino e Casa Corallo G8 di Elio. Rimangono 74 lotti boschivi. Le quattro nuove case hanno ciascuna un ambiente con sei postazioni, finiture e disposizione proprie, ingresso sul bordo e parcheggio segnalato graficamente. Visitatori esclusi dal registro.
+
+
+### 31/12/2026 · 1.18.0
+
+Villa moderna · Cameretta. La postazione centrale superiore unisce specchio e lavabo. Il percorso usa la griglia della stanza, con arrivo a (270,218) rivolto allo specchio. Nessun cambio del taglio o del colore dei capelli. Piega naturale, codini o onde. Trucco rosa, pesca o lilla. Il lavaggio rimuove il trucco. Anteprima del solo giocatore, senza spogliare il personaggio. Non vengono assegnati premi né consumati oggetti. La conferma è effettiva al termine della breve animazione, interrompibile col joystick. Tornare al gioco prima della conferma scarta le prove.

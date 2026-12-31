@@ -7,6 +7,26 @@ const Dialoghi=(()=>{
   const reply=(text,topic=null)=>({text,topic,actions:[]})
   if(/[@]|https?:|www\.|(?:\d\D*){5}/i.test(input)||has(/\b(indirizzo|telefono|password|cognome|email|cellulare|numero|whatsapp)\b/))
    return reply('Teniamo per noi i dati personali. Possiamo parlare dei luoghi di DreamTown!')
+  if(c.residence!==undefined){
+   const follow=c.topic==='home'&&/^(e )?(dove|dov e|dove e|dove si trova|in che zona|vicino a cosa|vicino a che cosa|vicino a dove|vicino a quale posto|in quale lotto)$/.test(t)
+   const near=t.match(/^(?:(?:abiti|vivi|sei|e|la tua casa e|casa tua e) )?vicino (?:a|al|alla|all|allo|ad) (.+)$/)
+   const ask=/^(?:(?:mi dici|posso sapere|sai|e tu|tu) )?(?:(?:dove|in che zona|in quale lotto) (?:abiti|vivi|stai di casa|hai casa)(?: tu)?|(?:dov e|dove e|dove si trova|qual e|quale e) (?:casa tua|la tua casa)|in (?:che|quale) casa (?:abiti|vivi))$/.test(t)
+   if(ask||follow||near){
+    if(c.child)return reply('Preferisco non dire dove abito. Giochiamo qui al parco?')
+    const home=c.residence
+    if(!home)return reply('Sono di passaggio, non abito a DreamTown!')
+    const sayHome=s=>reply(s,'home')
+    const distance=p=>p.name+' è a '+p.blocks+(p.blocks===1?' isolato':' isolati')+' sulla griglia della mappa.'
+    if(near&&!follow){
+     const key=near[1].replace(/^(la |il |l )/,'')
+     const p=home.landmarks.find(p=>p.name.toLowerCase()===key)
+     if(!p)return sayHome('Non riconosco quel posto. Abito a '+home.name+', lotto '+home.lot+'.')
+     return sayHome((p.blocks<=2?'Sì! ':'Non proprio. ')+distance(p)+' Abito a '+home.name+', lotto '+home.lot+'.')
+    }
+    if(follow||has(/casa tua|tua casa|zona|lotto/))return sayHome(home.name+' è nel lotto '+home.lot+'. '+distance(home.landmarks[0]))
+    return sayHome('Abito a '+home.name+'!')
+   }
+  }
   // Il bambino può giocare in pubblico, ma non segue né sale in auto.
   if(c.child){
    if(has(/\b(segui|seguimi|seguire|vieni|venire|accompagni|accompagnami|accompagnare|andiamo|auto|macchina|passaggio|casa|hotel|bosco|spiaggia|cinema|pizzeria|gelateria|solo|segreto)\b/))

@@ -39,9 +39,7 @@ with sync_playwright() as pw:
     ev("sit([x+65,y])")
     pet,tree=ev('layerTest()')
     assert tree>pet>=0
-    ev("buddy.mode='shoulder';levels(buddy.a)[4]=20;buddy.rest=quietSpot(buddy,[x,y]);buddy.p=buddy.rest.slice()")
-    assert ev("buddy.rest.high")
-    above()
+    assert ev("buddy.mode='shoulder';levels(buddy.a)[4]=20;buddy.rest=quietSpot(buddy,[x,y]);buddy.p=buddy.rest.slice();buddy.rest.high&&((pair)=>pair[0]>pair[1]&&pair[1]>=0)(layerTest())")
     ev("birdTest(3,x,y)")
     pet,tree=ev('layerTest()')
     assert tree>pet>=0
