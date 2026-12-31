@@ -813,3 +813,6 @@ DT-012/055/053 · Letto interattivo della cameretta della Villa moderna approvat
 ### 31/12/2026 · Villa moderna
 
 🟢 PASS utente 1.21.1 · BUG-022 chiuso. Confermata la rimozione del letto fisso dal salotto della Villa moderna. Spazio accanto alla TV rimandato a DT-026. Resta proposta la cucina interattiva.
+
+
+DT-026 · Preferenza confermata per lo spazio personalizzabile a destra della TV. Il giocatore potrà lasciarlo libero oppure scegliere e sostituire un mobile acquistato. Nessun arredo fisso. Intervento futuro nella fase Arredamento.

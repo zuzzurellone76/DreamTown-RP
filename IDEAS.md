@@ -768,3 +768,6 @@ DT-012/055/053 · Letto e minigioco di riordino approvati. Percorso e animazione
 ### 31/12/2026 · Villa moderna
 
 💡 DT-026 · Integrare in futuro lo spazio a destra della TV nella personalizzazione del salotto. Lasciarlo libero fino alla scelta di un arredo. Possibile opzione, una libreria interattiva. Preservare il passaggio verso la cameretta. Fattibile con arredi, collisioni e salvataggi per profilo. Priorità proposta 🟡 normale, nessun costo esterno previsto. Sviluppo da approvare.
+
+
+DT-026 · Preferenza confermata per lo spazio personalizzabile a destra della TV. Il giocatore potrà lasciarlo libero oppure scegliere e sostituire un mobile acquistato. Nessun arredo fisso. Intervento futuro nella fase Arredamento.
