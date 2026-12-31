@@ -166,3 +166,8 @@ BUG-017 · Riprodotto su Chromium a 390×844. Un array condiviso e il disegno a 
 🔴 FAIL utente 1.15.0 · BUG-020 · Pantaloni visibili sotto la gonna. Il disegno delle gambe ora tiene conto dell’abito e della pelle, anche per i PNG. 👤 Ricontrollo su iPhone aperto per entrambi.
 
 🟢 PASS utente · 31/12/2026 · 1.15.1 · Collaudo avatar concluso. Chiusi BUG-019 (colori) e BUG-020 (gonna). Confermati i nuovi capi e cappelli della patch DT-055.
+
+
+### 31/12/2026 · 1.16.1
+
+Osservazione di regressione DT-068 · Un esito negativo su taxi e svolta B3 in parallelo, due ripetizioni isolate positive. Da monitorare.

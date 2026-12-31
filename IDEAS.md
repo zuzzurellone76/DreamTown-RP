@@ -710,3 +710,8 @@ DT-055 · Estensione approvata dello stile avatar. Pantaloni corti, canottiera e
 ### 31/12/2026 · 1.16.0
 
 DT-053/055 · Priorità ad Abitazioni. Prima cameretta personalizzabile con anteprima e postazioni fisse. Posizionamento libero e acquisto di nuovi immobili restano sviluppi separati. DT-040 · Prima fase realizzata per i profili locali indipendenti. La simulazione di una famiglia nello stesso mondo, il conto familiare e la vita autonoma dei suoi membri restano sviluppi distinti.
+
+
+### 31/12/2026 · 1.16.1
+
+DT-053/055 · Revisione richiesta e implementata degli accessi domestici. Porta in pianta sulla parete con apertura legata alla distanza, passaggio manuale o automatico e indicazione contestuale. Migliorati pavimenti e arredi residenziali. Nessun servizio esterno.

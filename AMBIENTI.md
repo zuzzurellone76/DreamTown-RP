@@ -398,3 +398,8 @@ Avatar e accessi all’editor da Boutique e Parrucchiera · Stile → Abito, Man
 Villa moderna → letto in alto a destra → Entra in cameretta. Usa un oggetto per arredare o avviare un’attività. Letto, specchio, mobile, pianta, pittura, orsetto, cambio look e luce. Anteprima con 4 scelte per ciascuna delle 4 categorie. Salva o annulla. Porta inferiore verso il salotto, poi uscita verso la strada. Durante la navigazione automatica la villa mantiene l’uscita diretta. Cameretta e salotto condividono luci e presenza degli animali. Posizioni fisse con ingombri della villa.
 
 Avatar → I miei personaggi · Per aggiungerne uno, salvare prima il nome di quello attuale. Al cambio si interrompono le azioni e si ricarica la partita scelta. Partita e backup opera solo sulla partita aperta. Conservare una copia per ciascun personaggio prima di cancellare i dati del browser.
+
+
+### 31/12/2026 · 1.16.1
+
+DT-053/055 · Sostituisce le istruzioni della 1.16.0. Villa moderna, porta a destra tra letto e orsetto. Dalla camera si torna a sinistra. Avvicinarsi allo zerbino e proseguire verso la soglia oppure usare il tasto contestuale. In salotto l’uscita in basso porta in strada. Navigazione automatica in due tappe. La camera resta sullo stesso piano. Nelle tre case restano invariati gli ingombri delle postazioni. Anteprima camera aggiornata.
