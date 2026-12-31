@@ -403,3 +403,5 @@ BUG-022 · Eliminato il vecchio letto fisso del salotto della Villa moderna e li
 ### 31/12/2026 · 1.22.0
 
 Cucina interattiva nella Villa moderna. Frullato di mela, insalata croccante, macedonia, vellutata e colazione. Preparazione animata, piatti conservabili, ricettario per profilo, recupero energia e spesa integrata con la cassa. La precedente animazione della colazione è sostituita dalla ricetta.
+
+🚀 1.22.0 · b1fa242 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo cucina su iPhone aperto.
