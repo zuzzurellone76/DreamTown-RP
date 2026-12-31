@@ -368,3 +368,5 @@ Villa moderna, cameretta. Tocco sullo specchio o Usa → Specchiati, avvicinamen
 ### 31/12/2026 · 1.18.1
 
 DT-074 · Risposte sulla posizione della casa più chiare, anche quando si chiede se è vicina a un luogo preciso. Invariati lotti, distanze e salvataggi.
+
+🚀 1.18.1 · c36b19c · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Resta verifica utente BUG-021.
