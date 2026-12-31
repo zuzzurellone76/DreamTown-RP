@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.21.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.22.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -65,7 +65,7 @@ main .pay{background:#166a58;color:white}
 #wearItems>div button{display:block;width:100%;margin-bottom:5px}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.21.1"></script><script src="graphics.js?v=1.21.1"></script><script>
+<script src="dialoghi.js?v=1.22.0"></script><script src="graphics.js?v=1.22.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -2541,6 +2541,12 @@ function homeObject(o,x,y,paint){
   box(-34,-33,68,67,'#819bab',8);box(-32,-32,64,61,'#ebf6f7',7)
   box(-31,-10,62,3,'#78969f');box(-26,-23,5,10,'#7c9fa7',2);box(-26,-2,5,21,'#7c9fa7',2)
   box(6,-1,15,18,'#ffe088',1);box(11,-3,5,5,'#ef7568')
+  if(inKitchen()&&(lesson?.o==='🧊'||(box.open&&$('h2').textContent==='🧊 Frigorifero'))){
+   box(-29,-7,57,34,'#c7e9ef')
+   box(28,-9,16,39,'#edfaff')
+   for(const z of [8,25])box(-29,z,56,2,'white')
+   fridge.slice(0,6).forEach((a,i)=>text(a,x-18+i%3*18,y+Math.floor(i/3)*17,12))
+  }
  }else if(o==='🚿'){
   box(-42,-33,84,66,'#fffcf6',8);box(-37,-28,74,56,'#9ccdd7',6)
   for(const a of [-18,0,18])box(a,-28,1,55,'#ffffffaa')
@@ -2885,6 +2891,11 @@ function use(i){
   return
  }
  if(r===0&&bedroom)return bedroomAction(i)
+ if(inKitchen()&&(i===4||i===7)){
+  menu(i===4?'🍳 Cucina':'🧊 Frigorifero')
+  btn(main,i===4?'📖 Ricettario':'Apri il frigo',()=>kitchenWalk(i,i===4?recipeBook:openFridge))
+  return
+ }
  if(i===0&&r===16)return clinic()
  if(i===0&&r===17)return petHotel()
  if(r===1)return classroom(i);
@@ -2898,6 +2909,7 @@ function use(i){
   const key=r===11?recipe(i):o
   add(cart.includes(key)?'Rimetti sullo scaffale':'Metti nel carrello · 5 💵',()=>shelf(key))
  }
+ if(r===10)for(const a of ['🥕','🍅'])add((cart.includes(a)?'Riponi ':'Aggiungi ')+a+' '+foodName(a)+(cart.includes(a)?'':' · 5 💵'),()=>shelf(a))
  if(cart.length&&shopRooms.includes(r))add('Alla cassa',goToCounter)
  if(special(i,o,mode,icon,title))return;
  const job=[2,8].includes(r)&&mode!=='sleep';
@@ -2932,6 +2944,186 @@ function use(i){
  })
 }
 // 1.2.4 · Stato della partita, conservato durante gli spostamenti
+// La preparazione è provvisoria fino alla consegna del piatto.
+const cookbook=[
+ {name:'Frullato di mela',icon:'🧋',items:['🍏','🥛'],tool:'Frulla'},
+ {name:'Insalata croccante',icon:'🥗',items:['🥕','🍏'],tool:'Mescola'},
+ {name:'Macedonia',icon:'🍍',items:['🍉','🍓','🍏'],tool:'Mescola'},
+ {name:'Vellutata',icon:'🍲',items:['🥕','🍅','🥛'],tool:'Cuoci'},
+ {name:'Colazione',icon:'🍱',items:['🥐','🥛','🍓'],tool:'Componi'}
+]
+const mealFor=a=>cookbook.find(d=>d.icon===a)
+const foodName=a=>mealFor(a)?.name||({'🍏':'Mela verde','🥕':'Carota'})[a]||productNames[a]
+const fresh=a=>['🍏','🍎','🥕','🥛','🍉','🍓','🍅','🥐'].includes(a)
+const coldItem=a=>fresh(a)||!!mealFor(a)
+const inKitchen=()=>r===0&&!bathroom&&!bedroom
+const kitchenPoint=i=>i===4?[270,380]:[450,506]
+function kitchenWalk(i,done){
+ if(!inKitchen()||lesson)return
+ const [u,z]=kitchenPoint(i)
+ const path=roomRoute(0,x,y,u,z)
+ if(!path)return say('Avvicinati alla cucina')
+ closeBox();stop()
+ trip={path,room:0,car,kitchen:done,wait:0}
+ say(i===4?'👣 Ai fornelli':'👣 Al frigorifero')
+}
+function kitchenStock(d){
+ return d.items.map(a=>{
+  const matches=v=>v===a||(a==='🍏'&&v==='🍎')
+  const src=fridge.some(matches)?fridge:bagItems
+  return {src,item:src.find(matches),need:a}
+ })
+}
+function recipeBook(){
+ menu('📖 Ricettario','<small>Uso prima il frigo, poi lo zaino. ⭐ Ricetta già preparata</small>')
+ for(const d of cookbook){
+  const missing=kitchenStock(d).filter(v=>!v.item)
+  const star=profile.recipes?.includes(d.icon)?'⭐ ':''
+  const b=btn(main,star+d.icon+' '+d.name,()=>prepareDish(d,[]))
+  b.style.cssText='display:block;width:96%;padding:5px 8px;min-height:44px;margin:3px auto'
+  const note=document.createElement('small')
+  note.style.fontWeight='normal'
+  note.textContent=missing.length?'Servono · '+missing.map(v=>v.need).join(' '):kitchenStock(d).map(v=>v.item).join('  ')+'  ✓'
+  b.append(note)
+ }
+ btn(main,'🧊 Apri il frigo',()=>kitchenWalk(7,openFridge))
+}
+function prepareDish(d,chosen){
+ const stock=kitchenStock(d),missing=stock.filter(v=>!v.item)
+ menu(d.icon+' '+d.name)
+ tray('Ingredienti della ricetta',stock.map(v=>v.item||v.need).join(' '))
+ if(missing.length){
+  const info=document.createElement('p')
+  info.textContent='Al supermercato cerca '+missing.map(v=>v.need==='🍏'?'Mela':foodName(v.need)).join(', ')+'.'+(missing.some(v=>v.need==='🍏')?' Anche le mele rosse vanno bene.':'')
+  main.append(info)
+ }else if(chosen.length<stock.length){
+  const hint=document.createElement('p')
+  hint.style.margin='6px 0'
+  hint.textContent='Scegli cosa mettere nella ciotola'
+  main.append(hint)
+  tray('Nella ciotola',chosen.join(' ')||'🥣')
+  main.querySelectorAll('.tray').forEach(t=>t.style.cssText='margin:5px;padding:5px')
+  const options=[...new Set([...fridge,...bagItems].filter(fresh))].filter(a=>!chosen.includes(a)&&(!['🍎','🍏'].includes(a)||!d.items.includes('🍏')||stock.some(v=>v.item===a)))
+  grid(options,(_,a)=>{
+   if(!stock.some(v=>v.item===a)){
+    hint.textContent='Questo ingrediente serve per un’altra ricetta'
+    return
+   }
+   beginActivity('🥣','Aggiungo '+foodName(a),'addFood',a,()=>prepareDish(d,[...chosen,a]))
+   lesson.duration=740
+  })
+ }else{
+  return finishDishGame(d)
+ }
+ btn(main,'📖 Al ricettario',recipeBook)
+}
+function finishDishGame(d){
+ const hot=d.tool==='Cuoci',plate=d.tool==='Componi'
+ const steps=hot?['Accendi','Mescola','Spegni']:plate?['Versa il latte','Aggiungi il cornetto','Decora con le fragole']:[d.tool+' a sinistra',d.tool+' a destra',d.tool+' al centro']
+ menu(d.icon+' '+d.name,'<small id="foodHint" role="status"></small>')
+ const art=document.createElement('div')
+ art.style.cssText='font-size:38px;line-height:2;background:#a6d9cd33;border-radius:20px;margin:10px auto'
+ main.append(art)
+ let stage=0
+ const hint=$('#foodHint')
+ function update(){
+  hint.textContent=(stage+1)+'/3 · '+steps[stage]
+  if(stage)art.animate([{transform:'scale(.88) rotate(-3deg)'},{transform:'scale(1)'}],{duration:240})
+  art.textContent=plate?['🍽️','🥛','🥛 🥐'][stage]:hot?['🥘','🔥 🥘','🥄 🥘'][stage]:['🥄 🥣','🥣 🥄','🥄'][stage]
+ }
+ update()
+ const controls=grid(hot||plate?[steps[2],steps[0],steps[1]]:[steps[0],steps[2],steps[1]],(_,label)=>{
+  if(label!==steps[stage]){hint.textContent='Prova ancora · '+steps[stage];return}
+  if(++stage<3){update();return}
+  beginActivity('🍳',d.tool,'serveFood',d.icon,()=>completeDish(d))
+  lesson.duration=1900
+ })
+ if(!hot&&!plate){
+  controls.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:4px'
+  Array.from(controls.children).forEach((b,i)=>{
+   b.setAttribute('aria-label',b.innerText)
+   b.style.cssText='padding:8px 0;font-size:13px'
+   b.innerText=['⬅️\nSinistra','⏺️\nCentro','➡️\nDestra'][i]
+  })
+ }
+ btn(main,'📖 Al ricettario',recipeBook)
+}
+function completeDish(d){
+ if(!inKitchen())return
+ const stock=kitchenStock(d)
+ if(stock.some(v=>!v.item))return say('Controlla gli ingredienti')
+ const before=profile.recipes,hand=held
+ const removed=stock.map(({src,item})=>{
+  const i=src.indexOf(item)
+  src.splice(i,1)
+  if(src===bagItems&&held===item)held=''
+  return {src,item,i}
+ })
+ bagItems.push(d.icon)
+ profile.recipes=[...new Set([...(before||[]),d.icon])]
+ if(!saveGame()){
+  bagItems.pop();profile.recipes=before;held=hand
+  for(const {src,item,i} of removed.reverse())src.splice(i,0,item)
+  return say('Salvataggio non riuscito · Ingredienti restituiti')
+ }
+ menu(d.icon+' '+d.name,'<small>Pronto! Il piatto è nello zaino.</small>')
+ action('Mangia ora','drink',d.icon,()=>eatDish(d),d.icon)
+ btn(main,'Conserva in frigo',()=>kitchenWalk(7,()=>moveFood(bagItems,d.icon)))
+ btn(main,'Lascia nello zaino',closeBox)
+}
+function eatDish(d){
+ const i=bagItems.indexOf(d.icon)
+ if(i<0)return
+ const old=profile.energy,hand=held
+ bagItems.splice(i,1);if(held===d.icon)held=''
+ profile.energy=Math.min(100,(old??80)+15)
+ if(!saveGame()){
+  bagItems.splice(i,0,d.icon);profile.energy=old;held=hand
+  return say('Salvataggio non riuscito')
+ }
+ say('😋 '+d.name+' · Energia '+energyLevel()+'%')
+}
+function moveFood(src,a){
+ if(!inKitchen()||!src.includes(a)||!coldItem(a))return
+ const take=src===fridge,dest=take?bagItems:fridge
+ beginActivity('🧊',take?'Prendo':'Ripongo','sort',a,()=>{
+  const i=src.indexOf(a),hand=held
+  if(i<0)return
+  src.splice(i,1);dest.push(a)
+  if(!take&&held===a)held=''
+  if(!saveGame()){
+   dest.pop();src.splice(i,0,a);held=hand
+   return say('Salvataggio non riuscito')
+  }
+  openFridge()
+ })
+ lesson.duration=880
+}
+function openFridge(){
+ menu('🧊 Frigorifero')
+ btn(main,'🍳 Vai al ricettario',()=>kitchenWalk(4,recipeBook))
+ for(const src of [fridge,bagItems]){
+  const counts=new Map()
+  for(const a of src)if(coldItem(a))counts.set(a,(counts.get(a)||0)+1)
+  const title=document.createElement('p')
+  title.textContent=(src===fridge?'Nel frigo':'Nello zaino')+(counts.size?'':' · Nessun alimento da riporre')
+  main.append(title)
+  for(const [a,n] of counts)btn(main,(src===fridge?'Prendi ':'Riponi ')+a+' '+foodName(a)+' ×'+n,()=>moveFood(src,a))
+ }
+}
+function drawCooking(t,p,s,adding){
+ const h=Math.sin(p*Math.PI*6)
+ doll(ctx,-1,0,{back:true,lift:1.45+h*.22})
+ round(-37,-67,74,15,'#634035',6)
+ oval(0,-64,23,9,'#4695b8')
+ oval(0,-68,22,7,'#fff2c2')
+ if(adding)text(s,30*(1-p),-68-35*Math.sin(p*Math.PI),22)
+ else if(p<.8){
+  text('🥄',h*14,-77+Math.cos(p*19)*4,22)
+  if(s==='🍲')for(let j=0;j<3;j++)oval(j*11-10,-80-(p*60+j*10)%25,3,5,'#ffffffaa')
+ }else text(s,0,-80,28)
+}
+
 const bagItems=[],fridge=['🍏','🥕','🥛'];
 let held='',tv=false,watered=false,roomKey=0,unlocked=false,shoes='white';
 function inventory(){
@@ -2942,6 +3134,13 @@ function inventory(){
  if(bagItems.includes('🏄'))btn(main,'🏖️ Vai in spiaggia',()=>visitParkOrBeach(1));if(held)btn(main,'Riponi '+held,()=>{held='';closeBox()})
  if(!bagItems.length&&!packed&&!roomKey&&!ownedToys.length)main.append('Ancora vuoto')
  grid(bagItems,(j,a)=>{
+  const meal=mealFor(a)
+  if(meal){
+   menu(a+' '+meal.name)
+   btn(main,'Tieni in mano',()=>{held=a;closeBox()})
+   action('Mangia','drink',a,()=>eatDish(meal))
+   return
+  }
   const base=dessertIcon(a)
   menu(a+' · Zaino')
   btn(main,'Tieni in mano',()=>{held=base;closeBox()})
@@ -2963,12 +3162,7 @@ function special(i,o,m,s,title){
    if(i===1){action(title,m,s,()=>{tv=true});return true}
   }
   if(i===3){action(title,m,s,()=>{watered=true},o);return true}
-  if(i===7){
-   tray('Scegli cosa prendere',fridge.join(' ')||'Vuoto')
-   grid(fridge,(j,a)=>beginActivity(o,'Prendi '+a,'sort',a,()=>{bagItems.push(...fridge.splice(j,1));say(a+' nello zaino')}))
-   bagItems.forEach((a,j)=>{if(['🍏','🥕','🥛'].includes(a))action('Riponi '+a,'sort',a,()=>{fridge.push(...bagItems.splice(j,1));if(held===a)held=''},o)})
-   return true
-  }
+
  }
  if(r===7&&i===4)action('Pettinati','mirror','🪮',()=>{cut=(cut+1)%3})
  if(r===3&&[1,3].includes(i)){
@@ -3094,7 +3288,7 @@ function special(i,o,m,s,title){
 }
 function itemFace(i,o){
  if(r===0&&i===3&&watered)return '🌷'
- if(r===0&&i===7&&box.open&&$('h2').textContent.startsWith('🧊'))return '🥗'
+
  if(r===12&&i===1&&!unlocked)return '🚪'
  if(r===3&&[1,3].includes(i)&&bagItems.includes(o))return '🎒'
  if(r===10&&cart.includes(o))return '▫️'
@@ -3174,6 +3368,7 @@ function drawActivity(t){
  const p=Math.min(1,Math.max(0,(t-start)/duration)),q=p*6%1,h=Math.sin(p*19),u=Math.sin(p*38);
  const stamp=(a,b,z,size=23)=>text(a,b,z,size);
  ctx.save()
+ if(m==='addFood'||m==='serveFood'){drawCooking(t,p,s,m==='addFood');ctx.restore();return}
  if(m==='villaNap'||m==='tidyBed'){drawBedAction(t,p);ctx.restore();return}
  if(m==='changeClothes'){
   const slide=Math.min(1,p*5,(1-p)*5)
@@ -5022,6 +5217,7 @@ function autoStep(speed,dt){
     else{bathroomDoor(true);bathRoute(i)}
     return
    }
+   if(trip.kitchen){const done=trip.kitchen;trip=null;if(inKitchen())done();return}
    if(trip.bed){const action=trip.bed;trip=null;atBed(action);return}
    if(trip.closet){trip=null;wardrobe();return}
    if(trip.vanity){trip=null;vanityMenu();return}
@@ -5072,6 +5268,12 @@ c.onclick=e=>{
   const dist=a=>Math.hypot(resident(a).p[0]-px,resident(a).p[1]-16-py)
   const hit=family.filter(atVilla).sort((a,b)=>dist(a)-dist(b))[0]
   if(hit&&dist(hit)<32)return visitResident(hit)
+  if(inKitchen()){
+   for(const i of [4,7]){
+    const [u,z]=item(i)
+    if(Math.abs(px-u)<46&&Math.abs(py-z)<34)return kitchenWalk(i,i===4?recipeBook:openFridge)
+   }
+  }
   if(bedroom&&Math.abs(px-450)<46&&Math.abs(py-140)<34)return bedRoute('menu')
   if(bedroom&&Math.abs(px-90)<46&&Math.abs(py-451)<34)return approachCloset()
   if(bedroom&&Math.abs(px-270)<46&&Math.abs(py-140)<34)return approachMirror()
@@ -5253,6 +5455,7 @@ const tint=v=>typeof v==='string'&&(/^#[0-9a-f]{6}$/i.test(v)||v==='white')
 const validClothes=l=>l&&[l.shirt,l.pants,l.shoes].every(tint)&&hats.includes(l.hat)&&whole(l.cut,3)
 function validItem(a){
  if(typeof a!=='string')return false
+ if(mealFor(a))return true
  if(['🏄','🐚','🥥','👑','🍏','🥕','🥛',...Object.keys(productNames)].includes(a))return true
  const [o,...parts]=Array.from(a)
  if(parts.at(-1)==='🍒')parts.pop()
@@ -5272,6 +5475,7 @@ function verifyGame(d){
  if(['arrangement','blush'].some(k=>p[k]!==undefined&&!whole(p[k],k==='blush'?3:2)))throw Error('Specchio')
  if((p.energy!==undefined&&(!Number.isFinite(p.energy)||p.energy<0||p.energy>100))||
     (p.unmade!==undefined&&typeof p.unmade!=='boolean'))throw Error('Riposo')
+ if(p.recipes!==undefined&&(!Array.isArray(p.recipes)||p.recipes.length>cookbook.length||!p.recipes.every(mealFor)||new Set(p.recipes).size!==p.recipes.length))throw Error('Ricettario')
  const owned=p.purchases===undefined?[]:p.purchases
  if(!Array.isArray(owned)||owned.length>collection.length||new Set(owned).size!==owned.length||!owned.every(garment)||
     (p.favorites!==undefined&&(!Array.isArray(p.favorites)||!p.favorites.every(f=>validDress(f,owned)))))throw Error('Armadio')
@@ -5283,7 +5487,7 @@ function verifyGame(d){
    !Number.isInteger(d.r)||d.r< -1||d.r>=places.length||![d.x,d.y,d.heading].every(Number.isFinite)||
    !['','🚗','🚙','🚕','🛻'].includes(d.car)||d.car&&d.cycling||d.r>=0&&(d.car||d.cycling)||
    !Array.isArray(d.bag)||d.bag.length>30000||!d.bag.every(validItem)||
-   !Array.isArray(d.fridge)||d.fridge.length>30000||!d.fridge.every(v=>['🍏','🥕','🥛'].includes(v)))throw Error('Inventario')
+   !Array.isArray(d.fridge)||d.fridge.length>30000||!d.fridge.every(coldItem))throw Error('Inventario')
  if(![d.cycling,d.packed,d.tv,d.won,d.solved,d.ticket,d.crowned,d.unlocked,d.watered,d.coconutReady,d.shellReady].every(v=>typeof v==='boolean')||
     ![0,101].includes(d.roomKey)||!whole(d.secret,3)||!whole(d.castleLevel,3)||!whole(d.lightMode,2)||
     !whole(d.dough,3)||!whole(d.slices,4)||!['','🧸','Sofia'].includes(d.patient)||

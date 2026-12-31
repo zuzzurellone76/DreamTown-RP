@@ -771,3 +771,8 @@ DT-012/055/053 · Letto e minigioco di riordino approvati. Percorso e animazione
 
 
 DT-026 · Preferenza confermata per lo spazio personalizzabile a destra della TV. Il giocatore potrà lasciarlo libero oppure scegliere e sostituire un mobile acquistato. Nessun arredo fisso. Intervento futuro nella fase Arredamento.
+
+
+### 31/12/2026 · 1.22.0
+
+DT-025/031/066 · Prima fase domestica nella Villa moderna. Cinque ricette disponibili da subito, contrassegnate dopo il primo completamento. Carota e pomodoro sono acquistabili a 5 monete come gli altri alimenti. Energia +15 per piatto fino al 100%. Nessun consumo di risorse prima del completamento.

@@ -398,3 +398,8 @@ Letto interattivo nella cameretta della Villa moderna, risveglio, riordino guida
 BUG-022 · Eliminato il vecchio letto fisso del salotto della Villa moderna e liberato il passaggio. Nessun cambiamento ai salvataggi.
 
 🚀 1.21.1 · dca2896 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Verifica utente BUG-022 aperta.
+
+
+### 31/12/2026 · 1.22.0
+
+Cucina interattiva nella Villa moderna. Frullato di mela, insalata croccante, macedonia, vellutata e colazione. Preparazione animata, piatti conservabili, ricettario per profilo, recupero energia e spesa integrata con la cassa. La precedente animazione della colazione è sostituita dalla ricetta.

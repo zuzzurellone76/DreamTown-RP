@@ -481,3 +481,8 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 ### 31/12/2026 · Villa moderna
 
 🟢 PASS utente 1.21.1 · BUG-022 chiuso. Confermata la rimozione del letto fisso dal salotto della Villa moderna.
+
+
+### 31/12/2026 · 1.22.0
+
+🟢 PASS locale · 11 suite Node e 14 Chromium (p0_browser, kitchen22, shopping, p1_interiors, homes17, profiles16, avatar15, pethome, doors161, bedroom16, bed21, bath19, mirror18, wardrobe20). Alcune esecuzioni parallele in timeout, ripetizioni separate positive. Aggiornata regressione per l’apertura del frigo e l’arrivo alla postazione prima di uscire. Controllo touch a 320×568, preparazione interrotta e completa, recupero dopo ricarica, cassa, errori di salvataggio, convalida inventario. Controllo aggiuntivo delle sequenze delle altre quattro ricette con animazioni accelerate. 👤 Collaudo cucina su iPhone aperto.

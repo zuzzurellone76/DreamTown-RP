@@ -461,3 +461,8 @@ Villa moderna · Spazio libero in salotto a destra della TV. Il letto interattiv
 
 
 DT-026 · Preferenza confermata per lo spazio personalizzabile a destra della TV. Il giocatore potrà lasciarlo libero oppure scegliere e sostituire un mobile acquistato. Nessun arredo fisso. Intervento futuro nella fase Arredamento.
+
+
+### 31/12/2026 · 1.22.0
+
+Villa moderna → salotto → tocca i fornelli o il frigorifero, oppure usa il pulsante vicino al mobile. Il ricettario consulta prima il frigo e poi lo zaino. Mela verde e rossa sono intercambiabili. Scegli gli ingredienti e segui i tre gesti. A fine preparazione puoi mangiare, portare il piatto nello zaino o andare al frigo per conservarlo. L’interruzione prima del completamento lascia gli ingredienti al loro posto. Le nuove opzioni del supermercato sono disponibili dai menu degli scaffali.

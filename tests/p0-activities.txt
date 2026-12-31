@@ -1,8 +1,8 @@
 # Villa
 run(0,0,'Accendi',true);return !tv
 run(0,0,'Accendi');return tv
-run(0,1,'Spegni');run(0,3,'Annaffia');run(0,6,'doccia');run(0,7,'🍏');return !tv&&watered&&bagItems.includes('🍏')
-run(0,7,'Riponi');return fridge.length===3
+run(0,1,'Spegni');run(0,3,'Annaffia');run(0,6,'doccia');stop();run(0,7,'Apri il frigo');if(!trip?.kitchen)return false;[x,y]=kitchenPoint(7);autoStep(5,.04);run(0,-1,'Prendi 🍏');return !tv&&watered&&bagItems.includes('🍏')
+run(0,-1,'Riponi 🍏');closeBox();return fridge.length===3
 # Casa rosa
 run(7,1,'piano',true);let old=cut;run(7,4,'Pettinati');run(7,5,'Coccola');return old!==cut&&!lesson
 # Mare

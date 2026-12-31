@@ -816,3 +816,8 @@ DT-012/055/053 · Letto interattivo della cameretta della Villa moderna approvat
 
 
 DT-026 · Preferenza confermata per lo spazio personalizzabile a destra della TV. Il giocatore potrà lasciarlo libero oppure scegliere e sostituire un mobile acquistato. Nessun arredo fisso. Intervento futuro nella fase Arredamento.
+
+
+### 31/12/2026 · 1.22.0
+
+DT-025/031/066 e DT-055 · Prima cucina domestica approvata nella Villa moderna. Frigo, ricettario, preparazione e pasti salvati. Restano ai cicli successivi mercato del raccolto, professione, pasti condivisi e raccolta dinamica. Dopo il PASS si propone di completare la cucina con tavola e riordino. Nessun costo esterno. Ripristino alla revisione b883d1e449a4fa3d16586ae67118061845255034 previa esportazione del salvataggio 1.21.1. La vecchia versione non riconosce le nuove pietanze o i nuovi alimenti nel frigo.
