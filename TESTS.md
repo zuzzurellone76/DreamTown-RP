@@ -438,3 +438,6 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 🟢 PASS utente 1.18.0 salvo BUG-021. Patch 1.18.1 · Verifica della frase completa in chat per Sofia e delle varianti «Dov’è?», «Dove è?» e «Vicino a cosa?» per i sei residenti adulti, con lotto e riferimento. 🟢 PASS Chromium touch mirror18, inclusi specchio, visitatori, minori e privacy. 🟢 PASS 11 suite Node. 🟢 PASS regressione generale p0_browser Chromium.
 
 🚀 1.18.1 · c36b19c · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Resta verifica utente BUG-021.
+
+
+🟢 31/12/2026 · PASS utente 1.18.1 · Confermata la correzione delle risposte a «Dov’è?» in DT-074. BUG-021 chiuso.

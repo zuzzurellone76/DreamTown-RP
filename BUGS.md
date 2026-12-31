@@ -186,3 +186,6 @@ Allineato il controllo del titolo. homes17 ora campiona la partenza nell’event
 ### 31/12/2026 · 1.18.1
 
 BUG-021 · 🔴 FAIL utente su 1.18.0. Dopo «Dove abiti?» la seconda frase di «Dov’è?» spostava il soggetto sul punto di riferimento. Ora la casa resta il soggetto e la distanza completa la stessa frase. 👤 In attesa di riconferma.
+
+
+🟢 31/12/2026 · PASS utente 1.18.1 · Confermata la correzione delle risposte a «Dov’è?» in DT-074. BUG-021 chiuso.

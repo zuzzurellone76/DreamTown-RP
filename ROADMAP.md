@@ -770,3 +770,6 @@ DT-074 approvata e sviluppata. DT-012/055/053, realizzato il pilota specchio nel
 🟢 PASS utente 1.18.0 per specchio e resto del collaudo, salvo BUG-021. Correzione DT-074 pronta per la verifica mirata. Segue il bagno della Villa moderna. Ripristino del codice alla revisione 7689b133a42dbdeb0cd48152094d1276b027f82c.
 
 🚀 1.18.1 · c36b19c · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Resta verifica utente BUG-021.
+
+
+🟢 31/12/2026 · PASS utente 1.18.1 · Confermata la correzione delle risposte a «Dov’è?» in DT-074. BUG-021 chiuso. Prossimo passo previsto, bagno e doccia interattiva nella Villa moderna.
