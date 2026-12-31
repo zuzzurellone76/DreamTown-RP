@@ -426,3 +426,8 @@ Villa moderna A1 del giocatore, Casa rosa D2 di Sofia, Casa sul mare D1 di Leo. 
 ### 31/12/2026 · 1.18.0
 
 Villa moderna · Cameretta. La postazione centrale superiore unisce specchio e lavabo. Il percorso usa la griglia della stanza, con arrivo a (270,218) rivolto allo specchio. Nessun cambio del taglio o del colore dei capelli. Piega naturale, codini o onde. Trucco rosa, pesca o lilla. Il lavaggio rimuove il trucco. Anteprima del solo giocatore, senza spogliare il personaggio. Non vengono assegnati premi né consumati oggetti. La conferma è effettiva al termine della breve animazione, interrompibile col joystick. Tornare al gioco prima della conferma scarta le prove.
+
+
+### 31/12/2026 · 1.19.0
+
+Bagno della Villa moderna. Porta progressiva sulla parete sinistra del salotto, ritorno dalla parete destra del bagno. Il comando contestuale e l’attraversamento a piedi seguono la stessa soglia. Il percorso automatico verso una meta esterna passa dal salotto. Il cesto mantiene il comando per raggiungere la doccia a piedi. Ogni postazione ha accesso touch e percorso verso la posizione di utilizzo. Doccia a fasi dietro un pannello con avatar vestito, animazione finale interrompibile, nessuna spesa o premio. Il trucco viene rimosso solo al termine. Le altre sette postazioni offrono azioni brevi per lavarsi mani e denti, mettere la crema, piegare teli, riordinare saponi, annaffiare e comandare la luce della Villa. Chat, accompagnatori e animali restano fuori dal bagno. Si salva la stanza, senza riprendere una doccia interrotta.

@@ -189,3 +189,8 @@ BUG-021 · 🔴 FAIL utente su 1.18.0. Dopo «Dove abiti?» la seconda frase di 
 
 
 🟢 31/12/2026 · PASS utente 1.18.1 · Confermata la correzione delle risposte a «Dov’è?» in DT-074. BUG-021 chiuso.
+
+
+### 31/12/2026 · 1.19.0
+
+Monitoraggio secondo passeggero patch141 · Esito intermittente come nella 1.17.0, ripetizione isolata positiva. Nessuna modifica alla gestione dei passeggeri.

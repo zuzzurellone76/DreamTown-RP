@@ -744,3 +744,8 @@ Accettazione con varianti, domande consecutive, cambio PNG, casa condivisa, visi
 ### 31/12/2026 · 1.18.0
 
 DT-074 approvata dall’utente e realizzata insieme al pilota DT-012/055/053. Dialoghi locali collegati alle residenze, riferimenti ricavati dalla mappa. Vicino significa entro due isolati sulla griglia, senza scorciatoie attraverso i bordi. I visitatori sono di passaggio. Lino conserva la tutela dei minori. Costo esterno zero.
+
+
+### 31/12/2026 · 1.19.0
+
+DT-012/055/053 · Realizzato il secondo minigioco domestico, doccia della Villa moderna. Le altre postazioni del bagno hanno interazioni brevi. L’estensione dei minigiochi prosegue una postazione alla volta.

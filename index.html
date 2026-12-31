@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.18.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.19.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -56,7 +56,7 @@ main .pay{background:#166a58;color:white}
 @media(max-height:520px){#startProfile{top:auto;bottom:80px;left:50%;transform:translateX(-50%)}}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.18.1"></script><script src="graphics.js?v=1.18.1"></script><script>
+<script src="dialoghi.js?v=1.19.0"></script><script src="graphics.js?v=1.19.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -1010,6 +1010,7 @@ function nursery(){
 }
 
 function pets(){
+ if(bathroom)return say('🐾 Ti aspettano fuori dal bagno')
  menu('🐾 I miei animali · '+family.length+'/'+homePlaces,'<small>Adotta da Cuccioli. Puoi scegliere chi portare con te anche nella Villa moderna.</small>')
  const panel=document.createElement('div')
  panel.className='petAlbum'
@@ -1882,6 +1883,7 @@ function chatPosition(i){
  return {x:u+q.x,y:z+q.y,room:-1}
 }
 function canTalk(i){
+ if(bathroom)return false
  if(car)return rider>=0&&i===rider
  const p=chatPosition(i)
  return !!p&&p.room===r&&(r<0?distanceTo(p):Math.hypot(p.x-x,p.y-y))<=VOICE_RANGE
@@ -1945,7 +1947,7 @@ function chat(i){
   if(!t)return
   const response=Dialoghi.respond(t,{
    residence:residenceFacts(i),id:i>=7?guestAt(i).face:i,name:chatNames[i],topic:topics[i],places:places.map(p=>p.slice(p.indexOf(' ')+1)),
-   room:r,here:r<0?district():r===0&&bedroom?'🛏️ Cameretta':places[r],coins,riding:!!car&&rider===i,
+   room:r,here:r<0?district():r===0&&bathroom?'🚿 Bagno':r===0&&bedroom?'🛏️ Cameretta':places[r],coins,riding:!!car&&rider===i,
    child:i===4,working,job:i===5?'polizia':i===6?'supermercato':null,
    items:[...bagItems,...(packed?['📖']:[]),...(roomKey?['🔑']:[])]
   })
@@ -2188,6 +2190,116 @@ function furnish(j){
  activities[0][0]=[sofa,activities[7][1],activities[7][5],activities[0][3],['Gioca','screen','🎮'],activities[0][2]][j]
 }
 // La cameretta usa gli stessi otto ingombri della villa, anche per animali e accompagnatori.
+let bathroom=false
+const bathTools=[
+ ['🪴','Annaffia','pour','💧'],['🚿','Fai la doccia'],['🧼','Lava le mani','wash','🧼'],
+ ['🧺','Piega gli asciugamani','fold','🧺'],['🪥','Lava i denti','brush','🪥'],['🧴','Metti la crema','cream','🧴'],
+ ['🫧','Riordina i saponi','soaps','🧼'],['💡','Luce']
+]
+function bathroomDoor(inside){
+ finishLesson();stop();bathroom=inside
+ x=inside?472:68;y=230
+ say(inside?'🚿 Bagno · Amici e animali aspettano fuori':'🏡 Salotto')
+}
+function bathRoute(i){
+ if(r!==0||bedroom)return
+ const [a,b]=item(i)
+ const path=bathroom?roomRoute(0,x,y,a,b+62):roomRoute(0,x,y,30,230)
+ if(!path)return say('Avvicinati e riprova')
+ closeBox();stop();trip={path,room:0,car,bathTool:i,wait:0}
+ say('👣 '+bathTools[i][1]+' · Muoviti per fermarti')
+}
+function bathUse(i){
+ const [icon,label,mode,tool]=bathTools[i]
+ heading=0
+ if(i===1)return showerGame()
+ if(i===7){
+  if(dimRooms.has(0))dimRooms.delete(0);else dimRooms.add(0)
+  return
+ }
+ beginActivity(icon,label,mode,tool,()=>say(icon+' Fatto!'))
+}
+function bathFloor(test){
+ homeFloor(ctx,'#cbe8e4','#377679','#85bacc','Bagno',true)
+ ctx.save()
+ for(let a=19;a<520;a+=36)for(let b=70;b<526;b+=36)
+  round(a,b,35,35,(a+b)%72===17?'#d8efea':'#e7f6ef',2)
+ for(let j=0;j<3;j++)round(191+j*5,205+j*5,158-j*10,54-j*10,['#448e91','#b7eddf','#65b8ad'][j],13)
+ for(let j=0;j<12;j++)round(205+j*11,218,3,28,'#b7eddf80',1)
+ bathTools.forEach(([icon,label],i)=>{
+  const [a,b]=item(i)
+  if(i===2){
+   round(a-43,b-29,86,62,'#ae7757',9);round(a-42,b-33,84,55,'white',9)
+   round(a-30,b-20,60,35,'#9bdbdf',16);round(a-4,b-31,8,21,'#547385')
+   round(a+27,b-28,10,9,'#ef938f')
+  }else if(i===3){
+   round(a-42,b-29,84,60,'#97664b',7)
+   ;['#fff9ee','#ffaba3','#6fc6c3'].forEach((col,j)=>{
+    round(a-36,b-24+j*17,72,15,col,6);round(a+12,b-24+j*17,4,15,'#fff9',1)
+   })
+  }else homeObject(icon,a,b,'#7dcabf')
+  test(a,b,icon+' '+label,()=>bathRoute(i))
+ })
+ ctx.restore()
+}
+function showerGame(){
+ menu('🚿 La mia doccia','<canvas id="spray" width="560" height="360" style="width:min(100%,38dvh);height:auto;margin:auto;touch-action:none"></canvas><p id="washHint" aria-live="polite"></p><div id="washKeys"></div>')
+ const view=$('#spray'),g=view.getContext('2d'),hint=$('#washHint'),panel=$('#washKeys')
+ let phase=0,foam=0
+ const buttons=(labels,fn)=>{
+  panel.replaceChildren()
+  labels.forEach((label,i)=>{btn(panel,label,()=>fn(i)).style.margin='4px'})
+ }
+ function finish(){
+  beginActivity('🚿','Doccia','bathFinish',phase===5?'🧺':'💧',()=>{
+   profile.blush=0
+   say('✨ Doccia finita, rubinetto chiuso!')
+  })
+  lesson.duration=1600
+ }
+ function stage(n){
+  phase=n
+  hint.textContent=['Scegli una temperatura confortevole','Ora chiudi l’acqua prima di insaponarti','Tocca la spugna tre volte','È ora di sciacquare la schiuma','Chiudi il rubinetto','Asciugati con il telo'][n]
+  if(!n)buttons(['❄️ Fredda','💧 Tiepida','🔥 Calda'],i=>{
+   if(i===1)stage(1)
+   else hint.textContent=i===0?'Troppo fredda! Prova con acqua tiepida.':'Troppo calda! Prova con acqua tiepida.'
+  })
+  else if(n===2)buttons(['🧽 Insapona'],()=>{
+   if(++foam===3)stage(3)
+   else hint.textContent='🫧 Schiuma · '+foam+' / 3'
+  })
+  else buttons([n===5?'🧺 Asciugati':n===3?'🚿 Risciacqua':'🚰 Chiudi l’acqua'],()=>n===5?finish():stage(n+1))
+ }
+ function draw(t){
+  if(!view.isConnected||!box.open)return
+  g.setTransform(2,0,0,2,0,0)
+  const tile=(a,b,w,h,col,k=5)=>round(a,b,w,h,col,k,g)
+  tile(0,0,280,180,'#d7f0ef',20)
+  for(let i=0;i<8;i++)for(let j=0;j<5;j++)tile(5+34*i,5+34*j,32,32,'#aedbde',6)
+  tile(43,149,194,24,'#f9ffff',10)
+  tile(136,3,8,19,'#466883');tile(112,17,56,8,'#385a72')
+  if(phase===1||phase===3)for(let i=0;i<44;i++){
+   const h=(t*.15+i*29)%124
+   tile(117+i*13%47+(i%2?1:-1)*h*.21,26+h,2,7,'#128ed3',1)
+  }
+  g.save();g.translate(140,149);g.scale(1.4,1.4)
+  doll(g,-1,0,{lift:phase===2?1+.5*Math.sin(t/180):0,look:Math.sin(t/480)})
+  g.restore()
+  tile(55,114,170,49,'#55969b',9)
+  for(let j=0;j<11;j++)tile(58+j*15,117,12,43,j%2?'#9bdcd3':'#7bc6c1',5)
+  if(phase===2)for(let i=0;i<foam*11;i++){
+   const z=8+i%6
+   tile(94+(i*31)%89,106-(i*17)%43+3*Math.sin(t/240+i),z,z,'#ffffffcd',z/2)
+  }
+  if(phase===2||phase===5){
+   tile(161,74+7*Math.sin(t/190),phase===2?31:47,phase===2?19:54,phase===2?'#ffdc69':'#fff8e4',7)
+  }
+  requestAnimationFrame(draw)
+ }
+ stage(0);requestAnimationFrame(draw)
+ btn(main,'⚡ Doccia rapida',finish)
+ btn(main,'Annulla',closeBox)
+}
 let bedroom=false,decor=[0,0,0,0]
 const finishes=[
  ['Lavanda','#d7c8f4','#8371b9'],['Menta','#bfebd6','#378675'],
@@ -2261,7 +2373,7 @@ function homeFloor(g,base,trim,rug,title,privateRoom){
  }
  g.restore()
 }
-function villaDoor(g,inside,opening){
+function villaDoor(g,inside,opening,bath=false){
  g.save()
  if(inside){g.translate(540,0);g.scale(-1,1)}
  const box=(x,y,w,h,c,k=0)=>round(x,y,w,h,c,k,g)
@@ -2269,8 +2381,8 @@ function villaDoor(g,inside,opening){
  if(opening>0){
   g.save();g.globalAlpha=opening
   const shade=g.createLinearGradient(540,0,638,0)
-  shade.addColorStop(0,inside?'#edcfab':finishes[decor[0]][1])
-  shade.addColorStop(.54,inside?'#edcfab':finishes[decor[0]][1])
+  shade.addColorStop(0,bath?(inside?'#d8efea':'#edcfab'):inside?'#edcfab':finishes[decor[0]][1])
+  shade.addColorStop(.54,bath?(inside?'#d8efea':'#edcfab'):inside?'#edcfab':finishes[decor[0]][1])
   shade.addColorStop(1,'#253952')
   box(540,187,98,86,shade)
   for(const z of [207,231,255])box(540,z,71,1,'#77473222')
@@ -2288,7 +2400,7 @@ function villaDoor(g,inside,opening){
  round(x-25,200,50,60,'#edc18b',4,g)
  for(const y of [204,209,249,254])round(x-22,y,44,2,'#aa724d',1,g)
  g.save();g.fillStyle='#774327';g.font='bold 23px system-ui';g.textAlign='center';g.textBaseline='middle'
- g.fillText(inside?'←':'→',x,230);g.restore()
+ g.fillText(bath&&!bathroom?'🚿':inside?'←':'→',x,230);g.restore()
 }
 function homeObject(o,x,y,paint){
  const box=(a,b,w,h,c,k=4)=>round(x+a,y+b,w,h,c,k)
@@ -2506,6 +2618,12 @@ function bedroomAction(i){
  btn(main,'🎨 Arreda la cameretta',designRoom)
 }
 function use(i){
+ if(r===0&&bathroom)return bathRoute(i)
+ if(r===0&&!bedroom&&i===6){
+  menu('🧺 Asciugamani')
+  btn(main,'🚿 Vai a fare la doccia',()=>bathRoute(1))
+  return
+ }
  if(r===0&&bedroom)return bedroomAction(i)
  if(i===0&&r===16)return clinic()
  if(i===0&&r===17)return petHotel()
@@ -2795,6 +2913,14 @@ function drawActivity(t){
  const p=Math.min(1,Math.max(0,(t-start)/duration)),q=p*6%1,h=Math.sin(p*19),u=Math.sin(p*38);
  const stamp=(a,b,z,size=23)=>text(a,b,z,size);
  ctx.save()
+ if(m==='bathFinish'){
+  doll(ctx,-1,0,{lift:.8+.4*h})
+  round(-35,-44,70,50,'#67bdb9',7)
+  for(let i=0;i<6;i++)round(-33+11*i,-42,6,46,'#afe6d9',3)
+  if(p<.65&&s==='💧')for(let i=0;i<12;i++)oval(-27+i*13%55,-88+((q+i*.31)%1)*42,1.4,4,'#25a4ee')
+  else round(9,-58+u*5,28,32,'#fff5df',5)
+  ctx.restore();return
+ }
  if(m==='vanity'){
   doll(ctx,-1,0,{back:true,lift:1.2})
   const z=s==='🪮'?-62:-45
@@ -2832,6 +2958,20 @@ function drawActivity(t){
  doll(ctx);ctx.restore();
  let a=18,b=-18;
  switch(m){
+ case 'fold':{
+  const side=32-16*Math.abs(h)
+  round(-side,-26,side*2,22,'#60bdb9')
+  round(-side,-22,side*2,3,'#ecffff')
+  a=side;b=-20;oval(-a,b+5,4,4,skin);break
+ }
+ case 'soaps':
+  for(let j=0;j<3;j++)round(-21+j*15,-14-(1-p)*j*10,13,9,['#ffa9a2','#f8ca64','#86daca'][j],4)
+  a=32*p-16;b=-23;break
+ case 'wash':case 'cream':case 'brush':
+  a=10*h;b=(m==='wash'?-22:-43)+3*u
+  stamp(s,a,b,18)
+  if(m==='wash')stamp('🫧',a+8,b-8,17)
+  break
  case 'shower':
   round(-35,-90,70,100,'#78dafe45',12);round(-22,-94,44,6,'#526884')
   for(let j=0;j<18;j++)oval(-27+j*17%55,-88+((q+j*.31)%1)*88,1.3,4,'#25a4ee')
@@ -3240,7 +3380,7 @@ function moveFriendThroughDoor(p,room,a,b){
 function enterBuilding(id){
  finishLesson();stop()
  const p=people[following]
- bedroom=false;r=id;x=270;y=420;car='';rider=-1;surf=false
+ bathroom=bedroom=false;r=id;x=270;y=420;car='';rider=-1;surf=false
  if(p&&p.room<0)moveFriendThroughDoor(p,id,210,432)
  else {following=-1;resetCompanion()}
  say(id===0?'Cameretta → porta sulla parete destra':'Avvicinati agli oggetti!')
@@ -3252,7 +3392,7 @@ function outdoorDoorPoint(id){
 function exitBuilding(){
  if(cart.length&&shopRooms.includes(r))return remindShopper()
  const id=r,p=people[following]
- finishLesson();stop();bedroom=false;r=-1;[x,y]=pos(id)
+ finishLesson();stop();bathroom=bedroom=false;r=-1;[x,y]=pos(id)
  if(p&&p.room===id)moveFriendThroughDoor(p,-1,...outdoorDoorPoint(id))
  say('Premi Entra per visitare il posto')
 }
@@ -3271,7 +3411,7 @@ function outdoorBlock(a,b){let id=tile(Math.floor(a/CELL),Math.floor(b/CELL));
 }
 function wrap(n,period){return n-Math.floor(n/period)*period}
 [x,y]=pos(0);
-objects[0].push('🚿','🧊')
+objects[0].push('🧺','🧊')
 activities[0].push(['Fai la doccia','shower','💧'],['Frigo','sort','🧊'])
 // La ricetta resta sul proprio banco. Nel carrello entra una copia immutabile.
 const desserts=objects[11].map(()=>({layers:[],cherry:''}))
@@ -4548,7 +4688,7 @@ function navigateTo(a,b){
  if(cart.length&&shopRooms.includes(r))return remindShopper([a,b])
  trip=null
  if(r>=0){
-  const path=r===0&&bedroom?roomRoute(0,x,y,30,230):roomRoute(r,x,y,270,514)
+  const path=r===0&&bathroom?roomRoute(0,x,y,510,230):r===0&&bedroom?roomRoute(0,x,y,30,230):roomRoute(r,x,y,270,514)
   if(!path)return say('Avvicinati alla porta e riprova')
   trip={path,car,room:r,destination:[a,b]}
   return say('🚪 Verso l’uscita')
@@ -4599,11 +4739,17 @@ function autoStep(speed,dt){
   if(!trip.pickup&&trip.path.length===1&&trip.friend&&(trip.friend.path.length>1||trip.friend.cross))return
   trip.path.shift()
   if(!trip.path.length){
+   if(trip.bathTool!==undefined){
+    const i=trip.bathTool;trip=null
+    if(bathroom)bathUse(i)
+    else{bathroomDoor(true);bathRoute(i)}
+    return
+   }
    if(trip.vanity){trip=null;vanityMenu();return}
    const goal=trip.destination,cashier=trip.cashier
    trip=null
    if(cashier)return checkout()
-   if(goal){if(r===0&&bedroom)bedroomDoor(false);else exitBuilding();navigateTo(...goal)}
+   if(goal){if(r===0&&bathroom)bathroomDoor(false);else if(r===0&&bedroom)bedroomDoor(false);else exitBuilding();navigateTo(...goal)}
    else say('📍 Arrivo!')
   }
   return
@@ -4636,9 +4782,14 @@ function drawTrip(){
 c.onclick=e=>{
  if(box.open||v||w)return
  const q=c.getBoundingClientRect(),s=Math.min(1.2,innerWidth/460)
- if(walkingId&&buddy?.game?.aim)return throwBall(buddy,normPoint(x+(e.clientX-q.left-q.width*.46)/s,y+(e.clientY-q.top-q.height*.46)/s))
+ if(!bathroom&&walkingId&&buddy?.game?.aim)return throwBall(buddy,normPoint(x+(e.clientX-q.left-q.width*.46)/s,y+(e.clientY-q.top-q.height*.46)/s))
  if(r===0&&!lesson){
   const px=x+(e.clientX-q.left-q.width*.46)/s,py=y+(e.clientY-q.top-q.height*.46)/s
+  if(bathroom){
+   const i=bathTools.findIndex((_,j)=>{const [a,b]=item(j);return Math.abs(px-a)<46&&Math.abs(py-b)<34})
+   if(i>=0)bathRoute(i)
+   return
+  }
   const dist=a=>Math.hypot(resident(a).p[0]-px,resident(a).p[1]-16-py)
   const hit=family.filter(atVilla).sort((a,b)=>dist(a)-dist(b))[0]
   if(hit&&dist(hit)<32)return visitResident(hit)
@@ -4654,14 +4805,16 @@ function frame(t){
 let dt=Math.min(.04,(t-last)/1000);last=t;let W=innerWidth,H=$('canvas').clientHeight,d=Math.min(devicePixelRatio,2);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
 const wet=afloat();if(!wet)surf=false;
 let speed=dt*(car?drivingSpeed():wet&&t<strokeUntil?195:cycling?220:145),a=x+speed*(v+(keys.ArrowRight||0)-(keys.ArrowLeft||0)),b=y+speed*(w+(keys.ArrowDown||0)-(keys.ArrowUp||0));let ox=x,oy=y;
-const beforeRoom=r,wasBedroom=bedroom,next=autoStep(speed,dt)
-if(beforeRoom!==r||wasBedroom!==bedroom){ox=a=x;oy=b=y}
+const beforeRoom=r,wasBedroom=bedroom,wasBath=bathroom,next=autoStep(speed,dt)
+if(beforeRoom!==r||wasBedroom!==bedroom||wasBath!==bathroom){ox=a=x;oy=b=y}
 if(next){[a,b]=next}
 if(next&&!car){x=a;y=b}else
 if(car)drive(a,b);else{if(!block(a,y)&&(r>=0||laneFree(a,y,null,41)))x=a;if(!block(x,b)&&(r>=0||laneFree(x,b,null,41)))y=b}
-if(beforeRoom===r&&wasBedroom===bedroom)constrainLead(ox,oy)
-if(r===0&&!trip&&!box.open&&!lesson&&Math.abs(y-230)<34&&
-   (bedroom?x<=31&&a<x:x>=509&&a>x))bedroomDoor(!bedroom)
+if(beforeRoom===r&&wasBedroom===bedroom&&!bathroom&&!wasBath)constrainLead(ox,oy)
+if(r===0&&!trip&&!box.open&&!lesson&&Math.abs(y-230)<34){
+ if(!bedroom&&(bathroom?x>=509&&a>x:x<=31&&a<x))bathroomDoor(!bathroom)
+ else if(!bathroom&&(bedroom?x<=31&&a<x:x>=509&&a>x))bedroomDoor(!bedroom)
+}
 const nowWet=afloat();if(nowWet||car||r>=0)cycling=false;if(!nowWet)surf=false;const label=car?'⚡ Accelera':nowWet?(surf?'🏄 Cavalca':'🏊 Nuota'):'⬆️ Salta'
 $('#splash').hidden=!nowWet||surf
 if(pedalButton.textContent!==label)pedalButton.textContent=label
@@ -4669,7 +4822,7 @@ pedalButton.classList.toggle('fast',!!car&&drivingSpeed()>285)
 if(!box.open){if(lesson?.partner!==4)childClock+=dt*1000;routines(dt);returnStep(dt)}
 if(box.open&&chatActive!==null&&!canTalk(chatActive))say('Non è più a portata di voce.')
 moving=x!==ox||y!==oy;const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
-if(!box.open){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt);townPetsTick(dt)}
+if(!box.open&&!bathroom){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt);townPetsTick(dt)}
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;const goalAngle=Math.atan2(y-oy,x-ox)+Math.PI/2;heading=trip&&car?heading+Math.atan2(Math.sin(goalAngle-heading),Math.cos(goalAngle-heading))*Math.min(1,dt*17):goalAngle;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-W/scale,y-H/scale,2*W/scale,2*H/scale,r<0?'#99d6a0':'#253952');near=null;let min=85;
@@ -4728,6 +4881,7 @@ if(night||dusk)shade=()=>{
  for(const [u,z] of lights)glow(u,z,85)
  ctx.restore()
 }
+ }else if(r===0&&bathroom){bathFloor(test)
  }else if((r===0&&!bedroom)||r===3||r===7||r>=18){drawHouse(test)
  }else if(r===0&&bedroom){
  bedroomFloor(ctx,decor)
@@ -4736,7 +4890,7 @@ if(night||dusk)shade=()=>{
   test(u,z,o+' Usa',()=>use(i))
  })
 }else{rect(0,0,540,545,r===16?'#d7f0ee':r===17?'#ffe9c3':'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,r===16?'#9dd3d7':r===17?'#e7aa85':'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',exitBuilding);objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);if(r===9)petArt(ctx,{kind:i,variant:0},u,z+23,1.08,t);else text(itemFace(i,o)??(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o),u,z,40);badge(i,u,z);test(u,z,(r===12&&i===1&&!unlocked?'🚪':o)+' Usa',()=>use(i))})}
-if(r>=0){
+if(r>=0&&!bathroom){
  for(const [i,worker] of staff.entries())if(!worker.away&&worker.room===r){const q=shiftState(worker);if(!q.outside){queue(q.x,q.y,()=>drawWorker(worker));test(q.x,q.y,'💬 '+worker.name,()=>chat(i+5))}}
  for(const [i,p] of people.entries())if(p.room===r){
   queue(p.x,p.y,()=>drawFriendActor(p,i,friends[i],p.x,p.y,t))
@@ -4750,13 +4904,19 @@ if(r>=0){
   if(r>=0&&!(r===0&&bedroom)&&Math.hypot(x-270,y-520)<85)near=['🚪 Esci',exitBuilding]
   else if(r<0)for(const [id,[a,b]] of doors)if(Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<55){near=['🚪 Entra',()=>enterBuilding(id)];break}
  }
-if(r===0){
+if(r===0&&!bedroom){
+ const dist=Math.hypot(x-(bathroom?525:15),y-230)
+ villaDoor(ctx,!bathroom,Math.max(0,Math.min(1,(122-dist)/65)),true)
+ if(!lesson&&dist<78&&Math.abs(y-230)<39)
+  near=[bathroom?'🚪 Salotto':'🚿 Entra in bagno',()=>bathroomDoor(!bathroom)]
+}
+if(r===0&&!bathroom){
  const dist=Math.hypot(x-(bedroom?15:525),y-230)
  villaDoor(ctx,bedroom,Math.max(0,Math.min(1,(122-dist)/65)))
  if(!lesson&&dist<78&&Math.abs(y-230)<39)
   near=[bedroom?'🚪 Salotto':'🚪 Entra in cameretta',()=>bedroomDoor(!bedroom)]
 }
-scenery(t,queue);queue(x,y,()=>{if(!afloat())oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
+if(!bathroom)scenery(t,queue);queue(x,y,()=>{if(!afloat())oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
 if(!afloat()){surf=false;strokeUntil=0;splashStart=-Infinity}if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));if(cycling)ctx.translate(0,-11)
  doll(ctx,-1,moving?Math.sin(stride)*5:0,{back:!moving&&heading===0&&mirrorSeat()})
  if(cycling){
@@ -4770,7 +4930,7 @@ if(!afloat()){surf=false;strokeUntil=0;splashStart=-Infinity}if(lesson){if(lesso
  }
  if(held)text(held,21,-20,22);}ctx.restore()});
 const sky=[]
-petScene(t,queue,(u,z,draw)=>sky.push(draw))
+if(!bathroom)petScene(t,queue,(u,z,draw)=>sky.push(draw))
 // Ordine prospettico: piedi più lontani (y minore) prima, anche per l'avatar.
 actors.sort((a,b)=>a.b-b.b||a.a-b.a).forEach(o=>o.draw());
 if(r<0)for(const [a,b,s] of crowns){
@@ -4779,12 +4939,12 @@ if(r<0)for(const [a,b,s] of crowns){
  tree(0,0,t,2);ctx.restore()
 } 
 for(const draw of sky)draw()
-$('#endFetch').hidden=!(walkingId&&buddy?.game&&!car)
+$('#endFetch').hidden=!(walkingId&&buddy?.game&&!car&&!bathroom)
 $('#endFetch').disabled=!!buddy?.game?.end
 if(shade)shade()
 drawTrip()
 if(r>=0&&dimRooms.has(r))rect(0,0,540,545,"#09194155")
-$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=saveIssue?'⚠️ Salvataggio sospeso · Avatar':r<0?district():r===0&&bedroom?'🛏️ Cameretta':places[r];requestAnimationFrame(frame)}
+$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=saveIssue?'⚠️ Salvataggio sospeso · Avatar':r<0?district():r===0&&bathroom?'🚿 Bagno':r===0&&bedroom?'🛏️ Cameretta':places[r];requestAnimationFrame(frame)}
 function move(e){trip=null;let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(e.key.startsWith("Arrow"))trip=null;if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;const pedalButton=$('#jump')
 pedalButton.onpointerdown=e=>{
@@ -4814,7 +4974,7 @@ function validItem(a){
  return objects[11].includes(o)&&parts.length>0&&parts.length<=3&&parts.every(f=>flavors.includes(f))
 }
 function snapshot(){
- return {version:1,profile,look:lookNow(),home:0,estate:estate(profile.id),bedroom:r===0&&bedroom,decor:[...decor],furniture:furniture.indexOf(objects[0][0]),bike:true,cycling,coins,deposit,r,x,y,car,heading,
+ return {version:1,profile,look:lookNow(),home:0,estate:estate(profile.id),bathroom:r===0&&bathroom,bedroom:r===0&&bedroom,decor:[...decor],furniture:furniture.indexOf(objects[0][0]),bike:true,cycling,coins,deposit,r,x,y,car,heading,
   bag:[...bagItems],fridge:[...fridge],packed,roomKey,unlocked,tv,watered,won,solved,clues:[...clues],ticket,secret,crowned,castleLevel,coconutReady,shellReady,lightMode,dim:[...dimRooms],outfit,ties,dough,slices,patient,chart,fed}
 }
 function verifyGame(d){
@@ -4826,6 +4986,7 @@ function verifyGame(d){
     !validClothes(l)||!tint(l.hair)||!tint(l.skin)||!(d.outfit===null||validClothes(d.outfit)))throw Error('Profilo')
  if(['arrangement','blush'].some(k=>p[k]!==undefined&&!whole(p[k],k==='blush'?3:2)))throw Error('Specchio')
  if(!validEstate(d.estate,p.id))throw Error('Residenze')
+ if(d.bathroom!==undefined&&(typeof d.bathroom!=='boolean'||d.bathroom&&(d.bedroom||d.r!==0)))throw Error('Bagno')
  if(d.bedroom!==undefined&&(typeof d.bedroom!=='boolean'||d.bedroom&&d.r!==0))throw Error('Stanza')
  if(d.decor!==undefined&&(!Array.isArray(d.decor)||d.decor.length!==4||!d.decor.every(v=>whole(v,3))))throw Error('Arredi')
  if(!whole(d.furniture,5)||d.home!==0||d.bike!==true||!whole(d.coins,1e9)||!whole(d.deposit,1e9)||
@@ -4845,7 +5006,7 @@ function verifyGame(d){
 function resumeGame(d){
  verifyGame(d)
  ;({profile,coins,deposit,r,x,y,car,heading,cycling,packed,roomKey,unlocked,tv,watered,won,solved,ticket,secret,crowned,castleLevel,coconutReady,shellReady,lightMode,outfit,ties,dough,slices,patient,chart,fed}=d)
- bedroom=d.bedroom??false;decor=d.decor??[0,0,0,0]
+ bathroom=d.bathroom??false;bedroom=d.bedroom??false;decor=d.decor??[0,0,0,0]
  furnish(d.furniture);applyLook(d.look);skin=d.look.skin;hair=d.look.hair
  bagItems.splice(0,bagItems.length,...d.bag);fridge.splice(0,fridge.length,...d.fridge)
  clues.clear();d.clues.forEach(v=>clues.add(v));dimRooms.clear();d.dim.forEach(v=>dimRooms.add(v))

@@ -773,3 +773,8 @@ DT-074 approvata e sviluppata. DT-012/055/053, realizzato il pilota specchio nel
 
 
 🟢 31/12/2026 · PASS utente 1.18.1 · Confermata la correzione delle risposte a «Dov’è?» in DT-074. BUG-021 chiuso. Prossimo passo previsto, bagno e doccia interattiva nella Villa moderna.
+
+
+### 31/12/2026 · 1.19.0
+
+DT-012/055/053 · Bagno e doccia della Villa moderna approvati e sviluppati dopo la conferma utente di BUG-021. Prossima postazione proposta dopo collaudo, armadio della cameretta. Ripristino alla revisione 075d0c32612259442d0b762dcc6c4a8742ba4551 previa esportazione del salvataggio, preferibilmente dal salotto. Nessun costo esterno.

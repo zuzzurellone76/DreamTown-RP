@@ -370,3 +370,8 @@ Villa moderna, cameretta. Tocco sullo specchio o Usa → Specchiati, avvicinamen
 DT-074 · Risposte sulla posizione della casa più chiare, anche quando si chiede se è vicina a un luogo preciso. Invariati lotti, distanze e salvataggi.
 
 🚀 1.18.1 · c36b19c · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Resta verifica utente BUG-021.
+
+
+### 31/12/2026 · 1.19.0
+
+Villa moderna · Nuovo bagno, porta a sinistra del salotto. Dal cesto degli asciugamani si raggiunge la doccia passando dalla porta. Doccia guidata con temperatura, risparmio d’acqua, spugna, risciacquo e asciugatura, oppure rapida. L’amico e il cucciolo restano fuori.
