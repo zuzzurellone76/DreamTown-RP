@@ -347,3 +347,5 @@ Villa moderna · Dal letto del salotto si entra nella cameretta. Otto postazioni
 ### 31/12/2026 · 1.16.1
 
 Villa moderna · Passaggio laterale fra salotto e cameretta. Apertura progressiva, attraversamento camminando o con il pulsante. Rimossi accessi dal letto e dai menu dei mobili. La navigazione automatica dalla camera ora attraversa il salotto. Nuove finiture interne e arredi disegnati per Villa moderna, Casa sul mare e Casa rosa. Nessuna modifica al formato dei salvataggi.
+
+🚀 1.16.1 · 65ad993 · GitHub Pages completato. 🟢 PASS online Chrome per versione, ingresso villa e indicazione porta sulla parete destra. 👤 Collaudo iPhone aperto.
