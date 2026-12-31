@@ -446,3 +446,5 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 ### 31/12/2026 · 1.19.0
 
 Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, privacy del seguito, salvataggi con e senza bagno, temperatura, uso dell’acqua, spugna, asciugatura, annulla, interruzione, modalità rapida, saldo, tutte le postazioni e uscita automatica. 390×844, verifica visiva e ritorno con cucciolo. Prima prova 🔴 FAIL per confronto esatto di coordinate decimali, ripetuta con tolleranza sotto 0,1. Primo giro generale 🔴 FAIL dopo avvio del percorso dal cesto, ora il test controlla e interrompe il percorso prima del frigorifero. 🟢 PASS regressione generale p0_browser, porte, cameretta, specchio, dialoghi, case, profili, movimento, animali, acquisti e 11 suite Node. ⚪ Dispositivo fisico da verificare. Patch141 🔴 FAIL sul secondo passeggero in parallelo e 🟢 PASS in isolamento senza modifiche. Totale 37 suite con esito finale positivo.
+
+🚀 1.19.0 · ce79520 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo bagno su iPhone aperto.

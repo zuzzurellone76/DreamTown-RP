@@ -375,3 +375,5 @@ DT-074 · Risposte sulla posizione della casa più chiare, anche quando si chied
 ### 31/12/2026 · 1.19.0
 
 Villa moderna · Nuovo bagno, porta a sinistra del salotto. Dal cesto degli asciugamani si raggiunge la doccia passando dalla porta. Doccia guidata con temperatura, risparmio d’acqua, spugna, risciacquo e asciugatura, oppure rapida. L’amico e il cucciolo restano fuori.
+
+🚀 1.19.0 · ce79520 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo bagno su iPhone aperto.
