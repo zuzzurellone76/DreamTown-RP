@@ -799,3 +799,5 @@ DT-012/055/053 · Approvato e sviluppato l’armadio della cameretta della Villa
 ### 31/12/2026 · 1.21.0
 
 DT-012/055/053 · Letto interattivo della cameretta della Villa moderna approvato e sviluppato. Dopo il collaudo si propone la cucina della stessa Villa. Nessun costo esterno. Per il ripristino esportare il salvataggio prima di tornare a 9e6c9621291beb823c4e32cd69599f1d81f6f6e1. La 1.20.0 non gestisce energia e stato del letto.
+
+🚀 1.21.0 · f7e61bc · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo letto su iPhone aperto.

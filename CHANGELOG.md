@@ -389,3 +389,5 @@ Armadio interattivo con anteprima, cambio animato, preferiti per profilo e recup
 ### 31/12/2026 · 1.21.0
 
 Letto interattivo nella cameretta della Villa moderna, risveglio, riordino guidato e stato persistente per profilo. Energia iniziale 80%, consumo camminando su terra e ripristino fino al 100% durante il sonno. A zero si può continuare a giocare. Nessun consumo offline. Compatibilità con i salvataggi precedenti.
+
+🚀 1.21.0 · f7e61bc · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo letto su iPhone aperto.
