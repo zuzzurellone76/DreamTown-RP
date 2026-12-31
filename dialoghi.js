@@ -39,7 +39,8 @@ const Dialoghi=(()=>{
   }
   const places=c.places.concat(['Parco','Spiaggia'])
   const aliases=['villa moderna|villa','scuola|squola|scula','ospedale|dottore','casa sul mare','banca|salvadanaio','boutique|vestiti','pizzeria|pizza|piza|pizzza','casa rosa','polizia','cuccioli|animali','supermercato|spesa','gelateria|gelato|gelati|gelatto|gelto','hotel|albergo','cinema|film','parrucchiera|capelli','villa segreta|corona','parco|parko|altalena','spiaggia|spiagia|mare']
-  if(c.places.length===18)aliases.splice(16,0,'veterinario|veterinaria|ambulatorio','pensione animali|pensione')
+  if(c.places.length>=18)aliases.splice(16,0,'veterinario|veterinaria|ambulatorio','pensione animali|pensione')
+  if(c.places.length===22)aliases.splice(18,0,'casa glicine','casa limone','casa felce','casa corallo')
   const matches=aliases.map((a,i)=>({i,m:t.match(new RegExp('\\b('+a+')\\b'))})).filter(o=>o.m)
   matches.sort((a,b)=>a.m.index-b.m.index||b.m[0].length-a.m[0].length)
   const last=c.topic
@@ -73,7 +74,8 @@ const Dialoghi=(()=>{
   if(Number.isInteger(id)&&places[id]){
    const place=places[id]
    const tips=['accendere la TV','leggere un libro','curare un peluche','prendere la tavola','contare le monete','provare un vestito','preparare una pizza','suonare il piano','cercare indizi','accarezzare un cucciolo','riempire il carrello','scegliere tre gusti','ritirare la chiave','timbrare il biglietto','provare un taglio','cercare la chiave','andare sull’altalena','nuotare']
-   if(c.places.length===18)tips.splice(16,0,'fare una visita al tuo cucciolo','affidare o ritirare il tuo animale')
+   if(c.places.length>=18)tips.splice(16,0,'fare una visita al tuo cucciolo','affidare o ritirare il tuo animale')
+   if(c.places.length===22)tips.splice(18,0,...Array(4).fill('suonare il piano'))
    const route=c.room===id?'Sei già qui!':('Apri Mappa e scegli '+place+'.'+(id<c.places.length?' Poi premi Entra.':''))
    if(last==='destination'&&!has(/\bdove\b/)&&!c.child&&!c.job){
     const ride=c.riding?'Sono già a bordo!':(c.room>=0?'Esci, poi apri Auto':'Apri Auto')+', scegli un veicolo e poi '+c.name+'.'

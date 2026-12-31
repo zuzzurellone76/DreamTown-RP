@@ -171,3 +171,8 @@ BUG-017 · Riprodotto su Chromium a 390×844. Un array condiviso e il disegno a 
 ### 31/12/2026 · 1.16.1
 
 Osservazione di regressione DT-068 · Un esito negativo su taxi e svolta B3 in parallelo, due ripetizioni isolate positive. Da monitorare.
+
+
+### 31/12/2026 · 1.17.0
+
+Risolto errore di sintassi nella scheda casa durante lo sviluppo. Monitorare le asserzioni intermittenti sul taxi e sul posto libero per il secondo ospite. Le prove isolate sono passate, causa non accertata.

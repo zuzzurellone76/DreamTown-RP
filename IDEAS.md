@@ -728,3 +728,8 @@ DT-053/055 · Per tutte le abitazioni attuali e future adottare il modello della
 
 ### 31/12/2026 · Approvazione DT-012/055/053 — azioni fisiche e minigiochi
 🔵 Utente approva la pianificazione sopra registrata, inclusa modalità rapida facoltativa con animazione breve. Priorità alta nel macrogruppo Abitazioni, dopo struttura residenze/proprietari/lotti; pilota specchio Villa moderna, poi oggetti domestici e altri ambienti uno alla volta. Sviluppo autorizzato, test intermedi e regressione prima del deploy secondo AGENTS.md. Nessun costo esterno autorizzato. Nessuna implementazione o collaudo attestati da questa registrazione.
+
+
+### 31/12/2026 · 1.17.0
+
+DT-033/040/026 · Realizzata la base residenziale. Proprietà e occupazione sono distinte e associate al profilo. Le assegnazioni iniziali sono fisse, senza introdurre parentele o transazioni. Per le abitazioni future resta il modello di accesso della Villa moderna.

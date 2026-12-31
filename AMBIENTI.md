@@ -416,3 +416,8 @@ Per tutte le abitazioni attuali e future adottare il modello della Villa moderna
 
 ### 31/12/2026 · Approvazione DT-012/055/053 — azioni fisiche e minigiochi
 🔵 Utente approva la pianificazione sopra registrata, inclusa modalità rapida facoltativa con animazione breve. Priorità alta nel macrogruppo Abitazioni, dopo struttura residenze/proprietari/lotti; pilota specchio Villa moderna, poi oggetti domestici e altri ambienti uno alla volta. Sviluppo autorizzato, test intermedi e regressione prima del deploy secondo AGENTS.md. Nessun costo esterno autorizzato. Nessuna implementazione o collaudo attestati da questa registrazione.
+
+
+### 31/12/2026 · 1.17.0
+
+Villa moderna A1 del giocatore, Casa rosa D2 di Sofia, Casa sul mare D1 di Leo. Quattro lotti prima boschivi ospitano Casa Glicine G2 di Mia, Casa Limone I2 di Emma, Casa Felce E8 di Nora con Lino e Casa Corallo G8 di Elio. Rimangono 74 lotti boschivi. Le quattro nuove case hanno ciascuna un ambiente con sei postazioni, finiture e disposizione proprie, ingresso sul bordo e parcheggio segnalato graficamente. Visitatori esclusi dal registro.

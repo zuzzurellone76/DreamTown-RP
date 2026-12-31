@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.16.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.17.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -56,7 +56,7 @@ main .pay{background:#166a58;color:white}
 @media(max-height:520px){#startProfile{top:auto;bottom:80px;left:50%;transform:translateX(-50%)}}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.16.1"></script><script src="graphics.js?v=1.16.1"></script><script>
+<script src="dialoghi.js?v=1.17.0"></script><script src="graphics.js?v=1.17.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -75,7 +75,7 @@ function grid(list,fn){let s=document.createElement('section');main.append(s);li
 function say(t){closeBox();$('#tip').textContent=t;till=performance.now()+3000}
 // Posizionamento per i vecchi collaudi automatici. Nessun comando di gioco lo richiama.
 function travel(i){leaveCar();buddy=null;r=-1;[x,y]=pos(i);say('Premi Entra per visitare il posto')}
-function map(){menu('🗺️ Dove vuoi andare?');atlas();let ids=[...doors.keys()];grid(ids.map(id=>places[id]),i=>navigateTo(...pos(ids[i])));grid(['🌳 Parco','🏖️ Spiaggia'],visitParkOrBeach)}
+function map(){menu('🗺️ Dove vuoi andare?');atlas();btn(main,'🏘️ Case e residenti',homesMenu);let ids=[...doors.keys()];grid(ids.map(id=>places[id]),i=>navigateTo(...pos(ids[i])));grid(['🌳 Parco','🏖️ Spiaggia'],visitParkOrBeach)}
 
 const coats=[
  [['Miele','#e69a51','#8b4939'],['Macchia','#fff1d2','#473f50'],['Cacao','#925540','#4c3440']],
@@ -2066,6 +2066,7 @@ function avatar(){
    const ok=saveGame();say(ok?'✨ Ciao, '+profile.name+'! Profilo salvato.':saveIssue);birthday(new Date())
   })
   btn(main,'👥 I miei personaggi',profilesMenu)
+  btn(main,'🏡 La mia casa',()=>homeDetails(0))
   btn(main,'💾 Partita e backup',saveMenu)
   paint()
  }
@@ -2319,7 +2320,7 @@ function homeObject(o,x,y,paint){
  }
 }
 function drawHouse(test){
- const [base,trim,paint]=r===3?['#f5e1b8','#37867e','#7ecaca']:r===7?['#f6dcc9','#a3647c','#dc94aa']:['#edcfab','#527a85','#82acbc']
+ const [base,trim,paint]=r>=18?cottages[r-18][3]:r===3?['#f5e1b8','#37867e','#7ecaca']:r===7?['#f6dcc9','#a3647c','#dc94aa']:['#edcfab','#527a85','#82acbc']
  homeFloor(ctx,base,trim,paint,places[r],false)
  test(270,520,'🚪 Esci',exitBuilding)
  objects[r].forEach((o,i)=>{
@@ -2609,7 +2610,7 @@ function itemFace(i,o){
 }
 function badge(i,u,z){
  let label=''
- if(!i&&r>=16)label=r===16?'Visite':'Accoglienza'
+ if(!i&&(r===16||r===17))label=r===16?'Visite':'Accoglienza'
  if(r===0&&i===1)label=tv?'🐥 ON':'OFF'
  if(r===12&&i===1)label=unlocked?'101 🔓':'101 🔒'
  if(r===9&&objects[r][i]===fed)label='💗'
@@ -2764,6 +2765,63 @@ const city=[
  ['Sud',   12,13,14,15],['Riviera',null,null,null,null],['Bosco',null,null,null,null,null,null],
  ...Array.from({length:4},()=>['Bosco'])
 ].map(row=>[...row,...Array(11-row.length).fill(null)]);
+// DT-033/040. Gli indirizzi non dipendono dalla meta della routine o dal nome visualizzato.
+const cottages=[
+ [6,1,'Casa Glicine',['#e8d6ff','#8063a1','#bda2dc'],[1,2,0,3,5,4]],
+ [8,1,'Casa Limone',['#ffe8ab','#987047','#f4bd6d'],[3,0,4,2,1,5]],
+ [4,7,'Casa Felce',['#c7ebdb','#41796d','#86c7ac'],[2,4,1,3,5,0]],
+ [6,7,'Casa Corallo',['#ffcdbb','#a45650','#ea9184'],[0,3,2,5,1,4]]
+]
+cottages.forEach(([i,j],k)=>{city[j][i+1]=18+k})
+const households=new Map([[0,[]],[7,[0]],[3,[1]],[18,[2]],[19,[3]],[20,[5,4]],[21,[6]]])
+function address(id){
+ const [a,b]=pos(id)
+ return String.fromCharCode(65+Math.floor(a/CELL))+(1+Math.floor(b/CELL))
+}
+function estate(playerId){
+ return [...households].map(([id,members])=>{
+  const owner=id?'npc-'+members[0]:'player-'+playerId
+  return {id,lot:address(id),owner,household:'home-'+owner,
+   occupants:id?members.map(n=>'npc-'+n):[owner]}
+ })
+}
+function validEstate(data,playerId){
+ if(data===undefined)return true
+ const expected=estate(playerId)
+ return Array.isArray(data)&&data.length===expected.length&&expected.every((e,n)=>{
+  const v=data[n]
+  return v&&v.id===e.id&&v.owner===e.owner&&v.lot===e.lot&&v.household===e.household&&
+   Array.isArray(v.occupants)&&v.occupants.length===e.occupants.length&&e.occupants.every((a,k)=>a===v.occupants[k])
+ })
+}
+function occupants(id){
+ return id?households.get(id).map(n=>chatNames[n]):[profile.name||'Tu']
+}
+function homesMenu(){
+ menu('🏡 Le case di DreamTown','<small>Scegli una casa per vedere chi ci abita. I visitatori sono di passaggio.</small>')
+ for(const [id] of households){
+  const button=btn(main,places[id]+' · '+address(id),()=>homeDetails(id))
+  button.style.cssText='display:block;width:100%;margin:7px 0;text-align:left'
+  const note=document.createElement('small')
+  note.style.cssText='display:block;font-weight:500;margin-top:3px'
+  note.textContent=id?occupants(id).join(' e '):'La tua residenza'
+  button.append(note)
+ }
+ btn(main,'🗺️ Torna alla mappa',map)
+}
+function homeDetails(id){
+ const names=occupants(id)
+ menu(places[id])
+ const card=document.createElement('div')
+ card.style.cssText='padding:14px;border-radius:16px;background:#5687a51a;text-align:left;line-height:1.6;margin:8px 0'
+ for(const line of ['📍 Lotto '+address(id),id?'🔑 Proprietà di '+names[0]:'🔑 La tua casa','🏠 '+(id?'Ci abita'+(names.length>1?'no ':' ')+names.join(' e '):'La tua residenza principale')]){
+  const row=document.createElement('div');row.textContent=line;card.append(row)
+ }
+ main.append(card)
+ if(r!==id)btn(main,'🧭 Vai alla casa',()=>navigateTo(...pos(id)))
+ else main.append('Sei già qui.')
+ btn(main,'🏘️ Tutte le case',homesMenu)
+}
 // Asfalto e marciapiedi lasciano libero il tratto 17–343 di ogni isolato.
 const CENTER=180,CELL=470,ROWS=city.length,COLS=Math.max(...city.map(row=>row.length-1));
 const WIDTH=CELL*COLS,HEIGHT=CELL*ROWS;
@@ -2872,7 +2930,7 @@ let seed=1406
 function randomTree(){seed=seed*16807%2147483647;return seed/2147483647}
 function plantWood(i,j){
  // Consuma la stessa sequenza casuale nei due lotti convertiti.
- const cleared=i===4&&j<2
+ const cleared=i===4&&j<2||tile(i,j)>=18
  if(!cleared&&!isWood(i,j))return;
  const trees=[];if(!cleared)woodByTile.set(j*COLS+i,trees);
  for(let n=0;n<100;n++){
@@ -2943,6 +3001,10 @@ function atlas(){
  for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){
   const id=tile(i,j)
   if(!isWood(i,j))g.fillText(id!=null?places[id].split(' ')[0]:['🌳','🏖️','⛲','⛲'][i],180+i*470,180+j*470)
+  if(households.has(id)){
+   g.save();g.fillStyle='#213452';g.font='bold 95px system-ui'
+   g.fillText(address(id),180+i*CELL,310+j*CELL);g.restore()
+  }
  }
  g.strokeStyle='#ffffff38';g.lineWidth=7;
  for(let k=1;k<10;k++){g.beginPath();g.moveTo(k*CELL-55,-55);g.lineTo(k*CELL-55,HEIGHT-55);g.moveTo(-55,k*CELL-55);g.lineTo(WIDTH-55,k*CELL-55);g.stroke()}
@@ -2955,6 +3017,12 @@ function atlas(){
  grid(['🌲 Bosco · F2','🌲 Bosco · C6','🌲 Bosco · F6','🌲 Bosco · I9','🌲 Bosco · J2','🌲 Bosco · C10','🌲 Bosco · J10'],i=>navigateTo(...[[2530,885],[1355,2575],corner,[3705,3705],[WIDTH-180,885],[1355,HEIGHT-180],[WIDTH-180,HEIGHT-180]][i]))
 }
 
+for(const [,,name,,order] of cottages){
+ const id=places.length
+ places.push('🏡 '+name)
+ objects.push(order.map(k=>objects[7][k]))
+ activities[id]=order.map(k=>activities[7][k])
+}
 const doors=new Map();
 city.forEach((row,j)=>row.slice(1).forEach((id,i)=>{
  if(id==null)return;
@@ -4500,7 +4568,16 @@ for(let j of rows)for(let i of cols){
  const id=tile(i,j),col=id;
  const u=i*CELL+CENTER,z=j*CELL+310;
  if(id==null){if(wrap(j,ROWS)===4&&wrap(i,COLS)===0)garden(u,z,t,test,queue);else if(wrap(j,ROWS)===4&&wrap(i,COLS)===1)beach(u,z,t,test);else park(u,z,t);continue}
- ctx.save();ctx.translate(u,z);facade(id,places[id],t);ctx.restore();
+ ctx.save();ctx.translate(u,z);facade(id,places[id],t)
+ if(households.has(id)){
+  round(-89,-64,28,21,'#234360',4);text(address(id),-75,-53,13)
+  if(id>=18){
+   round(-37,-6,74,40,'#e1cfac',4)
+   round(60,-5,58,43,'#657585',5);round(64,-1,50,35,'#8596a7',3);text('P',89,17,19)
+   round(-116,-9,6,26,'#694633',2);round(-126,-17,27,17,'#ce5355',4);round(-122,-12,18,3,'#562b33',2)
+  }
+ }
+ ctx.restore();
  for(const side of [-1,1])planted(u+side*132,z+13,t,.8)
  for(const [i,worker] of staff.entries())if(!worker.away&&worker.room===id){const q=shiftState(worker);if(q.outside){queue(u+q.x,z+q.y,()=>drawWorker(worker,u,z));if(!car)test(u+q.x,z+q.y,'💬 '+worker.name,()=>chat(i+5))}}
  if(car)test(u,z+105,'🚗 Scendi',()=>{leaveCar();stop()});else test(u,z,'🚪 Entra',()=>enterBuilding(id));
@@ -4528,7 +4605,7 @@ if(night||dusk)shade=()=>{
  for(const [u,z] of lights)glow(u,z,85)
  ctx.restore()
 }
- }else if((r===0&&!bedroom)||r===3||r===7){drawHouse(test)
+ }else if((r===0&&!bedroom)||r===3||r===7||r>=18){drawHouse(test)
  }else if(r===0&&bedroom){
  bedroomFloor(ctx,decor)
  roomIcons(decor).forEach((o,i)=>{
@@ -4614,7 +4691,7 @@ function validItem(a){
  return objects[11].includes(o)&&parts.length>0&&parts.length<=3&&parts.every(f=>flavors.includes(f))
 }
 function snapshot(){
- return {version:1,profile,look:lookNow(),home:0,bedroom:r===0&&bedroom,decor:[...decor],furniture:furniture.indexOf(objects[0][0]),bike:true,cycling,coins,deposit,r,x,y,car,heading,
+ return {version:1,profile,look:lookNow(),home:0,estate:estate(profile.id),bedroom:r===0&&bedroom,decor:[...decor],furniture:furniture.indexOf(objects[0][0]),bike:true,cycling,coins,deposit,r,x,y,car,heading,
   bag:[...bagItems],fridge:[...fridge],packed,roomKey,unlocked,tv,watered,won,solved,clues:[...clues],ticket,secret,crowned,castleLevel,coconutReady,shellReady,lightMode,dim:[...dimRooms],outfit,ties,dough,slices,patient,chart,fed}
 }
 function verifyGame(d){
@@ -4624,6 +4701,7 @@ function verifyGame(d){
     !whole(p.gender,2)||!validDay(p.day,p.month)||typeof p.event!=='string'||p.event.length>70||
     !p.shape||!Object.entries(shapeFields).every(([k,list])=>whole(p.shape[k],list.length-2))||
     !validClothes(l)||!tint(l.hair)||!tint(l.skin)||!(d.outfit===null||validClothes(d.outfit)))throw Error('Profilo')
+ if(!validEstate(d.estate,p.id))throw Error('Residenze')
  if(d.bedroom!==undefined&&(typeof d.bedroom!=='boolean'||d.bedroom&&d.r!==0))throw Error('Stanza')
  if(d.decor!==undefined&&(!Array.isArray(d.decor)||d.decor.length!==4||!d.decor.every(v=>whole(v,3))))throw Error('Arredi')
  if(!whole(d.furniture,5)||d.home!==0||d.bike!==true||!whole(d.coins,1e9)||!whole(d.deposit,1e9)||

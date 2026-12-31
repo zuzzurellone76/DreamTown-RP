@@ -743,3 +743,9 @@ Abitazioni · 1.16.0 riscontro positivo con richiesta di revisione degli accessi
 
 ### 31/12/2026 · Approvazione DT-012/055/053 — azioni fisiche e minigiochi
 🔵 Utente approva la pianificazione sopra registrata, inclusa modalità rapida facoltativa con animazione breve. Priorità alta nel macrogruppo Abitazioni, dopo struttura residenze/proprietari/lotti; pilota specchio Villa moderna, poi oggetti domestici e altri ambienti uno alla volta. Sviluppo autorizzato, test intermedi e regressione prima del deploy secondo AGENTS.md. Nessun costo esterno autorizzato. Nessuna implementazione o collaudo attestati da questa registrazione.
+
+
+### 31/12/2026 · 1.17.0
+
+DT-033/040/026 · Prima fase residenze, proprietari e lotti. Registro in Mappa e scheda personale in Avatar. Sette residenze, otto residenti con il giocatore. Acquisto, trasferimenti e nuove routine restano da sviluppare. Dopo il PASS utente, specchio interattivo della Villa moderna DT-012/055/053. Costo esterno zero.
+Ripristino alla revisione 1925dbdd626300c22a211df76ad513165c501098. Prima uscire dalle nuove case, salvare all’esterno ed esportare il backup. La versione precedente non conosce gli ID dei nuovi interni.
