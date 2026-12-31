@@ -788,3 +788,5 @@ DT-012/055/053 · Bagno e doccia della Villa moderna approvati e sviluppati dopo
 ### 31/12/2026 · 1.20.0
 
 DT-012/055/053 · Approvato e sviluppato l’armadio della cameretta della Villa moderna. Prossima proposta dopo il collaudo utente, rifare il letto. Nessun costo esterno. Per il ripristino esportare il salvataggio prima di tornare a 8d4d869ca6919b536c66e59975dcee5d827f7aa3. La versione precedente non gestisce i nuovi capi e preferiti.
+
+🚀 1.20.0 · 5d34491 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo armadio su iPhone aperto.

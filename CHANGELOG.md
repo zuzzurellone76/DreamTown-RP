@@ -382,3 +382,5 @@ Villa moderna · Nuovo bagno, porta a sinistra del salotto. Dal cesto degli asci
 ### 31/12/2026 · 1.20.0
 
 Armadio interattivo con anteprima, cambio animato, preferiti per profilo e recupero del completo della Boutique. Sei nuovi capi acquistabili una sola volta per profilo a 5 monete virtuali ciascuno, con pagamento selettivo. Restano gratuite le opzioni precedenti.
+
+🚀 1.20.0 · 5d34491 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo armadio su iPhone aperto.
