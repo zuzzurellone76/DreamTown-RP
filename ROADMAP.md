@@ -749,3 +749,5 @@ Abitazioni · 1.16.0 riscontro positivo con richiesta di revisione degli accessi
 
 DT-033/040/026 · Prima fase residenze, proprietari e lotti. Registro in Mappa e scheda personale in Avatar. Sette residenze, otto residenti con il giocatore. Acquisto, trasferimenti e nuove routine restano da sviluppare. Dopo il PASS utente, specchio interattivo della Villa moderna DT-012/055/053. Costo esterno zero.
 Ripristino alla revisione 1925dbdd626300c22a211df76ad513165c501098. Prima uscire dalle nuove case, salvare all’esterno ed esportare il backup. La versione precedente non conosce gli ID dei nuovi interni.
+
+🚀 1.17.0 · e258c6d · GitHub Pages completato. 🟢 PASS online Chrome per versione, mappa e registro delle sette case. 👤 Collaudo iPhone aperto.

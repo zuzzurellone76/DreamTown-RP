@@ -354,3 +354,5 @@ Villa moderna · Passaggio laterale fra salotto e cameretta. Apertura progressiv
 ### 31/12/2026 · 1.17.0
 
 Mappa → Case e residenti permette di consultare proprietario, abitanti e indirizzo e avviare il percorso. Avatar → La mia casa apre la scheda personale. Quattro nuove abitazioni, assegnazioni per profilo e compatibilità con i salvataggi precedenti.
+
+🚀 1.17.0 · e258c6d · GitHub Pages completato. 🟢 PASS online Chrome per versione, mappa e registro delle sette case. 👤 Collaudo iPhone aperto.
