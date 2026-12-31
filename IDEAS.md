@@ -763,3 +763,8 @@ DT-055 / DT-021 · Boutique più realistica. 💡 Proposta per la fase negozi, p
 ### 31/12/2026 · 1.21.0
 
 DT-012/055/053 · Letto e minigioco di riordino approvati. Percorso e animazione collegati al letto esistente. Energia per profilo, nessuna penalità per l’assenza o per chi non rifà il letto. Nessun servizio a pagamento.
+
+
+### 31/12/2026 · Villa moderna
+
+💡 DT-026 · Integrare in futuro lo spazio a destra della TV nella personalizzazione del salotto. Lasciarlo libero fino alla scelta di un arredo. Possibile opzione, una libreria interattiva. Preservare il passaggio verso la cameretta. Fattibile con arredi, collisioni e salvataggi per profilo. Priorità proposta 🟡 normale, nessun costo esterno previsto. Sviluppo da approvare.

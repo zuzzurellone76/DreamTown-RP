@@ -199,3 +199,8 @@ Monitoraggio secondo passeggero patch141 · Esito intermittente come nella 1.17.
 ### 31/12/2026 · 1.21.1
 
 BUG-022 · La Villa moderna mostrava ancora un letto fisso accanto alla TV nella sala principale. Il salotto conservava l’arredo originale e condivideva gli ingombri con le stanze laterali. Rimosso il mobile fisso, esclusi comando, collisione e posatoio. Percorsi distinti. Verifica utente della correzione in attesa.
+
+
+### 31/12/2026 · Villa moderna
+
+🟢 PASS utente 1.21.1 · BUG-022 chiuso. Confermata la rimozione del letto fisso dal salotto della Villa moderna.

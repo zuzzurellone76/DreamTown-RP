@@ -476,3 +476,8 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🟢 PASS utente 1.21.0 letto cameretta con segnalazione separata BUG-022. 🟢 PASS 1.21.1 locale · 11 suite Node e 10 Chromium (p0_browser, p1_interiors, homes17, avatar15, pethome, doors161, bedroom16, bed21, bath19, wardrobe20). Confermato visivamente salotto senza letto fisso. Attraversamento, assenza comando e collisione della cameretta verificati. Dopo timeout di bedroom16 e bed21, esecuzioni separate positive. Corretta anche la lettura anticipata di clientHeight nel test bed21 attendendo la comparsa del minigioco. 👤 Da verificare su iPhone.
 
 🚀 1.21.1 · dca2896 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Verifica utente BUG-022 aperta.
+
+
+### 31/12/2026 · Villa moderna
+
+🟢 PASS utente 1.21.1 · BUG-022 chiuso. Confermata la rimozione del letto fisso dal salotto della Villa moderna.

@@ -808,3 +808,8 @@ DT-012/055/053 · Letto interattivo della cameretta della Villa moderna approvat
 🟢 PASS utente 1.21.0 per il letto interattivo della cameretta. BUG-022 · Eliminato il vecchio letto fisso in salotto. Prossima proposta dopo verifica, cucina della Villa moderna. Ripristino alla revisione 95c2b348641658692743ee2231e3079d08771b61 senza modifiche al formato di salvataggio.
 
 🚀 1.21.1 · dca2896 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Verifica utente BUG-022 aperta.
+
+
+### 31/12/2026 · Villa moderna
+
+🟢 PASS utente 1.21.1 · BUG-022 chiuso. Confermata la rimozione del letto fisso dal salotto della Villa moderna. Spazio accanto alla TV rimandato a DT-026. Resta proposta la cucina interattiva.

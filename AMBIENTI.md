@@ -453,3 +453,8 @@ Villa moderna → Cameretta → tocca il letto oppure Usa → Dormi. Il personag
 ### 31/12/2026 · 1.21.1
 
 Villa moderna · Spazio libero in salotto a destra della TV. Il letto interattivo rimane in cameretta. Invariata la possibilità di personalizzare il mobile a sinistra della TV.
+
+
+### 31/12/2026 · Villa moderna
+
+💡 DT-026 · Integrare in futuro lo spazio a destra della TV nella personalizzazione del salotto. Lasciarlo libero fino alla scelta di un arredo. Possibile opzione, una libreria interattiva. Preservare il passaggio verso la cameretta. Fattibile con arredi, collisioni e salvataggi per profilo. Priorità proposta 🟡 normale, nessun costo esterno previsto. Sviluppo da approvare.
