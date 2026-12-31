@@ -363,3 +363,8 @@ Mappa → Case e residenti permette di consultare proprietario, abitanti e indir
 Villa moderna, cameretta. Tocco sullo specchio o Usa → Specchiati, avvicinamento a piedi e riflesso personalizzato. Piega, trucco sulle guance e lavaggio al lavabo con bersagli touch, modalità rapida, annullamento e salvataggio per profilo. Chat DT-074 con domande sulla casa, lotto e punti di riferimento.
 
 🚀 1.18.0 · 2314819 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo iPhone aperto.
+
+
+### 31/12/2026 · 1.18.1
+
+DT-074 · Risposte sulla posizione della casa più chiare, anche quando si chiede se è vicina a un luogo preciso. Invariati lotti, distanze e salvataggi.

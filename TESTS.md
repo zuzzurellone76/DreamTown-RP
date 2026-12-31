@@ -431,3 +431,8 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 🟢 PASS finale 11 suite Node e 28 Chromium Playwright incluse ripetizioni. mirror18.py touch 320×568, accesso da Usa e tocco diretto, arrivo e orientamento, bersagli, conferma, annullamento, profilo dopo ricarica, lavaggio interrotto e completato, modalità rapida. Dialoghi dei sei residenti adulti, visita, minore, filtro privacy e chat di Sofia con seguito. Regressione su interni, percorsi, profili, stile, animali e negozi. 🔴 Primo giro negativo per versione attesa precedente, temporizzazione di homes17 e canopy e caso taxi DT-068. 🟢 PASS dopo aggiornamento test e ripetizione del caso taxi anche con test originale. ⚪ Dispositivo iPhone fisico e valutazione visiva utente da effettuare.
 
 🚀 1.18.0 · 2314819 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo iPhone aperto.
+
+
+### 31/12/2026 · 1.18.1
+
+🟢 PASS utente 1.18.0 salvo BUG-021. Patch 1.18.1 · Verifica della frase completa in chat per Sofia e delle varianti «Dov’è?», «Dove è?» e «Vicino a cosa?» per i sei residenti adulti, con lotto e riferimento. 🟢 PASS Chromium touch mirror18, inclusi specchio, visitatori, minori e privacy. 🟢 PASS 11 suite Node. 🟢 PASS regressione generale p0_browser Chromium.

@@ -181,3 +181,8 @@ Risolto errore di sintassi nella scheda casa durante lo sviluppo. Monitorare le 
 ### 31/12/2026 · 1.18.0
 
 Allineato il controllo del titolo. homes17 ora campiona la partenza nell’evento di clic e canopy controlla il posatoio nello stesso aggiornamento, per evitare interferenze dei fotogrammi successivi. DT-068 taxi intermittente in parallelo, ripetizione originale e isolata positive, causa non accertata. Nessuna modifica al traffico.
+
+
+### 31/12/2026 · 1.18.1
+
+BUG-021 · 🔴 FAIL utente su 1.18.0. Dopo «Dove abiti?» la seconda frase di «Dov’è?» spostava il soggetto sul punto di riferimento. Ora la casa resta il soggetto e la distanza completa la stessa frase. 👤 In attesa di riconferma.

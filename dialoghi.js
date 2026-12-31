@@ -16,14 +16,19 @@ const Dialoghi=(()=>{
     const home=c.residence
     if(!home)return reply('Sono di passaggio, non abito a DreamTown!')
     const sayHome=s=>reply(s,'home')
-    const distance=p=>p.name+' è a '+p.blocks+(p.blocks===1?' isolato':' isolati')+' sulla griglia della mappa.'
+    const location=p=>{
+     const from=/^(Casa|Villa|Scuola|Banca|Boutique|Pizzeria|Polizia|Gelateria|Parrucchiera|Pensione|Spiaggia)/.test(p.name)?'dalla ':
+      /^(Ospedale|Hotel)/.test(p.name)?"dall’":p.name==='Cuccioli'?'dal negozio ':'dal '
+     const span=p.blocks===1?'un isolato':p.blocks+' isolati'
+     return home.name+' si trova nel lotto '+home.lot+', a '+span+' '+from+p.name+'.'
+    }
     if(near&&!follow){
      const key=near[1].replace(/^(la |il |l )/,'')
      const p=home.landmarks.find(p=>p.name.toLowerCase()===key)
      if(!p)return sayHome('Non riconosco quel posto. Abito a '+home.name+', lotto '+home.lot+'.')
-     return sayHome((p.blocks<=2?'Sì! ':'Non proprio. ')+distance(p)+' Abito a '+home.name+', lotto '+home.lot+'.')
+     return sayHome((p.blocks<=2?'Sì! ':'Non proprio. ')+location(p))
     }
-    if(follow||has(/casa tua|tua casa|zona|lotto/))return sayHome(home.name+' è nel lotto '+home.lot+'. '+distance(home.landmarks[0]))
+    if(follow||has(/casa tua|tua casa|zona|lotto/))return sayHome(location(home.landmarks[0]))
     return sayHome('Abito a '+home.name+'!')
    }
   }

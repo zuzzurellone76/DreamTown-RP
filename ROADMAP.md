@@ -763,3 +763,8 @@ Prossimo sviluppo approvato DT-012/055/053, specchio della Villa moderna. DT-074
 DT-074 approvata e sviluppata. DT-012/055/053, realizzato il pilota specchio nella cameretta della Villa moderna. Prossimo passo dopo collaudo utente, cura personale in bagno, a partire dalla doccia. Restano da sviluppare le altre postazioni. Nessun servizio esterno. Per il ripristino esportare il salvataggio e ripristinare il codice della revisione 79e17cfdf29d3425555a0425ad5dfde4d4ed60e0. I campi facoltativi del profilo non richiedono migrazione.
 
 🚀 1.18.0 · 2314819 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo iPhone aperto.
+
+
+### 31/12/2026 · 1.18.1
+
+🟢 PASS utente 1.18.0 per specchio e resto del collaudo, salvo BUG-021. Correzione DT-074 pronta per la verifica mirata. Segue il bagno della Villa moderna. Ripristino del codice alla revisione 7689b133a42dbdeb0cd48152094d1276b027f82c.

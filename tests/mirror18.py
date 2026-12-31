@@ -63,7 +63,8 @@ with sync_playwright() as pw:
         const a=reply(i,'Tu dove vivi?'),h=residenceFacts(i)
         if(a.topic!=='home'||!a.text.includes(h.name))return false
         const msg=reply(i,'Dov’è?',a.topic).text
-        if(!msg.includes(h.lot)||!msg.includes(h.landmarks[0].name))return false
+        if(!msg.startsWith(h.name+' si trova nel lotto '+h.lot+', a ')||!msg.endsWith(h.landmarks[0].name+'.'))return false
+        if(reply(i,'Dove è?',a.topic).text!==msg||reply(i,'Vicino a cosa?',a.topic).text!==msg)return false
       }
       return reply(7,'Dove abiti?').text.includes('passaggio')&&
        !reply(4,'Dove abiti?').text.includes('Felce')&&
@@ -73,7 +74,7 @@ with sync_playwright() as pw:
     ev('closeBox();exitBuilding();r=-1;people[0].room=-1;people[0].x=x;people[0].y=y;following=0;chat(0)')
     tap('Dove abiti?')
     tap('Dov’è?')
-    assert ev("logs[0].includes('Casa rosa')&&logs[0].includes('D2')")
+    assert ev("logs[0].includes('Casa rosa si trova nel lotto D2, a un isolato dalla Casa sul mare.')")
     assert not errors,errors
     print('PASS dialoghi case, visitatori, minori e privacy')
     b.close()
