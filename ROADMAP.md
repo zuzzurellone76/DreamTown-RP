@@ -730,3 +730,8 @@ DT-055 · Estensione editor e correzioni BUG-019/020. 👤 Ripetere su iPhone il
 Abitazioni · 1.16.0 riscontro positivo con richiesta di revisione degli accessi. 1.16.1 · DT-053/055 porta laterale e finiture interne. 👤 Ricontrollo accessi su iPhone. Poi struttura delle residenze, proprietari e lotti. Ripristino del codice dal commit d27dc1799b12fe753e58b209d3efa79b24c20b59 con lo stesso formato di salvataggio.
 
 🚀 1.16.1 · 65ad993 · GitHub Pages completato. 🟢 PASS online Chrome per versione, ingresso villa e indicazione porta sulla parete destra. 👤 Collaudo iPhone aperto.
+
+
+### Abitazioni · 31/12/2026
+
+🟢 PASS utente · 31/12/2026 · 1.16.1 · Approvato il nuovo accesso della Villa moderna. Collaudo chiuso. Standard permanente per le abitazioni in AGENTS.md e AMBIENTI.md.

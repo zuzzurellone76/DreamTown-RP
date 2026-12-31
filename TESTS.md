@@ -408,3 +408,8 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 🟢 PASS finale 11 suite Node e 26 Playwright Chromium 131. doors161.py a 390×844, bedroom16.py a 320×568, prova a piedi, interazione touch, muro laterale, uscita automatica via salotto, arredi e uscite di Casa rosa e Casa sul mare. Controllo visivo della porta. Ripetuti accessi e interni dopo le ultime finiture. DT-068 🔴 FAIL iniziale curva con taxi B3 durante esecuzione parallela, 🟢 PASS in due ripetizioni isolate senza modificare il traffico. Causa non confermata. ⚪ Safari iPhone da provare.
 
 🚀 1.16.1 · 65ad993 · GitHub Pages completato. 🟢 PASS online Chrome per versione, ingresso villa e indicazione porta sulla parete destra. 👤 Collaudo iPhone aperto.
+
+
+### Abitazioni · 31/12/2026
+
+🟢 PASS utente · 31/12/2026 · 1.16.1 · Approvato il nuovo accesso della Villa moderna. Collaudo chiuso.

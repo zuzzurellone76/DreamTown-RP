@@ -403,3 +403,8 @@ Avatar → I miei personaggi · Per aggiungerne uno, salvare prima il nome di qu
 ### 31/12/2026 · 1.16.1
 
 DT-053/055 · Sostituisce le istruzioni della 1.16.0. Villa moderna, porta a destra tra letto e orsetto. Dalla camera si torna a sinistra. Avvicinarsi allo zerbino e proseguire verso la soglia oppure usare il tasto contestuale. In salotto l’uscita in basso porta in strada. Navigazione automatica in due tappe. La camera resta sullo stesso piano. Nelle tre case restano invariati gli ingombri delle postazioni. Anteprima camera aggiornata.
+
+
+### Abitazioni · 31/12/2026
+
+Per tutte le abitazioni attuali e future adottare il modello della Villa moderna 1.16.1. Porte visibili dall’alto sul bordo delle stanze, apertura progressiva, attraversamento a piedi o con comando contestuale e ritorno dalla soglia corrispondente. Anche la navigazione automatica segue le porte. Evitare accessi tramite mobili. Mantenere lo stile degli interni con finiture e arredi distinti per casa. Verificare andata e ritorno con joystick, pulsante e percorso automatico, collisioni laterali e ripresa del salvataggio.

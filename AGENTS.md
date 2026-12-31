@@ -11,3 +11,8 @@ Rispondi in italiano, in modo conciso. Mantieni il gioco originale, adatto ai ba
 - Autorizzazione permanente dell’utente del 28/12/2026: deploy automatico delle versioni del gioco singolo relative ad attività già approvate. Pubblica su main senza richiedere nuove conferme solo dopo test automatici e regressioni superati, documentazione aggiornata e ripristino verificabile. Verifica la versione online. Riporta avanzamento, commit, link, esiti e punti aperti. Se falliscono i test o il deploy, correggi e ripeti; non confondere deploy con collaudo utente. Restano necessari i collaudi intermedi previsti; multiplayer effettivo, prototipo P3.1, nuovi servizi esterni e costi richiedono autorizzazione separata. Se manca accesso segnala ciò che resta da fare.
 
 - Regola permanente confermata il 28/12/2026: utilizzare nomi di fantasia e personaggi, gruppi musicali, creator, abiti, musica, coreografie e contenuti originali, rispettando i diritti d'autore e i marchi. Non riprodurre identità reali di celebrità; verificare i nomi prima dell'adozione definitiva. I video creati nel gioco restano virtuali e locali, senza pubblicazione reale.
+
+
+### Abitazioni · 31/12/2026
+
+Per tutte le abitazioni attuali e future adottare il modello della Villa moderna 1.16.1. Porte visibili dall’alto sul bordo delle stanze, apertura progressiva, attraversamento a piedi o con comando contestuale e ritorno dalla soglia corrispondente. Anche la navigazione automatica segue le porte. Evitare accessi tramite mobili. Mantenere lo stile degli interni con finiture e arredi distinti per casa.
