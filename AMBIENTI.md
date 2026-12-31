@@ -439,3 +439,7 @@ Bagno della Villa moderna. Porta progressiva sulla parete sinistra del salotto, 
 ### 31/12/2026 · 1.20.0
 
 Villa moderna → Cameretta → tocca l’armadio oppure Usa → Apri armadio. L’avatar si avvicina. Prova e salva un completo o scegli Indossa. La tenda protegge il cambio, interrompibile con il movimento. I preferiti conservano gli abiti senza modificare viso e capelli. Boutique → Usa → Collezione → cassa. I capi pagati compaiono nella scheda Boutique dell’armadio.
+
+### 31/12/2026 · Riscontro 1.20.0
+
+DT-055 / DT-021 · Boutique più realistica. 💡 Proposta per la fase negozi, priorità 🟡 normale. Scegliere i capi dagli espositori, andare in camerino con tenda e specchio, provare gli abbinamenti e decidere cosa riporre o portare alla cassa. Solo i capi pagati entrano nell’armadio. Conservare prove gratuite, acquisti e preferiti. Fattibile riusando percorsi interni, anteprima, carrello e salvataggi. Impegno medio, nessun costo esterno previsto. Sviluppo da approvare.

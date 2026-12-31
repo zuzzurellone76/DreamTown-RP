@@ -458,3 +458,7 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🟢 PASS locale. 11 suite Node e 30 suite Playwright/Chromium, comprese regressione generale, profili, avatar, cameretta, specchio, bagno, acquisti, animali e accompagnatori. tests/wardrobe20.py a 320×568 verifica selezione alla cassa con fondi insufficienti, acquisto unico, anteprima, preferiti, ricarica, interruzione, conferma, rimozione e dati invalidi. 🟢 PASS aggiuntivo tocco diretto sull’armadio a 390×844. 👤 Da collaudare su iPhone reale.
 
 🚀 1.20.0 · 5d34491 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo armadio su iPhone aperto.
+
+### 31/12/2026 · Riscontro 1.20.0
+
+🟢 PASS utente 1.20.0 · Armadio della cameretta della Villa moderna confermato. Collaudo armadio chiuso. La richiesta sulla Boutique riguarda il realismo della futura esperienza di acquisto.

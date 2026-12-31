@@ -754,3 +754,7 @@ DT-012/055/053 · Realizzato il secondo minigioco domestico, doccia della Villa 
 ### 31/12/2026 · 1.20.0
 
 DT-012/055/053 · Armadio approvato. Anteprima, preferiti, abiti acquistati e cambio animato con tenda. Riutilizza avatar, cassa, profili e percorsi interni. Nessun servizio a pagamento. Prezzo iniziale scelto per la collezione, 5 monete virtuali a capo.
+
+### 31/12/2026 · Riscontro 1.20.0
+
+DT-055 / DT-021 · Boutique più realistica. 💡 Proposta per la fase negozi, priorità 🟡 normale. Scegliere i capi dagli espositori, andare in camerino con tenda e specchio, provare gli abbinamenti e decidere cosa riporre o portare alla cassa. Solo i capi pagati entrano nell’armadio. Conservare prove gratuite, acquisti e preferiti. Fattibile riusando percorsi interni, anteprima, carrello e salvataggi. Impegno medio, nessun costo esterno previsto. Sviluppo da approvare.
