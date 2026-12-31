@@ -164,3 +164,5 @@ BUG-017 · Riprodotto su Chromium a 390×844. Un array condiviso e il disegno a 
 
 🔴 FAIL utente 1.15.0 · BUG-019 · Campioni pelle visivamente invertiti su iPhone. I valori erano ordinati correttamente, ma i campioni CSS e l’avatar canvas apparivano diversi. Campioni ora su canvas per tutte le palette.
 🔴 FAIL utente 1.15.0 · BUG-020 · Pantaloni visibili sotto la gonna. Il disegno delle gambe ora tiene conto dell’abito e della pelle, anche per i PNG. 👤 Ricontrollo su iPhone aperto per entrambi.
+
+🟢 PASS utente · 31/12/2026 · 1.15.1 · Collaudo avatar concluso. Chiusi BUG-019 (colori) e BUG-020 (gonna). Confermati i nuovi capi e cappelli della patch DT-055.
