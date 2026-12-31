@@ -399,3 +399,5 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 ### 31/12/2026 · 1.16.0
 
 🟢 PASS automatico finale · 11 suite Node e 25 Playwright Chromium 131. tests/bedroom16.py a 320×568 con touch verifica accesso, anteprima, annullamento, salvataggio, ripresa, compatibilità, rifiuto indici errati, piano e interruzione, uscita su due livelli. Prima prova interrotta sul selettore Pareti, aggiunte etichette accessibili e ripetuta con successo. tests/profiles16.py verifica due profili, saldo, animali, arredi, relazioni, zaino, riapertura e reset isolato. Corretta attesa dei visitatori mentre l’editor è aperto. PASS regressione generale, backup, negozi, viabilità e animali. ⚪ Safari iPhone da provare.
+
+🚀 1.16.0 · 0848434 · GitHub Pages completato. 🟢 PASS online Chrome per avvio, versione e pulsante I miei personaggi. Cameretta verificata in Chromium locale. 👤 Collaudo iPhone aperto.

@@ -340,3 +340,5 @@ BUG-019 e BUG-020 · Campioni disegnati come l’anteprima e gambe del colore de
 ### 31/12/2026 · 1.16.0
 
 Villa moderna · Dal letto del salotto si entra nella cameretta. Otto postazioni e anteprima di pareti, letto, mobile e decorazioni. Le scelte sono gratuite e persistenti per partita. Nuovi personaggi e cambio di partita con anteprime. La partita originale resta nelle sue chiavi. Ogni personaggio aggiuntivo ha salvataggio, cuccioli, progressi e backup separati. Alla riapertura si riprende l’ultimo selezionato.
+
+🚀 1.16.0 · 0848434 · GitHub Pages completato. 🟢 PASS online Chrome per avvio, versione e pulsante I miei personaggi. Cameretta verificata in Chromium locale. 👤 Collaudo iPhone aperto.

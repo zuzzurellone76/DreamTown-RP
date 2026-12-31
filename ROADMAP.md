@@ -721,3 +721,5 @@ DT-055 · Estensione editor e correzioni BUG-019/020. 👤 Ripetere su iPhone il
 ### 31/12/2026 · 1.16.0
 
 🔴 Macrogruppo prioritario scelto dall’utente · Abitazioni. Invariato l’ordine relativo degli altri gruppi. DT-053/055/026 · Prima sottostanza della Villa moderna con quattro scelte di arredamento. Dopo il PASS, proseguire con struttura delle abitazioni e associazione fra residenza, proprietario e lotto, prima di acquisti, ampliamenti e trasferimenti. Gioco singolo. DT-040 · Supporto alla separazione delle case. Profili locali indipendenti in Avatar → I miei personaggi. Nuclei familiari e portafogli condivisi rinviati. Nessun trasferimento automatico tra partite. Ripristino del codice da eaf36a78b1a2b145a54a969fc95413db595d9d67 dopo backup di ciascun profilo. La 1.15.1 vede solo la partita originale.
+
+🚀 1.16.0 · 0848434 · GitHub Pages completato. 🟢 PASS online Chrome per avvio, versione e pulsante I miei personaggi. Cameretta verificata in Chromium locale. 👤 Collaudo iPhone aperto.
