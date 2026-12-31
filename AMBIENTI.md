@@ -448,3 +448,8 @@ DT-055 / DT-021 · Boutique più realistica. 💡 Proposta per la fase negozi, p
 ### 31/12/2026 · 1.21.0
 
 Villa moderna → Cameretta → tocca il letto oppure Usa → Dormi. Il personaggio si avvicina, si sdraia, dorme sotto la coperta e si risveglia. Ferma o movimento interrompono il riposo conservando il recupero già ottenuto. Rifai il letto propone cuscino, lenzuolo e coperta in ordine. Un errore dà un suggerimento. Se si abbandona prima della fine il letto resta disfatto e la sequenza ricomincia. Colori e motivi seguono l’arredamento.
+
+
+### 31/12/2026 · 1.21.1
+
+Villa moderna · Spazio libero in salotto a destra della TV. Il letto interattivo rimane in cameretta. Invariata la possibilità di personalizzare il mobile a sinistra della TV.

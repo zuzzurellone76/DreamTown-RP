@@ -194,3 +194,8 @@ BUG-021 · 🔴 FAIL utente su 1.18.0. Dopo «Dove abiti?» la seconda frase di 
 ### 31/12/2026 · 1.19.0
 
 Monitoraggio secondo passeggero patch141 · Esito intermittente come nella 1.17.0, ripetizione isolata positiva. Nessuna modifica alla gestione dei passeggeri.
+
+
+### 31/12/2026 · 1.21.1
+
+BUG-022 · La Villa moderna mostrava ancora un letto fisso accanto alla TV nella sala principale. Il salotto conservava l’arredo originale e condivideva gli ingombri con le stanze laterali. Rimosso il mobile fisso, esclusi comando, collisione e posatoio. Percorsi distinti. Verifica utente della correzione in attesa.

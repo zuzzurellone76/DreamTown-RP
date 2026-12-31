@@ -469,3 +469,8 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🟢 PASS locale · 42 suite distinte (11 Node e 31 Chromium), inclusa regressione generale, porte, bagno, armadio, profili, mobilità, negozi e animali. Esecuzioni bloccate di guestcheck, shopping e doors161 riprese in sessioni separate. Nursery oltre 95 s, poi PASS isolato. Nuovo tests/bed21.py a 320×568 per tocco, energia, interruzione, sonno, salvataggi, errore di sequenza e riordino. Verifica visiva a 390×844, corretta altezza del disegno nel minigioco e ripetuto bed21 con esito positivo. 👤 Collaudo iPhone aperto.
 
 🚀 1.21.0 · f7e61bc · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo letto su iPhone aperto.
+
+
+### 31/12/2026 · 1.21.1
+
+🟢 PASS utente 1.21.0 letto cameretta con segnalazione separata BUG-022. 🟢 PASS 1.21.1 locale · 11 suite Node e 10 Chromium (p0_browser, p1_interiors, homes17, avatar15, pethome, doors161, bedroom16, bed21, bath19, wardrobe20). Confermato visivamente salotto senza letto fisso. Attraversamento, assenza comando e collisione della cameretta verificati. Dopo timeout di bedroom16 e bed21, esecuzioni separate positive. Corretta anche la lettura anticipata di clientHeight nel test bed21 attendendo la comparsa del minigioco. 👤 Da verificare su iPhone.

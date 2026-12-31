@@ -31,6 +31,7 @@ with sync_playwright() as pw:
     p.wait_for_function('bedroom&&profile.unmade&&profile.energy===100')
     ev('use(2)')
     tap('Rifai il letto')
+    p.locator('#linen').wait_for(state='visible')
     assert ev('document.querySelector("#linen").clientHeight<180')
     tap('Tira su la coperta')
     assert ev("box.scrollWidth<=box.clientWidth+1&&document.querySelector('#hint').innerText.includes('Prima')")
