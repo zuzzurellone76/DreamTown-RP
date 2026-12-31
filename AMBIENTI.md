@@ -391,3 +391,10 @@ Villa moderna e bicicletta iniziali. In strada scegli Auto → Usa la mia bici e
 ### 30/12/2026 · 1.15.1
 
 Avatar e accessi all’editor da Boutique e Parrucchiera · Stile → Abito, Maniche e Accessorio per pantaloni corti, canottiera e quattro cappelli. Nessuna modifica ai prezzi o alla cassa.
+
+
+### 31/12/2026 · 1.16.0
+
+Villa moderna → letto in alto a destra → Entra in cameretta. Usa un oggetto per arredare o avviare un’attività. Letto, specchio, mobile, pianta, pittura, orsetto, cambio look e luce. Anteprima con 4 scelte per ciascuna delle 4 categorie. Salva o annulla. Porta inferiore verso il salotto, poi uscita verso la strada. Durante la navigazione automatica la villa mantiene l’uscita diretta. Cameretta e salotto condividono luci e presenza degli animali. Posizioni fisse con ingombri della villa.
+
+Avatar → I miei personaggi · Per aggiungerne uno, salvare prima il nome di quello attuale. Al cambio si interrompono le azioni e si ricarica la partita scelta. Partita e backup opera solo sulla partita aperta. Conservare una copia per ciascun personaggio prima di cancellare i dati del browser.

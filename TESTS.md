@@ -394,3 +394,8 @@ DT-072 · Aggiornamento patch in attesa. Integrare il ramo dt-072-nomi-visitator
 🚀 31/12/2026 · 1.15.1 · 1ad20df · GitHub Pages completato. 🟢 PASS online Chrome, versione in gioco e sei opzioni verificate in Avatar → Stile. 👤 Ricontrollo Safari iPhone aperto.
 
 🟢 PASS utente · 31/12/2026 · 1.15.1 · Collaudo avatar concluso. Chiusi BUG-019 (colori) e BUG-020 (gonna). Confermati i nuovi capi e cappelli della patch DT-055.
+
+
+### 31/12/2026 · 1.16.0
+
+🟢 PASS automatico finale · 11 suite Node e 25 Playwright Chromium 131. tests/bedroom16.py a 320×568 con touch verifica accesso, anteprima, annullamento, salvataggio, ripresa, compatibilità, rifiuto indici errati, piano e interruzione, uscita su due livelli. Prima prova interrotta sul selettore Pareti, aggiunte etichette accessibili e ripetuta con successo. tests/profiles16.py verifica due profili, saldo, animali, arredi, relazioni, zaino, riapertura e reset isolato. Corretta attesa dei visitatori mentre l’editor è aperto. PASS regressione generale, backup, negozi, viabilità e animali. ⚪ Safari iPhone da provare.

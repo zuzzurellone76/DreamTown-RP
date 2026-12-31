@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.15.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.16.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -56,7 +56,7 @@ main .pay{background:#166a58;color:white}
 @media(max-height:520px){#startProfile{top:auto;bottom:80px;left:50%;transform:translateX(-50%)}}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.15.1"></script><script src="graphics.js?v=1.15.1"></script><script>
+<script src="dialoghi.js?v=1.16.0"></script><script src="graphics.js?v=1.16.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -192,7 +192,15 @@ function portrait(a){
 
 const petSpecies=['Cane','Gatto','Coniglio','Criceto','Pappagallo','Tartaruga']
 const petNames=['Pippo','Luna','Nuvola','Mirtillo','Kiwi','Oliva']
-const petKey='dreamtown.pets',homePlaces=3
+// Lo slot originale conserva le chiavi della 1.15.1. Ogni scheda mantiene la propria coppia.
+const slotKey='dreamtown.activeSlot'
+const slot=(()=>{
+ try{
+  const id=localStorage.getItem(slotKey)
+  return /^\.[a-z0-9-]{5,60}$/.test(id)?id:''
+ }catch{return ''}
+})()
+const petKey='dreamtown.pets'+slot,homePlaces=3
 const validPetName=n=>typeof n==='string'&&n===n.trim()&&/^[\p{L}][\p{L}\p{M} ’'-]{0,15}$/u.test(n)
 let family=[],walkingId=null,petSnapshot=null,petWarning=''
 const toyList=[
@@ -1925,7 +1933,7 @@ function chat(i){
   if(!t)return
   const response=Dialoghi.respond(t,{
    id:i>=7?guestAt(i).face:i,name:chatNames[i],topic:topics[i],places:places.map(p=>p.slice(p.indexOf(' ')+1)),
-   room:r,here:r<0?district():places[r],coins,riding:!!car&&rider===i,
+   room:r,here:r<0?district():r===0&&bedroom?'🛏️ Cameretta':places[r],coins,riding:!!car&&rider===i,
    child:i===4,working,job:i===5?'polizia':i===6?'supermercato':null,
    items:[...bagItems,...(packed?['📖']:[]),...(roomKey?['🔑']:[])]
   })
@@ -2057,6 +2065,7 @@ function avatar(){
    profile=draft;applyLook(look);skin=look.skin;hair=look.hair
    const ok=saveGame();say(ok?'✨ Ciao, '+profile.name+'! Profilo salvato.':saveIssue);birthday(new Date())
   })
+  btn(main,'👥 I miei personaggi',profilesMenu)
   btn(main,'💾 Partita e backup',saveMenu)
   paint()
  }
@@ -2165,7 +2174,109 @@ function furnish(j){
  objects[0][0]=furniture[j]
  activities[0][0]=[sofa,activities[7][1],activities[7][5],activities[0][3],['Gioca','screen','🎮'],activities[0][2]][j]
 }
+// La cameretta usa gli stessi otto ingombri della villa, anche per animali e accompagnatori.
+let bedroom=false,decor=[0,0,0,0]
+const finishes=[
+ ['Lavanda','#d7c8f4','#8371b9'],['Menta','#bfebd6','#378675'],
+ ['Pesca','#ffd9be','#ba6758'],['Cielo','#c7e6ff','#5084bb']
+]
+const roomOptions=[
+ ['Pareti',...finishes.map(a=>a[0])],
+ ['Letto','Corallo','Oceano','Prato','Viola'],
+ ['Mobile','Poltrona','Pianoforte','Console','Libreria'],
+ ['Decorazione','Stelle','Fiori','Farfalle','Arcobaleni']
+]
+const bedPaint=['#ec7486','#4c8ee8','#44b899','#996cd6']
+const accents=['⭐','🌸','🦋','🌈']
+function roomIcons(d){
+ return [['🛋️','🎹','🎮','📚'][d[2]],'🪞','🛏️','🪴','🎨','🧸','👕','💡']
+}
+function roomTile(g,i,u,z,d){
+ const ink=finishes[d[0]][2]
+ round(u-46,z-29,92,68,'#32254933',12,g)
+ round(u-46,z-34,92,68,'#fffaf4',12,g)
+ g.save();g.textAlign='center';g.textBaseline='middle'
+ if(i===2){
+  round(u-39,z-25,78,50,ink,8,g)
+  round(u-35,z-21,70,42,'white',6,g)
+  round(u-32,z-16,15,32,'#eee8df',5,g)
+  round(u-13,z-21,48,42,bedPaint[d[1]],5,g)
+  g.font='20px system-ui';g.fillText(accents[d[3]],u+11,z)
+ }else{
+  g.font='38px system-ui';g.fillText(roomIcons(d)[i],u,z)
+ }
+ g.restore()
+}
+function bedroomFloor(g,d){
+ const [,floor,ink]=finishes[d[0]]
+ g.save()
+ g.fillStyle=floor;g.fillRect(0,0,540,545)
+ g.fillStyle=ink;g.fillRect(0,0,540,76)
+ g.textAlign='center';g.textBaseline='middle';g.font='bold 22px system-ui';g.fillStyle='white'
+ g.fillText('La mia cameretta',270,38)
+ for(const x of [44,90,450,496])g.fillText(accents[d[3]],x,38)
+ round(155,205,230,200,'#fff9',44,g);round(163,213,214,184,ink+'55',38,g)
+ round(210,495,120,50,ink,8,g);g.fillStyle='white';g.font='bold 15px system-ui';g.fillText('SALOTTO',270,520)
+ g.restore()
+}
+function designRoom(){
+ menu('Arreda la cameretta')
+ const d=decor.slice(),pic=document.createElement('canvas'),g=pic.getContext('2d')
+ pic.width=540;pic.height=545;pic.style.cssText='width:min(100%,240px);height:auto;margin:auto;border-radius:16px'
+ const redraw=()=>{
+  bedroomFloor(g,d)
+  roomIcons(d).forEach((_,i)=>roomTile(g,i,...item(i),d))
+ }
+ main.append(pic);redraw()
+ const fields=document.createElement('div')
+ fields.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto;text-align:left'
+ main.append(fields)
+ roomOptions.forEach(([name,...options],i)=>{
+  const label=document.createElement('label'),select=document.createElement('select')
+  select.setAttribute('aria-label',name);label.textContent=name;label.append(select);fields.append(label)
+  select.style.cssText='display:block;width:100%;font-size:16px;padding:8px 2px;border-radius:10px'
+  options.forEach((v,j)=>select.add(new Option(v,j)))
+  select.value=d[i];select.onchange=()=>{d[i]=+select.value;redraw()}
+ })
+ btn(main,'Salva cameretta',()=>{
+  const prior=decor;decor=d
+  if(!saveGame()){decor=prior;return say(saveIssue)}
+  say('✨ Cameretta salvata')
+ })
+ btn(main,'Annulla',closeBox)
+}
+function bedroomDoor(inside){
+ finishLesson();stop();bedroom=inside
+ x=inside?270:450;y=inside?420:207
+ const f=people[following]
+ if(f&&f.room===0)moveFriendThroughDoor(f,0,inside?210:390,y)
+ say(inside?'🛏️ Usa un mobile per giocare o arredare':'🏡 Salotto')
+}
+function bedroomAction(i){
+ const icon=roomIcons(decor)[i]
+ const specs=[
+  [['Rilassati','seat','☕'],['Suona','piano','🎵'],['Gioca','screen','🎮'],['Leggi','seat','📖']][decor[2]],
+  ['Specchiati','mirror','✨'],['Dormi','sleep','🌙'],['Annaffia','pour','💧'],
+  ['Dipingi','mix','🎨'],['Abbraccia','cuddle','❤️'],null,null
+ ]
+ menu(icon+' Cameretta')
+ if(i===6)btn(main,'Cambia look',avatar)
+ else if(i===7)btn(main,dimRooms.has(0)?'Accendi la luce':'Spegni la luce',()=>{
+  if(dimRooms.has(0))dimRooms.delete(0);else dimRooms.add(0)
+  closeBox()
+ })
+ else{
+  const [label,mode,symbol]=specs[i]
+  btn(main,label,()=>beginActivity(icon,label,mode,symbol,()=>{
+   if(i===2)dimRooms.add(0)
+   say(i===2?'Buonanotte 🌙':symbol+' Fatto!')
+  }))
+ }
+ btn(main,'🎨 Arreda la cameretta',designRoom)
+ btn(main,'🚪 Torna in salotto',()=>bedroomDoor(false))
+}
 function use(i){
+ if(r===0&&bedroom)return bedroomAction(i)
  if(i===0&&r===16)return clinic()
  if(i===0&&r===17)return petHotel()
  if(r===1)return classroom(i);
@@ -2199,6 +2310,7 @@ function use(i){
   add('💕 Adotta',()=>adoption(i))
  }
  if(r===5||r===14)add('Personalizza il look',avatar);
+ if(r===0&&i===2)add('🚪 Entra in cameretta',()=>bedroomDoor(true))
  if(r===0&&!i)add('Arreda la villa',()=>{
   menu('Arreda la villa');
   grid(furniture,j=>{furnish(j);closeBox()})
@@ -2383,6 +2495,7 @@ function itemFace(i,o){
 function badge(i,u,z){
  let label=''
  if(!i&&r>=16)label=r===16?'Visite':'Accoglienza'
+ if(r===0&&i===2)label='Cameretta'
  if(r===0&&i===1)label=tv?'🐥 ON':'OFF'
  if(r===12&&i===1)label=unlocked?'101 🔓':'101 🔒'
  if(r===9&&objects[r][i]===fed)label='💗'
@@ -2433,7 +2546,7 @@ function drawWorker(worker,u=0,z=0){
  ctx.restore()
 }
 function scenery(t,queue=(a,b,draw)=>draw()){
- if(r===0&&tv){text('🐥',270+Math.sin(t/350)*9,138,20)}
+ if(r===0&&!bedroom&&tv){text('🐥',270+Math.sin(t/350)*9,138,20)}
  if(r===6&&guest>=0&&people[guest]?.room!==r)queue(365,248,()=>{ctx.save();ctx.translate(365,248);doll(ctx,guest);text('🍕',16,-21,23);ctx.restore()})
  if(r===6&&slices)for(let j=0;j<slices;j++)text('🍕',429+14*j,161,16)
  if(r===11)desserts.forEach(({layers,cherry},i)=>{
@@ -2824,7 +2937,7 @@ function moveFriendThroughDoor(p,room,a,b){
 function enterBuilding(id){
  finishLesson();stop()
  const p=people[following]
- r=id;x=270;y=420;car='';rider=-1;surf=false
+ bedroom=false;r=id;x=270;y=420;car='';rider=-1;surf=false
  if(p&&p.room<0)moveFriendThroughDoor(p,id,210,432)
  else {following=-1;resetCompanion()}
  say('Avvicinati agli oggetti!')
@@ -2836,7 +2949,7 @@ function outdoorDoorPoint(id){
 function exitBuilding(){
  if(cart.length&&shopRooms.includes(r))return remindShopper()
  const id=r,p=people[following]
- finishLesson();stop();r=-1;[x,y]=pos(id)
+ finishLesson();stop();bedroom=false;r=-1;[x,y]=pos(id)
  if(p&&p.room===id)moveFriendThroughDoor(p,-1,...outdoorDoorPoint(id))
  say('Premi Entra per visitare il posto')
 }
@@ -4299,6 +4412,13 @@ if(night||dusk)shade=()=>{
  for(const [u,z] of lights)glow(u,z,85)
  ctx.restore()
 }
+ }else if(r===0&&bedroom){
+ bedroomFloor(ctx,decor)
+ test(270,520,'🚪 Salotto',()=>bedroomDoor(false))
+ roomIcons(decor).forEach((o,i)=>{
+  const [u,z]=item(i);roomTile(ctx,i,u,z,decor)
+  test(u,z,o+' Usa',()=>use(i))
+ })
 }else{rect(0,0,540,545,r===16?'#d7f0ee':r===17?'#ffe9c3':'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,r===16?'#9dd3d7':r===17?'#e7aa85':'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',exitBuilding);objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);if(r===9)petArt(ctx,{kind:i,variant:0},u,z+23,1.08,t);else text(itemFace(i,o)??(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o),u,z,40);badge(i,u,z);test(u,z,(r===12&&i===1&&!unlocked?'🚪':o)+' Usa',()=>use(i))})}
 if(r>=0){
  for(const [i,worker] of staff.entries())if(!worker.away&&worker.room===r){const q=shiftState(worker);if(!q.outside){queue(q.x,q.y,()=>drawWorker(worker));test(q.x,q.y,'💬 '+worker.name,()=>chat(i+5))}}
@@ -4311,7 +4431,7 @@ if(r>=0){
  // disponibile; il dialogo è sempre accessibile dal pulsante Chat.
  drawCheckout(t,queue,test)
  if(!car&&!lesson&&near?.[0]?.startsWith('💬')){
-  if(r>=0&&Math.hypot(x-270,y-520)<85)near=['🚪 Esci',exitBuilding]
+  if(r>=0&&Math.hypot(x-270,y-520)<85)near=r===0&&bedroom?['🚪 Salotto',()=>bedroomDoor(false)]:['🚪 Esci',exitBuilding]
   else if(r<0)for(const [id,[a,b]] of doors)if(Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<55){near=['🚪 Entra',()=>enterBuilding(id)];break}
  }
 scenery(t,queue);queue(x,y,()=>{if(!afloat())oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
@@ -4342,7 +4462,7 @@ $('#endFetch').disabled=!!buddy?.game?.end
 if(shade)shade()
 drawTrip()
 if(r>=0&&dimRooms.has(r))rect(0,0,540,545,"#09194155")
-$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=saveIssue?'⚠️ Salvataggio sospeso · Avatar':r<0?district():places[r];requestAnimationFrame(frame)}
+$('#act').hidden=!near;if(near){$('#act').textContent=near[0];$('#act').onclick=near[1]}$('#cash').textContent='💵 '+coins;if(t>till)$('#tip').textContent=saveIssue?'⚠️ Salvataggio sospeso · Avatar':r<0?district():r===0&&bedroom?'🛏️ Cameretta':places[r];requestAnimationFrame(frame)}
 function move(e){trip=null;let a=stick.getBoundingClientRect(),u=e.clientX-a.left-64,z=e.clientY-a.top-64,m=Math.max(42,Math.hypot(u,z));v=u/m;w=z/m;$('#dot').style.transform='translate('+v*36+'px,'+w*36+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);move(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)};stick.onlostpointercapture=stop;window.onblur=stop;window.onkeydown=e=>{if(e.key.startsWith("Arrow"))trip=null;if(!box.open)keys[e.key]=1};window.onkeyup=e=>keys[e.key]=0;const pedalButton=$('#jump')
 pedalButton.onpointerdown=e=>{
@@ -4358,7 +4478,7 @@ pedalButton.oncontextmenu=e=>e.preventDefault()
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 function drivingSpeed(){return pedal!==null||keys.Shift?428:285}
 // Partita singola locale. Gli animali mantengono il proprio archivio v1–3.
-const gameKey='dreamtown.game',defaultSpawn=[180,310]
+const gameKey='dreamtown.game'+slot,defaultSpawn=[180,310]
 let gameSnapshot=null,saveIssue='',suspended=false,cycling=false,lastSaveTime=0
 let ties=Array(7).fill(0)
 const whole=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
@@ -4372,7 +4492,7 @@ function validItem(a){
  return objects[11].includes(o)&&parts.length>0&&parts.length<=3&&parts.every(f=>flavors.includes(f))
 }
 function snapshot(){
- return {version:1,profile,look:lookNow(),home:0,furniture:furniture.indexOf(objects[0][0]),bike:true,cycling,coins,deposit,r,x,y,car,heading,
+ return {version:1,profile,look:lookNow(),home:0,bedroom:r===0&&bedroom,decor:[...decor],furniture:furniture.indexOf(objects[0][0]),bike:true,cycling,coins,deposit,r,x,y,car,heading,
   bag:[...bagItems],fridge:[...fridge],packed,roomKey,unlocked,tv,watered,won,solved,clues:[...clues],ticket,secret,crowned,castleLevel,coconutReady,shellReady,lightMode,dim:[...dimRooms],outfit,ties,dough,slices,patient,chart,fed}
 }
 function verifyGame(d){
@@ -4382,6 +4502,8 @@ function verifyGame(d){
     !whole(p.gender,2)||!validDay(p.day,p.month)||typeof p.event!=='string'||p.event.length>70||
     !p.shape||!Object.entries(shapeFields).every(([k,list])=>whole(p.shape[k],list.length-2))||
     !validClothes(l)||!tint(l.hair)||!tint(l.skin)||!(d.outfit===null||validClothes(d.outfit)))throw Error('Profilo')
+ if(d.bedroom!==undefined&&(typeof d.bedroom!=='boolean'||d.bedroom&&d.r!==0))throw Error('Stanza')
+ if(d.decor!==undefined&&(!Array.isArray(d.decor)||d.decor.length!==4||!d.decor.every(v=>whole(v,3))))throw Error('Arredi')
  if(!whole(d.furniture,5)||d.home!==0||d.bike!==true||!whole(d.coins,1e9)||!whole(d.deposit,1e9)||
    !Number.isInteger(d.r)||d.r< -1||d.r>=places.length||![d.x,d.y,d.heading].every(Number.isFinite)||
    !['','🚗','🚙','🚕','🛻'].includes(d.car)||d.car&&d.cycling||d.r>=0&&(d.car||d.cycling)||
@@ -4399,6 +4521,7 @@ function verifyGame(d){
 function resumeGame(d){
  verifyGame(d)
  ;({profile,coins,deposit,r,x,y,car,heading,cycling,packed,roomKey,unlocked,tv,watered,won,solved,ticket,secret,crowned,castleLevel,coconutReady,shellReady,lightMode,outfit,ties,dough,slices,patient,chart,fed}=d)
+ bedroom=d.bedroom??false;decor=d.decor??[0,0,0,0]
  furnish(d.furniture);applyLook(d.look);skin=d.look.skin;hair=d.look.hair
  bagItems.splice(0,bagItems.length,...d.bag);fridge.splice(0,fridge.length,...d.fridge)
  clues.clear();d.clues.forEach(v=>clues.add(v));dimRooms.clear();d.dim.forEach(v=>dimRooms.add(v))
@@ -4438,7 +4561,7 @@ function exportGame(){
   const data=JSON.stringify({format:'DreamTown-1',game,pets})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}))
-  a.download='DreamTown-'+new Date().toISOString().slice(0,10)+'.json'
+  a.download='DreamTown-'+(profile.name||'Avatar')+'-'+new Date().toISOString().slice(0,10)+'.json'
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }catch{say('Impossibile creare la copia. I dati originali restano sul dispositivo.')}
 }
@@ -4467,8 +4590,52 @@ function confirmReplace(data,second=false){
  btn(main,'Annulla',saveMenu)
  btn(main,data?'Sostituisci partita':second?'Cancella e ricomincia':'Continua con il reset',()=>data||second?replaceGame(data):confirmReplace(null,true))
 }
+function profilesMenu(){
+ menu('I miei personaggi','<small>Ogni personaggio ha la sua partita su questo dispositivo. Il cambio salva i progressi e interrompe le azioni in corso. Le modifiche all’aspetto vanno salvate prima di cambiare.</small>')
+ const info=document.createElement('p')
+ main.append(info)
+ const warn=t=>{info.className='warning';info.textContent=t;box.scrollTop=0}
+ function change(id,fresh=false){
+  if(!saveGame())return warn(saveIssue||'Salvataggio non disponibile.')
+  try{
+   if(!fresh)verifyGame(JSON.parse(localStorage.getItem('dreamtown.game'+id)))
+   else if(localStorage.getItem('dreamtown.game'+id)!==null||localStorage.getItem('dreamtown.pets'+id)!==null)throw Error()
+   localStorage.setItem(slotKey,id)
+   suspended=true
+   if(fresh)location.hash='crea'
+   location.reload()
+  }catch{warn('Cambio non riuscito. Controlla la memoria disponibile e ricarica.')}
+ }
+ info.textContent='In gioco · '+(profile.name||'Senza nome')+' · '+coins+' monete'
+ btn(main,'＋ Nuovo personaggio',()=>{
+  if(!profile.name)return warn('Prima dai un nome al personaggio attuale e salvalo in Avatar.')
+  change('.'+newId(),true)
+ })
+ try{
+  const ids=[]
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i)
+   if(/^dreamtown\.game(\.[a-z0-9-]{5,60})?$/.test(k)&&k!==gameKey)ids.push(k.slice('dreamtown.game'.length))
+  }
+  for(const id of ids.sort()){
+   try{
+    const d=verifyGame(JSON.parse(localStorage.getItem('dreamtown.game'+id)))
+    const pets=localStorage.getItem('dreamtown.pets'+id)
+    if(pets!==null)decodePets(JSON.parse(pets))
+    const b=btn(main,'Gioca con '+(d.profile.name||'Senza nome')+' · '+d.coins+' 💵',()=>change(id))
+    const pic=document.createElement('canvas'),g=pic.getContext('2d')
+    pic.width=140;pic.height=200;pic.style.cssText='width:56px;height:80px;margin:auto'
+    const old=lookNow()
+    try{applyLook(d.look);skin=d.look.skin;hair=d.look.hair;g.translate(70,182);g.scale(1.85,1.85);doll(g,-1,0,{shape:d.profile.shape})}
+    finally{applyLook(old);skin=old.skin;hair=old.hair}
+    b.prepend(pic)
+   }catch{main.append('Partita non leggibile. I dati sono stati conservati.')}
+  }
+ }catch{warn('Archivio locale non disponibile.')}
+ btn(main,'💾 Partita e backup',saveMenu)
+}
 function saveMenu(){
- menu('La mia partita','<small>Salvataggio automatico su questo browser. Se cancelli i dati del sito puoi perdere la partita. Conserva una copia nei File.</small>')
+ menu('La mia partita','<small>Backup e reset riguardano solo il personaggio attivo. Salvataggio automatico su questo browser. Se cancelli i dati del sito puoi perdere la partita. Conserva una copia nei File.</small>')
  const info=document.createElement('p');info.className=saveIssue?'warning':''
  info.textContent=saveIssue||((profile.name||'DreamTown')+' · '+coins+' monete · '+family.length+' cuccioli')
  main.append(info)

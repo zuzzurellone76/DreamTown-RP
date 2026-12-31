@@ -335,3 +335,8 @@ Nuovi profili locali con nome di fantasia, soprannome, genere facoltativo e comp
 BUG-019 e BUG-020 · Campioni disegnati come l’anteprima e gambe del colore della pelle sotto la gonna. DT-055 · Pantaloni corti, canottiera, visiera, paglia, cappello elegante e berretto invernale. I valori delle opzioni precedenti sono invariati.
 
 🚀 31/12/2026 · 1.15.1 · 1ad20df · GitHub Pages completato. 🟢 PASS online Chrome, versione in gioco e sei opzioni verificate in Avatar → Stile. 👤 Ricontrollo Safari iPhone aperto.
+
+
+### 31/12/2026 · 1.16.0
+
+Villa moderna · Dal letto del salotto si entra nella cameretta. Otto postazioni e anteprima di pareti, letto, mobile e decorazioni. Le scelte sono gratuite e persistenti per partita. Nuovi personaggi e cambio di partita con anteprime. La partita originale resta nelle sue chiavi. Ogni personaggio aggiuntivo ha salvataggio, cuccioli, progressi e backup separati. Alla riapertura si riprende l’ultimo selezionato.

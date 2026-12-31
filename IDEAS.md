@@ -705,3 +705,8 @@ AVATAR/SAVE · DT-021/039/040/044/054/055/072. Editor condiviso per profilo, bou
 ### 30/12/2026 · 1.15.1
 
 DT-055 · Estensione approvata dello stile avatar. Pantaloni corti, canottiera e quattro cappelli disegnati per l’avatar. Selezione indipendente e persistente, senza nuovi costi. Restano separati gli altri sviluppi della Boutique.
+
+
+### 31/12/2026 · 1.16.0
+
+DT-053/055 · Priorità ad Abitazioni. Prima cameretta personalizzabile con anteprima e postazioni fisse. Posizionamento libero e acquisto di nuovi immobili restano sviluppi separati. DT-040 · Prima fase realizzata per i profili locali indipendenti. La simulazione di una famiglia nello stesso mondo, il conto familiare e la vita autonoma dei suoi membri restano sviluppi distinti.
