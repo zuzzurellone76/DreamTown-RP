@@ -462,3 +462,8 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 ### 31/12/2026 · Riscontro 1.20.0
 
 🟢 PASS utente 1.20.0 · Armadio della cameretta della Villa moderna confermato. Collaudo armadio chiuso. La richiesta sulla Boutique riguarda il realismo della futura esperienza di acquisto.
+
+
+### 31/12/2026 · 1.21.0
+
+🟢 PASS locale · 42 suite distinte (11 Node e 31 Chromium), inclusa regressione generale, porte, bagno, armadio, profili, mobilità, negozi e animali. Esecuzioni bloccate di guestcheck, shopping e doors161 riprese in sessioni separate. Nursery oltre 95 s, poi PASS isolato. Nuovo tests/bed21.py a 320×568 per tocco, energia, interruzione, sonno, salvataggi, errore di sequenza e riordino. Verifica visiva a 390×844, corretta altezza del disegno nel minigioco e ripetuto bed21 con esito positivo. 👤 Collaudo iPhone aperto.

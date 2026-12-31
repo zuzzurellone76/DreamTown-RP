@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.20.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.21.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -65,7 +65,7 @@ main .pay{background:#166a58;color:white}
 #wearItems>div button{display:block;width:100%;margin-bottom:5px}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.20.0"></script><script src="graphics.js?v=1.20.0"></script><script>
+<script src="dialoghi.js?v=1.21.0"></script><script src="graphics.js?v=1.21.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -2337,6 +2337,88 @@ const accents=['⭐','🌸','🦋','🌈']
 function roomIcons(d){
  return [['🛋️','🎹','🎮','📚'][d[2]],'🪞','🛏️','🪴','🎨','🧸','👕','💡']
 }
+function bedding(g,u,z,d,stage,cover=0){
+ const color=bedPaint[d[1]]
+ g.save();g.translate(u,z)
+ if(stage<2)g.rotate(-.16)
+ const edge=stage===0?12:stage===1?-2:-13
+ round(edge+cover,-21,35-edge-cover,42,color,5,g)
+ round(edge+cover,-21,6,42,'#ffffff88',3,g)
+ if(stage<2){
+  for(const a of [9,15])round(edge+a,-14,3,28,'#43225433',2,g)
+ }else{
+  g.font='16px system-ui';g.fillText(accents[d[3]],13,0)
+ }
+ g.restore()
+}
+const energyLevel=()=>Math.round(profile.energy??80)
+function bedRoute(action){
+ if(r!==0||!bedroom||lesson)return
+ const path=roomRoute(0,x,y,450,205)
+ if(!path)return say('Avvicinati al letto')
+ closeBox();stop();trip={path,room:0,car,bed:action,wait:0}
+}
+function atBed(action){
+ if(!bedroom||r!==0||Math.hypot(x-450,y-205)>1)return
+ if(action==='menu')return bedroomAction(2)
+ if(action==='make')return makeBed(0)
+ beginActivity('🛏️','Buonanotte','villaNap','🌙',()=>{
+  profile.energy=100;profile.unmade=true
+  say('☀️ Buongiorno! Energia 100% · Puoi rifare il letto')
+ })
+ lesson.duration=6500
+ lesson.initial=energyLevel()
+}
+function makeBed(stage){
+ if(!profile.unmade||!bedroom||r!==0)return
+ const tasks=['Sistema il cuscino','Stendi il lenzuolo','Tira su la coperta']
+ menu('Rifai il letto','<canvas id="linen" width="360" height="226" style="display:block;width:100%;height:auto;max-width:min(280px,38vh);margin:auto"></canvas><small id="hint" role="status"></small>')
+ const g=$('#linen').getContext('2d')
+ g.translate(180,113);g.scale(3.5,3.5)
+ g.textAlign='center';g.textBaseline='middle'
+ round(-42,-27,84,54,finishes[decor[0]][2],6,g)
+ round(-36,-21,72,42,'#fff6dc',5,g)
+ g.save()
+ if(stage===0){g.translate(5,12);g.rotate(.32)}
+ round(-34,-15,17,32,'#c7ddee',4,g);round(-33,-14,15,28,'white',4,g)
+ g.restore()
+ bedding(g,0,0,decor,Math.max(0,stage-1))
+ const hint=$('#hint')
+ hint.textContent=(stage+1)+'/3 · '+tasks[stage]
+ for(const i of [2,0,1])if(i>=stage)btn(main,tasks[i],()=>{
+  if(i!==stage){hint.textContent='Prima prova così · '+tasks[stage];return}
+  beginActivity('🛏️',tasks[i],'tidyBed','✨',()=>{
+   if(stage<2)return makeBed(stage+1)
+   profile.unmade=false;say('✨ Letto rifatto!')
+  })
+  lesson.stage=stage;lesson.duration=950
+ })
+}
+function drawBedAction(t,p){
+ const nap=lesson.mode==='villaNap'
+ const f=Math.min(1,p*6,(1-p)*6),a=nap?f*f*(3-2*f):0
+ const tucked=a>.94
+ ctx.save()
+ ctx.translate(23*a,-65*a+(tucked?Math.sin(t/370):0))
+ ctx.rotate(-a*Math.PI/2)
+ const scale=1-.19*a
+ ctx.scale(scale,scale)
+ doll(ctx,-1,0,{shape:tucked?{...profile.shape,eyes:2}:profile.shape,lift:nap?(p>.84?Math.sin((1-p)*19)*1.8:0):1.6+.6*Math.sin(p*12),back:!nap})
+ ctx.restore()
+ if(nap){
+  if(a>.45){
+   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle'
+   bedding(ctx,0,-65,decor,2,Math.min(25,(1-a)*60))
+   ctx.restore()
+  }
+  if(tucked)text('💤',-28,-100+Math.sin(t/400)*3,18)
+  const progress=Math.min(1,Math.max(0,(p-.16)/.68))
+  profile.energy=lesson.initial+(100-lesson.initial)*progress
+  if(progress>0)profile.unmade=true
+  $('#tip').textContent=(p<.16?'🌙 Buonanotte':p<.84?'💤 Energia':'☀️ Risveglio')+' · '+energyLevel()+'%'
+ }else text('✨',-28+p*56,-86,18)
+}
+
 function roomTile(g,i,u,z,d){
  const ink=finishes[d[0]][2]
  round(u-46,z-29,92,68,'#32254933',12,g)
@@ -2346,8 +2428,10 @@ function roomTile(g,i,u,z,d){
   round(u-39,z-25,78,50,ink,8,g)
   round(u-35,z-21,70,42,'white',6,g)
   round(u-32,z-16,15,32,'#eee8df',5,g)
-  round(u-13,z-21,48,42,bedPaint[d[1]],5,g)
-  g.font='20px system-ui';g.fillText(accents[d[3]],u+11,z)
+  if(g===ctx&&lesson?.mode==='villaNap'){
+   const progress=(performance.now()-lesson.start)/lesson.duration
+   if(progress<.08||progress>.92)bedding(g,u,z,d,0)
+  }else bedding(g,u,z,d,g!==ctx||!profile.unmade?2:lesson?.mode==='tidyBed'?lesson.stage:0)
  }else{
   if(i===1){
    round(u-33,z-31,66,48,ink,14,g);round(u-29,z-27,58,40,'#b4e5f3',11,g)
@@ -2759,11 +2843,18 @@ function bedroomAction(i){
  const icon=roomIcons(decor)[i]
  const specs=[
   [['Rilassati','seat','☕'],['Suona','piano','🎵'],['Gioca','screen','🎮'],['Leggi','seat','📖']][decor[2]],
-  ['Specchiati','mirror','✨'],['Dormi','sleep','🌙'],['Annaffia','pour','💧'],
+  ['Specchiati','mirror','✨'],null,['Annaffia','pour','💧'],
   ['Dipingi','mix','🎨'],['Abbraccia','cuddle','❤️'],null,null
  ]
  menu(icon+' Cameretta')
  if(i===1)btn(main,'Specchiati',approachMirror)
+ else if(i===2){
+  const info=document.createElement('small')
+  info.textContent='⚡ Energia '+energyLevel()+'% · '+(profile.unmade?'Letto disfatto':'Letto in ordine')
+  main.append(info)
+  btn(main,'Dormi',()=>bedRoute('nap'))
+  if(profile.unmade)btn(main,'Rifai il letto',()=>bedRoute('make'))
+ }
  else if(i===6){
   btn(main,'👕 Apri armadio',approachCloset)
   btn(main,'Cambia look',avatar)
@@ -2775,8 +2866,7 @@ function bedroomAction(i){
  else{
   const [label,mode,symbol]=specs[i]
   btn(main,label,()=>beginActivity(icon,label,mode,symbol,()=>{
-   if(i===2)dimRooms.add(0)
-   say(i===2?'Buonanotte 🌙':symbol+' Fatto!')
+   say(symbol+' Fatto!')
   }))
  }
  btn(main,'🎨 Arreda la cameretta',designRoom)
@@ -3078,6 +3168,7 @@ function drawActivity(t){
  const p=Math.min(1,Math.max(0,(t-start)/duration)),q=p*6%1,h=Math.sin(p*19),u=Math.sin(p*38);
  const stamp=(a,b,z,size=23)=>text(a,b,z,size);
  ctx.save()
+ if(m==='villaNap'||m==='tidyBed'){drawBedAction(t,p);ctx.restore();return}
  if(m==='changeClothes'){
   const slide=Math.min(1,p*5,(1-p)*5)
   doll(ctx,-1,0,{lift:1+.45*h})
@@ -4924,6 +5015,7 @@ function autoStep(speed,dt){
     else{bathroomDoor(true);bathRoute(i)}
     return
    }
+   if(trip.bed){const action=trip.bed;trip=null;atBed(action);return}
    if(trip.closet){trip=null;wardrobe();return}
    if(trip.vanity){trip=null;vanityMenu();return}
    const goal=trip.destination,cashier=trip.cashier
@@ -4973,6 +5065,7 @@ c.onclick=e=>{
   const dist=a=>Math.hypot(resident(a).p[0]-px,resident(a).p[1]-16-py)
   const hit=family.filter(atVilla).sort((a,b)=>dist(a)-dist(b))[0]
   if(hit&&dist(hit)<32)return visitResident(hit)
+  if(bedroom&&Math.abs(px-450)<46&&Math.abs(py-140)<34)return bedRoute('menu')
   if(bedroom&&Math.abs(px-90)<46&&Math.abs(py-451)<34)return approachCloset()
   if(bedroom&&Math.abs(px-270)<46&&Math.abs(py-140)<34)return approachMirror()
  }
@@ -5002,7 +5095,10 @@ if(pedalButton.textContent!==label)pedalButton.textContent=label
 pedalButton.classList.toggle('fast',!!car&&drivingSpeed()>285)
 if(!box.open){if(lesson?.partner!==4)childClock+=dt*1000;routines(dt);returnStep(dt)}
 if(box.open&&chatActive!==null&&!canTalk(chatActive))say('Non è più a portata di voce.')
-moving=x!==ox||y!==oy;const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
+moving=x!==ox||y!==oy
+if(moving&&!car&&!cycling&&!box.open&&!document.hidden&&beforeRoom===r&&!afloat())
+ profile.energy=Math.max(0,(profile.energy??80)-Math.min(Math.hypot(x-ox,y-oy),145*dt)/600)
+const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
 const changing=lesson?.mode==='changeClothes'
 if(!box.open&&!bathroom&&!changing){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt);townPetsTick(dt)}
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;const goalAngle=Math.atan2(y-oy,x-ox)+Math.PI/2;heading=trip&&car?heading+Math.atan2(Math.sin(goalAngle-heading),Math.cos(goalAngle-heading))*Math.min(1,dt*17):goalAngle;stride+=dt*13}
@@ -5098,7 +5194,7 @@ if(r===0&&!bathroom){
  if(!lesson&&dist<78&&Math.abs(y-230)<39)
   near=[bedroom?'🚪 Salotto':'🚪 Entra in cameretta',()=>bedroomDoor(!bedroom)]
 }
-if(!bathroom)scenery(t,queue);queue(x,y,()=>{if(!afloat())oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
+if(!bathroom)scenery(t,queue);queue(x,y,()=>{if(!afloat()&&lesson?.mode!=='villaNap')oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
 if(!afloat()){surf=false;strokeUntil=0;splashStart=-Infinity}if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));if(cycling)ctx.translate(0,-11)
  doll(ctx,-1,moving?Math.sin(stride)*5:0,{back:!moving&&heading===0&&mirrorSeat()})
  if(cycling){
@@ -5167,6 +5263,8 @@ function verifyGame(d){
     !p.shape||!Object.entries(shapeFields).every(([k,list])=>whole(p.shape[k],list.length-2))||
     !validClothes(l)||!tint(l.hair)||!tint(l.skin)||!(d.outfit===null||validClothes(d.outfit)))throw Error('Profilo')
  if(['arrangement','blush'].some(k=>p[k]!==undefined&&!whole(p[k],k==='blush'?3:2)))throw Error('Specchio')
+ if((p.energy!==undefined&&(!Number.isFinite(p.energy)||p.energy<0||p.energy>100))||
+    (p.unmade!==undefined&&typeof p.unmade!=='boolean'))throw Error('Riposo')
  const owned=p.purchases===undefined?[]:p.purchases
  if(!Array.isArray(owned)||owned.length>collection.length||new Set(owned).size!==owned.length||!owned.every(garment)||
     (p.favorites!==undefined&&(!Array.isArray(p.favorites)||!p.favorites.every(f=>validDress(f,owned)))))throw Error('Armadio')

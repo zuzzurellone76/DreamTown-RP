@@ -758,3 +758,8 @@ DT-012/055/053 · Armadio approvato. Anteprima, preferiti, abiti acquistati e ca
 ### 31/12/2026 · Riscontro 1.20.0
 
 DT-055 / DT-021 · Boutique più realistica. 💡 Proposta per la fase negozi, priorità 🟡 normale. Scegliere i capi dagli espositori, andare in camerino con tenda e specchio, provare gli abbinamenti e decidere cosa riporre o portare alla cassa. Solo i capi pagati entrano nell’armadio. Conservare prove gratuite, acquisti e preferiti. Fattibile riusando percorsi interni, anteprima, carrello e salvataggi. Impegno medio, nessun costo esterno previsto. Sviluppo da approvare.
+
+
+### 31/12/2026 · 1.21.0
+
+DT-012/055/053 · Letto e minigioco di riordino approvati. Percorso e animazione collegati al letto esistente. Energia per profilo, nessuna penalità per l’assenza o per chi non rifà il letto. Nessun servizio a pagamento.

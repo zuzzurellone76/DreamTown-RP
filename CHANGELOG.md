@@ -384,3 +384,8 @@ Villa moderna · Nuovo bagno, porta a sinistra del salotto. Dal cesto degli asci
 Armadio interattivo con anteprima, cambio animato, preferiti per profilo e recupero del completo della Boutique. Sei nuovi capi acquistabili una sola volta per profilo a 5 monete virtuali ciascuno, con pagamento selettivo. Restano gratuite le opzioni precedenti.
 
 🚀 1.20.0 · 5d34491 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo armadio su iPhone aperto.
+
+
+### 31/12/2026 · 1.21.0
+
+Letto interattivo nella cameretta della Villa moderna, risveglio, riordino guidato e stato persistente per profilo. Energia iniziale 80%, consumo camminando su terra e ripristino fino al 100% durante il sonno. A zero si può continuare a giocare. Nessun consumo offline. Compatibilità con i salvataggi precedenti.
