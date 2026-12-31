@@ -431,3 +431,6 @@ Villa moderna · Cameretta. La postazione centrale superiore unisce specchio e l
 ### 31/12/2026 · 1.19.0
 
 Bagno della Villa moderna. Porta progressiva sulla parete sinistra del salotto, ritorno dalla parete destra del bagno. Il comando contestuale e l’attraversamento a piedi seguono la stessa soglia. Il percorso automatico verso una meta esterna passa dal salotto. Il cesto mantiene il comando per raggiungere la doccia a piedi. Ogni postazione ha accesso touch e percorso verso la posizione di utilizzo. Doccia a fasi dietro un pannello con avatar vestito, animazione finale interrompibile, nessuna spesa o premio. Il trucco viene rimosso solo al termine. Le altre sette postazioni offrono azioni brevi per lavarsi mani e denti, mettere la crema, piegare teli, riordinare saponi, annaffiare e comandare la luce della Villa. Chat, accompagnatori e animali restano fuori dal bagno. Si salva la stanza, senza riprendere una doccia interrotta.
+
+
+🟢 31/12/2026 · PASS utente 1.19.0 · Collaudo del bagno e della doccia interattiva della Villa moderna chiuso.

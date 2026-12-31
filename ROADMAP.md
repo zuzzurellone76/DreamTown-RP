@@ -780,3 +780,6 @@ DT-074 approvata e sviluppata. DT-012/055/053, realizzato il pilota specchio nel
 DT-012/055/053 · Bagno e doccia della Villa moderna approvati e sviluppati dopo la conferma utente di BUG-021. Prossima postazione proposta dopo collaudo, armadio della cameretta. Ripristino alla revisione 075d0c32612259442d0b762dcc6c4a8742ba4551 previa esportazione del salvataggio, preferibilmente dal salotto. Nessun costo esterno.
 
 🚀 1.19.0 · ce79520 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo bagno su iPhone aperto.
+
+
+🟢 31/12/2026 · PASS utente 1.19.0 · Collaudo del bagno e della doccia interattiva della Villa moderna chiuso. Prossima proposta in attesa di approvazione, armadio della cameretta.
