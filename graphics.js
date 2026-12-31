@@ -32,6 +32,8 @@ function doll(g,n=-1,step=0,pose={}){
   box(x,-17+b,12,19,a.bottom===0?fabric:s)
   if(a.bottom===2)box(x,-17+b,12,10,fabric,2)
   box(x-1,b-2,14,7,player?shoes:'#fff')
+  if(fabric==='#178179'&&a.bottom===2)box(x,-10+b,12,2,'#ffec92')
+  if(player&&shoes==='#ffad21')box(x+3,b,6,2,'#fff')
   box(x-1,b+3,14,2,'#c4d6e8')
  }
  g.restore();g.translate(0,-leg)
@@ -44,9 +46,14 @@ function doll(g,n=-1,step=0,pose={}){
   g.restore()
  }
  box(-14,-38,28,26,top);box(-14,-16,28,4,'#0002')
- g.textAlign='center';g.textBaseline='middle';g.fillStyle='white';g.font='14px system-ui';if(!pose.back)g.fillText('♥',0,-25)
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='white';g.font='14px system-ui';if(!pose.back){
+  if(top==='#176b95')for(let j=0;j<3;j++)box(-14,-34+j*7,28,3,'#ecfbff',1)
+  else if(top==='#bb3154'){g.font='12px system-ui';g.fillText('🍒',0,-25)}
+  else{if(top==='#41358b')g.fillStyle='#ffdc63';g.fillText(top==='#41358b'?'★':'♥',0,-25)}
+ }
  if(a.bottom===1){
   g.fillStyle=player?pants:'#405782';g.beginPath();g.moveTo(-14,-16);g.lineTo(14,-16);g.lineTo(19,-6);g.lineTo(-19,-6);g.fill()
+  if(player&&pants==='#ba4776')for(let j=-14;j<=14;j+=7)box(j-1,-12,3,3,'#ffdbe4',2)
  }
  g.translate(pose.look||0,-36);g.scale(1/Math.sqrt(wide),1/Math.sqrt(tall));g.translate(0,36)
  if(arrangement===1)for(const k of [-1,1]){

@@ -434,3 +434,8 @@ Bagno della Villa moderna. Porta progressiva sulla parete sinistra del salotto, 
 
 
 🟢 31/12/2026 · PASS utente 1.19.0 · Collaudo del bagno e della doccia interattiva della Villa moderna chiuso.
+
+
+### 31/12/2026 · 1.20.0
+
+Villa moderna → Cameretta → tocca l’armadio oppure Usa → Apri armadio. L’avatar si avvicina. Prova e salva un completo o scegli Indossa. La tenda protegge il cambio, interrompibile con il movimento. I preferiti conservano gli abiti senza modificare viso e capelli. Boutique → Usa → Collezione → cassa. I capi pagati compaiono nella scheda Boutique dell’armadio.

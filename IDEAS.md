@@ -749,3 +749,8 @@ DT-074 approvata dall’utente e realizzata insieme al pilota DT-012/055/053. Di
 ### 31/12/2026 · 1.19.0
 
 DT-012/055/053 · Realizzato il secondo minigioco domestico, doccia della Villa moderna. Le altre postazioni del bagno hanno interazioni brevi. L’estensione dei minigiochi prosegue una postazione alla volta.
+
+
+### 31/12/2026 · 1.20.0
+
+DT-012/055/053 · Armadio approvato. Anteprima, preferiti, abiti acquistati e cambio animato con tenda. Riutilizza avatar, cassa, profili e percorsi interni. Nessun servizio a pagamento. Prezzo iniziale scelto per la collezione, 5 monete virtuali a capo.

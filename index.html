@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.19.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.20.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -54,9 +54,18 @@ main .pay{background:#166a58;color:white}
 #startProfile{position:fixed;left:12px;top:111px;background:#d1ffed;color:#173b40;border:2px solid white;padding:10px 14px;font-size:13px}
 @media(min-height:680px){.studio{position:sticky;top:0;z-index:2}}
 @media(max-height:520px){#startProfile{top:auto;bottom:80px;left:50%;transform:translateX(-50%)}}
+.dressing{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(130deg,#225b59,#342846);border-radius:18px;padding:7px}
+#model{width:37%;height:auto;max-width:122px}
+#wearButtons{display:grid;gap:5px}
+#wearButtons button,#wearTabs button,#wearItems button,#rack button{padding:9px;font-size:13px;overflow-wrap:anywhere}
+#wearButtons .pay{margin:0;width:100%}
+#wearNote{margin:9px 0}
+#wearTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#wearTabs [aria-pressed=true]{background:#99e5d4;color:#142441}
+#wearItems>div button{display:block;width:100%;margin-bottom:5px}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.19.0"></script><script src="graphics.js?v=1.19.0"></script><script>
+<script src="dialoghi.js?v=1.20.0"></script><script src="graphics.js?v=1.20.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -210,14 +219,14 @@ const toyList=[
 let ownedToys=[]
 const isToyShop=()=>r===9||r===10
 // Un solo carrello per la visita corrente. Le scelte restano modificabili fino al pagamento.
-const shopRooms=[6,9,10,11],counter=[90,450],unitPrice=5
+const shopRooms=[5,6,9,10,11],counter=[90,450],unitPrice=5
 const productNames={
  '🍎':'Mela','🥐':'Cornetto','🍉':'Anguria','🥛':'Latte','🍓':'Fragole',
  '🍕':'Pizza','🥤':'Bibita','🍽️':'Piatto','🍅':'Pomodoro',
  '🍦':'Gelato','🍧':'Granita','🍨':'Coppa','🍪':'Biscotto','🧁':'Dolcetto'
 }
 const toyFor=icon=>toyList.find(t=>t.icon===icon)
-const productLabel=icon=>icon+' '+(toyFor(icon)?.name||productNames[icon]||productNames[dessertIcon(icon)]||'Articolo')
+const productLabel=icon=>icon+' '+(garment(icon)?.[1]||toyFor(icon)?.name||productNames[icon]||productNames[dessertIcon(icon)]||'Articolo')
 const nearCounter=()=>shopRooms.includes(r)&&Math.hypot(x-counter[0],y-counter[1])<85
 const cartButton=$('#basket')
 function updateCart(){
@@ -227,6 +236,7 @@ function updateCart(){
 function shelf(icon){
  if(!shopRooms.includes(r)||lesson)return
  const remove=cart.includes(icon),toy=toyFor(icon)
+ if(garment(icon)&&(r!==5||owns(icon)))return
  if(toy&&ownedToys.includes(toy.id))return
  beginActivity(r===11?dessertIcon(icon):icon,remove?'Riponi':'Metti nel carrello','sort','🛒',()=>{
   if(remove)cart.splice(cart.indexOf(icon),1)
@@ -273,6 +283,17 @@ function checkout(){
    const toys=list.map(toyFor).filter(Boolean).map(t=>t.id)
    if(toys.some(id=>ownedToys.includes(id)))return say('Hai già questo gioco. Ricontrolla il carrello.')
    if(toys.length&&!keepPets(family,walkingId,ownedToys.concat(toys)))return
+   if(r===5){
+    if(list.some(id=>!garment(id)||owns(id)))return say('Controlla i capi già acquistati')
+    const before=profile.purchases
+    profile.purchases=[...(before||[]),...list];coins-=cost
+    if(!saveGame()){
+     profile.purchases=before;coins+=cost
+     return say('Pagamento annullato · Controlla il salvataggio')
+    }
+    cart.length=0;updateCart()
+    return say('👕 Capi nell’armadio della cameretta · Restano '+coins+' 💵')
+   }
    coins-=cost
    bagItems.push(...list.filter(icon=>!toyFor(icon)))
    cart.length=0;updateCart();saveGame()
@@ -2335,6 +2356,16 @@ function roomTile(g,i,u,z,d){
    }else{g.font='18px system-ui';g.fillText('✨',u,z-8)}
    round(u-38,z+13,76,15,ink,6,g);round(u-23,z+14,46,12,'white',6,g)
    round(u-14,z+17,28,6,'#88cde4',3,g);round(u-3,z+9,6,9,'#929fab',3,g)
+  }else if(i===6){
+   round(u-41,z-31,82,63,'#955b48',7,g)
+   for(const side of [-1,1]){
+    const a=u+side*19
+    round(a-18,z-27,36,54,'#eeb588',4,g)
+    round(a-14,z-23,28,44,'#ffd9b1',4,g)
+    round(u+side*6-2,z-4,4,10,'#825548',2,g)
+   }
+   round(u-44,z-34,88,7,ink,3,g)
+   g.font='20px system-ui';g.fillText('👕',u,z-14)
   }else{g.font='38px system-ui';g.fillText(roomIcons(d)[i],u,z)}
  }
  g.restore()
@@ -2594,6 +2625,136 @@ function vanityMenu(){
  }
  reset();requestAnimationFrame(paint)
 }
+// I capi della collezione sono separati dalle prove gratuite della boutique.
+const collection=[
+ ['⭐','Maglia Stellina',{shirt:'#41358b',sleeves:0}],
+ ['🍒','Top Ciliegia',{shirt:'#bb3154',sleeves:3}],
+ ['🌊','Felpa Marina',{shirt:'#176b95',sleeves:2}],
+ ['🌷','Gonna Tulipano',{pants:'#ba4776',bottom:1}],
+ ['🩳','Shorts Laguna',{pants:'#178179',bottom:2}],
+ ['👟','Scarpe Sole',{shoes:'#ffad21'}]
+]
+const garment=icon=>collection.find(row=>row[0]===icon)
+const owns=icon=>profile.purchases?.includes(icon)
+function dressNow(){
+ const {sleeves,bottom}=profile.shape
+ return {shirt,pants,shoes,hat,sleeves,bottom}
+}
+function validDress(d,owned){
+ return d&&typeof d==='object'&&Object.keys(d).length===6&&[d.shirt,d.pants,d.shoes].every(tint)&&hats.includes(d.hat)&&whole(d.sleeves,3)&&whole(d.bottom,2)&&
+  collection.every(([icon,,piece])=>owned.includes(icon)||!['shirt','pants','shoes'].some(k=>piece[k]===d[k]))
+}
+function outfitPreview(canvas,d){
+ const g=canvas.getContext('2d'),old=lookNow()
+ g.save();g.clearRect(0,0,canvas.width,canvas.height)
+ const scale=canvas.height/110
+ g.translate(canvas.width/2,canvas.height-10*scale);g.scale(scale,scale)
+ try{
+  applyLook({...d,cut})
+  doll(g,-1,0,{shape:{...profile.shape,sleeves:d.sleeves,bottom:d.bottom}})
+ }finally{applyLook(old);g.restore()}
+}
+function boutiqueRack(){
+ menu('🛍️ Collezione','<small>5 monete per capo · Acquisto unico</small><section id="rack"></section>')
+ for(const [icon,name,piece] of collection){
+  const b=btn($('#rack'),icon+' '+name,()=>shelf(icon))
+  const c=document.createElement('canvas');c.width=150;c.height=180
+  c.style.cssText='width:75px;height:90px;margin:auto'
+  b.prepend(c);outfitPreview(c,{...dressNow(),...piece})
+  const label=document.createElement('small')
+  label.textContent=owns(icon)?'Nell’armadio':cart.includes(icon)?'Togli dal carrello':'🛒 Aggiungi · 5 💵'
+  b.append(label);b.disabled=!!owns(icon)
+ }
+ if(cart.length)btn(main,'Alla cassa',goToCounter)
+}
+function approachCloset(){
+ if(r!==0||!bedroom)return
+ const path=roomRoute(0,x,y,90,506)
+ if(!path)return say('Avvicinati all’armadio')
+ closeBox();stop();trip={path,room:0,car,closet:true,wait:0}
+ say('👣 Verso l’armadio · Muoviti per fermarti')
+}
+function wardrobe(){
+ if(!bedroom||r!==0||Math.hypot(x-90,y-506)>1)return
+ heading=0
+ const draft=dressNow()
+ menu('Il mio armadio','<div class="dressing"><canvas id="model" width="210" height="250"></canvas><div id="wearButtons"></div></div><small id="wearNote" role="status"></small><div id="wearTabs"></div><section id="wearItems"></section>')
+ const note=$('#wearNote'),items=$('#wearItems'),tabs=$('#wearTabs')
+ const favorites=profile.favorites??[]
+ const same=d=>Object.keys(draft).every(k=>draft[k]===d[k])
+ const wear=btn($('#wearButtons'),'Indossa',()=>{
+  beginActivity('👕','Mi cambio','changeClothes','👕',()=>{
+   if(!bedroom||r!==0)return
+   applyLook({...draft,cut})
+   Object.assign(profile.shape,{sleeves:draft.sleeves,bottom:draft.bottom})
+   say('✨ Completo indossato')
+  })
+  lesson.duration=1450
+ })
+ wear.className='pay'
+ const star=btn($('#wearButtons'),'⭐ Salva',()=>{
+  const i=favorites.findIndex(same)
+  if(i>=0){note.textContent='Già salvato · Completo '+(i+1);return}
+  profile.favorites=favorites
+  favorites.push({...draft})
+  if(!saveGame()){favorites.pop();note.textContent='Salvataggio non riuscito';return}
+  show(5);note.textContent='⭐ Salvato · Completo '+favorites.length
+ })
+ btn($('#wearButtons'),'Annulla',closeBox)
+ const labels=['Maglie','Sotto','Scarpe','Accessori','Boutique','⭐ Preferiti']
+ function preview(piece){
+  Object.assign(draft,piece);outfitPreview($('#model'),draft)
+  note.textContent='Anteprima · Indossa per confermare'
+  box.scrollTop=0
+ }
+ function choice(label,piece,color){
+  const b=btn(items,label,()=>preview(piece))
+  if(color){
+   const sw=document.createElement('span')
+   sw.style.cssText='display:inline-block;width:17px;height:17px;vertical-align:middle;border:1px solid #999;border-radius:50%;margin-right:5px;background:'+color
+   b.prepend(sw)
+  }
+  return b
+ }
+ function show(tab){
+  items.replaceChildren()
+  ;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===tab))
+  note.textContent='Scegli un capo per provarlo'
+  if(tab<3){
+   const key=['shirt','pants','shoes'][tab]
+   if(tab<2){
+    const type=tab?'bottom':'sleeves'
+    shapeFields[type].slice(1).forEach((name,j)=>choice(name,{[type]:j}))
+   }
+   const colors=['Rosa','Cipria','Sabbia','Lilla','Azzurro','Notte','Menta','Giallo','Grigio','Cielo','Rosso','Viola']
+   shades.forEach((v,j)=>choice(colors[j],{[key]:v},v))
+  }else if(tab===3){
+   hats.forEach(h=>choice(hatNames[h]||h||'Nessuno',{hat:h}))
+  }else if(tab===4){
+   for(const [id,name,piece] of collection)if(owns(id))choice(id+' '+name,piece,Object.values(piece)[0])
+   if(!items.children.length)note.textContent='In Boutique scegli Collezione e paga alla cassa.'
+  }else{
+   if(outfit)choice('🎁 Pacchetto boutique',{...dressNow(),shirt:outfit.shirt,pants:outfit.pants,hat:outfit.hat,shoes:outfit.shoes})
+   favorites.forEach((d,i)=>{
+    const row=document.createElement('div')
+    const b=choice('Completo '+(i+1),d)
+    const c=document.createElement('canvas');c.width=126;c.height=154
+    c.style.cssText='width:63px;height:77px;margin:auto'
+    b.prepend(c);outfitPreview(c,d);row.append(b)
+    const remove=btn(row,'Rimuovi',()=>{
+     if(remove.textContent==='Rimuovi'){remove.textContent='Confermi?';return}
+     favorites.splice(i,1)
+     if(!saveGame()){favorites.splice(i,0,d);note.textContent='Salvataggio non riuscito';return}
+     show(5)
+    })
+    remove.style.fontSize='12px';items.append(row)
+   })
+   note.textContent=items.children.length?'Tocca un completo per provarlo':'Usa ⭐ Salva per conservare un completo'
+  }
+ }
+ labels.forEach((s,i)=>btn(tabs,s,()=>show(i)))
+ show(0);preview({})
+}
 function bedroomAction(i){
  const icon=roomIcons(decor)[i]
  const specs=[
@@ -2603,7 +2764,10 @@ function bedroomAction(i){
  ]
  menu(icon+' Cameretta')
  if(i===1)btn(main,'Specchiati',approachMirror)
- else if(i===6)btn(main,'Cambia look',avatar)
+ else if(i===6){
+  btn(main,'👕 Apri armadio',approachCloset)
+  btn(main,'Cambia look',avatar)
+ }
  else if(i===7)btn(main,dimRooms.has(0)?'Accendi la luce':'Spegni la luce',()=>{
   if(dimRooms.has(0))dimRooms.delete(0);else dimRooms.add(0)
   closeBox()
@@ -2766,6 +2930,7 @@ function special(i,o,m,s,title){
   if(i!==5)action(title,m,s,()=>fitting(i,s),o)
   else action(title,m,s,()=>{outfit={shirt,pants,shoes,hat,cut};say('Completo salvato per questa partita')},o)
   if(outfit)action('Indossa il completo salvato','wear','👗',()=>applyLook(outfit))
+  btn(main,'🛍️ Collezione',boutiqueRack)
   btn(main,'Personalizza il look',avatar);return true
  }
  if(r===14&&i!==3){
@@ -2913,6 +3078,20 @@ function drawActivity(t){
  const p=Math.min(1,Math.max(0,(t-start)/duration)),q=p*6%1,h=Math.sin(p*19),u=Math.sin(p*38);
  const stamp=(a,b,z,size=23)=>text(a,b,z,size);
  ctx.save()
+ if(m==='changeClothes'){
+  const slide=Math.min(1,p*5,(1-p)*5)
+  doll(ctx,-1,0,{lift:1+.45*h})
+  round(-49,-99,98,5,'#926448',2)
+  for(const sign of [-1,1]){
+   const wide=8+42*slide
+   for(let j=0;j<6;j++){
+    const dx=sign*(47-j*wide/6)
+    round(dx-(sign>0?wide/6:0),-95,wide/6+2,104,j%2?'#845a9e':'#ac80c4',3)
+   }
+  }
+  if(slide===1){stamp('👕',0,-43+u*4,25);stamp('✨',20*h,-70,15)}
+  ctx.restore();return
+ }
  if(m==='bathFinish'){
   doll(ctx,-1,0,{lift:.8+.4*h})
   round(-35,-44,70,50,'#67bdb9',7)
@@ -4745,6 +4924,7 @@ function autoStep(speed,dt){
     else{bathroomDoor(true);bathRoute(i)}
     return
    }
+   if(trip.closet){trip=null;wardrobe();return}
    if(trip.vanity){trip=null;vanityMenu();return}
    const goal=trip.destination,cashier=trip.cashier
    trip=null
@@ -4793,6 +4973,7 @@ c.onclick=e=>{
   const dist=a=>Math.hypot(resident(a).p[0]-px,resident(a).p[1]-16-py)
   const hit=family.filter(atVilla).sort((a,b)=>dist(a)-dist(b))[0]
   if(hit&&dist(hit)<32)return visitResident(hit)
+  if(bedroom&&Math.abs(px-90)<46&&Math.abs(py-451)<34)return approachCloset()
   if(bedroom&&Math.abs(px-270)<46&&Math.abs(py-140)<34)return approachMirror()
  }
  if(r>=0)return
@@ -4822,7 +5003,8 @@ pedalButton.classList.toggle('fast',!!car&&drivingSpeed()>285)
 if(!box.open){if(lesson?.partner!==4)childClock+=dt*1000;routines(dt);returnStep(dt)}
 if(box.open&&chatActive!==null&&!canTalk(chatActive))say('Non è più a portata di voce.')
 moving=x!==ox||y!==oy;const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
-if(!box.open&&!bathroom){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt);townPetsTick(dt)}
+const changing=lesson?.mode==='changeClothes'
+if(!box.open&&!bathroom&&!changing){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt);townPetsTick(dt)}
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;const goalAngle=Math.atan2(y-oy,x-ox)+Math.PI/2;heading=trip&&car?heading+Math.atan2(Math.sin(goalAngle-heading),Math.cos(goalAngle-heading))*Math.min(1,dt*17):goalAngle;stride+=dt*13}
 if(r<0){x=wrap(x,WIDTH);y=wrap(y,HEIGHT)}
 let scale=Math.min(1.2,W/460);ctx.setTransform(d*scale,0,0,d*scale,d*(W*.46-x*scale),d*(H*.46-y*scale));rect(x-W/scale,y-H/scale,2*W/scale,2*H/scale,r<0?'#99d6a0':'#253952');near=null;let min=85;
@@ -4890,7 +5072,7 @@ if(night||dusk)shade=()=>{
   test(u,z,o+' Usa',()=>use(i))
  })
 }else{rect(0,0,540,545,r===16?'#d7f0ee':r===17?'#ffe9c3':'#efdbc1');for(let j=0;j<540;j+=36)rect(j,0,2,545,'#86633512');rect(0,0,540,56,'#486584');text(places[r],270,27,21);rect(180,190,180,210,r===16?'#9dd3d7':r===17?'#e7aa85':'#cfbddd');rect(210,495,120,50,'#429e85');text('USCITA',270,518);test(270,520,'🚪 Esci',exitBuilding);objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);if(r===9)petArt(ctx,{kind:i,variant:0},u,z+23,1.08,t);else text(itemFace(i,o)??(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o),u,z,40);badge(i,u,z);test(u,z,(r===12&&i===1&&!unlocked?'🚪':o)+' Usa',()=>use(i))})}
-if(r>=0&&!bathroom){
+if(r>=0&&!bathroom&&!changing){
  for(const [i,worker] of staff.entries())if(!worker.away&&worker.room===r){const q=shiftState(worker);if(!q.outside){queue(q.x,q.y,()=>drawWorker(worker));test(q.x,q.y,'💬 '+worker.name,()=>chat(i+5))}}
  for(const [i,p] of people.entries())if(p.room===r){
   queue(p.x,p.y,()=>drawFriendActor(p,i,friends[i],p.x,p.y,t))
@@ -4930,7 +5112,7 @@ if(!afloat()){surf=false;strokeUntil=0;splashStart=-Infinity}if(lesson){if(lesso
  }
  if(held)text(held,21,-20,22);}ctx.restore()});
 const sky=[]
-if(!bathroom)petScene(t,queue,(u,z,draw)=>sky.push(draw))
+if(!bathroom&&!changing)petScene(t,queue,(u,z,draw)=>sky.push(draw))
 // Ordine prospettico: piedi più lontani (y minore) prima, anche per l'avatar.
 actors.sort((a,b)=>a.b-b.b||a.a-b.a).forEach(o=>o.draw());
 if(r<0)for(const [a,b,s] of crowns){
@@ -4985,6 +5167,9 @@ function verifyGame(d){
     !p.shape||!Object.entries(shapeFields).every(([k,list])=>whole(p.shape[k],list.length-2))||
     !validClothes(l)||!tint(l.hair)||!tint(l.skin)||!(d.outfit===null||validClothes(d.outfit)))throw Error('Profilo')
  if(['arrangement','blush'].some(k=>p[k]!==undefined&&!whole(p[k],k==='blush'?3:2)))throw Error('Specchio')
+ const owned=p.purchases===undefined?[]:p.purchases
+ if(!Array.isArray(owned)||owned.length>collection.length||new Set(owned).size!==owned.length||!owned.every(garment)||
+    (p.favorites!==undefined&&(!Array.isArray(p.favorites)||!p.favorites.every(f=>validDress(f,owned)))))throw Error('Armadio')
  if(!validEstate(d.estate,p.id))throw Error('Residenze')
  if(d.bathroom!==undefined&&(typeof d.bathroom!=='boolean'||d.bathroom&&(d.bedroom||d.r!==0)))throw Error('Bagno')
  if(d.bedroom!==undefined&&(typeof d.bedroom!=='boolean'||d.bedroom&&d.r!==0))throw Error('Stanza')
