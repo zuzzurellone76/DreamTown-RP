@@ -419,3 +419,5 @@ Nuova cucina con sala da pranzo della Villa moderna. L’avatar raccoglie gli in
 ### 01/01/2027 · 1.24.0
 
 Villa moderna · Quattro coperti, inviti, pasti condivisi, credenza e lavello. I salvataggi 1.23.0 conservano il piatto già sul tavolo nel primo posto. Per tornare alla versione precedente usare il commit ddc3695e1ce46ade8c6090ad38aeae257f174bd4 e il relativo backup locale della partita.
+
+🚀 1.24.0 · 67fd198 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo utente aperto.
