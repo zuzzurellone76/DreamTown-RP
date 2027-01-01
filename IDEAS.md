@@ -792,3 +792,8 @@ DT-025/031/066 · Prima fase domestica nella Villa moderna. Cinque ricette dispo
 
 ### 01/01/2027 · Approvazione varianti ricette DT-025/066
 🔵 Utente approva anche le varianti delle ricette originali con ID, ingredienti/procedimento, storico e media delle valutazioni separati. Conservare la ricetta precedente e i suoi voti; nuova variante senza voti iniziali, ogni assaggio effettivo aggiorna soltanto la variante assaggiata. Integrare nel ciclo ricettario già approvato, priorità alta, persistenza per profilo, test isolamento voti e migrazione. Multiplayer in pausa, nessun costo esterno. Nessun codice o test eseguito.
+
+
+### 01/01/2027 · 1.23.0
+
+DT-012/025/031/055/066 · Estensione della cucina già approvata, priorità alta. Nella Villa moderna un ambiente con divisorio, ingredienti nello zaino o nel mobile adatto, tragitti reali per preparazione, cottura e servizio. Per le altre case valutare due locali distinti e tavoli più grandi. Fattibile con percorsi interni e inventario per profilo, nessun costo esterno. Collaudo della Villa separato dalle future varianti.

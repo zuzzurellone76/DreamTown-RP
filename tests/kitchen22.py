@@ -13,11 +13,13 @@ with sync_playwright() as pw:
         p.get_by_role('button',name=name,exact=exact).first.tap()
     def wait(expr):
         p.wait_for_function(expr)
-    ev("profile.name='Blu';enterBuilding(0);x=270;y=420;closeBox()")
+    ev("profile.name='Blu';enterBuilding(0);x=450;y=122;closeBox()")
+    tap('🍳 Entra in cucina')
+    wait('inKitchen()')
     q=ev('c.getBoundingClientRect().toJSON()')
-    p.touchscreen.tap(q['x']+.46*q['width'],q['y']+.46*q['height']-100*320/460)
+    p.touchscreen.tap(q['x']+.46*q['width']-28*320/460,q['y']+.46*q['height']-182*320/460)
     wait("box.open&&main.innerText.includes('Frullato')")
-    assert ev('!trip&&Math.hypot(x-270,y-380)<1&&box.scrollWidth<=box.clientWidth+1')
+    assert ev('!trip&&Math.hypot(x-242,y-347)<1&&box.scrollWidth<=box.clientWidth+1')
     tap('Vellutata',False)
     assert ev("main.innerText.includes('Pomodoro')")
     tap('📖 Al ricettario')
@@ -25,6 +27,10 @@ with sync_playwright() as pw:
     tap('🥕')
     assert ev("main.innerText.includes('altra ricetta')")
     tap('🍏')
+    wait("trip?.carry==='🍏'")
+    assert ev('Math.hypot(x-85,y-197)<35')
+    wait("lesson?.mode==='addFood'")
+    assert ev('Math.hypot(x-242,y-347)<1')
     tap('🥛')
     tap('Frulla a destra')
     assert ev("main.innerText.includes('Prova ancora')")
@@ -33,7 +39,7 @@ with sync_playwright() as pw:
     tap('Ferma')
     assert ev("!lesson&&fridge.length===3&&!bagItems.length&&!profile.recipes")
     ev("use(4)")
-    tap('📖 Ricettario')
+
     tap('Frullato',False)
     for s in ['🥛','🍏','Frulla a sinistra','Frulla a destra','Frulla al centro']:
         tap(s)
@@ -43,7 +49,7 @@ with sync_playwright() as pw:
     p.reload()
     wait("profile.recipes?.length===1")
     ev("use(7)")
-    tap('Apri il frigo')
+
     tap('Prendi 🧋',False)
     wait("bagItems.includes('🧋')&&box.open")
     ev("closeBox();inventory()")
@@ -59,15 +65,16 @@ with sync_playwright() as pw:
     tap('Paga 5 💵')
     wait("!lesson&&bagItems.includes('🥕')")
     assert ev("coins===195")
-    ev("exitBuilding();enterBuilding(0);use(7)")
-    tap('Apri il frigo')
+    ev("exitBuilding();enterBuilding(0);kitchenDoor(true);use(7)")
+
     tap('Riponi 🥕',False)
     wait('!lesson&&fridge.length===2')
     assert ev("""()=>{
         closeBox()
         for(const d of cookbook){
             fridge.length=bagItems.length=0
-            fridge.push(...d.items.map(a=>a==='🍏'?'🍎':a))
+            pantry().push(...d.items.filter(dry))
+            fridge.push(...d.items.filter(a=>!dry(a)).map(a=>a==='🍏'?'🍎':a))
             prepareDish(d,[])
             if(!box.open||main.innerText.includes('supermercato'))return false
             closeBox()
@@ -84,7 +91,7 @@ with sync_playwright() as pw:
         bagItems.length=0;fridge.push('🍏','🥛')
         suspended=true
         completeDish(cookbook[0])
-        return fridge.join('')==='🍏🥛'&&!bagItems.length&&profile.recipes.length===5
+        return fridge.join('')==='🍏🥛'&&!bagItems.length&&profile.recipes.length===cookbook.length
     }""")
     assert not errors,errors[:1]
     print('PASS cucina, interruzione, ricette, inventario, spesa, ripresa e annullamento')

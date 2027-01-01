@@ -204,3 +204,8 @@ BUG-022 · La Villa moderna mostrava ancora un letto fisso accanto alla TV nella
 ### 31/12/2026 · Villa moderna
 
 🟢 PASS utente 1.21.1 · BUG-022 chiuso. Confermata la rimozione del letto fisso dal salotto della Villa moderna.
+
+
+### 01/01/2027 · 1.23.0
+
+BUG-023 · Collaudo cucina. Un errore di arrotondamento sul percorso di ritorno dal frigo faceva rilevare un ostacolo sul bordo della ciotola. Corretto il margine degli arredi. Limitato anche il comando di ingresso alla soglia per mantenere libero lo spazio del vecchio letto. 🟢 PASS touch e cameretta.

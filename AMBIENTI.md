@@ -482,3 +482,8 @@ Villa moderna → salotto → tocca i fornelli o il frigorifero, oppure usa il p
 
 ### 01/01/2027 · Approvazione varianti ricette DT-025/066
 🔵 Utente approva anche le varianti delle ricette originali con ID, ingredienti/procedimento, storico e media delle valutazioni separati. Conservare la ricetta precedente e i suoi voti; nuova variante senza voti iniziali, ogni assaggio effettivo aggiorna soltanto la variante assaggiata. Integrare nel ciclo ricettario già approvato, priorità alta, persistenza per profilo, test isolamento voti e migrazione. Multiplayer in pausa, nessun costo esterno. Nessun codice o test eseguito.
+
+
+### 01/01/2027 · 1.23.0
+
+Villa moderna · Porta in alto a destra nel salotto, ritorno dalla soglia inferiore della cucina. Cottura e frigorifero trasferiti dal salotto. Zona pranzo a quattro posti separata da divisorio con passaggio in basso. Si può servire un piatto per volta. Gli accompagnatori attendono fuori come per il bagno. La farina e il cornetto vanno in dispensa, gli ingredienti freschi e i piatti in frigo. Lo zaino resta disponibile. Al supermercato aggiunti farina, formaggio e carne al prezzo unitario corrente.

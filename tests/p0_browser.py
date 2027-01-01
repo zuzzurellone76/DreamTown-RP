@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.22.0' in p.title();assert not errors,errors
+ assert '1.23.0' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -198,8 +198,8 @@ with sync_playwright() as pw:
   p.get_by_text('🚪 Entra',exact=True).tap()
   p.wait_for_function(f'r==={k}')
   for i in range(ev('objects[r].length')):
-   if k==0 and i==2:
-    assert ev('!objects[0][2]&&!block(450,140)')
+   if k==0 and i in (2,4,7):
+    assert ev(f"villaFloorFree(0,{i})&&!block(...item({i}))")
     continue
    ev(f'[x,y]=item({i});y+=48')
    p.wait_for_function(f"near?.[0]===(r===12&&{i}===1?'🚪':objects[r][{i}])+' Usa'")
