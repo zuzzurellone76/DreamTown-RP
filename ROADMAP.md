@@ -860,3 +860,5 @@ Vita a tavola · Villa moderna, ciclo approvato dalla preparazione della tavola 
 ### 01/01/2027 · 1.24.1
 
 1.24.0 · FAIL utente relativo a BUG-024. Patch 1.24.1 per ingresso in Villa, invito al pasto e uscita dei visitatori. Attendere il collaudo utente prima di chiudere Vita a tavola. Resta in programma il ricettario evoluto.
+
+🚀 1.24.1 · 0ec10c8 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 BUG-024 in attesa di collaudo utente.

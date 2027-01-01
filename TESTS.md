@@ -513,3 +513,5 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 
 🔴 FAIL utente 1.24.0 · BUG-024, visitatrice Mina rimasta fuori dalla Villa e invito non compreso.
 🟢 PASS 1.24.1 Playwright Chromium 158, touch 320×568. villa241.py riproduce il dialogo con Mina, ingresso, invito al tavolo, pasto, uscita, Aspetta qui e ingresso con solo Seguimi. Controllo accelerato del secondo visitatore in ritardo. PASS anche guestcheck, dining24 con Sofia, table24, kitchen23, p1_interiors, doors161, p0_browser e 11 script Node. ⚪ NON ESEGUITO su iPhone fisico.
+
+🚀 1.24.1 · 0ec10c8 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 BUG-024 in attesa di collaudo utente.
