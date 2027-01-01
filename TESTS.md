@@ -524,3 +524,5 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 1.24.2 · Errore di sintassi iniziale corretto prima di ripetere la regressione. 🟢 PASS Chromium touch 320×568 kitchen242.py con Sofia, visitatore al seguito, altro visitatore in attesa, spostamento alla preparazione e al tavolo, invito dalla posizione corrente e ritorno in salotto. 👤 Da verificare su iPhone.
 
 🟢 PASS 11 suite Node e regressione Chromium p0_browser, villa241, guestcheck, dining24, table24, p1_interiors, doors161, kitchen23, bath19, bedroom16.
+
+🚀 1.24.2 · 29bd638 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.

@@ -433,3 +433,5 @@ BUG-024 · I visitatori esterni che seguono il giocatore entrano nella Villa mod
 ### 01/01/2027 · 1.24.2
 
 Gli amici al seguito entrano in cucina e si muovono fra gli arredi. L’invito li accompagna dal punto corrente alla sedia. Bagno sempre privato. Ripristino alla revisione b01784f.
+
+🚀 1.24.2 · 29bd638 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
