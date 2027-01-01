@@ -515,3 +515,12 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🟢 PASS 1.24.1 Playwright Chromium 158, touch 320×568. villa241.py riproduce il dialogo con Mina, ingresso, invito al tavolo, pasto, uscita, Aspetta qui e ingresso con solo Seguimi. Controllo accelerato del secondo visitatore in ritardo. PASS anche guestcheck, dining24 con Sofia, table24, kitchen23, p1_interiors, doors161, p0_browser e 11 script Node. ⚪ NON ESEGUITO su iPhone fisico.
 
 🚀 1.24.1 · 0ec10c8 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 BUG-024 in attesa di collaudo utente.
+
+
+### 01/01/2027 · 1.24.2
+
+1.24.1 · Luigi ha verificato Sofia nel salotto e al tavolo dopo invito. Resta aperto il collaudo dei visitatori esterni.
+
+1.24.2 · Errore di sintassi iniziale corretto prima di ripetere la regressione. 🟢 PASS Chromium touch 320×568 kitchen242.py con Sofia, visitatore al seguito, altro visitatore in attesa, spostamento alla preparazione e al tavolo, invito dalla posizione corrente e ritorno in salotto. 👤 Da verificare su iPhone.
+
+🟢 PASS 11 suite Node e regressione Chromium p0_browser, villa241, guestcheck, dining24, table24, p1_interiors, doors161, kitchen23, bath19, bedroom16.

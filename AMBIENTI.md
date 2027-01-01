@@ -499,3 +499,8 @@ Villa moderna · Il tavolo ha quattro posti. In basso a destra si trova la crede
 ### 01/01/2027 · 1.24.1
 
 Villa moderna · Seguimi include i visitatori esterni. Chi è in ritardo raggiunge la porta a piedi. In cucina usare il tavolo per invitare gli ospiti entrati in Villa. Il visitatore conserva nome e aspetto durante il pasto. Aspetta qui prima dell’ingresso lo lascia all’esterno.
+
+
+### 01/01/2027 · 1.24.2
+
+Villa moderna e criterio per le prossime abitazioni · In cucina gli amici al seguito entrano dalla porta e possono aspettare vicino alla preparazione. Invito separato per sedersi. Il bagno rimane privato.

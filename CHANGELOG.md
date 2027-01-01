@@ -428,3 +428,8 @@ Villa moderna · Quattro coperti, inviti, pasti condivisi, credenza e lavello. I
 BUG-024 · I visitatori esterni che seguono il giocatore entrano nella Villa moderna e compaiono nel menu degli invitati. Corretto il dialogo «Vieni da me?» seguito da «A mangiare». Nessuna variazione al formato dei salvataggi. Ripristino dal commit 32aa129b958498f555b82aa0e051993e06c25670.
 
 🚀 1.24.1 · 0ec10c8 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 BUG-024 in attesa di collaudo utente.
+
+
+### 01/01/2027 · 1.24.2
+
+Gli amici al seguito entrano in cucina e si muovono fra gli arredi. L’invito li accompagna dal punto corrente alla sedia. Bagno sempre privato. Ripristino alla revisione b01784f.

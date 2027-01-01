@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.24.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.24.2</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -65,7 +65,7 @@ main .pay{background:#166a58;color:white}
 #wearItems>div button{display:block;width:100%;margin-bottom:5px}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.24.1"></script><script src="graphics.js?v=1.24.1"></script><script>
+<script src="dialoghi.js?v=1.24.2"></script><script src="graphics.js?v=1.24.2"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -1640,7 +1640,7 @@ function villaInvite(i,t,response){
   if(following!==i){following=i;resetCompanion();Object.assign(people[i],{curb:null,wait:null,path:null,roomPath:null,roomGoal:null,gesture:null})}
  }
  response.topic='villaMeal'
- if(inKitchen())return 'Sono già a tavola con te!'
+ if(inKitchen())return invited(i)?'Sono già a tavola con te!':'Sono in cucina con te! Invitami dal tavolo.'
  const where=r===0?'Sono in Villa!':'Ti seguo alla Villa moderna!'
  return where+((meal||/mangiare|pranzo|cena|colazione|merenda|pranzare/.test(words))?' In cucina tocca il tavolo e invitami.':'')
 }
@@ -1946,7 +1946,10 @@ function chatPosition(i){
 }
 function canTalk(i){
  if(bathroom)return false
- if(inKitchen())return diners.some(g=>g.id===i&&Math.hypot(g.u-x,g.z-y)<=VOICE_RANGE)
+ if(inKitchen()){
+  const d=diners.find(g=>g.id===i),p=kitchenFriends.get(i)
+  return d?Math.hypot(d.u-x,d.z-y)<=VOICE_RANGE:!!p&&Math.hypot(p.x-x,p.y-y)<=VOICE_RANGE
+ }
  if(car)return rider>=0&&i===rider
  const p=chatPosition(i)
  return !!p&&p.room===r&&(r<0?distanceTo(p):Math.hypot(p.x-x,p.y-y))<=VOICE_RANGE
@@ -3020,8 +3023,48 @@ function kitchenBlock(a,b){
  return (Math.abs(a-332)<16&&b<350)||Object.entries(stations).some(([i,[u,z]])=>
   Math.abs(a-u)<(i==11?75.5:51.5)&&Math.abs(b-z)<(i==11?79.5:38.5))
 }
+// Coordinate locali distinte da quelle del salotto, anche durante il pasto.
+const kitchenFriends=new Map()
+function kitchenCompany(t,dt){
+ const ids=guests.filter(v=>v.follow&&!v.animal&&!v.arrived&&v.room===0).map(v=>v.i)
+ if(people[following]?.room===0)ids.unshift(following)
+ for(const id of ids)if(!kitchenFriends.has(id)){
+  const n=kitchenFriends.size
+  kitchenFriends.set(id,{room:0,x:270+(n%3-1)*42,y:485+Math.floor(n/3)*16})
+ }
+ const occupied=[]
+ for(const [id,p] of kitchenFriends){
+  if(invited(id))continue
+  const visitor=guestAt(id)
+  p.walking=false
+  if(!box.open&&ids.includes(id)){
+   const near=(a,b)=>occupied.some(q=>Math.hypot(q.x-a,q.y-b)<45)
+   if(!occupied.length)roomFollow(p,dt)
+   else if(near(p.x,p.y)||Math.hypot(p.x-x,p.y-y)>87||Math.hypot(p.x-x,p.y-y)<44){
+    for(let n=0;n<12;n++){
+     const a=x+70*Math.cos(n*Math.PI/6),b=y+70*Math.sin(n*Math.PI/6)
+     if(!near(a,b)&&!roomBlock(0,a,b)&&roomWalkTo(p,a,b,dt))break
+    }
+   }
+  }
+  occupied.push(p)
+  ctx.save();ctx.translate(p.x,p.y)
+  animateFriend(visitor?.face??id,p.walking?'walk':'look',t/1000,visitor?.shape)
+  ctx.restore()
+ }
+}
 function kitchenDoor(inside){
- diners.length=0;finishLesson();stop();kitchen=inside
+ if(!inside){
+  let n=0
+  for(const id of kitchenFriends.keys()){
+   const p=guestAt(id)||people[id]
+   if(p?.room===0&&(id===following||p.follow)){
+    Object.assign(p,{x:400+50*(n%3),y:120+40*Math.floor(n/3),roomPath:null,roomGoal:null})
+    n++
+   }
+  }
+ }
+ kitchenFriends.clear();diners.length=0;finishLesson();stop();kitchen=inside
  x=inside?270:450;y=inside?472:121
  say(inside?'🥣 Tocca la ciotola per cucinare':'🏡 Salotto')
 }
@@ -3091,6 +3134,7 @@ function kitchenFloor(test,t,dt){
   }else homeObject(i===7?'🧊':i===9?'🍳':'🥣',u,z,'#85b9ac')
   test(u,z+(i===11?46:0),label,()=>visitStation(i))
  }
+ kitchenCompany(t,dt)
  drawDiners(t,dt)
 }
 function visitStation(i){
@@ -3286,9 +3330,10 @@ function sinkMenu(){
 }
 function inviteDiner(id){
  closeBox();stop()
- const route=roomRoute(0,270,472,430,317)
+ const {x:u,y:z}=kitchenFriends.get(id)||{x:270,y:472}
+ const route=roomRoute(0,u,z,430,317)
  if(!route||invited(id)||diners.length>=3)return
- diners.push({id,u:270,z:472,route})
+ diners.push({id,u,z,route:route.length?route:[[430,317]]})
  say(chatNames[id]+' sta arrivando!')
 }
 function drawDiners(t,dt){
@@ -3346,7 +3391,13 @@ function tableMenu(){
   for(const id of available)btn(main,'Invita '+chatNames[id],()=>inviteDiner(id))
   if(!available.length&&!diners.length)btn(main,'Come invito un amico?',()=>say('Chiedi a un amico di seguirti in Villa'))
  }
- if(diners.length)btn(main,'Saluta gli ospiti',()=>{diners.length=0;tableMenu()})
+ if(diners.length)btn(main,'Saluta gli ospiti',()=>{
+  for(const g of diners){
+   const p=kitchenFriends.get(g.id)
+   if(p)Object.assign(p,{x:g.u<430?352:510,y:g.z,roomPath:null,roomGoal:null})
+  }
+  diners.length=0;tableMenu()
+ })
  const seats=diners.length?Array.from({length:diners.length+1},(_,i)=>i):[a.findIndex(mealFor)]
  if(seats.every(i=>mealFor(a[i]))&&!diners.some(g=>g.route.length))
   btn(main,diners.length?'Mangiamo insieme':'Mangia '+foodName(a[seats[0]]),()=>dine(seats))
@@ -4161,7 +4212,7 @@ function moveFriendThroughDoor(p,room,a,b){
 function enterBuilding(id){
  finishLesson();stop()
  const p=people[following]
- diners.length=0;kitchen=bathroom=bedroom=false;r=id;x=270;y=420;car='';rider=-1;surf=false
+ kitchenFriends.clear();diners.length=0;kitchen=bathroom=bedroom=false;r=id;x=270;y=420;car='';rider=-1;surf=false
  if(p&&p.room<0)moveFriendThroughDoor(p,id,210,432)
  else {following=-1;resetCompanion()}
  if(id===0)for(const guest of guests)villaArrival(guest)
@@ -4174,7 +4225,7 @@ function outdoorDoorPoint(id){
 function exitBuilding(){
  if(cart.length&&shopRooms.includes(r))return remindShopper()
  const id=r,p=people[following]
- diners.length=0;finishLesson();stop();kitchen=bathroom=bedroom=false;r=-1;[x,y]=pos(id)
+ kitchenFriends.clear();diners.length=0;finishLesson();stop();kitchen=bathroom=bedroom=false;r=-1;[x,y]=pos(id)
  if(id===0)for(const guest of guests)if(guest.room===0){
   moveFriendThroughDoor(guest,-1,...outdoorDoorPoint(0))
   guest.path=[];guest.wait=guest.follow?0:4
@@ -4348,7 +4399,7 @@ function returnStep(dt){
  for(const [i,p] of people.concat(staff.filter(q=>q.away)).entries()){
   p.walking=false
   p.resting=false
-  if(beachBusy(i)||inKitchen()&&i<friends.length&&invited(i))continue
+  if(beachBusy(i)||inKitchen()&&i<friends.length&&(invited(i)||kitchenFriends.has(i)))continue
   if(i===following||i===rider){p.curb=null;p.wait=null;p.path=null;continue}
   if(i<friends.length&&p.room>=0){returnFromRoom(p,dt);continue}
   if(p.curb){
@@ -5825,7 +5876,7 @@ function verifyGame(d){
 function resumeGame(d){
  verifyGame(d)
  ;({profile,coins,deposit,r,x,y,car,heading,cycling,packed,roomKey,unlocked,tv,watered,won,solved,ticket,secret,crowned,castleLevel,coconutReady,shellReady,lightMode,outfit,ties,dough,slices,patient,chart,fed}=d)
- diners.length=0
+ kitchenFriends.clear();diners.length=0
  if(profile.tableDish){covers()[0]=profile.tableDish;delete profile.tableDish}
  kitchen=d.kitchen??false; bathroom=d.bathroom??false;bedroom=d.bedroom??false;decor=d.decor??[0,0,0,0]
  furnish(d.furniture);applyLook(d.look);skin=d.look.skin;hair=d.look.hair

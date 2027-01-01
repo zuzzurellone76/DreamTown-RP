@@ -802,3 +802,8 @@ DT-012/025/031/055/066 · Estensione della cucina già approvata, priorità alta
 ### 01/01/2027 · 1.24.0
 
 DT-012/025/031/042/049/055/066 · Vita a tavola, estensione approvata della cucina e delle attività condivise in Villa. Priorità alta. Quattro coperti, un piatto per commensale, inviti ai PNG presenti in casa, pasto animato e riordino fino alla credenza. Usa inventario, percorsi e profili locali. Nessun costo esterno.
+
+
+### 01/01/2027 · 1.24.2
+
+Estensione approvata DT-042/049/055 · Priorità alta. Separare il seguito nelle stanze comuni dall’invito a sedersi. Riutilizzare percorsi e posti a tavola anche nelle future abitazioni, senza costi esterni.
