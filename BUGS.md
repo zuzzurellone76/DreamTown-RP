@@ -214,3 +214,5 @@ BUG-023 · Collaudo cucina. Un errore di arrotondamento sul percorso di ritorno 
 ### 01/01/2027 · 1.24.1
 
 🔴 FAIL utente 1.24.0 · BUG-024 · I visitatori esterni in modalità Seguimi restavano fuori dalla Villa e non figuravano tra gli invitati. La risposta «A mangiare» perdeva il contesto dell’invito. Le routine di ingresso e del tavolo consideravano solo i residenti. Correzione 1.24.1 in collaudo utente.
+
+🟢 PASS utente · 01/01/2027 · 1.24.2 · BUG-024 chiuso con il collaudo complessivo della 1.24.2. Prova specifica del visitatore esterno documentata nei test automatici.

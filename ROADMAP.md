@@ -869,3 +869,5 @@ Vita a tavola · Villa moderna, ciclo approvato dalla preparazione della tavola 
 DT-042/049/055 · Ingresso automatico in cucina approvato. 👤 Da collaudare con Sofia e con un visitatore. Segue il ricettario evoluto.
 
 🚀 1.24.2 · 29bd638 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
+
+🟢 PASS utente · 01/01/2027 · 1.24.2 · Completato il collaudo di Vita a tavola. Prossimo obiettivo previsto per la cucina, il ricettario evoluto.

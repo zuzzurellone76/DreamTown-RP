@@ -526,3 +526,5 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🟢 PASS 11 suite Node e regressione Chromium p0_browser, villa241, guestcheck, dining24, table24, p1_interiors, doors161, kitchen23, bath19, bedroom16.
 
 🚀 1.24.2 · 29bd638 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
+
+🟢 PASS utente · 01/01/2027 · 1.24.2 · Conferma complessiva per gli amici in cucina e l’invito al tavolo. Dispositivo e singole prove non specificati nel riscontro.
