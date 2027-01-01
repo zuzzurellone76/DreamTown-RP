@@ -49,15 +49,15 @@ with sync_playwright() as pw:
             walk(station,'🥣')
             click('Accendi');click(station===10?'Inforna':'Mescola');click('Spegni');done()
             if(station===9){click('Lascia nello zaino');done()}
-            else{click('Servi a tavola');walk(11,'🫓');done()}
+            else{click('Servi a tavola');walk(13);done();walk(11,'🍽️');done();walk(11,'🫓');done()}
         }
-        return !pantry().length&&bagItems.join('')==='🥘'&&profile.tableDish==='🫓'
+        return !pantry().length&&bagItems.join('')==='🥘'&&covers()[0]==='🫓'
     }""")
     p.reload()
-    wait("inKitchen()&&profile.tableDish==='🫓'")
+    wait("inKitchen()&&covers()[0]==='🫓'")
     ev('visitStation(11)')
     tap('Mangia Focaccia',False)
-    wait('!profile.tableDish&&!lesson')
+    wait("covers()[0]==='dirty'&&!lesson")
     ev("navigateTo(...pos(1))")
     wait('r===-1')
     assert not errors,errors[:1]

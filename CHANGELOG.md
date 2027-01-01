@@ -414,3 +414,8 @@ Nuova cucina con sala da pranzo della Villa moderna. L’avatar raccoglie gli in
 🚀 1.23.0 · dfa0998 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo cucina su iPhone aperto.
 
 🟢 PASS utente · 01/01/2027 · 1.23.0 · Collaudo della cucina e sala da pranzo della Villa moderna completato.
+
+
+### 01/01/2027 · 1.24.0
+
+Villa moderna · Quattro coperti, inviti, pasti condivisi, credenza e lavello. I salvataggi 1.23.0 conservano il piatto già sul tavolo nel primo posto. Per tornare alla versione precedente usare il commit ddc3695e1ce46ade8c6090ad38aeae257f174bd4 e il relativo backup locale della partita.

@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.23.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.24.0</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -65,7 +65,7 @@ main .pay{background:#166a58;color:white}
 #wearItems>div button{display:block;width:100%;margin-bottom:5px}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.23.0"></script><script src="graphics.js?v=1.23.0"></script><script>
+<script src="dialoghi.js?v=1.24.0"></script><script src="graphics.js?v=1.24.0"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -1906,6 +1906,7 @@ function chatPosition(i){
 }
 function canTalk(i){
  if(bathroom)return false
+ if(inKitchen())return diners.some(g=>g.id===i&&Math.hypot(g.u-x,g.z-y)<=VOICE_RANGE)
  if(car)return rider>=0&&i===rider
  const p=chatPosition(i)
  return !!p&&p.room===r&&(r<0?distanceTo(p):Math.hypot(p.x-x,p.y-y))<=VOICE_RANGE
@@ -2961,7 +2962,8 @@ const inKitchen=()=>r===0&&kitchen
 const stations={
  7:[85,140,'🧊 Frigorifero'],8:[242,140,'🌾 Dispensa'],
  4:[242,290,'🥣 Preparazione'],9:[85,290,'🍳 Fornelli'],
- 10:[85,422,'🔥 Forno'],11:[430,220,'🍽️ Tavolo']
+ 10:[85,422,'🔥 Forno'],11:[430,220,'🍽️ Tavolo'],
+ 12:[220,416,'🚰 Lavello'],13:[429,416,'🍽️ Credenza']
 }
 const kitchenPoint=i=>[stations[i][0],stations[i][1]+(i==11?97:57)]
 function kitchenBlock(a,b){
@@ -2969,7 +2971,7 @@ function kitchenBlock(a,b){
   Math.abs(a-u)<(i==11?75.5:51.5)&&Math.abs(b-z)<(i==11?79.5:38.5))
 }
 function kitchenDoor(inside){
- finishLesson();stop();kitchen=inside
+ diners.length=0;finishLesson();stop();kitchen=inside
  x=inside?270:450;y=inside?472:121
  say(inside?'🥣 Tocca la ciotola per cucinare':'🏡 Salotto')
 }
@@ -2988,7 +2990,7 @@ function kitchenThreshold(){
  ctx.fillText(kitchen?'Salotto ↓':'Cucina ↑',u,mat+4);ctx.restore()
  if(dist<68&&!lesson&&!trip)near=[kitchen?'🚪 Salotto':'🍳 Entra in cucina',()=>kitchenDoor(!kitchen)]
 }
-function kitchenFloor(test){
+function kitchenFloor(test,t,dt){
  homeFloor(ctx,'#efd2aa','#50877e',null,'Cucina e pranzo',true)
  rect(19,74,313,452,'#eee8d8')
  for(let j=20;j<332;j+=39)rect(j,74,1,452,'#d7cdbf')
@@ -3005,9 +3007,26 @@ function kitchenFloor(test){
    round(u-49,z-74,98,148,'#965c42',15);round(u-46,z-72,92,139,'#fff4d8',13)
    rect(u-9,z-72,18,139,'#e99781')
    for(const a of [-25,25])for(const b of [-36,36]){
-    oval(u+a,z+b,15,15,'#99bebb');oval(u+a,z+b,12,12,'white')
+    const v=covers()[(a>0?1:0)+(b<0?2:0)]
+    if(v==='set'||v==='dirty'||mealFor(v)){
+     oval(u+a,z+b,14,14,'#99bebb');oval(u+a,z+b,12,12,'white')
+     text('🍴',u+a+16,z+b,10);text('🥛',u+a-5,z+b-20,12)
+     if(mealFor(v))text(v,u+a,z+b,18)
+     if(v==='dirty')for(const k of [-5,1,6])oval(u+a+k,z+b+k%4,2,2,'#b97844')
+    }
    }
-   text(profile.tableDish||'🌷',u,z,30)
+   text('🌷',u,z,20)
+  }else if(i===12){
+   round(u-46,z-32,92,65,'#527389',8);round(u-42,z-29,84,56,'#cfe4eb',7)
+   round(u-38,z-23,47,45,'#78bbcf',7)
+   for(let j=0;j<5;j++)rect(u+15+j*5,z-20,2,40,'#86a9b5')
+   round(u-18,z-34,8,24,'#647786',3)
+   if(countState('sink'))text('🍽️',u-14,z+5,23)
+   if(countState('wet')||countState('dry'))text(countState('wet')?'💧':'🍽️',u+25,z,22)
+  }else if(i===13){
+   round(u-46,z-34,92,68,'#885338',6);round(u-42,z-30,84,59,'#cb885c',5)
+   rect(u-42,z,84,4,'#804935')
+   for(let j=0;j<countState('stored');j++)text('🍽️',u-20+40*(j%2),z-14+29*(j>>1),21)
   }else if(i===8||i===10){
    round(u-45,z-34,90,68,'#90563c',7)
    round(u-41,z-31,82,60,i===8?'#dca571':'#405368',5)
@@ -3022,9 +3041,10 @@ function kitchenFloor(test){
   }else homeObject(i===7?'🧊':i===9?'🍳':'🥣',u,z,'#85b9ac')
   test(u,z+(i===11?46:0),label,()=>visitStation(i))
  }
+ drawDiners(t,dt)
 }
 function visitStation(i){
- kitchenWalk(i,i===7?openFridge:i===8?()=>openStorage(pantry()):i===11?tableMenu:recipeBook)
+ kitchenWalk(i,i===12?sinkMenu:i===13?storageMenu:i===7?openFridge:i===8?()=>openStorage(pantry()):i===11?tableMenu:recipeBook)
 }
 function kitchenWalk(i,done,carry=''){
  if(!inKitchen()||lesson)return
@@ -3153,51 +3173,155 @@ function completeDish(d){
  menu(d.icon+' '+d.name,'<small>Pronto! Dove lo portiamo?</small>')
  action('Mangia ora','drink',d.icon,()=>eatDish(d),d.icon)
  btn(main,'Conserva in frigo',()=>kitchenWalk(7,()=>moveFood(bagItems,d.icon),d.icon))
- if(!profile.tableDish)btn(main,'Servi a tavola',()=>kitchenWalk(11,()=>tableTransfer(d.icon,true),d.icon))
+ if(countState('set')||countState('stored'))btn(main,'Servi a tavola',()=>serve(d.icon))
  action('Lascia nello zaino','sort',d.icon,()=>say('🎒 Piatto riposto'),'🎒')
 }
-function tableTransfer(a,put){
- beginActivity('🍽️',put?'Servo':'Prendo','sort',a,()=>{
-  const i=bagItems.indexOf(a),hand=held
-  if(put){
-   if(profile.tableDish||i<0)return
-   bagItems.splice(i,1);profile.tableDish=a
-   if(held===a)held=''
-  }else{
-   if(profile.tableDish!==a)return
-   bagItems.push(a);delete profile.tableDish
-  }
+// Quattro servizi. Ogni posto conserva il suo stato fino al riordino.
+const covers=()=>profile.covers??=Array(4).fill('stored')
+const countState=s=>covers().filter(v=>v===s).length
+const tableSeats=[[373,257],[487,257],[373,183],[487,183]]
+const diners=[]
+const invited=i=>diners.some(g=>g.id===i)
+function diningAction(label,icon,change,next,mode='sort'){
+ beginActivity('🍽️',label,mode,icon,()=>{
+  const old=covers().slice(),bag=bagItems.slice(),hand=held,energy=profile.energy
+  change()
   if(!saveGame()){
-   held=hand
-   if(put){delete profile.tableDish;bagItems.splice(i,0,a)}
-   else{bagItems.pop();profile.tableDish=a}
-   return say('Salvataggio non riuscito')
+   profile.covers=old;bagItems.splice(0,bagItems.length,...bag);held=hand;profile.energy=energy
+   return say('Salvataggio non riuscito · Riprova')
   }
-  tableMenu()
+  next()
  })
- lesson.duration=800
+ lesson.duration=mode==='dine'?4700:mode==='sort'?950:2200
 }
-function tableMenu(){
- const a=profile.tableDish
- menu('🍽️ A tavola')
- if(a){
-  action('Mangia '+foodName(a),'drink',a,()=>eatDish(mealFor(a),true),a)
-  btn(main,'Riponi nello zaino',()=>tableTransfer(a,false))
- }else{
-  for(const meal of new Set(bagItems.filter(mealFor)))btn(main,'Servi '+foodName(meal),()=>tableTransfer(meal,true))
-  btn(main,'🥣 Prepara un piatto',()=>visitStation(4))
+function storageMenu(){
+ menu('🍽️ Credenza','<small>Servizi puliti · '+countState('stored')+' su 4</small>')
+ for(let n=1;n<=countState('stored');n++)btn(main,'Apparecchia per '+n,()=>setPlaces(n))
+ btn(main,'Vai al tavolo',()=>visitStation(11))
+ btn(main,'Vai al lavello',()=>visitStation(12))
+}
+function setPlaces(n,meal){
+ diningAction('Prendo piatti, bicchieri e posate','🍽️',()=>{},()=>{
+  kitchenWalk(11,()=>diningAction('Apparecchio','🍴',()=>{
+   for(let j=0;j<n;j++){
+    const i=covers().indexOf('stored')
+    if(i>=0)covers()[i]='set'
+   }
+  },()=>meal?serve(meal):tableMenu()),'🍽️')
+ })
+}
+function serve(a){
+ if(!countState('set')){
+  if(countState('stored'))return kitchenWalk(13,()=>setPlaces(1,a))
+  return say('Libera un posto o lava le stoviglie')
+ }
+ kitchenWalk(11,()=>diningAction('Servo','🍽️',()=>{
+  const j=bagItems.indexOf(a),i=covers().indexOf('set')
+  if(j<0||i<0)return
+  bagItems.splice(j,1);covers()[i]=a
+  if(held===a)held=''
+ },tableMenu),a)
+}
+function moveSettings(from,to,label,next,mode='sort'){
+ diningAction(label,mode==='wash'?'🧽':mode==='dryPlates'?'🧺':'🍽️',()=>{
+  profile.covers=covers().map(v=>v===from?to:v)
+ },next,mode)
+}
+function sinkMenu(){
+ menu('🚰 Lavello','<small>Da lavare · '+countState('sink')+'　Da asciugare · '+countState('wet')+'　Asciutti · '+countState('dry')+'</small>')
+ if(countState('sink'))btn(main,'🧽 Lava le stoviglie',()=>moveSettings('sink','wet','Lavo',sinkMenu,'wash'))
+ if(countState('wet'))btn(main,'Asciuga con il canovaccio',()=>moveSettings('wet','dry','Asciugo',sinkMenu,'dryPlates'))
+ if(countState('dry'))btn(main,'Riponi in credenza',()=>kitchenWalk(13,()=>moveSettings('dry','stored','Ripongo',storageMenu),'🍽️'))
+ btn(main,'Vai al tavolo',()=>visitStation(11))
+}
+function inviteDiner(id){
+ closeBox();stop()
+ const route=roomRoute(0,270,472,430,317)
+ if(!route||invited(id)||diners.length>=3)return
+ diners.push({id,u:270,z:472,route})
+ say(friends[id]+' sta arrivando!')
+}
+function drawDiners(t,dt){
+ for(const [j,g] of diners.entries()){
+  const [u,z]=tableSeats[j+1]
+  if(g.route.length&&(!box.open||$('h2').textContent==='🍽️ A tavola')){
+   const [a,b]=g.route[0],dx=a-g.u,dy=b-g.z,len=Math.hypot(dx,dy)
+   if(len<=dt*150){g.u=a;g.z=b;g.route.shift()
+    if(!g.route.length){
+     if(!g.seating){
+      const aisle=u<430?356:510
+      g.route.push([aisle,317],[aisle,z],[u,z]);g.seating=true
+     }else if(box.open)tableMenu()
+     else if(!lesson&&!trip)say(friends[g.id]+' è a tavola!')
+    }
+   }else{g.u+=dx/len*dt*150;g.z+=dy/len*dt*150}
+  }
+  const eating=lesson?.mode==='dine'&&lesson.seats.includes(j+1)
+  ctx.save();ctx.translate(g.u,g.z)
+  if(g.route.length)animateFriend(g.id,'walk',t/1000)
+  else seatedDiner(g.id,t,eating,covers()[j+1])
+  ctx.restore()
  }
 }
-function eatDish(d,table=false){
+function seatedDiner(id,t,eating,meal){
+ const f=(Math.sin(t/240)+1)/2
+ ctx.save();ctx.scale(.83,.74)
+ doll(ctx,id,0,{lift:eating?1+f:0})
+ for(const a of [-8,8])round(a-6,-10,12,10,'#536282',4)
+ ctx.restore()
+ if(eating){
+  const side=id<0?1:-1
+  text('🥄',side*(16-10*f),-17-15*f,15)
+  if(f<.88)text(meal,side*(15-10*f),-21-15*f,10)
+ }
+}
+function dine(seats){
+ diningAction('A tavola',covers()[seats[0]],()=>{
+  for(const i of seats)covers()[i]='dirty'
+  profile.energy=Math.min(100,(profile.energy??80)+15)
+ },tableMenu,'dine')
+ lesson.seats=seats
+}
+function tableMenu(){
+ const a=covers(),ready=a.filter(mealFor).length
+ menu('🍽️ A tavola','<small>'+a.map(v=>mealFor(v)?v:v==='set'?'🍽️':v==='dirty'?'🥣':'▫️').join('　')+'<br>Porzioni servite · '+ready+'/4</small>')
+ if(countState('stored'))btn(main,'🍴 Apparecchia',()=>visitStation(13))
+ if(countState('set')||countState('stored'))
+  for(const meal of new Set(bagItems.filter(mealFor)))btn(main,'Servi '+foodName(meal),()=>serve(meal))
+ btn(main,'🥣 Prepara un piatto',()=>visitStation(4))
+ const guests=people.map((p,i)=>p.room===0&&!invited(i)?i:-1).filter(i=>i>=0)
+ if(diners.length<3){
+  for(const id of guests)btn(main,'Invita '+friends[id],()=>inviteDiner(id))
+  if(!guests.length&&!diners.length)btn(main,'Come invito un amico?',()=>say('Chiedi a un amico di seguirti in Villa'))
+ }
+ if(diners.length)btn(main,'Saluta gli ospiti',()=>{diners.length=0;tableMenu()})
+ const seats=diners.length?Array.from({length:diners.length+1},(_,i)=>i):[a.findIndex(mealFor)]
+ if(seats.every(i=>mealFor(a[i]))&&!diners.some(g=>g.route.length))
+  btn(main,diners.length?'Mangiamo insieme':'Mangia '+foodName(a[seats[0]]),()=>dine(seats))
+ else if(diners.length){
+  const note=document.createElement('p')
+  note.textContent=diners.some(g=>g.route.length)?'Aspetta gli amici al tavolo':'Servi una porzione a testa nei primi '+seats.length+' posti'
+  main.append(note)
+ }
+ a.forEach((v,i)=>{
+  if(mealFor(v))btn(main,'Riponi nello zaino · '+v+' '+(i+1),()=>diningAction('Prendo',v,()=>{
+   bagItems.push(v);a[i]='set'
+  },tableMenu))
+ })
+ if(countState('dirty'))btn(main,'Sparecchia',()=>diningAction('Raccolgo le stoviglie','🍽️',()=>{},()=>{
+  kitchenWalk(12,()=>moveSettings('dirty','sink','Poso nel lavello',sinkMenu),'🍽️')
+ }))
+ if(countState('set'))btn(main,'Ritira i coperti inutilizzati',()=>kitchenWalk(13,()=>moveSettings('set','stored','Ripongo',storageMenu),'🍽️'))
+ btn(main,'🚰 Vai al lavello',()=>visitStation(12))
+}
+function eatDish(d){
  const i=bagItems.indexOf(d.icon)
- if(table?profile.tableDish!==d.icon:i<0)return
+ if(i<0)return
  const old=profile.energy,hand=held
- if(table)delete profile.tableDish
- else{bagItems.splice(i,1);if(held===d.icon)held=''}
+ bagItems.splice(i,1);if(held===d.icon)held=''
  profile.energy=Math.min(100,(old??80)+15)
  if(!saveGame()){
-  if(table)profile.tableDish=d.icon
-  else bagItems.splice(i,0,d.icon)
+  bagItems.splice(i,0,d.icon)
   profile.energy=old;held=hand
   return say('Salvataggio non riuscito')
  }
@@ -3489,6 +3613,15 @@ function drawActivity(t){
  const p=Math.min(1,Math.max(0,(t-start)/duration)),q=p*6%1,h=Math.sin(p*19),u=Math.sin(p*38);
  const stamp=(a,b,z,size=23)=>text(a,b,z,size);
  ctx.save()
+ if(m==='dine'){
+  const [a,b]=tableSeats[lesson.seats[0]]
+  const f=Math.min(1,p*6,(1-p)*6)
+  const dx=a-x,dy=b-y
+  ctx.translate(dx*Math.min(1,f*2),dy*Math.max(0,f*2-1))
+  if(f<1)doll(ctx,-1,5*h)
+  else seatedDiner(-1,t,true,s)
+  ctx.restore();return
+ }
  if(m==='addFood'||m==='serveFood'){drawCooking(t,p,s,m==='addFood');ctx.restore();return}
  if(m==='villaNap'||m==='tidyBed'){drawBedAction(t,p);ctx.restore();return}
  if(m==='changeClothes'){
@@ -3559,9 +3692,12 @@ function drawActivity(t){
  case 'soaps':
   for(let j=0;j<3;j++)round(-21+j*15,-14-(1-p)*j*10,13,9,['#ffa9a2','#f8ca64','#86daca'][j],4)
   a=32*p-16;b=-23;break
+ case 'dryPlates':
+  stamp('🍽️',0,-24,31);a=14*h;b=-24+4*u;stamp('🧻',a,b,20);break
  case 'wash':case 'cream':case 'brush':
   a=10*h;b=(m==='wash'?-22:-43)+3*u
   stamp(s,a,b,18)
+  if(m==='wash'&&o==='🍽️')stamp('🍽️',0,-14,24)
   if(m==='wash')stamp('🫧',a+8,b-8,17)
   break
  case 'shower':
@@ -3973,7 +4109,7 @@ function moveFriendThroughDoor(p,room,a,b){
 function enterBuilding(id){
  finishLesson();stop()
  const p=people[following]
- kitchen=bathroom=bedroom=false;r=id;x=270;y=420;car='';rider=-1;surf=false
+ diners.length=0;kitchen=bathroom=bedroom=false;r=id;x=270;y=420;car='';rider=-1;surf=false
  if(p&&p.room<0)moveFriendThroughDoor(p,id,210,432)
  else {following=-1;resetCompanion()}
  say(id===0?'Cameretta → porta sulla parete destra':'Avvicinati agli oggetti!')
@@ -3985,7 +4121,7 @@ function outdoorDoorPoint(id){
 function exitBuilding(){
  if(cart.length&&shopRooms.includes(r))return remindShopper()
  const id=r,p=people[following]
- finishLesson();stop();kitchen=bathroom=bedroom=false;r=-1;[x,y]=pos(id)
+ diners.length=0;finishLesson();stop();kitchen=bathroom=bedroom=false;r=-1;[x,y]=pos(id)
  if(p&&p.room===id)moveFriendThroughDoor(p,-1,...outdoorDoorPoint(id))
  say('Premi Entra per visitare il posto')
 }
@@ -4155,7 +4291,7 @@ function returnStep(dt){
  for(const [i,p] of people.concat(staff.filter(q=>q.away)).entries()){
   p.walking=false
   p.resting=false
-  if(beachBusy(i))continue
+  if(beachBusy(i)||inKitchen()&&i<friends.length&&invited(i))continue
   if(i===following||i===rider){p.curb=null;p.wait=null;p.path=null;continue}
   if(i<friends.length&&p.room>=0){returnFromRoom(p,dt);continue}
   if(p.curb){
@@ -5491,7 +5627,7 @@ if(night||dusk)shade=()=>{
  for(const [u,z] of lights)glow(u,z,85)
  ctx.restore()
 }
- }else if(inKitchen()){kitchenFloor(test)
+ }else if(inKitchen()){kitchenFloor(test,t,dt)
  }else if(r===0&&bathroom){bathFloor(test)
  }else if((r===0&&!bedroom)||r===3||r===7||r>=18){drawHouse(test)
  }else if(r===0&&bedroom){
@@ -5528,7 +5664,7 @@ if(r===0&&!kitchen&&!bathroom){
  if(!lesson&&dist<78&&Math.abs(y-230)<39)
   near=[bedroom?'🚪 Salotto':'🚪 Entra in cameretta',()=>bedroomDoor(!bedroom)]
 }
-if(!kitchen&&!bathroom)scenery(t,queue);queue(x,y,()=>{if(!afloat()&&lesson?.mode!=='villaNap')oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
+if(!kitchen&&!bathroom)scenery(t,queue);queue(x,y,()=>{if(!afloat()&&lesson?.mode!=='villaNap'&&lesson?.mode!=='dine')oval(x,y+3,car?13:23,7,'#19273b33');ctx.save();ctx.translate(x,y);
 if(!afloat()){surf=false;strokeUntil=0;splashStart=-Infinity}if(lesson){if(lesson.mode)drawActivity(t);else drawLesson(t);near=["Ferma",finishLesson]}else if(car)vehicle(t);else if(afloat())swimmer(t);else{ctx.translate(0,-38*Math.sin(Math.PI*Math.min(1,Math.max(0,(hop-t)/550))));if(cycling)ctx.translate(0,-11)
  doll(ctx,-1,moving?Math.sin(stride)*5:0,{back:!moving&&heading===0&&mirrorSeat()})
  if(cycling){
@@ -5607,7 +5743,9 @@ function verifyGame(d){
  if(!validEstate(d.estate,p.id))throw Error('Residenze')
  if(d.kitchen!==undefined&&(typeof d.kitchen!=='boolean'||d.kitchen&&(d.r!==0||d.bedroom||d.bathroom)))throw Error('Cucina')
  if(p.pantry!==undefined&&(!Array.isArray(p.pantry)||p.pantry.length>30000||!p.pantry.every(dry)))throw Error('Dispensa')
- if(p.tableDish!==undefined&&!mealFor(p.tableDish))throw Error('Tavolo')
+ if(p.tableDish!==undefined&&(!mealFor(p.tableDish)||p.covers!==undefined))throw Error('Tavolo')
+ if(p.covers!==undefined&&(!Array.isArray(p.covers)||p.covers.length!==4||
+   !p.covers.every(v=>['stored','set','dirty','sink','wet','dry'].includes(v)||mealFor(v))))throw Error('Coperti')
  if(d.bathroom!==undefined&&(typeof d.bathroom!=='boolean'||d.bathroom&&(d.bedroom||d.r!==0)))throw Error('Bagno')
  if(d.bedroom!==undefined&&(typeof d.bedroom!=='boolean'||d.bedroom&&d.r!==0))throw Error('Stanza')
  if(d.decor!==undefined&&(!Array.isArray(d.decor)||d.decor.length!==4||!d.decor.every(v=>whole(v,3))))throw Error('Arredi')
@@ -5628,12 +5766,14 @@ function verifyGame(d){
 function resumeGame(d){
  verifyGame(d)
  ;({profile,coins,deposit,r,x,y,car,heading,cycling,packed,roomKey,unlocked,tv,watered,won,solved,ticket,secret,crowned,castleLevel,coconutReady,shellReady,lightMode,outfit,ties,dough,slices,patient,chart,fed}=d)
+ diners.length=0
+ if(profile.tableDish){covers()[0]=profile.tableDish;delete profile.tableDish}
  kitchen=d.kitchen??false; bathroom=d.bathroom??false;bedroom=d.bedroom??false;decor=d.decor??[0,0,0,0]
  furnish(d.furniture);applyLook(d.look);skin=d.look.skin;hair=d.look.hair
  bagItems.splice(0,bagItems.length,...d.bag);fridge.splice(0,fridge.length,...d.fridge.filter(coldItem))
  if(d.kitchen===undefined)pantry().push(...d.fridge.filter(dry))
  clues.clear();d.clues.forEach(v=>clues.add(v));dimRooms.clear();d.dim.forEach(v=>dimRooms.add(v))
- if(r>=0){if(roomBlock(r,x,y))[x,y]=[270,420]}
+ if(r>=0){if(roomBlock(r,x,y))[x,y]=inKitchen()?[270,472]:[270,420]}
  else if(x<0||y<0||x>=WIDTH||y>=HEIGHT||outdoorBlock(x,y)||car&&closestRoad(x,y).distance>54){
   car='';cycling=false;[x,y]=defaultSpawn
  }

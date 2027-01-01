@@ -499,3 +499,9 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🚀 1.23.0 · dfa0998 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo cucina su iPhone aperto.
 
 🟢 PASS utente · 01/01/2027 · 1.23.0 · Collaudo della cucina e sala da pranzo della Villa moderna completato.
+
+
+### 01/01/2027 · 1.24.0
+
+🟢 PASS Chromium 131 e Playwright touch 320×568 · table24 e dining24. Quattro coperti e tre ospiti simulati con animazioni accelerate. Prova touch con Sofia, vellutata e insalata, attesa dell’amica anche con menu riaperto, consumo simultaneo, sparecchiatura, lavaggio, asciugatura e riordino. Verificati interruzioni, ricarica delle stoviglie bagnate e migrazione del piatto 1.23.0.
+🟢 PASS kitchen22, kitchen23, p0_browser, 11 script Node, shopping, doors161, bedroom16, bath19, p1_interiors, profiles16, pethome, wardrobe20. Corretta una stringa nel test kitchen23. Alcune esecuzioni parallele scadute e ripetute separatamente. ⚪ NON ESEGUITO su iPhone fisico.

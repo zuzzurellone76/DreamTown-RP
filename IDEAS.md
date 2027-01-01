@@ -797,3 +797,8 @@ DT-025/031/066 · Prima fase domestica nella Villa moderna. Cinque ricette dispo
 ### 01/01/2027 · 1.23.0
 
 DT-012/025/031/055/066 · Estensione della cucina già approvata, priorità alta. Nella Villa moderna un ambiente con divisorio, ingredienti nello zaino o nel mobile adatto, tragitti reali per preparazione, cottura e servizio. Per le altre case valutare due locali distinti e tavoli più grandi. Fattibile con percorsi interni e inventario per profilo, nessun costo esterno. Collaudo della Villa separato dalle future varianti.
+
+
+### 01/01/2027 · 1.24.0
+
+DT-012/025/031/042/049/055/066 · Vita a tavola, estensione approvata della cucina e delle attività condivise in Villa. Priorità alta. Quattro coperti, un piatto per commensale, inviti ai PNG presenti in casa, pasto animato e riordino fino alla credenza. Usa inventario, percorsi e profili locali. Nessun costo esterno.
