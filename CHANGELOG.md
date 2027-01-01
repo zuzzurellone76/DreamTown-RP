@@ -435,3 +435,8 @@ BUG-024 · I visitatori esterni che seguono il giocatore entrano nella Villa mod
 Gli amici al seguito entrano in cucina e si muovono fra gli arredi. L’invito li accompagna dal punto corrente alla sedia. Bagno sempre privato. Ripristino alla revisione b01784f.
 
 🚀 1.24.2 · 29bd638 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
+
+
+### 01/01/2027 · 1.25.0
+
+Cinque ricette da imparare oltre alle sette già disponibili. Livelli per ricetta, fonte e voti persistenti. La ciotola apre Sperimenta, con nome, varianti e riconoscimento delle ricette esistenti. Dopo il pasto gli invitati valutano la propria porzione. Ripristino del codice alla revisione 32cc577 con backup della partita precedente.

@@ -504,3 +504,8 @@ Villa moderna · Seguimi include i visitatori esterni. Chi è in ritardo raggiun
 ### 01/01/2027 · 1.24.2
 
 Villa moderna e criterio per le prossime abitazioni · In cucina gli amici al seguito entrano dalla porta e possono aspettare vicino alla preparazione. Invito separato per sedersi. Il bagno rimane privato.
+
+
+### 01/01/2027 · 1.25.0
+
+Cucina della Villa · Ciotola → Sperimenta. Da 2 a 3 ingredienti virtuali distinti, farina solo al forno, niente carne nelle prove libere. Stessi ingredienti e metodo ritrovano la ricetta esistente. Scheda sotto al piatto per varianti, fonte e media. Assaggi degli ospiti a fine pasto, senza voto del giocatore. Libri a scuola e nella libreria opzionale della cameretta. Chat libera con consenso e proposta in cucina da amici. Un nuovo piatto si impara infornando in pizzeria.

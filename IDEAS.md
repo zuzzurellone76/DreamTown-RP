@@ -807,3 +807,8 @@ DT-012/025/031/042/049/055/066 · Vita a tavola, estensione approvata della cuci
 ### 01/01/2027 · 1.24.2
 
 Estensione approvata DT-042/049/055 · Priorità alta. Separare il seguito nelle stanze comuni dall’invito a sedersi. Riutilizzare percorsi e posti a tavola anche nelle future abitazioni, senza costi esterni.
+
+
+### 01/01/2027 · 1.25.0
+
+DT-025/066 · Prima fase attuata. Scoperta nel catalogo, appresa dopo libro, pratica o consenso in chat, sperimentata dopo la prima preparazione, padroneggiata alla terza. Fonte per profilo. ID per variante. Ogni voto è registrato in ordine nel diario della ricetta, con media calcolata sui voti effettivi. Per il futuro multiplayer serviranno identificatori condivisi degli eventi. Nessun servizio esterno.

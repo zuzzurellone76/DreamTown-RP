@@ -871,3 +871,8 @@ DT-042/049/055 · Ingresso automatico in cucina approvato. 👤 Da collaudare co
 🚀 1.24.2 · 29bd638 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
 
 🟢 PASS utente · 01/01/2027 · 1.24.2 · Completato il collaudo di Vita a tavola. Prossimo obiettivo previsto per la cucina, il ricettario evoluto.
+
+
+### 01/01/2027 · 1.25.0
+
+DT-025/031/066/041/054/056 · Prima fase ricettario evoluto. Catalogo, libri, chat, pratica nel minigioco della pizzeria, cucina creativa con varianti e assaggi a tavola. Dopo il collaudo restano P5 professioni e corsi, P8 scambi, regali, insegnamento ai PNG e tradizioni, P9 viaggi. Multiplayer in pausa.

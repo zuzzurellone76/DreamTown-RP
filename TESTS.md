@@ -528,3 +528,10 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🚀 1.24.2 · 29bd638 · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
 
 🟢 PASS utente · 01/01/2027 · 1.24.2 · Conferma complessiva per gli amici in cucina e l’invito al tavolo. Dispositivo e singole prove non specificati nel riscontro.
+
+
+### 01/01/2027 · 1.25.0
+
+🟢 PASS recipes25.py · Playwright Chromium 158, touch 320×568. Lettura, richiesta libera e consenso in chat, domanda sconosciuta, preparazione creativa, varianti con giudizi distinti, due assaggi dello stesso ospite, esclusione autovoto, ricarica, rifiuto voto oltre cinque, pratica in pizzeria, terza preparazione, riconoscimento del frullato. Corretto il test per attendere il percorso al frigo. 🟢 PASS proposta spontanea, rifiuto e lettura nella cameretta. 👤 Resta verifica su iPhone.
+
+🟢 PASS 11 suite Node e Chromium villa241, kitchen242, dining24, table24, kitchen23, kitchen22, bedroom16. 🔴 FAIL iniziale p0_browser sulla domanda relativa alla pizza. 🟢 PASS p0_browser completo e recipes25 dopo correzione.
