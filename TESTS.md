@@ -485,7 +485,7 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 
 ### 31/12/2026 · 1.22.0
 
-🟢 PASS locale · 11 suite Node e 14 Chromium (p0_browser, kitchen22, shopping, p1_interiors, homes17, profiles16, avatar15, pethome, doors161, bedroom16, bed21, bath19, mirror18, wardrobe20). Alcune esecuzioni parallele in timeout, ripetizioni separate positive. Aggiornata regressione per l’apertura del frigo e l’arrivo alla postazione prima di uscire. Controllo touch a 320×568, preparazione interrotta e completa, recupero dopo ricarica, cassa, errori di salvataggio, convalida inventario. Controllo aggiuntivo delle sequenze delle altre quattro ricette con animazioni accelerate. 👤 Collaudo cucina su iPhone aperto.
+🟢 PASS locale · 11 suite Node e 14 Chromium (p0_browser, kitchen22, shopping, p1_interiors, homes17, profiles16, avatar15, pethome, doors161, bedroom16, bed21, bath19, mirror18, wardrobe20). Alcune esecuzioni parallele in timeout, ripetizioni separate positive. Aggiornata regressione per l’apertura del frigo e l’arrivo alla postazione prima di uscire. Controllo touch a 320×568, preparazione interrotta e completa, recupero dopo ricarica, cassa, errori di salvataggio, convalida inventario. Controllo aggiuntivo delle sequenze delle altre quattro ricette con animazioni accelerate. 
 
 🚀 1.22.0 · b1fa242 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo cucina su iPhone aperto.
 
@@ -497,3 +497,5 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🟢 PASS p0_browser e 11 script Node, spesa, armadio, letto, cameretta, porte, specchio, bagno, interni, residenze, avatar, profili e animali in casa. Alcuni processi Chromium in parallelo scaduti e ripetuti separatamente. ⚪ NON ESEGUITO su iPhone fisico.
 
 🚀 1.23.0 · dfa0998 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo cucina su iPhone aperto.
+
+🟢 PASS utente · 01/01/2027 · 1.23.0 · Collaudo della cucina e sala da pranzo della Villa moderna completato.

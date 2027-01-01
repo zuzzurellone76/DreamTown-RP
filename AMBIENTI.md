@@ -487,3 +487,5 @@ Villa moderna → salotto → tocca i fornelli o il frigorifero, oppure usa il p
 ### 01/01/2027 · 1.23.0
 
 Villa moderna · Porta in alto a destra nel salotto, ritorno dalla soglia inferiore della cucina. Cottura e frigorifero trasferiti dal salotto. Zona pranzo a quattro posti separata da divisorio con passaggio in basso. Si può servire un piatto per volta. Gli accompagnatori attendono fuori come per il bagno. La farina e il cornetto vanno in dispensa, gli ingredienti freschi e i piatti in frigo. Lo zaino resta disponibile. Al supermercato aggiunti farina, formaggio e carne al prezzo unitario corrente.
+
+🟢 PASS utente · 01/01/2027 · 1.23.0 · Collaudo della cucina e sala da pranzo della Villa moderna completato.
