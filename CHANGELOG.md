@@ -410,3 +410,5 @@ Cucina interattiva nella Villa moderna. Frullato di mela, insalata croccante, ma
 ### 01/01/2027 · 1.23.0
 
 Nuova cucina con sala da pranzo della Villa moderna. L’avatar raccoglie gli ingredienti e li porta nella ciotola, poi trasporta la preparazione al forno o ai fornelli se necessario. Aggiunti focaccia al formaggio e spezzatino. Il piatto pronto è salvato nello zaino fino al servizio o alla conservazione. Il cornetto dei salvataggi precedenti passa dal frigo alla dispensa. Ripristino del codice dal commit ab842619f376109a13282d20e064c5ca948f2859 con backup partita precedente per i vecchi client.
+
+🚀 1.23.0 · dfa0998 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo cucina su iPhone aperto.

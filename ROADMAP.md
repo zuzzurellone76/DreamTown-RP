@@ -844,3 +844,5 @@ DT-025/031/066 e DT-055 · Prima cucina domestica approvata nella Villa moderna.
 ### 01/01/2027 · 1.23.0
 
 🟢 PASS utente 1.22.0. DT-012/025/031/055/066 · 1.23.0 Villa moderna, cucina e pranzo con divisorio, dispensa, frigo, ciotola, forno, fornelli e servizio al tavolo. Prossimo passo proposto per la casa, apparecchiare, sparecchiare e lavare le stoviglie. Restano pianificati il ricettario evoluto e le varianti. Nessuna modifica al multiplayer.
+
+🚀 1.23.0 · dfa0998 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo cucina su iPhone aperto.

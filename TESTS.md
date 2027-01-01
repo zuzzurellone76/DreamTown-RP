@@ -495,3 +495,5 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🟢 PASS utente 1.22.0. Note integrate nella 1.23.0.
 🟢 PASS Chromium 131 Playwright, test touch 320×568 kitchen22 e kitchen23. Ingresso, prelievo dal frigo, ritorno alla ciotola, interruzione, ricette, acquisto e salvataggio. Sequenze accelerate per dispensa, zaino, fornelli, forno e tavolo con ricarica e uscita automatica. Risolti e ricollaudati blocco sul bordo e pulsante fuori soglia (BUG-023).
 🟢 PASS p0_browser e 11 script Node, spesa, armadio, letto, cameretta, porte, specchio, bagno, interni, residenze, avatar, profili e animali in casa. Alcuni processi Chromium in parallelo scaduti e ripetuti separatamente. ⚪ NON ESEGUITO su iPhone fisico.
+
+🚀 1.23.0 · dfa0998 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo cucina su iPhone aperto.
