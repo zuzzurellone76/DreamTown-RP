@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.24.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.24.1</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -65,7 +65,7 @@ main .pay{background:#166a58;color:white}
 #wearItems>div button{display:block;width:100%;margin-bottom:5px}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.24.0"></script><script src="graphics.js?v=1.24.0"></script><script>
+<script src="dialoghi.js?v=1.24.1"></script><script src="graphics.js?v=1.24.1"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -1624,6 +1624,26 @@ function guestRide(p){
  p.consent=true
  return ''
 }
+function villaInvite(i,t,response){
+ if(car||i===4||i===5||i===6||r>0)return
+ const words=t.toLowerCase().replace(/[?!.,]+/g,'').trim().replace(/ +/g,' ')
+ const meal=/^(?:a |per |a fare |per fare )?(?:mangiare|pranzo|cena|colazione|merenda|pranzare|cenare)(?: insieme)?$/.test(words)
+ const home=/^(?:(?:ti va di |vuoi )?venire|vieni|andiamo|ti invito) (?:da me|a casa mia|nella mia villa|alla villa moderna)(?: (?:a|per) (?:mangiare|pranzo|cena|merenda|colazione|cenare|pranzare)(?: insieme)?)?$/.test(words)
+ if(!home&&!(meal&&['villaMeal','destination'].includes(topics[i])))return
+ const p=guestAt(i)
+ if(p){
+  if(p.arrived||p.animal||p.board||p.disembarking)return 'Adesso non posso, ci vediamo più tardi!'
+  p.follow=true;p.wait=0;p.plan=0
+  if(!p.cross)p.path=[]
+ }else{
+  if(following>=0&&following!==i)return 'Ti sta già seguendo un amico. Chiedigli di aspettarti!'
+  if(following!==i){following=i;resetCompanion();Object.assign(people[i],{curb:null,wait:null,path:null,roomPath:null,roomGoal:null,gesture:null})}
+ }
+ response.topic='villaMeal'
+ if(inKitchen())return 'Sono già a tavola con te!'
+ const where=r===0?'Sono in Villa!':'Ti seguo alla Villa moderna!'
+ return where+((meal||/mangiare|pranzo|cena|colazione|merenda|pranzare/.test(words))?' In cucina tocca il tavolo e invitami.':'')
+}
 function guestReply(i,t,response){
  const p=guestAt(i)
  if(!p)return
@@ -1651,8 +1671,27 @@ function farewell(p){
  logs[p.i]+='\n'+chatNames[p.i]+' · '+line
  if(guestVisible(p)&&distanceTo(p)<300)say(chatNames[p.i]+' · '+line)
 }
+// I visitatori conservano l'identità durante la visita. Chi è ancora
+// sulle strisce completa il percorso esterno prima di varcare la porta.
+function villaArrival(p){
+ if(r!==0||p.room!==-1||!p.follow||p.cross||p.arrived||p.animal||p.board||p.disembarking)return
+ const door=pos(0)
+ if(span([p.x,p.y],door)>65){
+  if(!p.path.length||span(p.path.at(-1),door)>65)p.path=footRoute([p.x,p.y],door)||[]
+  return
+ }
+ const n=guests.filter(q=>q.room===0).length
+ moveFriendThroughDoor(p,0,220+50*(n%3),470-36*Math.floor(n/3))
+ p.path=[];p.plan=null;p.wait=0
+ if(inKitchen()&&box.open&&$('h2').textContent==='🍽️ A tavola')tableMenu()
+}
 function visitTick(p,dt){
  p.walking=false
+ if(r===0) villaArrival(p)
+ if(p.room===0){
+  if(r===0&&p.follow&&!bedroom&&!bathroom&&!kitchen)roomFollow(p,dt)
+  return
+ }
  if(p.board){
   const b=p.board
   if(!car||car!==b.model||rider>=0||gap(x,y,b)>1||(b.time+=dt)>15){
@@ -1688,7 +1727,7 @@ function visitTick(p,dt){
   if(guestVisible(next)){next.x=p.x;next.y=p.y}
   return
  }
- if(p.follow&&!p.cross){
+ if(p.follow&&!p.cross&&r!==0){
   if(r>=0)return
   if(car&&distanceTo(p)<=160)return
   if(car||distanceTo(p)>220&&!trip&&p.plan==null){farewell(p);return}
@@ -1697,6 +1736,7 @@ function visitTick(p,dt){
   if(!p.path.length)return
  }
  if(!p.path.length){
+  if(r===0&&p.follow)return
   if(p.arrived){
    // Continua lungo i marciapiedi finché è fuori campo.
    p.goal=visitorStarts.reduce((best,id)=>span([x,y],pos(id))>span([x,y],pos(best))?id:best)
@@ -1802,7 +1842,7 @@ function adoptionControls(i){
  const a=placedPet(i),p=guestAt(i)
  if(p&&!p.disembarking&&!car&&!p.arrived&&!p.animal)btn(row,p.follow?'Aspetta qui':'Seguimi',()=>{
   p.follow=!p.follow;p.wait=0;if(!p.follow){p.plan=null;p.consent=null}if(!p.cross)p.path=[]
-  say(p.follow?'Ti seguo a piedi in città!':'Mi fermo un momento.')
+  say(p.follow?'Ti seguo anche nella Villa!':'Mi fermo un momento.')
   if(!p.follow)p.wait=12
  })
  if(a){
@@ -1976,7 +2016,17 @@ function chat(i){
   })
   const answer=response.text.includes('dati personali')?null:adoptionChat(i,t)
   if(answer){response.text=answer;controls.remove();controls=adoptionControls(i)}
-  if(!answer&&i>=7&&!response.text.includes('dati personali'))response.text=guestReply(i,t,response)||response.text
+  if(!answer&&!response.text.includes('dati personali')){
+   const invite=villaInvite(i,t,response)
+   if(invite){
+    response.text=invite
+    if(i>=7){controls.remove();controls=adoptionControls(i)}
+    else if(following===i){
+     const follow=[...main.querySelectorAll('button')].find(b=>b.innerText==='Seguimi')
+     if(follow)follow.innerText='Aspetta qui'
+    }
+   }else if(i>=7)response.text=guestReply(i,t,response)||response.text
+  }
   if(i<7&&profile.name&&!answer&&!response.text.includes('dati personali')){
    if(/^(mi presento|piacere|ciao mi presento)[!. ]*$/i.test(t)){
     ties[i]=Math.max(1,ties[i]);response.text='Piacere, '+profile.name+'!'
@@ -3239,7 +3289,7 @@ function inviteDiner(id){
  const route=roomRoute(0,270,472,430,317)
  if(!route||invited(id)||diners.length>=3)return
  diners.push({id,u:270,z:472,route})
- say(friends[id]+' sta arrivando!')
+ say(chatNames[id]+' sta arrivando!')
 }
 function drawDiners(t,dt){
  for(const [j,g] of diners.entries()){
@@ -3252,13 +3302,14 @@ function drawDiners(t,dt){
       const aisle=u<430?356:510
       g.route.push([aisle,317],[aisle,z],[u,z]);g.seating=true
      }else if(box.open)tableMenu()
-     else if(!lesson&&!trip)say(friends[g.id]+' è a tavola!')
+     else if(!lesson&&!trip)say(chatNames[g.id]+' è a tavola!')
     }
    }else{g.u+=dx/len*dt*150;g.z+=dy/len*dt*150}
   }
   const eating=lesson?.mode==='dine'&&lesson.seats.includes(j+1)
   ctx.save();ctx.translate(g.u,g.z)
-  if(g.route.length)animateFriend(g.id,'walk',t/1000)
+  const visitor=guestAt(g.id)
+  if(g.route.length)animateFriend(visitor?.face??g.id,'walk',t/1000,visitor?.shape)
   else seatedDiner(g.id,t,eating,covers()[j+1])
   ctx.restore()
  }
@@ -3266,7 +3317,8 @@ function drawDiners(t,dt){
 function seatedDiner(id,t,eating,meal){
  const f=(Math.sin(t/240)+1)/2
  ctx.save();ctx.scale(.83,.74)
- doll(ctx,id,0,{lift:eating?1+f:0})
+ const visitor=guestAt(id)
+ doll(ctx,visitor?.face??id,0,{lift:eating?1+f:0,shape:visitor?.shape})
  for(const a of [-8,8])round(a-6,-10,12,10,'#536282',4)
  ctx.restore()
  if(eating){
@@ -3289,10 +3341,10 @@ function tableMenu(){
  if(countState('set')||countState('stored'))
   for(const meal of new Set(bagItems.filter(mealFor)))btn(main,'Servi '+foodName(meal),()=>serve(meal))
  btn(main,'🥣 Prepara un piatto',()=>visitStation(4))
- const guests=people.map((p,i)=>p.room===0&&!invited(i)?i:-1).filter(i=>i>=0)
+ const available=people.map((p,i)=>p.room===0?i:-1).concat(guests.filter(p=>p.room===0&&!p.animal&&!p.arrived).map(p=>p.i)).filter(i=>i>=0&&!invited(i))
  if(diners.length<3){
-  for(const id of guests)btn(main,'Invita '+friends[id],()=>inviteDiner(id))
-  if(!guests.length&&!diners.length)btn(main,'Come invito un amico?',()=>say('Chiedi a un amico di seguirti in Villa'))
+  for(const id of available)btn(main,'Invita '+chatNames[id],()=>inviteDiner(id))
+  if(!available.length&&!diners.length)btn(main,'Come invito un amico?',()=>say('Chiedi a un amico di seguirti in Villa'))
  }
  if(diners.length)btn(main,'Saluta gli ospiti',()=>{diners.length=0;tableMenu()})
  const seats=diners.length?Array.from({length:diners.length+1},(_,i)=>i):[a.findIndex(mealFor)]
@@ -4112,6 +4164,7 @@ function enterBuilding(id){
  diners.length=0;kitchen=bathroom=bedroom=false;r=id;x=270;y=420;car='';rider=-1;surf=false
  if(p&&p.room<0)moveFriendThroughDoor(p,id,210,432)
  else {following=-1;resetCompanion()}
+ if(id===0)for(const guest of guests)villaArrival(guest)
  say(id===0?'Cameretta → porta sulla parete destra':'Avvicinati agli oggetti!')
 }
 function outdoorDoorPoint(id){
@@ -4122,6 +4175,10 @@ function exitBuilding(){
  if(cart.length&&shopRooms.includes(r))return remindShopper()
  const id=r,p=people[following]
  diners.length=0;finishLesson();stop();kitchen=bathroom=bedroom=false;r=-1;[x,y]=pos(id)
+ if(id===0)for(const guest of guests)if(guest.room===0){
+  moveFriendThroughDoor(guest,-1,...outdoorDoorPoint(0))
+  guest.path=[];guest.wait=guest.follow?0:4
+ }
  if(p&&p.room===id)moveFriendThroughDoor(p,-1,...outdoorDoorPoint(id))
  say('Premi Entra per visitare il posto')
 }
@@ -5567,6 +5624,7 @@ moving=x!==ox||y!==oy
 if(moving&&!car&&!cycling&&!box.open&&!document.hidden&&beforeRoom===r&&!afloat())
  profile.energy=Math.max(0,(profile.energy??80)-Math.min(Math.hypot(x-ox,y-oy),145*dt)/600)
 const activeMove=!!(moving||v||w||Object.values(keys).some(Boolean));lessonTick(t,activeMove);
+if(inKitchen()&&!box.open)for(const guest of guests)if(guest.room<0&&guest.follow)visitTick(guest,dt)
 const changing=lesson?.mode==='changeClothes'
 if(!box.open&&!kitchen&&!bathroom&&!changing){companionTick(dt,activeMove);followStep(dt);petTick(dt);careTick(dt);townPetsTick(dt)}
 steer*=.88;if(moving){steer=Math.sin(Math.atan2(y-oy,x-ox)+Math.PI/2-heading)*.7+steer;const goalAngle=Math.atan2(y-oy,x-ox)+Math.PI/2;heading=trip&&car?heading+Math.atan2(Math.sin(goalAngle-heading),Math.cos(goalAngle-heading))*Math.min(1,dt*17):goalAngle;stride+=dt*13}
@@ -5647,6 +5705,7 @@ if(r>=0&&!kitchen&&!bathroom&&!changing){
  // Con un amico vicino a una porta l'azione di ingresso/uscita resta
  // disponibile; il dialogo è sempre accessibile dal pulsante Chat.
  drawCheckout(t,queue,test)
+ if(r===0&&!kitchen&&!bedroom&&!bathroom&&!changing)drawTownPets(t,queue,test,0,540,0,545)
  if(!car&&!lesson&&near?.[0]?.startsWith('💬')){
   if(r>=0&&!(r===0&&bedroom)&&Math.hypot(x-270,y-520)<85)near=['🚪 Esci',exitBuilding]
   else if(r<0)for(const [id,[a,b]] of doors)if(Math.hypot(offset(a,x,WIDTH),offset(b,y,HEIGHT))<55){near=['🚪 Entra',()=>enterBuilding(id)];break}

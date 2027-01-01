@@ -494,3 +494,8 @@ Villa moderna · Porta in alto a destra nel salotto, ritorno dalla soglia inferi
 ### 01/01/2027 · 1.24.0
 
 Villa moderna · Il tavolo ha quattro posti. In basso a destra si trova la credenza e vicino al forno il lavello. Si prende un servizio completo per ogni commensale. Con Servi a tavola il personaggio prepara un coperto se occorre. Invita dal tavolo un amico entrato in Villa, attendi che si sieda e servi una porzione per persona. Dopo il pasto puoi salutare gli ospiti, sparecchiare, lavare, asciugare e riporre. I servizi inutilizzati tornano puliti in credenza. I coperti sono salvati per profilo, gli inviti valgono per la visita in cucina.
+
+
+### 01/01/2027 · 1.24.1
+
+Villa moderna · Seguimi include i visitatori esterni. Chi è in ritardo raggiunge la porta a piedi. In cucina usare il tavolo per invitare gli ospiti entrati in Villa. Il visitatore conserva nome e aspetto durante il pasto. Aspetta qui prima dell’ingresso lo lascia all’esterno.

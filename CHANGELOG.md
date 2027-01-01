@@ -421,3 +421,8 @@ Nuova cucina con sala da pranzo della Villa moderna. L’avatar raccoglie gli in
 Villa moderna · Quattro coperti, inviti, pasti condivisi, credenza e lavello. I salvataggi 1.23.0 conservano il piatto già sul tavolo nel primo posto. Per tornare alla versione precedente usare il commit ddc3695e1ce46ade8c6090ad38aeae257f174bd4 e il relativo backup locale della partita.
 
 🚀 1.24.0 · 67fd198 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo utente aperto.
+
+
+### 01/01/2027 · 1.24.1
+
+BUG-024 · I visitatori esterni che seguono il giocatore entrano nella Villa moderna e compaiono nel menu degli invitati. Corretto il dialogo «Vieni da me?» seguito da «A mangiare». Nessuna variazione al formato dei salvataggi. Ripristino dal commit 32aa129b958498f555b82aa0e051993e06c25670.

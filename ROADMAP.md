@@ -855,3 +855,8 @@ DT-025/031/066 e DT-055 · Prima cucina domestica approvata nella Villa moderna.
 Vita a tavola · Villa moderna, ciclo approvato dalla preparazione della tavola fino al riordino. Collegamenti con DT-012/025/031/042/049/055/066. A seguire resta pianificato l’ampliamento del ricettario con apprendimento e varianti. Multiplayer in pausa.
 
 🚀 1.24.0 · 67fd198 · GitHub Pages completato. 🟢 PASS avvio online Chrome, titolo e indicatore versione. 👤 Collaudo utente aperto.
+
+
+### 01/01/2027 · 1.24.1
+
+1.24.0 · FAIL utente relativo a BUG-024. Patch 1.24.1 per ingresso in Villa, invito al pasto e uscita dei visitatori. Attendere il collaudo utente prima di chiudere Vita a tavola. Resta in programma il ricettario evoluto.

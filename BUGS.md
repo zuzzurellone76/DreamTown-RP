@@ -209,3 +209,8 @@ BUG-022 · La Villa moderna mostrava ancora un letto fisso accanto alla TV nella
 ### 01/01/2027 · 1.23.0
 
 BUG-023 · Collaudo cucina. Un errore di arrotondamento sul percorso di ritorno dal frigo faceva rilevare un ostacolo sul bordo della ciotola. Corretto il margine degli arredi. Limitato anche il comando di ingresso alla soglia per mantenere libero lo spazio del vecchio letto. 🟢 PASS touch e cameretta.
+
+
+### 01/01/2027 · 1.24.1
+
+🔴 FAIL utente 1.24.0 · BUG-024 · I visitatori esterni in modalità Seguimi restavano fuori dalla Villa e non figuravano tra gli invitati. La risposta «A mangiare» perdeva il contesto dell’invito. Le routine di ingresso e del tavolo consideravano solo i residenti. Correzione 1.24.1 in collaudo utente.
