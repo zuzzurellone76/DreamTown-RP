@@ -461,3 +461,5 @@ DT-075 · Aperta l’Accademia E3, con cinque corsi dal catalogo esistente. Nuov
 ### 02/01/2027 · 1.27.1
 
 Accademia E3 · Iscrizione di 10 monete virtuali una tantum per ricetta e profilo, con conferma, saldo e annullamento. Ripetizioni gratuite. Un corso attivo alla volta. Cambiare corso azzera i passaggi in sospeso e conserva il diritto di iscrizione. Accesso riconosciuto per corsi già in svolgimento e ricette con fonte Accademia. I vecchi salvataggi non documentano eventuali ripetizioni di ricette apprese altrove. Ripristino del codice a dabbcb8 con backup precedente alla modifica.
+
+🚀 1.27.1 · b14512e · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.

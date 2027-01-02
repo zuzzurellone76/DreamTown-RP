@@ -923,3 +923,5 @@ DT-075 · Prima sede, Accademia di cucina E3. Iscrizione gratuita, teoria, prati
 🟢 PASS utente · 1.27.0 · Accademia E3 approvata. Richiesti pagamento e controllo accessi nella revisione successiva.
 
 DT-076 / DT-075 · E3 prima sede con piano terra e primo piano, scale, reception mista, accesso legato all’iscrizione. Filtro e retrobancone riservati allo staff simulato. Dopo il PASS della 1.27.1 proseguire con la Pizzeria, prevedendo accessi di lavoro e interazioni specifiche. Estensione progressiva, una sede alla volta.
+
+🚀 1.27.1 · b14512e · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
