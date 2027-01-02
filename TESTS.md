@@ -537,3 +537,5 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🟢 PASS 11 suite Node e Chromium villa241, kitchen242, dining24, table24, kitchen23, kitchen22, bedroom16. 🔴 FAIL iniziale p0_browser sulla domanda relativa alla pizza. 🟢 PASS p0_browser completo e recipes25 dopo correzione.
 
 🚀 1.25.0 · 847cbac · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
+
+🟢 PASS utente · 02/01/2027 · 1.25.0 · Prima fase del ricettario evoluto completata. Conferma complessiva, senza dettagli sul dispositivo o sulle singole prove.

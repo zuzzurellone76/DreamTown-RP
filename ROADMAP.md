@@ -878,3 +878,5 @@ DT-042/049/055 · Ingresso automatico in cucina approvato. 👤 Da collaudare co
 DT-025/031/066/041/054/056 · Prima fase ricettario evoluto. Catalogo, libri, chat, pratica nel minigioco della pizzeria, cucina creativa con varianti e assaggi a tavola. Dopo il collaudo restano P5 professioni e corsi, P8 scambi, regali, insegnamento ai PNG e tradizioni, P9 viaggi. Multiplayer in pausa.
 
 🚀 1.25.0 · 847cbac · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
+
+🟢 PASS utente · 02/01/2027 · 1.25.0 · Prima fase del ricettario evoluto completata. Prossima fase del ricettario prevista in P5 con professioni e corsi.
