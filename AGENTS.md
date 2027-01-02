@@ -16,3 +16,7 @@ Rispondi in italiano, in modo conciso. Mantieni il gioco originale, adatto ai ba
 ### Abitazioni · 31/12/2026
 
 Per tutte le abitazioni attuali e future adottare il modello della Villa moderna 1.16.1. Porte visibili dall’alto sul bordo delle stanze, apertura progressiva, attraversamento a piedi o con comando contestuale e ritorno dalla soglia corrispondente. Anche la navigazione automatica segue le porte. Evitare accessi tramite mobili. Mantenere lo stile degli interni con finiture e arredi distinti per casa.
+
+
+### Standard edifici modulari · 02/01/2027
+Ogni stanza è un modulo indipendente con ID stabile e collegamenti fisici coerenti, anche su più livelli. Prevedere aree pubbliche, private, riservate e miste; il retrobancone riservato è accessibile da una stanza filtro, non attraversando il banco. Controllare permessi anche per PNG, follower e navigazione automatica; garantire uscita e ripresa valida. Applicare progressivamente una sede alla volta, secondo DT-076/075 e roadmap.
