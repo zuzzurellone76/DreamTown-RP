@@ -447,3 +447,5 @@ Cinque ricette da imparare oltre alle sette già disponibili. Livelli per ricett
 ### 02/01/2027 · 1.26.0
 
 DT-076 · 21 interni con due porte laterali, arredi a tema, percorsi e prima attività per stanza. Villa moderna e servizi attivi conservati. Aggiunte tre facciate chiuse con destinazione in mappa e versione prevista. Adeguati dialoghi e salvataggio della stanza. Ripristino del codice tramite versione precedente 12951bf. Prima di tornare indietro esportare il salvataggio e uscire dalle nuove stanze.
+
+🚀 1.26.0 · b6e917c · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.

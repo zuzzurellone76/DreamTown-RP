@@ -896,3 +896,5 @@ DT-076 precede DT-075 per decisione di Luigi. Prima fase comune 1.26.0 con 42 st
 3. Ristorante E4 · 1.29.0
 4. Caffetteria e pasticceria F4 · 1.30.0
 5. Gelateria esistente · 1.31.0
+
+🚀 1.26.0 · b6e917c · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
