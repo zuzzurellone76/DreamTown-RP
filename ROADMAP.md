@@ -880,3 +880,8 @@ DT-025/031/066/041/054/056 · Prima fase ricettario evoluto. Catalogo, libri, ch
 🚀 1.25.0 · 847cbac · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
 
 🟢 PASS utente · 02/01/2027 · 1.25.0 · Prima fase del ricettario evoluto completata. Prossima fase del ricettario prevista in P5 con professioni e corsi.
+
+
+### 02/01/2027 · DT-075 · Sedi per corsi e lavori di cucina
+
+P5 · Approvato il ciclo professioni e corsi con locali dedicati. Proposta di sequenza da confermare per DT-075 · Accademia di cucina, pizzeria esistente, ristorante, caffetteria con pasticceria, gelateria esistente. Un ambiente alla volta con verifica intermedia.

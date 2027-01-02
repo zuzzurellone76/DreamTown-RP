@@ -812,3 +812,8 @@ Estensione approvata DT-042/049/055 · Priorità alta. Separare il seguito nelle
 ### 01/01/2027 · 1.25.0
 
 DT-025/066 · Prima fase attuata. Scoperta nel catalogo, appresa dopo libro, pratica o consenso in chat, sperimentata dopo la prima preparazione, padroneggiata alla terza. Fonte per profilo. ID per variante. Ogni voto è registrato in ordine nel diario della ricetta, con media calcolata sui voti effettivi. Per il futuro multiplayer serviranno identificatori condivisi degli eventi. Nessun servizio esterno.
+
+
+### 02/01/2027 · DT-075 · Sedi per corsi e lavori di cucina
+
+🔵 Approvati corsi, professioni culinarie e locali dedicati. DT-075 integra DT-025/031/055/066 per gli spazi. 🟠 Priorità alta proposta. Riutilizzare percorsi, cucina, tavola e ricettario. Complessità medio-alta, nessun servizio a pagamento previsto. Da confermare la ripartizione delle sedi.

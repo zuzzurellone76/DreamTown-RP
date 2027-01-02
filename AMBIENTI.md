@@ -509,3 +509,8 @@ Villa moderna e criterio per le prossime abitazioni · In cucina gli amici al se
 ### 01/01/2027 · 1.25.0
 
 Cucina della Villa · Ciotola → Sperimenta. Da 2 a 3 ingredienti virtuali distinti, farina solo al forno, niente carne nelle prove libere. Stessi ingredienti e metodo ritrovano la ricetta esistente. Scheda sotto al piatto per varianti, fonte e media. Assaggi degli ospiti a fine pasto, senza voto del giocatore. Libri a scuola e nella libreria opzionale della cameretta. Chat libera con consenso e proposta in cucina da amici. Un nuovo piatto si impara infornando in pizzeria.
+
+
+### 02/01/2027 · DT-075 · Sedi per corsi e lavori di cucina
+
+Proposta DT-075 · Tre nuovi lotti per Accademia con reception, aula, banchi e docente, ristorante con sala, pass e cucina, caffetteria con vetrina e laboratorio dolci. Riorganizzare pizzeria e gelateria mantenendo i minigiochi. Porte sul bordo, percorsi fisici tra scorte, preparazione, servizio e lavaggio. Verificare su touch ingresso, interruzione, ripresa, apprendimento per profilo e accredito singolo del compenso. Conservare la possibilità di cucinare a casa senza attestato.
