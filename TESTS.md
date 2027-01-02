@@ -555,3 +555,10 @@ DT-076 · 🔴 FAIL iniziali su destinazione Parco in chat e uscita dagli edific
 DT-075 · 🔴 FAIL iniziale ingresso E3 corretto (vedi BUGS.md). 🟡 Chromium 131, timeout ricettario e prova Accademia incompleta. 🟢 PASS sul codice finale con Chromium 158, 11 prove Node e 11 script Playwright (academy27, city26, villa241, kitchen242, dining24, table24, p1_interiors, doors161, bedroom16, recipes25, p0_browser). Schermo touch simulato 320×568 per E3, cinque corsi, errori, interruzione, ripresa da salvataggio, accesso degustazione, uscita automatica, fonte preesistente, inventario, monete, tre preparazioni. Nessun iPhone fisico.
 
 🚀 1.27.0 · c411be2 · GitHub Pages completato con 33d916a. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto. E3 attuale su un piano, evoluzione modulare DT-076 da integrare.
+
+
+### 02/01/2027 · 1.27.1
+
+🟢 PASS utente · 1.27.0 · Accademia E3 approvata. Richiesti pagamento e controllo accessi nella revisione successiva.
+
+🟢 PASS · 1.27.1 · 11 script Node e 12 Playwright Chromium 158 (access271, academy27, city26, villa241, kitchen242, dining24, table24, p1_interiors, doors161, bedroom16, recipes25, p0_browser). Prima asserzione sul follower troppo rigida prima del cambio stanza, corretta per verificare l’attesa in reception. E3 touch simulato 320×568, saldo insufficiente, annullamento, pagamento unico, errore di salvataggio, ripetizioni, cambio corso, migrazione, blocco porte, banco, scale, uscita automatica. Nessun dispositivo iOS fisico.

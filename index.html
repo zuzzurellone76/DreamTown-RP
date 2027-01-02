@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.27.0</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.27.1</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -65,7 +65,7 @@ main .pay{background:#166a58;color:white}
 #wearItems>div button{display:block;width:100%;margin-bottom:5px}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.27.0"></script><script src="graphics.js?v=1.27.0"></script><script>
+<script src="dialoghi.js?v=1.27.1"></script><script src="graphics.js?v=1.27.1"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -1254,7 +1254,7 @@ function offerCare(a){
 }
 function playFriend(i=following){
  const p=people[i]
- return i>=0&&i===following&&p&&p.room===r&&distanceTo(p)<190&&!car&&!afloat()&&petLine([x,y],[p.x,p.y])?p:null
+ return !(r===22&&wing)&&i>=0&&i===following&&p&&p.room===r&&distanceTo(p)<190&&!car&&!afloat()&&petLine([x,y],[p.x,p.y])?p:null
 }
 function friendStroke(b){
  const p=playFriend()
@@ -1900,7 +1900,7 @@ function drawTownPets(t,queue,test,L,R,T,B){
   const a=placedPet(i),v=guestAt(i)
   if(!a&&!v&&!offers.get(i)?.asked)continue
   const p=chatPosition(i)
-  if(!p||p.room!==r||i===rider)continue
+  if(r===22&&wing||!p||p.room!==r||i===rider)continue
   const u=x+offset(p.x,x,WIDTH),z=y+offset(p.y,y,HEIGHT)
   if(u<L||u>R||z<T||z>B)continue
   if(v){
@@ -1946,7 +1946,7 @@ function chatPosition(i){
  return {x:u+q.x,y:z+q.y,room:-1}
 }
 function canTalk(i){
- if(bathroom||wing&&i!==following)return false
+ if(r===22&&wing||bathroom||wing&&i!==following)return false
  if(inKitchen()){
   const d=diners.find(g=>g.id===i),p=kitchenFriends.get(i)
   return d?Math.hypot(d.u-x,d.z-y)<=VOICE_RANGE:!!p&&Math.hypot(p.x-x,p.y-y)<=VOICE_RANGE
@@ -2951,7 +2951,7 @@ function bedroomAction(i){
  btn(main,'🎨 Arreda la cameretta',designRoom)
 }
 function use(i){
- if(r===22)return academy()
+ if(r===22)return !wing&&i===0?floorPlan():academy()
  if(inKitchen())return visitStation(i)
  if(villaFloorFree(r,i))return
  if(r===0&&bathroom)return bathRoute(i)
@@ -3063,20 +3063,36 @@ function courseSave(next){
  menu('Corso in pausa','Riprova dopo aver controllato il salvataggio.')
  return false
 }
+const tuition=10
+function enrolled(id){
+ return profile.passes?.includes(id)||profile.course?.id===id||logDish(discoveries[id].icon)?.source==='Accademia'
+}
+function enroll(id){
+ if(r!==22||wing||profile.course)return
+ const fee=enrolled(id)?0:tuition,old=profile.passes
+ if(coins<fee)return menu('Saldo insufficiente','Mancano '+(fee-coins)+' monete. Puoi tornare più tardi.')
+ profile.passes=[...new Set([...(old||[]),id])]
+ coins-=fee
+ if(!courseSave({id,step:0,added:0})){coins+=fee;profile.passes=old;return}
+ academy()
+}
 function academy(){
  const a=profile.course,d=a&&discoveries[a.id]
  if(!a){
-  if(wing)return menu('🎓 Accademia','Scegli un corso gratuito all’ingresso, poi raggiungi l’aula.')
-  menu('🎓 Scegli un corso','<small>Iscrizione gratuita · Ingredienti forniti dalla scuola. Ogni assaggio conclude una preparazione.</small>')
+  if(wing)return menu('🎓 Accademia','Torna alla reception dalle porte a sinistra per scegliere un corso.')
+  menu('🎓 Scegli un corso','<small>Saldo '+coins+' 🪙 · Paghi una sola volta per ricetta. Ingredienti inclusi.</small>')
   discoveries.forEach((v,id)=>{
-   const e=logDish(v.icon)
-   btn(main,v.icon+' '+v.name+' · '+(e?level(e):'Scoperta'),()=>{
-    if(courseSave({id,step:0,added:0}))academy()
+   const paid=enrolled(id)
+   btn(main,v.icon+' '+v.name+' · '+(logDish(v.icon)?level(logDish(v.icon)):'Scoperta')+' · '+(paid?'✓ Iscritto':tuition+' 🪙'),()=>{
+    if(paid)return enroll(id)
+    menu(v.name,'Iscrizione permanente · '+tuition+' monete. Saldo '+coins+'. '+(coins<tuition?'Mancano '+(tuition-coins)+' monete.':'Dopo il pagamento resteranno '+(coins-tuition)+' monete.'))
+    if(coins>=tuition)btn(main,'Paga '+tuition+' 🪙',()=>enroll(id))
+    btn(main,'Indietro',academy)
    })
   })
   return
  }
- const route=['Aula a sinistra dell’ingresso','Laboratorio a destra dell’ingresso','Degustazione a destra del laboratorio']
+ const route=['Aula','Laboratorio','Degustazione'].map((name,i)=>name+' · '+(wing===4?'Sali a destra':!wing?'Prendi le scale a destra':wing>i+1?'Prosegui a sinistra':'Prosegui a destra'))
  const title=d.icon+' '+d.name
  if(wing!==a.step+1){
   menu(title,'Passo '+(a.step+1)+'/3 · '+route[a.step]+'. Usa la postazione centrale.')
@@ -4115,7 +4131,70 @@ const interiors=[null,
 interiors[22]=['#226963',
  ['Aula','📖','Studia','seat','📚 🧑‍🍳 🪑 📝 🪑'],
  ['Laboratorio','🥣','Cucina','mix','🧊 🥛 🌾 🔥 🧼'],
- ['Degustazione','🍽️','Assaggia','seat','🌷 🏅 🪑 🍶 🪑']]
+ ['Degustazione','🍽️','Assaggia','seat','🌷 🏅 🪑 🍶 🪑'],
+ ['Scale','↗️','Sali','seat','🪴 🪴 🪴 🪴 🪴']]
+// DT-076 · identificativi numerici dei salvataggi conservati.
+const schoolRooms={
+ 0:{name:'Reception',floor:0,access:'public',left:5,right:4},
+ 4:{name:'Scale',floor:0,access:'student',left:0,right:1},
+ 1:{name:'Aula',floor:1,access:'student',left:4,right:2},
+ 2:{name:'Laboratorio',floor:1,access:'student',left:1,right:3},
+ 3:{name:'Degustazione',floor:1,access:'student',left:2,right:null},
+ 5:{name:'Filtro staff',floor:0,access:'staff',left:6,right:0},
+ 6:{name:'Retrobancone',floor:0,access:'staff',left:null,right:5}
+}
+function accessE3(from,to,role='student'){
+ const a=schoolRooms[from],b=schoolRooms[to]
+ if(!a||!b||![a.left,a.right].includes(to))return false
+ if(b.access==='public')return true
+ if(b.access==='staff')return role==='staff'
+ return role==='student'&&(to===a.left||!!profile.course)
+}
+function floorPlan(){
+ menu('🗺️ Accademia','<small>Gli amici attendono in reception. Per uscire torna verso sinistra.</small>')
+ for(const [name,ids,color] of [['Primo piano · iscritti',[1,2,3],'#245779'],['Piano terra',[0,4],'#20655a'],['Solo personale',[5,6],'#804454']]){
+  const title=document.createElement('p'),row=document.createElement('div')
+  title.textContent=name;row.style.cssText='display:flex;gap:4px;align-items:center;font-size:13px'
+  for(const id of ids){
+   const cell=document.createElement('span')
+   cell.textContent=(id===0?'📍 ':'')+schoolRooms[id].name
+   cell.style.cssText='flex:1;background:'+color+';padding:10px 2px;color:white;border-radius:8px;overflow-wrap:anywhere'
+   if(row.childElementCount)row.append('↔')
+   row.append(cell)
+  }
+  main.append(title,row)
+ }
+ btn(main,'Iscrizioni',academy)
+}
+function reception(test,t){
+ homeFloor(ctx,'#f4e3cc','#226963','#e9bc85','E3 · Reception',false)
+ // Il passaggio laterale collega il filtro al lato interno del banco.
+ round(6,87,35,72,'#705341',5);text('🔑',24,120,18)
+ const phase=(t/1000)%24
+ const sx=phase<4?24+phase*64:phase<16?280:phase<20?280-(phase-16)*64:24
+ const zone=phase<20?6:5
+ if(zone===6&&accessE3(5,zone,'staff')){
+  ctx.save();ctx.translate(sx,153);doll(ctx,3,Math.sin(t/120)*2);ctx.restore()
+ }
+ round(17,145,506,38,'#855a41',8);round(17,138,506,30,'#d59d68',8)
+ for(const [u,z,icon,label,action] of [[90,150,'🗺️','Piantina',floorPlan],[270,150,'🛎️','Iscrizioni',academy],[450,150,'📖','Corsi',academy]]){
+  text(icon,u,z-6,28);round(u-42,z+10,84,21,'#234060',8);text(label,u,z+21,13)
+  test(u,z,icon+' '+label,action)
+ }
+ for(const i of [3,5])homeObject(i===3?'🪴':'🛋️',...item(i),'#226963')
+ test(270,520,'🚪 Esci',exitBuilding)
+}
+function staircase(){
+ homeFloor(ctx,'#e4d7bd','#226963','#abcabc','Scale · E3',true)
+ for(let i=0;i<12;i++){
+  const u=110+i*27
+  round(u,180,28,100,i%2?'#b98054':'#cd976a',3)
+  rect(u+1,180,4,100,'#f5d6a5')
+ }
+ for(const z of [166,288])round(96,z,348,9,'#694633',4)
+ text('← Piano terra',142,131,17);text('Primo piano →',382,131,17)
+ text('🎓 Solo iscritti',270,366,18)
+}
 const premises=[
  ['🎓 Accademia di cucina','1.27.0','Reception, aula, laboratorio e sala degustazione',1],
  ['🍽️ Ristorante','1.29.0','Sala, cucina e banco di servizio',6],
@@ -4126,6 +4205,19 @@ function closedVenue(id){
  menu(name,'<p>🔒 Aprirà a breve</p><strong>Versione prevista '+version+'</strong><p>'+rooms+'</p>')
 }
 function changeWing(n){
+ if(r===22){
+  if(!accessE3(wing,n)){
+   if(n===5)return menu('🔒 Solo personale','Il passaggio al retrobancone è riservato. Rivolgiti alla reception.')
+   return menu('🔒 Solo iscritti','Scegli un corso alla reception prima di salire.')
+  }
+  const right=schoolRooms[wing].right===n
+  finishLesson();stop();wing=n;x=right?78:462;y=230
+  if(buddy?.room===r)buddy.p=[x+(right?50:-50),y]
+  const p=people[following]
+  if(p?.room===22){p.walking=false;p.roomPath=null;p.roomGoal=null;resetCompanion()}
+  say(wing===4&&right&&p?'Ti aspetto in reception!':schoolRooms[n].name)
+  return
+ }
  const side=n===2&&wing===3?-1:(n||wing)===1?-1:1
  finishLesson();stop()
  wing=n
@@ -4136,8 +4228,7 @@ function changeWing(n){
  say(n?interiors[r][n][0]:places[r])
 }
 function nextRoom(left){
- if(r===22&&wing===3)return left?2:null
- if(r===22&&wing===2&&!left)return 3
+ if(r===22)return schoolRooms[wing][left?'left':'right']
  if(!wing)return left?1:2
  return left===(wing===2)?0:null
 }
@@ -4147,8 +4238,9 @@ function roomDoors(){
   if(n===null)continue
   const u=left?15:525
   const dist=Math.hypot(x-u,y-230)
-  villaDoor(ctx,left,Math.max(0,Math.min(1,(122-dist)/65)))
-  const label=n?interiors[r][n][0]:'Ingresso'
+  const locked=r===22&&!accessE3(wing,n)
+  villaDoor(ctx,left,locked?0:Math.max(0,Math.min(1,(122-dist)/65)))
+  const label=r===22?(locked?'🔒 ':'')+schoolRooms[n].name:n?interiors[r][n][0]:'Ingresso'
   round(left?79:336,215,125,30,interiors[r][0],9)
   ctx.save();ctx.fillStyle='white';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
   ctx.fillText(label,left?141:399,230,116);ctx.restore()
@@ -4156,7 +4248,7 @@ function roomDoors(){
  }
 }
 function roomTask(){
- if(r===22)return academy()
+ if(r===22)return wing===4?undefined:academy()
  const [name,icon,label,mode]=interiors[r][wing]
  if(r===16&&wing===1)return clinic()
  if(r===17&&wing===1)return petHotel()
@@ -4167,8 +4259,9 @@ function roomTask(){
  btn(main,label,()=>beginActivity(icon,label,mode,icon,()=>say('✓ '+label)))
 }
 function renderWing(test){
+ if(r===22&&wing===4)return staircase()
  const [name,icon,label,mode,props]=interiors[r][wing],ink=interiors[r][0]
- homeFloor(ctx,wing===1?'#eedcc1':'#e0e9e9',ink,ink+'88',name,true)
+ homeFloor(ctx,wing===1?'#eedcc1':'#e0e9e9',ink,ink+'88',r===22?'1° · '+name:name,true)
  const art=props.split(' ')
  art.splice(1,0,icon)
  art.forEach((v,i)=>{
@@ -4185,7 +4278,7 @@ function walkInside(a,b,done){
  closeBox();stop();trip={path,room:r,car,indoorAction:done}
 }
 function backToHall(done){
- if(wing===3)return walkInside(30,230,()=>{changeWing(2);backToHall(done)})
+ if(r===22&&wing)return walkInside(30,230,()=>{changeWing(nextRoom(true));if(wing)backToHall(done);else done()})
  const n=wing
  walkInside(n===1?510:30,230,()=>{changeWing(0);done()})
 }
@@ -4474,7 +4567,13 @@ function park(u,z,t){
  for(let k of [-112,112]){planted(u+k,z-46,t);planted(u+k,z-167,t)}
 }
 function item(i){if(i>=6)return [i===6?90:450,451];return [90+i%3*180,i<3?140:320]}
-function roomBlock(room,a,b){return a<25||a>515||b<75||b>522||(room===0&&kitchen?kitchenBlock(a,b):objects[room].some((_,i)=>{if(villaFloorFree(room,i))return false;let [u,z]=item(i);return Math.abs(a-u)<49&&Math.abs(b-z)<36}))}
+function roomBlock(room,a,b){
+ if(room===22){
+  const module=r===22?wing:0
+  if(!module)return a<25||a>515||b<185||b>522||Math.abs(b-320)<36&&(Math.abs(a-90)<49||Math.abs(a-450)<49)
+  if(module===4)return a<25||a>515||b<186||b>271
+ }
+ return a<25||a>515||b<75||b>522||(room===0&&kitchen?kitchenBlock(a,b):objects[room].some((_,i)=>{if(villaFloorFree(room,i))return false;let [u,z]=item(i);return Math.abs(a-u)<49&&Math.abs(b-z)<36}))}
 function block(a,b){return r>=0?roomBlock(r,a,b):outdoorBlock(a,b)}
 // Il PNG usa il medesimo pavimento/ostacoli del giocatore. I segmenti
 // sono controllati lungo il percorso, anche per tagliare gli angoli.
@@ -4489,7 +4588,7 @@ function roomRoute(room,a,b,u,z){
  if(roomSegment(room,a,b,u,z))return [[u,z]]
  // Griglia precalcolata per stanza e ricerca BFS. Il percorso memorizzato
  // evita ricalcoli a ogni fotogramma e oscillazioni sui nodi.
- const layout=room===0&&kitchen?'cucina':room===0&&villaFloorFree(room,2)?'salotto':room
+ const layout=room===0&&kitchen?'cucina':room===0&&villaFloorFree(room,2)?'salotto':room===22?'E3-'+(r===22?wing:0):room
  if(!roomGrids.has(layout)){
   const nodes=[]
   for(let yy=82;yy<=522;yy+=20)for(let xx=30;xx<=510;xx+=20)if(!roomBlock(room,xx,yy))nodes.push([xx,yy])
@@ -4567,7 +4666,7 @@ function outdoorDoorPoint(id){
  return [[a-60,b+22],[a+60,b+22],[a,b+62],[a-65,b+8],[a+65,b+8]].find(q=>!outdoorBlock(...q)&&pedestrianFree(...q))||[a-60,b+22]
 }
 function exitBuilding(){
- if(wing)return changeWing(wing===3?2:0)
+ if(wing)return changeWing(r===22?nextRoom(true):0)
  if(cart.length&&shopRooms.includes(r))return remindShopper()
  const id=r,p=people[following]
  kitchenFriends.clear();diners.length=0;finishLesson();stop();kitchen=bathroom=bedroom=false;r=-1;[x,y]=pos(id)
@@ -4972,6 +5071,7 @@ function followStep(dt){
  if(following<0||car||beachBusy(following))return
  const p=people[following]
  if(p.room!==r){following=-1;resetCompanion();return}
+ if(r===22&&wing)return
  if(r>=0){roomFollow(p,dt);return}
  const d=distanceTo(p),c=companionFor(following)
  if(trip?.friend?.p===p){escortWalk(p,dt);return}
@@ -5977,10 +6077,12 @@ c.onclick=e=>{
    if(n!==null)return walkInside(u<270?30:510,230,()=>changeWing(n))
   }
   if(r===22&&!wing){
-   const i=objects[r].findIndex((_,j)=>Math.abs(u-item(j)[0])<50&&Math.abs(z-item(j)[1])<40)
-   if(i>=0)return walkInside(item(i)[0],item(i)[1]+53,()=>use(i))
+   if(z>100&&z<187){
+    const i=Math.max(0,Math.min(2,Math.floor(u/180)))
+    return walkInside(item(i)[0],203,i===0?floorPlan:academy)
+   }
   }
-  if(wing&&Math.abs(u-270)<50&&Math.abs(z-140)<40)return walkInside(270,193,roomTask)
+  if(wing&&wing!==4&&Math.abs(u-270)<50&&Math.abs(z-140)<40)return walkInside(270,193,roomTask)
   if(!wing&&Math.abs(u-270)<65&&z>=484&&z<=545)return walkInside(270,514,exitBuilding)
  }
  if(r===0&&!lesson){
@@ -6110,6 +6212,7 @@ if(night||dusk)shade=()=>{
  for(const [u,z] of lights)glow(u,z,85)
  ctx.restore()
 }
+ }else if(r===22&&!wing){reception(test,t)
  }else if(wing){renderWing(test)
  }else if(inKitchen()){kitchenFloor(test,t,dt)
  }else if(r===0&&bathroom){bathFloor(test)
@@ -6126,7 +6229,7 @@ if(night||dusk)shade=()=>{
  test(270,520,'🚪 Esci',exitBuilding);objects[r].forEach((o,i)=>{let [u,z]=item(i);round(u-46,z-28,92,68,'#64526a33',12);round(u-46,z-34,92,68,'#fffc',12);if(r===9)petArt(ctx,{kind:i,variant:0},u,z+23,1.08,t);else text(itemFace(i,o)??(r===1&&i===0&&(packed||lesson?.k===0||lesson?.k===6)?'🗄️':o),u,z,40);badge(i,u,z);test(u,z,(r===12&&i===1&&!unlocked?'🚪':o)+' Usa',()=>use(i))})}
 if(r>=0&&!kitchen&&!bathroom&&!changing){
  for(const [i,worker] of staff.entries())if(!wing&&!worker.away&&worker.room===r){const q=shiftState(worker);if(!q.outside){queue(q.x,q.y,()=>drawWorker(worker));test(q.x,q.y,'💬 '+worker.name,()=>chat(i+5))}}
- for(const [i,p] of people.entries())if(p.room===r&&(!wing||i===following)){
+ for(const [i,p] of people.entries())if(p.room===r&&(!wing||r!==22&&i===following)){
   queue(p.x,p.y,()=>drawFriendActor(p,i,friends[i],p.x,p.y,t))
   test(p.x,p.y,'💬 '+friends[i],()=>chat(i))
  }
@@ -6225,9 +6328,10 @@ function verifyGame(d){
  if(['arrangement','blush'].some(k=>p[k]!==undefined&&!whole(p[k],k==='blush'?3:2)))throw Error('Specchio')
  if((p.energy!==undefined&&(!Number.isFinite(p.energy)||p.energy<0||p.energy>100))||
     (p.unmade!==undefined&&typeof p.unmade!=='boolean'))throw Error('Riposo')
+ if(p.passes!==undefined&&(!Array.isArray(p.passes)||new Set(p.passes).size!==p.passes.length||!p.passes.every(i=>whole(i,discoveries.length-1))))throw Error('Iscrizioni')
  if(p.course!==undefined){
   const a=p.course
-  if(!a||!whole(a.id,discoveries.length-1)||!whole(a.step,2)||!whole(a.added,discoveries[a.id].items.length)||
+  if(!a||p.passes!==undefined&&!p.passes.includes(a.id)||!whole(a.id,discoveries.length-1)||!whole(a.step,2)||!whole(a.added,discoveries[a.id].items.length)||
    (!a.step&&a.added)||(a.step===2&&a.added!==discoveries[a.id].items.length))throw Error('Corso')
  }
  const journal=p.notebook===undefined?[]:p.notebook
@@ -6250,7 +6354,7 @@ function verifyGame(d){
  if(!Array.isArray(owned)||owned.length>collection.length||new Set(owned).size!==owned.length||!owned.every(garment)||
     (p.favorites!==undefined&&(!Array.isArray(p.favorites)||!p.favorites.every(f=>validDress(f,owned)))))throw Error('Armadio')
  if(!validEstate(d.estate,p.id))throw Error('Residenze')
- if(d.r>22||d.wing!==undefined&&(!whole(d.wing,d.r===22?3:2)||d.wing&&!interiors[d.r]))throw Error('Piano')
+ if(d.r>22||d.wing!==undefined&&(!whole(d.wing,d.r===22?4:2)||d.wing&&!interiors[d.r]))throw Error('Piano')
  if(d.kitchen!==undefined&&(typeof d.kitchen!=='boolean'||d.kitchen&&(d.r!==0||d.bedroom||d.bathroom)))throw Error('Cucina')
  if(p.pantry!==undefined&&(!Array.isArray(p.pantry)||p.pantry.length>30000||!p.pantry.every(dry)))throw Error('Dispensa')
  if(p.tableDish!==undefined&&(!savedMeal(p.tableDish)||p.covers!==undefined))throw Error('Tavolo')
@@ -6278,12 +6382,15 @@ function resumeGame(d){
  ;({profile,coins,deposit,r,x,y,car,heading,cycling,packed,roomKey,unlocked,tv,watered,won,solved,ticket,secret,crowned,castleLevel,coconutReady,shellReady,lightMode,outfit,ties,dough,slices,patient,chart,fed}=d)
  kitchenFriends.clear();diners.length=0
  if(profile.tableDish){covers()[0]=profile.tableDish;delete profile.tableDish}
- wing=d.wing??0; kitchen=d.kitchen??false; bathroom=d.bathroom??false;bedroom=d.bedroom??false;decor=d.decor??[0,0,0,0]
+ if(profile.course&&!profile.passes)profile.passes=[profile.course.id]
+ wing=d.wing??0;
+ if(r===22&&wing&&!profile.course){wing=0;x=270;y=420}
+  kitchen=d.kitchen??false; bathroom=d.bathroom??false;bedroom=d.bedroom??false;decor=d.decor??[0,0,0,0]
  furnish(d.furniture);applyLook(d.look);skin=d.look.skin;hair=d.look.hair
  bagItems.splice(0,bagItems.length,...d.bag);fridge.splice(0,fridge.length,...d.fridge.filter(coldItem))
  if(d.kitchen===undefined)pantry().push(...d.fridge.filter(dry))
  clues.clear();d.clues.forEach(v=>clues.add(v));dimRooms.clear();d.dim.forEach(v=>dimRooms.add(v))
- if(r>=0){if(roomBlock(r,x,y))[x,y]=inKitchen()?[270,472]:[270,420]}
+ if(r>=0){if(roomBlock(r,x,y))[x,y]=r===22&&wing===4?[270,230]:inKitchen()?[270,472]:[270,420]}
  else if(x<0||y<0||x>=WIDTH||y>=HEIGHT||outdoorBlock(x,y)||car&&closestRoad(x,y).distance>54){
   car='';cycling=false;[x,y]=defaultSpawn
  }

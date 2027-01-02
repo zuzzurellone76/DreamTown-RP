@@ -916,3 +916,10 @@ DT-075 · Prima sede, Accademia di cucina E3. Iscrizione gratuita, teoria, prati
 
 ### 02/01/2027 · Conferma definitiva DT-076/075/053
 🔵 Approvazione esplicita dell'utente dello standard edifici modulari, multipiano e ad accessi misti sopra descritto, incluso il modello concettuale pasticceria con retrobancone raggiungibile attraverso stanza filtro. Priorità alta, applicazione progressiva nella sequenza DT-075 già approvata, una sede alla volta con collaudi intermedi. Dimensioni, nome e numero di piani adattabili alla sede. Nessun costo esterno; multiplayer in pausa. Sviluppo autorizzato, nessuna implementazione o collaudo attestati da questa conferma.
+
+
+### 02/01/2027 · 1.27.1
+
+🟢 PASS utente · 1.27.0 · Accademia E3 approvata. Richiesti pagamento e controllo accessi nella revisione successiva.
+
+DT-076 / DT-075 · E3 prima sede con piano terra e primo piano, scale, reception mista, accesso legato all’iscrizione. Filtro e retrobancone riservati allo staff simulato. Dopo il PASS della 1.27.1 proseguire con la Pizzeria, prevedendo accessi di lavoro e interazioni specifiche. Estensione progressiva, una sede alla volta.

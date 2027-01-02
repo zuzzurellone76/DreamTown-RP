@@ -830,3 +830,8 @@ DT-076 · 🟠 Alta · Schema comune degli edifici approvato prima di DT-075. Po
 
 ### 02/01/2027 · Conferma definitiva DT-076/075/053
 🔵 Approvazione esplicita dell'utente dello standard edifici modulari, multipiano e ad accessi misti sopra descritto, incluso il modello concettuale pasticceria con retrobancone raggiungibile attraverso stanza filtro. Priorità alta, applicazione progressiva nella sequenza DT-075 già approvata, una sede alla volta con collaudi intermedi. Dimensioni, nome e numero di piani adattabili alla sede. Nessun costo esterno; multiplayer in pausa. Sviluppo autorizzato, nessuna implementazione o collaudo attestati da questa conferma.
+
+
+### 02/01/2027 · 1.27.1
+
+DT-075 / DT-076 · Integrazione approvata, priorità alta. Iscrizione per ricetta con monete virtuali e controllo della porta di accesso. Dipendenze da saldo, profilo, percorso interno e ripresa. Nessun costo esterno.
