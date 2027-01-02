@@ -885,3 +885,14 @@ DT-025/031/066/041/054/056 · Prima fase ricettario evoluto. Catalogo, libri, ch
 ### 02/01/2027 · DT-075 · Sedi per corsi e lavori di cucina
 
 P5 · Approvato il ciclo professioni e corsi con locali dedicati. Proposta di sequenza da confermare per DT-075 · Accademia di cucina, pizzeria esistente, ristorante, caffetteria con pasticceria, gelateria esistente. Un ambiente alla volta con verifica intermedia.
+
+
+### 02/01/2027 · 1.26.0
+
+DT-076 precede DT-075 per decisione di Luigi. Prima fase comune 1.26.0 con 42 stanze laterali e 3 prossime aperture. Dopo il PASS, procedere per singola sede con collaudo intermedio. Sequenza approvata con versioni indicative per la pianificazione.
+
+1. Accademia di cucina E3 · 1.27.0
+2. Pizzeria esistente · 1.28.0
+3. Ristorante E4 · 1.29.0
+4. Caffetteria e pasticceria F4 · 1.30.0
+5. Gelateria esistente · 1.31.0

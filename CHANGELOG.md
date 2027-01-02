@@ -442,3 +442,8 @@ Gli amici al seguito entrano in cucina e si muovono fra gli arredi. L’invito l
 Cinque ricette da imparare oltre alle sette già disponibili. Livelli per ricetta, fonte e voti persistenti. La ciotola apre Sperimenta, con nome, varianti e riconoscimento delle ricette esistenti. Dopo il pasto gli invitati valutano la propria porzione. Ripristino del codice alla revisione 32cc577 con backup della partita precedente.
 
 🚀 1.25.0 · 847cbac · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
+
+
+### 02/01/2027 · 1.26.0
+
+DT-076 · 21 interni con due porte laterali, arredi a tema, percorsi e prima attività per stanza. Villa moderna e servizi attivi conservati. Aggiunte tre facciate chiuse con destinazione in mappa e versione prevista. Adeguati dialoghi e salvataggio della stanza. Ripristino del codice tramite versione precedente 12951bf. Prima di tornare indietro esportare il salvataggio e uscire dalle nuove stanze.

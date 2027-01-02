@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'index.html').as_uri())
  ev=p.evaluate
  p.wait_for_function("typeof special==='function'")
- assert '1.25.0' in p.title();assert not errors,errors
+ assert '1.26.0' in p.title();assert not errors,errors
  ev("""void(window.run=(k,i,name,interrupt=false)=>{
  if(k!==r){travel(k);r=k;x=270;y=420}
  if(i>=0){[x,y]=item(i);y+=46;use(i)}
@@ -141,12 +141,12 @@ with sync_playwright() as pw:
  }""")
  print('PASS raster canvas raccordi')
  assert ev("""()=>{
-  if(ROWS!==10||COLS!==10||WIDTH!==4700||HEIGHT!==4700||doors.size!==22)return false;
+  if(ROWS!==10||COLS!==10||WIDTH!==4700||HEIGHT!==4700||doors.size!==25)return false;
   for(let j=0;j<10;j++)for(let i=0;i<10;i++){
    const id=tile(i,j),a=i*CELL+180,b=j*CELL+310;
    if(j<4&&i<4){if(id!==j*4+i||pos(id).join()!==[a,b].join())return false}
    else if(i===4&&j<2){if(id!==16+j||pos(id).join()!==[a,b].join()||isWood(i,j)||outdoorBlock(a,b)||!outdoorBlock(a,b-90))return false}
-   else if([[6,1],[8,1],[4,7],[6,7]].some(([u,v])=>i===u&&j===v)){if(id<18||pos(id).join()!==[a,b].join()||isWood(i,j)||outdoorBlock(a,b)||!outdoorBlock(a,b-90))return false;continue}
+   else if([[4,2],[4,3],[5,3],[6,1],[8,1],[4,7],[6,7]].some(([u,v])=>i===u&&j===v)){if(id<18||pos(id).join()!==[a,b].join()||isWood(i,j)||outdoorBlock(a,b)||!outdoorBlock(a,b-90))return false;continue}
    else if(id!==null||outdoorBlock(a,b))return false;
    if((i>=6||j>=6)&&!isWood(i,j))return false;
   }
@@ -159,7 +159,7 @@ with sync_playwright() as pw:
   assert ev('!car&&r===-1&&!!trip&&closestRoad(...trip.path.at(-1)).distance>=55')
   ev('map()')
  ev('closeBox()')
- print('PASS 100 lotti, 22 posizioni, atlante e accessi nuovi')
+ print('PASS 100 lotti, 25 posizioni, atlante e accessi nuovi')
  # Verifica dei tre raccordi con input tastiera reale, e discesa.
  for a,b,key,expect in [(4680,885,'Right','x<120'),(20,885,'Left','x>4580'),(1355,4680,'Down','y<120'),(1355,20,'Up','y>4580')]:
   ev(f"r=-1;x={a};y={b};boardCar('🚗',2)")

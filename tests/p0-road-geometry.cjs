@@ -79,9 +79,9 @@ for(const [name,cx,cy,dx,dy] of corners){
 assert(!errors.length,errors.join('\n'));
 console.log('PASS: '+checked+' interior road samples, all 3 crossings and additional junctions (modelled strokes).');
 assert(ev('wood.every(([a,b])=>isWood(Math.floor(a/CELL),Math.floor(b/CELL))&&closestRoad(a,b-30).distance>125)'));
-assert(ev('city.length===10&&city.every(row=>row.length===11)&&city.flatMap(row=>row.slice(1)).filter(v=>v!==null).sort((a,b)=>a-b).join()===Array.from({length:22},(_,i)=>i).join()'));
-assert.equal(ev('woodByTile.size'),74);
-assert(ev('wood.length>592&&woodByTile.size===74&&Array.from(woodByTile.values()).flat().length===wood.length'));
+assert(ev('city.length===10&&city.every(row=>row.length===11)&&city.flatMap(row=>row.slice(1)).filter(v=>v!==null).sort((a,b)=>a-b).join()===Array.from({length:25},(_,i)=>i).join()'));
+assert.equal(ev('woodByTile.size'),71);
+assert(ev('wood.length>592&&woodByTile.size===71&&Array.from(woodByTile.values()).flat().length===wood.length'));
 assert(ev(`(()=>{
   for(const [a,b,dx,dy] of [[4680,885,1,0],[20,885,-1,0],[1355,4680,0,1],[1355,20,0,-1]]){
     x=a;y=b;boardCar('🚗',2);

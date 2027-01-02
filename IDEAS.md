@@ -817,3 +817,8 @@ DT-025/066 · Prima fase attuata. Scoperta nel catalogo, appresa dopo libro, pra
 ### 02/01/2027 · DT-075 · Sedi per corsi e lavori di cucina
 
 🔵 Approvati corsi, professioni culinarie e locali dedicati. DT-075 integra DT-025/031/055/066 per gli spazi. 🟠 Priorità alta proposta. Riutilizzare percorsi, cucina, tavola e ricettario. Complessità medio-alta, nessun servizio a pagamento previsto. Da confermare la ripartizione delle sedi.
+
+
+### 02/01/2027 · 1.26.0
+
+DT-076 · 🟠 Alta · Schema comune degli edifici approvato prima di DT-075. Porte sul bordo, stanze e arredi a tema, segnaletica con versione prevista per le sedi future. Fattibilità alta grazie alle porte della Villa, ai percorsi interni e alle animazioni esistenti. Complessità media, nessun servizio a pagamento. Confermata la sequenza di DT-075.

@@ -539,3 +539,8 @@ Villa moderna · 🟢 PASS Chromium touch 320×568, bagno da salotto e cesto, pr
 🚀 1.25.0 · 847cbac · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
 
 🟢 PASS utente · 02/01/2027 · 1.25.0 · Prima fase del ricettario evoluto completata. Conferma complessiva, senza dettagli sul dispositivo o sulle singole prove.
+
+
+### 02/01/2027 · 1.26.0
+
+DT-076 · 🔴 FAIL iniziali su destinazione Parco in chat e uscita dagli edifici. Corrette associazioni dei luoghi e variabile fuori contesto. 🟢 PASS riesecuzione degli 11 script Node e dei 10 test Playwright Chromium (city26, p0_browser, p1_interiors, villa241, doors161, bedroom16, kitchen242, dining24, table24, recipes25). Verificati percorsi e menu delle 42 stanze, tre accessi bloccati, salvataggio, cassa, passaggio con Sofia e navigazione esterna. Interazioni touch simulate, nessuna prova su iPhone fisico. 👤 Da provare su dispositivo.

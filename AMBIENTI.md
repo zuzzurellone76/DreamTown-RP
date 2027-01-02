@@ -514,3 +514,34 @@ Cucina della Villa · Ciotola → Sperimenta. Da 2 a 3 ingredienti virtuali dist
 ### 02/01/2027 · DT-075 · Sedi per corsi e lavori di cucina
 
 Proposta DT-075 · Tre nuovi lotti per Accademia con reception, aula, banchi e docente, ristorante con sala, pass e cucina, caffetteria con vetrina e laboratorio dolci. Riorganizzare pizzeria e gelateria mantenendo i minigiochi. Porte sul bordo, percorsi fisici tra scorte, preparazione, servizio e lavaggio. Verificare su touch ingresso, interruzione, ripresa, apprendimento per profilo e accredito singolo del compenso. Conservare la possibilità di cucinare a casa senza attestato.
+
+
+### 02/01/2027 · 1.26.0
+
+DT-076 · Villa moderna invariata come modello. Le porte laterali collegano ogni ingresso a due stanze. Ogni stanza offre una postazione centrale e cinque arredi di contesto. I servizi esistenti restano disponibili. Le attività professionali complete seguiranno per singola sede.
+
+| Edificio | Sinistra | Destra |
+|---|---|---|
+| 🏫 Scuola | Biblioteca | Atelier |
+| 🏥 Ospedale | Sala visite | Lavanderia |
+| 🏖️ Casa sul mare | Cabina | Veranda |
+| 🏦 Banca | Archivio | Sala consulenze |
+| 👗 Boutique | Camerino | Sartoria |
+| 🍕 Pizzeria | Forno | Sala clienti |
+| 🏠 Casa rosa | Sala musica | Guardaroba |
+| 🚓 Polizia | Sala radio | Indagini |
+| 🐾 Cuccioli | Toelettatura | Area giochi |
+| 🛒 Supermercato | Magazzino | Ortofrutta |
+| 🍦 Gelateria | Laboratorio | Saletta |
+| 🏨 Hotel | Sala relax | Guardaroba |
+| 🎬 Cinema | Proiezione | Foyer |
+| 💇 Parrucchiera | Lavaggio | Acconciature |
+| 🏰 Villa segreta | Osservatorio | Sala comandi |
+| 🩺 Veterinario | Ambulatorio | Sala igiene |
+| 🧸 Pensione animali | Accoglienza | Cucce |
+| Casa Glicine | Studio | Atelier |
+| Casa Limone | Veranda | Sala musica |
+| Casa Felce | Serra | Studio |
+| Casa Corallo | Sala marina | Laboratorio |
+
+Lotti convertiti dal bosco con accesso chiuso e versione indicativa sulla porta. E3 Accademia di cucina (accoglienza, aula, laboratorio, degustazione), E4 Ristorante (sala, cucina, banco), F4 Caffetteria (banco, pasticceria, sala da tè).
