@@ -1,4 +1,4 @@
-<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.27.1</title>
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DreamTown RP · 1.27.2</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui;touch-action:manipulation}body{margin:0;color:#213452;overflow:hidden;background:#98d492}canvas{display:block;width:100vw;height:100dvh}header,nav,#stick,footer,#tip{position:fixed}header,footer{display:flex;gap:8px;align-items:center}header{top:12px;left:12px}b,#tip{background:#193151ed;color:white;border-radius:20px;padding:10px 14px;font-size:14px}nav{top:66px;right:10px;display:grid;gap:7px;max-height:58vh;overflow:auto}button{border:none;background:#fff;color:#213452;font-size:14px;font-weight:750;border-radius:16px;padding:12px;box-shadow:0 3px 6px #14244130;cursor:pointer}button:active{background:#acf5d5}nav button{padding:7px;font-size:11px}i{display:block;font:normal 24px system-ui}footer{right:12px;bottom:32px;flex-direction:column}#act{background:#87ffcb}#stick{bottom:22px;left:18px;border:3px solid #fffa;width:128px;height:128px;border-radius:50%;background:#21365064;touch-action:none;display:grid;place-items:center}#dot{background:white;border-radius:50%;width:54px;height:54px;pointer-events:none}#tip{bottom:158px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;pointer-events:none}dialog{border:none;border-radius:24px;width:min(94vw,420px);background:#eff4ff;color:inherit;text-align:center;max-height:85dvh}dialog::backdrop{background:#15254288}h2{margin:6px}section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}input,select{padding:12px;font-size:16px;border:0;border-radius:14px;width:100%;margin:6px 0}#back{background:#264568;color:white;width:100%;margin-top:12px}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;text-align:left;background:white;padding:12px;border-radius:12px} @media(max-height:520px){nav{display:flex;top:58px;max-width:95vw}#tip{bottom:10px;max-width:45%}}
 main>button{margin:4px}small{display:block}header small{display:inline;font-size:10px}dialog{overscroll-behavior:contain}button:disabled{opacity:.55}section button{min-width:0}#bag{padding:9px}#act{max-width:48vw}main .tray{font-size:26px;margin:10px;background:white;border-radius:16px;padding:12px}
@@ -65,7 +65,7 @@ main .pay{background:#166a58;color:white}
 #wearItems>div button{display:block;width:100%;margin-bottom:5px}
 </style>
 <canvas id=c></canvas><button hidden id=startProfile>✨ Crea il tuo personaggio</button><header><b>🏙️ DreamTown <small id="build"></small></b><b id=cash></b><button id=bag onclick="inventory()">🎒 Zaino</button></header><button id=endFetch hidden onclick="endFetch()">⏹ Fine gioco</button><button id=basket hidden onclick="cartMenu()"></button><time id=clock></time><nav></nav><div id=tip>Trascina il joystick o apri la mappa!</div><div id=stick><div id=dot></div></div><footer><button id=act hidden></button><button id=splash hidden>💦 Schizza</button><button id=jump>⬆️ Salta</button></footer><dialog id=box><h2></h2><main></main><button id=back>Torna al gioco</button></dialog>
-<script src="dialoghi.js?v=1.27.1"></script><script src="graphics.js?v=1.27.1"></script><script>
+<script src="dialoghi.js?v=1.27.2"></script><script src="graphics.js?v=1.27.2"></script><script>
 const c=document.querySelector('canvas'),$=s=>document.querySelector(s),ctx=$('canvas').getContext('2d'),box=$('dialog'),main=$('main'),stick=$('#stick');
 if(typeof document.title==='string')$('#build').textContent=document.title.split(' · ').pop()
 let x=180,y=310,r=-1,v=0,w=0,car='',pet='',dark=false,coins=200,won=false,hop=0,till=3500,shirt='#ff86bf',hair='#673422',skin='#fdc59a',pants='#55699e',hat='🎀',cut=1,keys={},near;
@@ -1966,7 +1966,68 @@ function residenceFacts(i){
  }).filter(p=>p.id!==id).sort((a,b)=>a.blocks-b.blocks)
  return {name:places[id].split(' ').slice(1).join(' '),lot:address(id),landmarks}
 }
+function atDesk(){
+ return r===22&&!wing&&!car&&Math.hypot(x-280,y-153)<=VOICE_RANGE
+}
+function deskChat(){
+ menu('💬 Giada · Reception','<small>Personaggio virtuale. Evita dati personali.</small>')
+ for(const j of talkers())btn(main,chatNames[j],()=>chat(j))
+ main.insertAdjacentHTML('beforeend','<div class=log></div><form><input maxlength=200 placeholder="Scrivi qui…" autocomplete=off><button>Invia</button></form>')
+ const log=main.querySelector('.log'),form=main.querySelector('form'),input=form.querySelector('input')
+ const names=discoveries.map(d=>d.name)
+ const list=names.join(', ')+'.'
+ const aliases=[/torta|mele/,/frullato|fragol/,/focaccia/,/crema/,/freschezza|estiva/]
+ const guide=()=>profile.course?'Hai scelto '+names[profile.course.id]+'. Prendi le scale a destra e vai in '+['aula','laboratorio','sala degustazione'][profile.course.step]+'.':'Scegli un corso con me prima di salire.'
+ let pending=null
+ log.textContent='Giada · Ciao! '+(profile.course?guide():'Vuoi conoscere i corsi o iscriverti?')
+ function reply(t){
+  const offer=pending
+  pending=null
+  if(!atDesk())return 'Avvicinati al banco per continuare.'
+  if(/@|https?:|www\.|(?:\d\D*){5}|indirizzo|telefono|password|cognome|email|cellulare|numero|whatsapp/.test(t))return 'Teniamo per noi i dati personali. Parliamo dei corsi!'
+  if(/^(no|non|annulla|lascia|ci penso)\b/.test(t))return 'Va bene, nessuna modifica.'
+  if(/^(si|si grazie|si confermo|confermo|conferma|paga|si paga|ok)$/.test(t)){
+   if(!offer)return 'Quale corso ti interessa? '+list
+   if(offer.change){
+    if(profile.course!==offer.change)return guide()
+    delete profile.course
+    if(!saveGame()){profile.course=offer.change;return 'Non ho potuto salvare. Il corso resta attivo.'}
+    return 'Puoi ripeterlo gratis. Quale corso scegli? '+list
+   }
+   if(profile.course||coins<offer.price||offer.price!==(enrolled(offer.id)?0:tuition))return 'Controlliamo di nuovo il corso e il saldo.'
+   if(!enroll(offer.id,true))return 'Iscrizione non riuscita. Non hai pagato.'
+   return 'Iscrizione confermata! Saldo '+coins+' monete. '+guide()
+  }
+  if(/cost|prezz|quanto|pagare|saldo/.test(t))return 'Ogni corso costa '+tuition+' monete una volta sola. Ingredienti inclusi, ripetizioni gratis. Hai '+coins+' monete.'
+  if(/cambi|interromp|disdici/.test(t)&&profile.course){
+   pending={change:profile.course}
+   return 'Vuoi interrompere '+names[profile.course.id]+'? Perderai i passaggi in corso, ma potrai ripeterlo gratis. Scrivi «confermo» o «no».'
+  }
+  if(/dove|salire|scale|aula|laboratorio|degustazione|sono iscritt|riprend|mio corso/.test(t))return guide()
+  const matches=aliases.flatMap((re,i)=>re.test(t)?[i]:[])
+  if(matches.length===1){
+   const id=matches[0],price=enrolled(id)?0:tuition
+   if(/ingredient|serve|occorre/.test(t))return names[id]+' · '+discoveries[id].items.join(' ')+' · '+method(discoveries[id])
+   if(profile.course)return guide()+' Per scegliere un altro corso scrivi «cambia corso».'
+   if(coins<price)return 'Ti mancano '+(price-coins)+' monete. Puoi tornare più tardi!'
+   pending={id,price}
+   return names[id]+(price?' costa '+price+' monete. Dopo il pagamento ne avrai '+(coins-price)+'.':' è già pagato. Vuoi ripeterlo gratis?')+' Scrivi «confermo» o «no».'
+  }
+  if(/cors|ricett|iscri|impar|offrite|lezion/.test(t)||matches.length)return 'Puoi scegliere fra '+list+' Scrivimi il nome della ricetta.'
+  return 'Chiedimi quali corsi ci sono, quanto costano o dove andare.'
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const raw=input.value.trim()
+  if(!raw)return
+  const t=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[!?.,:’']/g,' ').replace(/\s+/g,' ').trim()
+  const answer=reply(t)
+  log.textContent=(log.textContent+'\nTu · '+raw+'\nGiada · '+answer).slice(-3500)
+  log.scrollTop=log.scrollHeight;input.value='';input.focus()
+ }
+}
 function chat(i){
+ if(i===undefined&&atDesk())return deskChat()
  const available=talkers()
  if(!available.length){
   menu('💬 Chat','<p>Nessun personaggio a portata di voce. Avvicinati a qualcuno per parlargli.</p>');return
@@ -1976,6 +2037,7 @@ function chat(i){
  if(chatActive!==i&&topics[i]==='home')topics[i]=null
  menu('💬 '+chatNames[i],'<small>Personaggi virtuali con risposte automatiche. Evita dati personali.</small>')
  chatActive=i
+ if(atDesk())btn(main,'Giada · Reception',deskChat)
  grid(available.map(j=>chatNames[j]),j=>chat(available[j]))
  const working=i>=5&&i<7&&!staff[i-5].away
  if(i<friends.length&&!car&&(nearby(i)||following===i||r>=0&&canTalk(i)))btn(main,following===i?'Aspetta qui':'Seguimi',()=>{
@@ -3067,13 +3129,14 @@ const tuition=10
 function enrolled(id){
  return profile.passes?.includes(id)||profile.course?.id===id||logDish(discoveries[id].icon)?.source==='Accademia'
 }
-function enroll(id){
+function enroll(id,conversation=false){
  if(r!==22||wing||profile.course)return
  const fee=enrolled(id)?0:tuition,old=profile.passes
  if(coins<fee)return menu('Saldo insufficiente','Mancano '+(fee-coins)+' monete. Puoi tornare più tardi.')
  profile.passes=[...new Set([...(old||[]),id])]
  coins-=fee
  if(!courseSave({id,step:0,added:0})){coins+=fee;profile.passes=old;return}
+ if(conversation)return true
  academy()
 }
 function academy(){
@@ -4170,7 +4233,7 @@ function reception(test,t){
  homeFloor(ctx,'#f4e3cc','#226963','#e9bc85','E3 · Reception',false)
  // Il passaggio laterale collega il filtro al lato interno del banco.
  round(6,87,35,72,'#705341',5);text('🔑',24,120,18)
- const phase=(t/1000)%24
+ const phase=atDesk()?8:(t/1000)%24
  const sx=phase<4?24+phase*64:phase<16?280:phase<20?280-(phase-16)*64:24
  const zone=phase<20?6:5
  if(zone===6&&accessE3(5,zone,'staff')){

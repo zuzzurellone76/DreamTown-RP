@@ -835,3 +835,8 @@ DT-076 · 🟠 Alta · Schema comune degli edifici approvato prima di DT-075. Po
 ### 02/01/2027 · 1.27.1
 
 DT-075 / DT-076 · Integrazione approvata, priorità alta. Iscrizione per ricetta con monete virtuali e controllo della porta di accesso. Dipendenze da saldo, profilo, percorso interno e ripresa. Nessun costo esterno.
+
+
+### 02/01/2027 · 1.27.2
+
+DT-041 / DT-075 · Richiesta integrata nella chat locale. Informazioni e iscrizione con conferma testuale al banco E3. Priorità alta, riuso della transazione e dei permessi esistenti, costo esterno zero.

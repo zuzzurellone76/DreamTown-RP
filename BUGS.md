@@ -226,3 +226,8 @@ Durante il collaudo DT-041 il riconoscimento di «come si fa» intercettava «co
 ### 02/01/2027 · 1.27.0
 
 DT-075 · L’accesso a E3 chiamava il disegno delle case per tutti gli edifici a partire dal numero interno 18. Limitato il ramo alle quattro case 18–21. Verifica in tests/academy27.py.
+
+
+### 02/01/2027 · 1.27.2
+
+DT-041 · Segnalazione 1.27.1. La reception mostrava un’addetta che non era raggiungibile in Chat. Correzione mirata alla reception pubblica E3, entro la normale distanza di voce. Verifica tests/desk272.py.

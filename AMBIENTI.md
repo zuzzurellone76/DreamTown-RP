@@ -559,3 +559,8 @@ DT-075 · E3 aperta. All’ingresso scegli uno dei cinque corsi. Porta sinistra 
 ### 02/01/2027 · 1.27.1
 
 E3 · Piantina al banco. Reception pubblica con bancone invalicabile, percorso di servizio filtro ↔ retrobancone riservato. L’addetto si sposta dietro al banco e si ritira nel filtro. Il filtro non ha ancora un interno giocabile né un turno di lavoro selezionabile. Gli accompagnatori attendono al piano terra. Scale → Aula → Laboratorio → Degustazione al piano superiore. Le porte a sinistra garantiscono il ritorno anche a corso concluso. Le postazioni di lezione mantengono gli ID 1–3.
+
+
+### 02/01/2027 · 1.27.2
+
+E3 · Vicino al centro del banco, Chat apre il dialogo con Giada. Domande su corsi, costi, ingredienti, lezioni e percorso. Per iscriversi indicare la ricetta e confermare la proposta. Il cambio richiede una conferma separata. Conversazione locale temporanea, contatti vicini selezionabili. I comandi del banco rimangono disponibili.

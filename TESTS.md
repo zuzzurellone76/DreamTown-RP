@@ -564,3 +564,8 @@ DT-075 · 🔴 FAIL iniziale ingresso E3 corretto (vedi BUGS.md). 🟡 Chromium 
 🟢 PASS · 1.27.1 · 11 script Node e 12 Playwright Chromium 158 (access271, academy27, city26, villa241, kitchen242, dining24, table24, p1_interiors, doors161, bedroom16, recipes25, p0_browser). Prima asserzione sul follower troppo rigida prima del cambio stanza, corretta per verificare l’attesa in reception. E3 touch simulato 320×568, saldo insufficiente, annullamento, pagamento unico, errore di salvataggio, ripetizioni, cambio corso, migrazione, blocco porte, banco, scale, uscita automatica. Nessun dispositivo iOS fisico.
 
 🚀 1.27.1 · b14512e · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
+
+
+### 02/01/2027 · 1.27.2
+
+DT-041 / DT-075 · 11 script Node e 13 Playwright Chromium 158. 🟢 PASS desk272 touch 320×568, corsi, prezzo, rifiuto, conferma, ripetizione, privacy, distanza e saldo insufficiente. 🟢 PASS altri script salvo primo 🔴 FAIL bedroom16 su !near&&!objects[0][2], non riprodotto in due riesecuzioni isolate entrambe 🟢 PASS. Causa non determinata. Nessun dispositivo iOS fisico.
