@@ -454,3 +454,5 @@ DT-076 · 21 interni con due porte laterali, arredi a tema, percorsi e prima att
 ### 02/01/2027 · 1.27.0
 
 DT-075 · Aperta l’Accademia E3, con cinque corsi dal catalogo esistente. Nuove animazioni di preparazione, assaggio e avanzamento nel ricettario. Un corso per profilo, ripresa dal passaggio completato e cambio all’ingresso. Per ripristinare il codice usare fbda0dc con un backup precedente alla 1.27.0, poiché la 1.26.0 non riconosce E3 come interno né la nuova fonte.
+
+🚀 1.27.0 · c411be2 · GitHub Pages completato con 33d916a. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto. E3 attuale su un piano, evoluzione modulare DT-076 da integrare.
