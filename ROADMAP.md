@@ -901,3 +901,8 @@ DT-076 precede DT-075 per decisione di Luigi. Prima fase comune 1.26.0 con 42 st
 
 🟢 PASS utente · 02/01/2027 · 1.26.0 · DT-076 · Approvata la prima fase di uniformazione degli edifici. Dispositivo non specificato.
 Prossima sede DT-075 · Accademia di cucina E3, versione prevista 1.27.0, con collaudo dedicato.
+
+
+### 02/01/2027 · 1.27.0
+
+DT-075 · Prima sede, Accademia di cucina E3. Iscrizione gratuita, teoria, pratica e degustazione. Dopo il PASS utente è prevista la Pizzeria nella versione 1.28.0. Ristorante E4 e Caffetteria F4 restano chiusi.

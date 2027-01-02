@@ -545,3 +545,8 @@ DT-076 · Villa moderna invariata come modello. Le porte laterali collegano ogni
 | Casa Corallo | Sala marina | Laboratorio |
 
 Lotti convertiti dal bosco con accesso chiuso e versione indicativa sulla porta. E3 Accademia di cucina (accoglienza, aula, laboratorio, degustazione), E4 Ristorante (sala, cucina, banco), F4 Caffetteria (banco, pasticceria, sala da tè).
+
+
+### 02/01/2027 · 1.27.0
+
+DT-075 · E3 aperta. All’ingresso scegli uno dei cinque corsi. Porta sinistra per l’aula, destra per il laboratorio. Dal laboratorio a destra si accede alla sala degustazione. Le postazioni centrali si raggiungono a piedi o con un tocco. Rientro dalle stesse porte. Errori ripetibili senza penalità. La scuola fornisce i materiali. La degustazione registra una sola preparazione, preservando la fonte di una ricetta già nota. Il piatto didattico non viene aggiunto allo zaino.

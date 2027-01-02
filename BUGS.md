@@ -221,3 +221,8 @@ BUG-023 · Collaudo cucina. Un errore di arrotondamento sul percorso di ritorno 
 ### 01/01/2027 · 1.25.0
 
 Durante il collaudo DT-041 il riconoscimento di «come si fa» intercettava «come faccio a prendere la pizza?». Delimitata la parola intera per conservare le indicazioni verso la pizzeria.
+
+
+### 02/01/2027 · 1.27.0
+
+DT-075 · L’accesso a E3 chiamava il disegno delle case per tutti gli edifici a partire dal numero interno 18. Limitato il ramo alle quattro case 18–21. Verifica in tests/academy27.py.

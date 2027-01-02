@@ -46,7 +46,7 @@ with sync_playwright() as pw:
           }
           exitBuilding()
         }""",n)
-    for n in range(22,25):
+    for n in range(23,25):
         ev("id=>travel(id)",n)
         tap('🔒 Apertura')
         assert ev("r===-1&&box.open&&main.innerText.includes('Versione prevista')")
@@ -63,5 +63,5 @@ with sync_playwright() as pw:
     ev("navigateTo(...pos(2))")
     wait("r===-1&&!wing")
     assert not errors,errors[:1]
-    print('PASS 42 stanze, 3 cantieri, salvataggio, cassa')
+    print('PASS 42 stanze, 2 cantieri, salvataggio, cassa')
     browser.close()
