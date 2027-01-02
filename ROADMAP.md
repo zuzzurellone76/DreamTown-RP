@@ -898,3 +898,6 @@ DT-076 precede DT-075 per decisione di Luigi. Prima fase comune 1.26.0 con 42 st
 5. Gelateria esistente · 1.31.0
 
 🚀 1.26.0 · b6e917c · GitHub Pages completato. 🟢 PASS avvio online Chrome e indicatore versione. 👤 Collaudo utente aperto.
+
+🟢 PASS utente · 02/01/2027 · 1.26.0 · DT-076 · Approvata la prima fase di uniformazione degli edifici. Dispositivo non specificato.
+Prossima sede DT-075 · Accademia di cucina E3, versione prevista 1.27.0, con collaudo dedicato.
